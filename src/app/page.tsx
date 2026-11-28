@@ -27,13 +27,13 @@ export default async function Home({ searchParams }: Props) {
               Upper West Side
             </p>
             <h1 className="text-[clamp(2.05rem,9vw,2.45rem)] font-extrabold leading-[1.08] tracking-tight text-[#1D2B4B] md:max-w-[18ch] md:text-[3.1rem]">
-              Find Their Next Favorite Afterschool Activity.
+              Find your child’s next favorite activity.
             </h1>
           </div>
 
           <p className="animate-fade-up col-start-1 row-start-2 mt-5 text-[15px] leading-[1.52] text-muted md:col-start-1 md:row-start-3 md:mt-4 md:max-w-lg md:text-base md:leading-relaxed">
-            Discover afterschool classes and programs on the Upper West Side.
-            From sports and STEM to art, music, and everything in between.
+            Filter by age, day, and neighborhood to find programs that fit your
+            family’s schedule.
           </p>
 
           <div className="animate-fade-up col-span-2 row-start-3 mt-6 md:col-span-1 md:col-start-1 md:row-start-4 md:mt-7">
