@@ -13,7 +13,6 @@ import type { EnrichedActivity } from "@/types";
 import {
   filterActivities,
   CATEGORIES,
-  SUBCATEGORY_OPTIONS,
   DAY_OPTIONS,
   MONTH_OPTIONS,
 } from "@/lib/data";
@@ -29,48 +28,11 @@ import {
   RESULT_PILL_CATEGORIES,
   subcategoriesForCategories,
 } from "@/lib/taxonomy";
-import { minPriceAmount } from "@/lib/session-display";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
-import { ArrowUpDown, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
-
-const ACTIVITY_TYPES = [
-  "Class",
-  "Camp",
-  "Event",
-  "Drop-in",
-  "Afterschool Program",
-  "Workshop",
-  "Performance",
-  "Tour",
-  "Playdate",
-];
-
-const AFTERSCHOOL_ACTIVITY_TYPES = [
-  "Afterschool Program",
-  "Class",
-  "Camp",
-  "Event",
-  "Drop-in",
-  "Workshop",
-];
-
-const SCHEDULE_PATTERNS = [
-  "One-time",
-  "Recurring Weekly",
-  "Recurring Monthly",
-  "Daily",
-  "Weekend",
-];
-
-const AFTERSCHOOL_SCHEDULE_PATTERNS = [
-  "Recurring Weekly",
-  "One-time",
-  "Daily",
-  "Weekend",
-];
+import { Search, SlidersHorizontal, X } from "lucide-react";
 
 const DAY_CHIP_LABELS: Record<string, string> = {
   Monday: "Mon",
@@ -96,8 +58,6 @@ const MONTH_CHIP_LABELS: Record<string, string> = {
   November: "Nov",
   December: "Dec",
 };
-
-type SortOption = "featured" | "az" | "price-asc";
 
 const AGE_SELECT_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
 
@@ -209,10 +169,8 @@ export default function ActivitiesClient({
     null
   );
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [showFilters, setShowFilters] = useState(
-    initialFilters.schedulePatterns.length > 0 ||
-      initialFilters.subcategories.length > 0 ||
+    initialFilters.subcategories.length > 0 ||
       initialFilters.locationBands.length > 0 ||
       initialFilters.days.length > 0 ||
       initialFilters.startTimes.length > 0 ||
@@ -220,8 +178,7 @@ export default function ActivitiesClient({
       initialFilters.ages.length > 0 ||
       initialFilters.age !== null ||
       initialFilters.ageMin !== null ||
-      initialFilters.ageMax !== null ||
-      initialFilters.activityTypes.some((t) => t !== defaultType)
+      initialFilters.ageMax !== null
   );
 
   const {
@@ -230,8 +187,6 @@ export default function ActivitiesClient({
     category,
     subcategory,
     locationBand,
-    activityType,
-    schedulePattern,
     day,
     month,
     age,
@@ -399,28 +354,10 @@ export default function ActivitiesClient({
     [shuffledActivities, filters]
   );
 
-  const sortedFiltered = useMemo(() => {
-    if (sortBy === "featured") return filtered;
-    const copy = [...filtered];
-    if (sortBy === "az") {
-      copy.sort((a, b) =>
-        (a["Activity Name"] ?? "").localeCompare(b["Activity Name"] ?? "")
-      );
-      return copy;
-    }
-    if (sortBy === "price-asc") {
-      copy.sort((a, b) => {
-        const pa = minPriceAmount(a.sessions ?? []) ?? Number.POSITIVE_INFINITY;
-        const pb = minPriceAmount(b.sessions ?? []) ?? Number.POSITIVE_INFINITY;
-        if (pa !== pb) return pa - pb;
-        return (a["Activity Name"] ?? "").localeCompare(
-          b["Activity Name"] ?? ""
-        );
-      });
-      return copy;
-    }
-    return copy;
-  }, [filtered, sortBy]);
+  const availableSubcategories = useMemo(
+    () => subcategoriesForCategories(categories),
+    [categories]
+  );
 
   const hasActiveFilters =
     Boolean(search.trim()) ||
@@ -431,8 +368,6 @@ export default function ActivitiesClient({
     filters.startTimes.length > 0 ||
     filters.months.length > 0 ||
     filters.ages.length > 0 ||
-    filters.activityTypes.some((t) => t !== defaultType) ||
-    filters.schedulePatterns.length > 0 ||
     age !== null ||
     ageMin !== null ||
     ageMax !== null;
@@ -508,9 +443,7 @@ export default function ActivitiesClient({
     | { key: string; label: string; kind: "locationBand"; value: string }
     | { key: string; label: string; kind: "category"; value: string }
     | { key: string; label: string; kind: "subcategory"; value: string }
-    | { key: string; label: string; kind: "month"; value: string }
-    | { key: string; label: string; kind: "activityType"; value: string }
-    | { key: string; label: string; kind: "schedulePattern"; value: string };
+    | { key: string; label: string; kind: "month"; value: string };
 
   const activeMobileChips = useMemo<MobileFilterChip[]>(() => {
     const chips: MobileFilterChip[] = [];
@@ -586,27 +519,8 @@ export default function ActivitiesClient({
       });
     }
 
-    for (const t of filters.activityTypes) {
-      if (t === defaultType) continue;
-      chips.push({
-        key: `type-${t}`,
-        label: t,
-        kind: "activityType",
-        value: t,
-      });
-    }
-
-    for (const sp of filters.schedulePatterns) {
-      chips.push({
-        key: `sched-${sp}`,
-        label: sp,
-        kind: "schedulePattern",
-        value: sp,
-      });
-    }
-
     return chips;
-  }, [defaultType, filters]);
+  }, [filters]);
 
   const removeMobileChip = (chip: MobileFilterChip) => {
     switch (chip.kind) {
@@ -658,36 +572,15 @@ export default function ActivitiesClient({
           months: filters.months.filter((item) => item !== chip.value),
         });
         break;
-      case "activityType": {
-        const remaining = filters.activityTypes.filter(
-          (item) => item !== chip.value
-        );
-        update({
-          activityTypes:
-            remaining.length > 0
-              ? remaining
-              : defaultType !== "all"
-                ? [defaultType]
-                : [],
-        });
-        break;
-      }
-      case "schedulePattern":
-        update({
-          schedulePatterns: filters.schedulePatterns.filter(
-            (item) => item !== chip.value
-          ),
-        });
-        break;
     }
   };
 
   const activeSheetFilterCount = activeMobileChips.length;
   const mobileCountNoun = isAfterschoolTab
-    ? sortedFiltered.length === 1
+    ? filtered.length === 1
       ? "program"
       : "programs"
-    : sortedFiltered.length === 1
+    : filtered.length === 1
       ? "activity"
       : "activities";
 
@@ -711,7 +604,7 @@ export default function ActivitiesClient({
           {title}
         </h1>
         <p className="hidden text-sm text-gray-500 md:block">
-          {sortedFiltered.length} {emptyLabel}
+          {filtered.length} {emptyLabel}
           {search.trim() && (
             <span className="text-gray-400"> matching “{search.trim()}”</span>
           )}
@@ -783,32 +676,9 @@ export default function ActivitiesClient({
             )}
           </button>
 
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-[13px] font-medium text-[#6B6578]">
-              {sortedFiltered.length} {mobileCountNoun}
-            </span>
-            <label className="relative inline-flex items-center">
-              <span className="sr-only">Sort programs</span>
-              <ArrowUpDown
-                className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#6B6578]"
-                aria-hidden
-              />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="Sort programs"
-                className="appearance-none rounded-full border border-[#DFD8CC] bg-white py-1.5 pl-7 pr-6 text-[12.5px] font-semibold text-[#1D2B4B] focus:border-[#1D2B4B] focus:outline-none"
-              >
-                <option value="featured">Featured</option>
-                <option value="az">A–Z</option>
-                <option value="price-asc">Lowest $</option>
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[#6B6578]"
-                aria-hidden
-              />
-            </label>
-          </div>
+          <span className="truncate text-[13px] font-medium text-[#6B6578]">
+            {filtered.length} {mobileCountNoun}
+          </span>
         </div>
 
         {activeMobileChips.length > 0 && (
@@ -841,7 +711,7 @@ export default function ActivitiesClient({
 
       {showCategoryPills && (
         <div
-          className="mb-5 flex flex-wrap justify-start gap-2 md:mb-6 md:gap-2.5"
+          className="no-scrollbar -mx-5 mb-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 py-1.5 md:mx-0 md:mb-6 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 md:py-0"
           role="group"
           aria-label="Filter by category"
         >
@@ -852,7 +722,7 @@ export default function ActivitiesClient({
             onClick={() =>
               update({ category: "all", categories: [] })
             }
-            className={`category-pill ${
+            className={`category-pill shrink-0 whitespace-nowrap ${
               categories.length === 0
                 ? "category-pill--active"
                 : "category-pill--idle"
@@ -869,14 +739,21 @@ export default function ActivitiesClient({
                 type="button"
                 aria-pressed={active}
                 data-selected={active ? "true" : "false"}
-                onClick={() =>
+                onClick={() => {
+                  const nextCategories = active ? [] : [c];
+                  const allowedSubs = new Set(
+                    subcategoriesForCategories(nextCategories)
+                  );
                   update({
                     category: active ? "all" : c,
                     // Single-select pills: choosing one replaces any prior set.
-                    categories: active ? [] : [c],
-                  })
-                }
-                className={`category-pill category-pill--colored ${
+                    categories: nextCategories,
+                    subcategories: filters.subcategories.filter((s) =>
+                      allowedSubs.has(s)
+                    ),
+                  });
+                }}
+                className={`category-pill category-pill--colored shrink-0 whitespace-nowrap ${
                   active ? "category-pill--active" : "category-pill--idle"
                 }`}
                 style={
@@ -966,9 +843,6 @@ export default function ActivitiesClient({
           </button>
         )}
 
-        {isAfterschoolTab && !showFilters && (
-          <input type="hidden" name="type" value={activityType} />
-        )}
         <input type="hidden" name="neighborhood" value="all" />
 
         {showFilters && (
@@ -980,7 +854,21 @@ export default function ActivitiesClient({
               <select
                 name="category"
                 value={category}
-                onChange={(e) => update({ category: e.target.value })}
+                onChange={(e) => {
+                  const nextCat = e.target.value;
+                  const nextCategories =
+                    nextCat && nextCat !== "all" ? [nextCat] : [];
+                  const allowed = new Set(
+                    subcategoriesForCategories(nextCategories)
+                  );
+                  update({
+                    category: nextCat,
+                    categories: nextCategories,
+                    subcategories: filters.subcategories.filter((s) =>
+                      allowed.has(s)
+                    ),
+                  });
+                }}
                 className={filterSelectClass}
               >
                 <option value="all">Any category</option>
@@ -1003,7 +891,7 @@ export default function ActivitiesClient({
                 className={filterSelectClass}
               >
                 <option value="all">Any subcategory</option>
-                {SUBCATEGORY_OPTIONS.map((s) => (
+                {availableSubcategories.map((s) => (
                   <option key={s} value={s}>
                     {s}
                   </option>
@@ -1074,25 +962,6 @@ export default function ActivitiesClient({
 
             <div>
               <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
-                Activity Type
-              </label>
-              <select
-                name="type"
-                value={activityType}
-                onChange={(e) => update({ activityType: e.target.value })}
-                className={filterSelectClass}
-              >
-                <option value="all">Any type</option>
-                {ACTIVITY_TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
                 Month
               </label>
               <select
@@ -1109,31 +978,12 @@ export default function ActivitiesClient({
                 ))}
               </select>
             </div>
-
-            <div>
-              <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
-                Schedule
-              </label>
-              <select
-                name="schedule"
-                value={schedulePattern}
-                onChange={(e) => update({ schedulePattern: e.target.value })}
-                className={filterSelectClass}
-              >
-                <option value="all">Any schedule</option>
-                {SCHEDULE_PATTERNS.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
         )}
       </form>
       )}
 
-      {sortedFiltered.length === 0 ? (
+      {filtered.length === 0 ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-3">🔍</div>
           <h3 className="text-lg font-semibold text-gray-700 mb-1">
@@ -1162,7 +1012,7 @@ export default function ActivitiesClient({
               : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           }
         >
-          {sortedFiltered.map((activity) => {
+          {filtered.map((activity) => {
             const activityId = activity["Activity ID"];
             return groupedCards ? (
               <GroupedActivityCard
@@ -1188,14 +1038,7 @@ export default function ActivitiesClient({
         filters={filters}
         onUpdate={update}
         onClearAll={clearSheetFilters}
-        matchingCount={sortedFiltered.length}
-        defaultType={defaultType}
-        activityTypeOptions={
-          isAfterschoolTab ? AFTERSCHOOL_ACTIVITY_TYPES : ACTIVITY_TYPES
-        }
-        scheduleOptions={
-          isAfterschoolTab ? AFTERSCHOOL_SCHEDULE_PATTERNS : SCHEDULE_PATTERNS
-        }
+        matchingCount={filtered.length}
         itemNoun={isAfterschoolTab ? "program" : "activity"}
       />
     </div>

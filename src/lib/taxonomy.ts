@@ -208,7 +208,8 @@ export function subcategoriesForCategories(categories: string[]): string[] {
   if (categories.length === 0) return [...ACTIVE_SUBCATEGORIES];
   const set = new Set<string>();
   for (const cat of categories) {
-    for (const sub of CATEGORY_SUBCATEGORIES[cat] ?? []) set.add(sub);
+    const canonical = normalizePrimaryCategory(cat) ?? cat;
+    for (const sub of CATEGORY_SUBCATEGORIES[canonical] ?? []) set.add(sub);
   }
   return [...set].sort((a, b) => a.localeCompare(b));
 }

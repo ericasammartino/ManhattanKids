@@ -309,6 +309,16 @@ h6 {
   animation: sheet-slide-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet-backdrop,
   .animate-sheet-up {
