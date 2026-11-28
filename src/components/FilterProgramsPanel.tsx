@@ -116,6 +116,7 @@ export default function FilterProgramsPanel({
       ages: string[];
       activityTypes: string[];
       schedulePatterns: string[];
+      clearStartTimes?: boolean;
     }) => {
       const params = new URLSearchParams(searchParams.toString());
       const setList = (key: string, values: string[]) => {
@@ -139,6 +140,9 @@ export default function FilterProgramsPanel({
         setList("type", types);
       }
       setList("schedule", next.schedulePatterns);
+      if (next.clearStartTimes) {
+        params.delete("time");
+      }
       params.set("neighborhood", "all");
 
       const qs = params.toString();
@@ -212,6 +216,7 @@ export default function FilterProgramsPanel({
       ages: [],
       activityTypes: [],
       schedulePatterns: [],
+      clearStartTimes: true,
     });
   };
 
@@ -219,6 +224,7 @@ export default function FilterProgramsPanel({
     categories.length > 0 ||
     subcategories.length > 0 ||
     days.length > 0 ||
+    fromUrl.startTimes.length > 0 ||
     months.length > 0 ||
     locationBands.length > 0 ||
     ages.length > 0 ||
@@ -227,7 +233,7 @@ export default function FilterProgramsPanel({
 
   return (
     <section
-      className={`mx-auto max-w-6xl px-4 md:px-6 ${isPending ? "opacity-90" : ""}`}
+      className={`mx-auto hidden max-w-6xl px-4 md:block md:px-6 ${isPending ? "opacity-90" : ""}`}
       aria-label="Filter programs"
     >
       <div

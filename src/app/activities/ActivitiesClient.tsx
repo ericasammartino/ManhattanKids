@@ -20,17 +20,21 @@ import {
 import {
   encodeFilterList,
   resolveActivityFilters,
+  START_TIME_OPTIONS,
   type ActivityFilters,
 } from "@/lib/activity-filters";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   getCategoryPillStyle,
   RESULT_PILL_CATEGORIES,
+  subcategoriesForCategories,
 } from "@/lib/taxonomy";
+import { minPriceAmount } from "@/lib/session-display";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import MobileFilterSheet from "@/components/MobileFilterSheet";
+import { ArrowUpDown, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 
 const ACTIVITY_TYPES = [
   "Class",
@@ -44,6 +48,15 @@ const ACTIVITY_TYPES = [
   "Playdate",
 ];
 
+const AFTERSCHOOL_ACTIVITY_TYPES = [
+  "Afterschool Program",
+  "Class",
+  "Camp",
+  "Event",
+  "Drop-in",
+  "Workshop",
+];
+
 const SCHEDULE_PATTERNS = [
   "One-time",
   "Recurring Weekly",
@@ -51,6 +64,40 @@ const SCHEDULE_PATTERNS = [
   "Daily",
   "Weekend",
 ];
+
+const AFTERSCHOOL_SCHEDULE_PATTERNS = [
+  "Recurring Weekly",
+  "One-time",
+  "Daily",
+  "Weekend",
+];
+
+const DAY_CHIP_LABELS: Record<string, string> = {
+  Monday: "Mon",
+  Tuesday: "Tue",
+  Wednesday: "Wed",
+  Thursday: "Thu",
+  Friday: "Fri",
+  Saturday: "Sat",
+  Sunday: "Sun",
+};
+
+const MONTH_CHIP_LABELS: Record<string, string> = {
+  January: "Jan",
+  February: "Feb",
+  March: "Mar",
+  April: "Apr",
+  May: "May",
+  June: "Jun",
+  July: "Jul",
+  August: "Aug",
+  September: "Sep",
+  October: "Oct",
+  November: "Nov",
+  December: "Dec",
+};
+
+type SortOption = "featured" | "az" | "price-asc";
 
 const AGE_SELECT_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
 
@@ -84,6 +131,7 @@ function buildQuery(filters: ActivityFilters, defaultType: string): string {
   setList("category", filters.categories);
   setList("subcategory", filters.subcategories);
   setList("day", filters.days);
+  setList("time", filters.startTimes);
   setList("month", filters.months);
   setList("location", filters.locationBands);
   setList(
@@ -125,6 +173,7 @@ function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
     listKey(a.activityTypes) === listKey(b.activityTypes) &&
     listKey(a.schedulePatterns) === listKey(b.schedulePatterns) &&
     listKey(a.days) === listKey(b.days) &&
+    listKey(a.startTimes) === listKey(b.startTimes) &&
     listKey(a.months) === listKey(b.months) &&
     listKey(a.ages.map(String)) === listKey(b.ages.map(String)) &&
     a.age === b.age &&
@@ -152,17 +201,21 @@ export default function ActivitiesClient({
 
   const urlKey = searchParams.toString();
   const [prevUrlKey, setPrevUrlKey] = useState(urlKey);
-  const [lastWrittenQs, setLastWrittenQs] = useState<string | null>(null);
+  const [recentWrittenQs, setRecentWrittenQs] = useState<string[]>([]);
   const [filters, setFilters] = useState<ActivityFilters>(initialFilters);
+  const filtersRef = useRef<ActivityFilters>(initialFilters);
   /** Accordion: only one grouped activity card expanded at a time. */
   const [expandedActivityId, setExpandedActivityId] = useState<string | null>(
     null
   );
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [showFilters, setShowFilters] = useState(
     initialFilters.schedulePatterns.length > 0 ||
       initialFilters.subcategories.length > 0 ||
       initialFilters.locationBands.length > 0 ||
       initialFilters.days.length > 0 ||
+      initialFilters.startTimes.length > 0 ||
       initialFilters.months.length > 0 ||
       initialFilters.ages.length > 0 ||
       initialFilters.age !== null ||
@@ -187,6 +240,7 @@ export default function ActivitiesClient({
   } = filters;
 
   const applyFiltersState = useCallback((next: ActivityFilters) => {
+    filtersRef.current = next;
     setFilters(next);
   }, []);
 
@@ -195,7 +249,7 @@ export default function ActivitiesClient({
       const qs = buildQuery(next, defaultType);
       const current = searchParams.toString();
       if (qs === current) return;
-      setLastWrittenQs(qs);
+      setRecentWrittenQs((prev) => [...prev.slice(-8), qs]);
       startTransition(() => {
         router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
       });
@@ -206,8 +260,9 @@ export default function ActivitiesClient({
   // Browser back/forward or inbound links → sync URL into local state.
   if (urlKey !== prevUrlKey) {
     setPrevUrlKey(urlKey);
-    if (lastWrittenQs === urlKey) {
-      setLastWrittenQs(null);
+    const matchIdx = recentWrittenQs.indexOf(urlKey);
+    if (matchIdx !== -1) {
+      setRecentWrittenQs(recentWrittenQs.slice(matchIdx + 1));
     } else {
       const fromUrl = resolveActivityFilters(
         Object.fromEntries(searchParams.entries()),
@@ -221,14 +276,28 @@ export default function ActivitiesClient({
   }
 
   useEffect(() => {
+    filtersRef.current = filters;
+  }, [filters]);
+
+  useEffect(() => {
     return () => {
       if (searchTimer.current) clearTimeout(searchTimer.current);
     };
   }, []);
 
   const update = useCallback(
-    (patch: Partial<ActivityFilters>, options?: { debounceSearch?: boolean }) => {
-      const next: ActivityFilters = { ...filters, ...patch };
+    (
+      patchOrUpdater:
+        | Partial<ActivityFilters>
+        | ((prev: ActivityFilters) => Partial<ActivityFilters>),
+      options?: { debounceSearch?: boolean }
+    ) => {
+      const current = filtersRef.current;
+      const patch =
+        typeof patchOrUpdater === "function"
+          ? patchOrUpdater(current)
+          : patchOrUpdater;
+      const next: ActivityFilters = { ...current, ...patch };
       if (patch.category !== undefined && patch.categories === undefined) {
         next.categories =
           patch.category && patch.category !== "all" ? [patch.category] : [];
@@ -242,8 +311,23 @@ export default function ActivitiesClient({
             ? [patch.subcategory]
             : [];
       }
+      if (patch.subcategories !== undefined) {
+        next.subcategory = patch.subcategories[0] ?? "all";
+      }
       if (patch.day !== undefined && patch.days === undefined) {
         next.days = patch.day && patch.day !== "all" ? [patch.day] : [];
+      }
+      if (patch.days !== undefined) {
+        next.day = patch.days[0] ?? "all";
+      }
+      if (patch.startTime !== undefined && patch.startTimes === undefined) {
+        next.startTimes =
+          patch.startTime && patch.startTime !== "all"
+            ? [patch.startTime]
+            : [];
+      }
+      if (patch.startTimes !== undefined) {
+        next.startTime = patch.startTimes[0] ?? "all";
       }
       if (patch.month !== undefined && patch.months === undefined) {
         next.months = patch.month && patch.month !== "all" ? [patch.month] : [];
@@ -257,11 +341,17 @@ export default function ActivitiesClient({
             ? [patch.locationBand]
             : [];
       }
+      if (patch.locationBands !== undefined) {
+        next.locationBand = patch.locationBands[0] ?? "all";
+      }
       if (patch.activityType !== undefined && patch.activityTypes === undefined) {
         next.activityTypes =
           patch.activityType && patch.activityType !== "all"
             ? [patch.activityType]
             : [];
+      }
+      if (patch.activityTypes !== undefined) {
+        next.activityType = patch.activityTypes[0] ?? defaultType;
       }
       if (
         patch.schedulePattern !== undefined &&
@@ -272,11 +362,19 @@ export default function ActivitiesClient({
             ? [patch.schedulePattern]
             : [];
       }
-      if (patch.age !== undefined) {
+      if (patch.schedulePatterns !== undefined) {
+        next.schedulePattern = patch.schedulePatterns[0] ?? "all";
+      }
+      if (patch.ages !== undefined) {
+        next.ageMin = null;
+        next.ageMax = null;
+        next.age = patch.ages.length === 1 ? patch.ages[0] : null;
+      } else if (patch.age !== undefined) {
         next.ageMin = null;
         next.ageMax = null;
         next.ages = patch.age !== null ? [patch.age] : [];
       }
+      filtersRef.current = next;
       setFilters(next);
 
       if (searchTimer.current) clearTimeout(searchTimer.current);
@@ -286,7 +384,7 @@ export default function ActivitiesClient({
       }
       writeUrl(next);
     },
-    [filters, writeUrl]
+    [defaultType, writeUrl]
   );
 
   // Daily-seeded shuffle of the full list, then filter (preserves relative
@@ -301,12 +399,36 @@ export default function ActivitiesClient({
     [shuffledActivities, filters]
   );
 
+  const sortedFiltered = useMemo(() => {
+    if (sortBy === "featured") return filtered;
+    const copy = [...filtered];
+    if (sortBy === "az") {
+      copy.sort((a, b) =>
+        (a["Activity Name"] ?? "").localeCompare(b["Activity Name"] ?? "")
+      );
+      return copy;
+    }
+    if (sortBy === "price-asc") {
+      copy.sort((a, b) => {
+        const pa = minPriceAmount(a.sessions ?? []) ?? Number.POSITIVE_INFINITY;
+        const pb = minPriceAmount(b.sessions ?? []) ?? Number.POSITIVE_INFINITY;
+        if (pa !== pb) return pa - pb;
+        return (a["Activity Name"] ?? "").localeCompare(
+          b["Activity Name"] ?? ""
+        );
+      });
+      return copy;
+    }
+    return copy;
+  }, [filtered, sortBy]);
+
   const hasActiveFilters =
     Boolean(search.trim()) ||
     categories.length > 0 ||
     filters.subcategories.length > 0 ||
     filters.locationBands.length > 0 ||
     filters.days.length > 0 ||
+    filters.startTimes.length > 0 ||
     filters.months.length > 0 ||
     filters.ages.length > 0 ||
     filters.activityTypes.some((t) => t !== defaultType) ||
@@ -326,6 +448,7 @@ export default function ActivitiesClient({
       schedulePatterns: [],
       ages: [],
       days: [],
+      startTimes: [],
       months: [],
       category: "all",
       subcategory: "all",
@@ -333,6 +456,35 @@ export default function ActivitiesClient({
       activityType: defaultType,
       schedulePattern: "all",
       day: "all",
+      startTime: "all",
+      month: "all",
+      age: null,
+      ageMin: null,
+      ageMax: null,
+    };
+    applyFiltersState(cleared);
+    writeUrl(cleared);
+  };
+
+  const clearSheetFilters = () => {
+    const cleared: ActivityFilters = {
+      ...filters,
+      categories: [],
+      subcategories: [],
+      locationBands: [],
+      activityTypes: defaultType !== "all" ? [defaultType] : [],
+      schedulePatterns: [],
+      ages: [],
+      days: [],
+      startTimes: [],
+      months: [],
+      category: "all",
+      subcategory: "all",
+      locationBand: "all",
+      activityType: defaultType,
+      schedulePattern: "all",
+      day: "all",
+      startTime: "all",
       month: "all",
       age: null,
       ageMin: null,
@@ -343,6 +495,201 @@ export default function ActivitiesClient({
   };
 
   const isAfterschoolTab = defaultType === "Afterschool Program";
+
+  type MobileFilterChip =
+    | { key: string; label: string; kind: "day"; value: string }
+    | {
+        key: string;
+        label: string;
+        kind: "startTime";
+        value: ActivityFilters["startTimes"][number];
+      }
+    | { key: string; label: string; kind: "age"; value: number }
+    | { key: string; label: string; kind: "locationBand"; value: string }
+    | { key: string; label: string; kind: "category"; value: string }
+    | { key: string; label: string; kind: "subcategory"; value: string }
+    | { key: string; label: string; kind: "month"; value: string }
+    | { key: string; label: string; kind: "activityType"; value: string }
+    | { key: string; label: string; kind: "schedulePattern"; value: string };
+
+  const activeMobileChips = useMemo<MobileFilterChip[]>(() => {
+    const chips: MobileFilterChip[] = [];
+
+    for (const d of filters.days) {
+      chips.push({
+        key: `day-${d}`,
+        label: DAY_CHIP_LABELS[d] ?? d,
+        kind: "day",
+        value: d,
+      });
+    }
+
+    for (const st of filters.startTimes) {
+      const opt = START_TIME_OPTIONS.find((o) => o.id === st);
+      chips.push({
+        key: `time-${st}`,
+        label: opt?.label ?? st,
+        kind: "startTime",
+        value: st,
+      });
+    }
+
+    const activeAges =
+      filters.ages.length > 0
+        ? filters.ages
+        : filters.age !== null
+          ? [filters.age]
+          : [];
+    for (const a of activeAges) {
+      chips.push({
+        key: `age-${a}`,
+        label: `Age ${a}`,
+        kind: "age",
+        value: a,
+      });
+    }
+
+    for (const bandId of filters.locationBands) {
+      const band = LOCATION_BANDS.find((b) => b.id === bandId);
+      chips.push({
+        key: `loc-${bandId}`,
+        label: band?.label ?? bandId,
+        kind: "locationBand",
+        value: bandId,
+      });
+    }
+
+    for (const cat of filters.categories) {
+      chips.push({
+        key: `cat-${cat}`,
+        label: cat,
+        kind: "category",
+        value: cat,
+      });
+    }
+
+    for (const sub of filters.subcategories) {
+      chips.push({
+        key: `sub-${sub}`,
+        label: sub,
+        kind: "subcategory",
+        value: sub,
+      });
+    }
+
+    for (const m of filters.months) {
+      chips.push({
+        key: `month-${m}`,
+        label: MONTH_CHIP_LABELS[m] ?? m,
+        kind: "month",
+        value: m,
+      });
+    }
+
+    for (const t of filters.activityTypes) {
+      if (t === defaultType) continue;
+      chips.push({
+        key: `type-${t}`,
+        label: t,
+        kind: "activityType",
+        value: t,
+      });
+    }
+
+    for (const sp of filters.schedulePatterns) {
+      chips.push({
+        key: `sched-${sp}`,
+        label: sp,
+        kind: "schedulePattern",
+        value: sp,
+      });
+    }
+
+    return chips;
+  }, [defaultType, filters]);
+
+  const removeMobileChip = (chip: MobileFilterChip) => {
+    switch (chip.kind) {
+      case "day":
+        update({ days: filters.days.filter((item) => item !== chip.value) });
+        break;
+      case "startTime":
+        update({
+          startTimes: filters.startTimes.filter((item) => item !== chip.value),
+        });
+        break;
+      case "age": {
+        const activeAges =
+          filters.ages.length > 0
+            ? filters.ages
+            : filters.age !== null
+              ? [filters.age]
+              : [];
+        update({ ages: activeAges.filter((item) => item !== chip.value) });
+        break;
+      }
+      case "locationBand":
+        update({
+          locationBands: filters.locationBands.filter(
+            (item) => item !== chip.value
+          ),
+        });
+        break;
+      case "category": {
+        const nextCategories = filters.categories.filter(
+          (item) => item !== chip.value
+        );
+        const allowed = new Set(subcategoriesForCategories(nextCategories));
+        update({
+          categories: nextCategories,
+          subcategories: filters.subcategories.filter((s) => allowed.has(s)),
+        });
+        break;
+      }
+      case "subcategory":
+        update({
+          subcategories: filters.subcategories.filter(
+            (item) => item !== chip.value
+          ),
+        });
+        break;
+      case "month":
+        update({
+          months: filters.months.filter((item) => item !== chip.value),
+        });
+        break;
+      case "activityType": {
+        const remaining = filters.activityTypes.filter(
+          (item) => item !== chip.value
+        );
+        update({
+          activityTypes:
+            remaining.length > 0
+              ? remaining
+              : defaultType !== "all"
+                ? [defaultType]
+                : [],
+        });
+        break;
+      }
+      case "schedulePattern":
+        update({
+          schedulePatterns: filters.schedulePatterns.filter(
+            (item) => item !== chip.value
+          ),
+        });
+        break;
+    }
+  };
+
+  const activeSheetFilterCount = activeMobileChips.length;
+  const mobileCountNoun = isAfterschoolTab
+    ? sortedFiltered.length === 1
+      ? "program"
+      : "programs"
+    : sortedFiltered.length === 1
+      ? "activity"
+      : "activities";
 
   const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -357,23 +704,144 @@ export default function ActivitiesClient({
     <div
       className={`${
         groupedCards ? "max-w-7xl" : "max-w-6xl"
-      } mx-auto px-4 py-8 ${isPending ? "opacity-90" : ""}`}
+      } mx-auto px-5 pt-2 pb-8 md:px-4 md:py-8 ${isPending ? "opacity-90" : ""}`}
     >
-      <div className="mb-5 text-left">
-        <h1 className="mb-1 text-3xl font-extrabold tracking-tight text-[#1D2B4B]">
+      <div className="mb-3.5 text-left md:mb-5">
+        <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
           {title}
         </h1>
-        <p className="text-sm text-gray-500">
-          {filtered.length} {emptyLabel}
+        <p className="hidden text-sm text-gray-500 md:block">
+          {sortedFiltered.length} {emptyLabel}
           {search.trim() && (
             <span className="text-gray-400"> matching “{search.trim()}”</span>
           )}
         </p>
+        {search.trim() && (
+          <p className="text-xs text-[#6B6578] md:hidden">
+            Matching “{search.trim()}”
+          </p>
+        )}
+      </div>
+
+      {/* Mobile search input on /activities where there is no HeroSearch */}
+      {!isAfterschoolTab && (
+        <form
+          method="get"
+          action={pathname}
+          onSubmit={onFormSubmit}
+          className="mb-3 md:hidden"
+          role="search"
+        >
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/65" />
+            <input
+              type="search"
+              name="search"
+              value={search}
+              onChange={(e) =>
+                update({ search: e.target.value }, { debounceSearch: true })
+              }
+              placeholder="Search activities, places, programs…"
+              className="hero-search w-full rounded-full py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-foreground/55 focus:outline-none"
+              aria-label="Search activities"
+              autoComplete="off"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => update({ search: "" })}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/50 hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </form>
+      )}
+
+      {/* Compact mobile filter trigger bar (< md) */}
+      <div className="mb-4 md:hidden">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setMobileSheetOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={mobileSheetOpen}
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
+              activeSheetFilterCount > 0
+                ? "border-[#1D2B4B] bg-[#1D2B4B] text-white shadow-[0_2px_8px_rgba(29,43,75,0.2)]"
+                : "border-[#DDD6CA] bg-white text-[#1D2B4B] shadow-[0_1px_4px_rgba(29,43,75,0.06)]"
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden />
+            <span>Filters</span>
+            {activeSheetFilterCount > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-[#1D2B4B]">
+                {activeSheetFilterCount}
+              </span>
+            )}
+          </button>
+
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="truncate text-[13px] font-medium text-[#6B6578]">
+              {sortedFiltered.length} {mobileCountNoun}
+            </span>
+            <label className="relative inline-flex items-center">
+              <span className="sr-only">Sort programs</span>
+              <ArrowUpDown
+                className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#6B6578]"
+                aria-hidden
+              />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                aria-label="Sort programs"
+                className="appearance-none rounded-full border border-[#DFD8CC] bg-white py-1.5 pl-7 pr-6 text-[12.5px] font-semibold text-[#1D2B4B] focus:border-[#1D2B4B] focus:outline-none"
+              >
+                <option value="featured">Featured</option>
+                <option value="az">A–Z</option>
+                <option value="price-asc">Lowest $</option>
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2 h-3.5 w-3.5 text-[#6B6578]"
+                aria-hidden
+              />
+            </label>
+          </div>
+        </div>
+
+        {activeMobileChips.length > 0 && (
+          <div
+            className="mt-2.5 flex flex-wrap items-center gap-1.5"
+            aria-label="Active filters"
+          >
+            {activeMobileChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={() => removeMobileChip(chip)}
+                aria-label={`Remove ${chip.label} filter`}
+                className="inline-flex items-center gap-1 rounded-full border border-[#1D2B4B]/15 bg-[#EFEAE0] px-2.5 py-1 text-[12px] font-semibold text-[#1D2B4B] transition-colors active:bg-[#E5DEC9]"
+              >
+                <span>{chip.label}</span>
+                <X className="h-3 w-3 text-[#1D2B4B]/70" aria-hidden />
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={clearSheetFilters}
+              className="px-1.5 py-1 text-[12px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
       </div>
 
       {showCategoryPills && (
         <div
-          className="mb-6 flex flex-wrap justify-start gap-2.5"
+          className="mb-5 flex flex-wrap justify-start gap-2 md:mb-6 md:gap-2.5"
           role="group"
           aria-label="Filter by category"
         >
@@ -431,7 +899,7 @@ export default function ActivitiesClient({
         method="get"
         action={pathname}
         onSubmit={onFormSubmit}
-        className="mb-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start"
+        className="mb-5 hidden flex-wrap items-center justify-center gap-3 sm:justify-start md:flex"
         role="search"
       >
         <div className="relative min-w-56 flex-1">
@@ -665,7 +1133,7 @@ export default function ActivitiesClient({
       </form>
       )}
 
-      {filtered.length === 0 ? (
+      {sortedFiltered.length === 0 ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-3">🔍</div>
           <h3 className="text-lg font-semibold text-gray-700 mb-1">
@@ -694,7 +1162,7 @@ export default function ActivitiesClient({
               : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           }
         >
-          {filtered.map((activity) => {
+          {sortedFiltered.map((activity) => {
             const activityId = activity["Activity ID"];
             return groupedCards ? (
               <GroupedActivityCard
@@ -713,6 +1181,23 @@ export default function ActivitiesClient({
           })}
         </div>
       )}
+
+      <MobileFilterSheet
+        open={mobileSheetOpen}
+        onClose={() => setMobileSheetOpen(false)}
+        filters={filters}
+        onUpdate={update}
+        onClearAll={clearSheetFilters}
+        matchingCount={sortedFiltered.length}
+        defaultType={defaultType}
+        activityTypeOptions={
+          isAfterschoolTab ? AFTERSCHOOL_ACTIVITY_TYPES : ACTIVITY_TYPES
+        }
+        scheduleOptions={
+          isAfterschoolTab ? AFTERSCHOOL_SCHEDULE_PATTERNS : SCHEDULE_PATTERNS
+        }
+        itemNoun={isAfterschoolTab ? "program" : "activity"}
+      />
     </div>
   );
 }

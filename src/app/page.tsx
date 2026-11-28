@@ -58,13 +58,13 @@ export default async function Home({ searchParams }: Props) {
         </div>
       </section>
 
-      <div className="pb-4 md:pb-6">
+      <div className="hidden md:block md:pb-6">
         <Suspense fallback={null}>
           <FilterProgramsPanel resultsPath="/" />
         </Suspense>
       </div>
 
-      <div id="programs">
+      <div id="programs" className="scroll-mt-20">
         <Suspense
           fallback={
             <div className="mx-auto max-w-7xl px-4 py-8 text-muted">
