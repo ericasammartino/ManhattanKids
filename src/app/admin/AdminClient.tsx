@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { IncomingActivity, EnrichedActivity } from "@/types";
-import { formatDate, formatTime } from "@/lib/data";
+import { formatDate, formatTime, safeExternalUrl } from "@/lib/data";
 import {
   CheckCircle,
   Clock,
@@ -132,6 +132,7 @@ export default function AdminClient({ incoming, stats, activities }: Props) {
               const status = item["Review Status"] ?? "Unknown";
               const statusClass = STATUS_COLORS[status] ?? "bg-gray-100 text-gray-700";
               const statusIcon = STATUS_ICONS[status];
+              const sourceUrl = safeExternalUrl(item["Source URL"]);
 
               return (
                 <div
@@ -189,9 +190,9 @@ export default function AdminClient({ incoming, stats, activities }: Props) {
                   )}
 
                   <div className="flex flex-wrap gap-2 items-center">
-                    {item["Source URL"] && (
+                    {sourceUrl && (
                       <a
-                        href={item["Source URL"]}
+                        href={sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium"
@@ -291,25 +292,34 @@ export default function AdminClient({ incoming, stats, activities }: Props) {
                   cta: "Learn about web scraping",
                   ctaUrl: "https://playwright.dev",
                 },
-              ].map((step) => (
-                <div key={step.title} className="p-4 rounded-xl border border-gray-100 bg-gray-50">
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <h3 className="font-semibold text-gray-900 text-sm">{step.title}</h3>
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${step.badgeColor}`}>
-                      {step.badge}
-                    </span>
+              ].map((step) => {
+                const ctaUrl = safeExternalUrl(step.ctaUrl);
+                return (
+                  <div key={step.title} className="p-4 rounded-xl border border-gray-100 bg-gray-50">
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <h3 className="font-semibold text-gray-900 text-sm">{step.title}</h3>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${step.badgeColor}`}>
+                        {step.badge}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-2">{step.desc}</p>
+                    {ctaUrl ? (
+                      <a
+                        href={ctaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium"
+                      >
+                        {step.cta} <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-xs text-green-700 font-medium">
+                        {step.cta}
+                      </span>
+                    )}
                   </div>
-                  <p className="text-sm text-gray-600 mb-2">{step.desc}</p>
-                  <a
-                    href={step.ctaUrl}
-                    target={step.ctaUrl !== "#" ? "_blank" : "_self"}
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium"
-                  >
-                    {step.cta} <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -425,7 +435,7 @@ GOOGLE_SHEETS_ID=xxx GOOGLE_API_KEY=xxx npm run sync-sheets`}
                 },
                 {
                   label: "With source URLs",
-                  count: activities.filter((a) => a["Source URL"]).length,
+                  count: activities.filter((a) => safeExternalUrl(a["Source URL"])).length,
                   total: activities.length,
                 },
               ].map((item) => {

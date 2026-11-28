@@ -31,6 +31,9 @@ import {
   sessionMatchesStartTime,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
+import { safeExternalUrl, safeImageUrl } from "@/lib/url";
+
+export { safeExternalUrl, safeImageUrl };
 
 /** Match category filter against single or multi-tag Primary Category values. */
 function activityMatchesCategory(
@@ -90,23 +93,6 @@ function nonempty(value: unknown): string | null {
   if (value === null || value === undefined) return null;
   const s = String(value).trim();
   return s.length > 0 ? s : null;
-}
-
-/** Validate external link hrefs so only http: / https: URLs are rendered. */
-export function safeExternalUrl(
-  raw: string | null | undefined
-): string | null {
-  const value = nonempty(raw);
-  if (!value) return null;
-  try {
-    const parsed = new URL(value);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
 }
 
 /** Providers known to be UWS when the spreadsheet omits zip/address. */
@@ -212,8 +198,8 @@ function withResolvedNeighborhood(location: Location): Location {
 }
 
 function withOrgLogo(org: Organization): Organization {
-  const mapped = logoForOrganization(org["Organization Name"]);
-  const existing = nonempty(org["Logo URL"]);
+  const mapped = safeImageUrl(logoForOrganization(org["Organization Name"]));
+  const existing = safeImageUrl(org["Logo URL"]);
   // Prefer curated local logos so asset refreshes win over stale JSON paths.
   return {
     ...org,
@@ -262,15 +248,15 @@ export function resolveActivityImage(activity: EnrichedActivity): {
   /** When set, render this org name instead of an image. */
   textFallback: string | null;
 } {
-  const activityImg = nonempty(activity["Image URL"]);
+  const activityImg = safeImageUrl(activity["Image URL"]);
   if (activityImg) {
     return { src: activityImg, isLogo: false, textFallback: null };
   }
 
   const orgName = nonempty(activity.organization?.["Organization Name"]);
   const logo =
-    nonempty(activity.organization?.["Logo URL"]) ??
-    logoForOrganization(orgName);
+    safeImageUrl(activity.organization?.["Logo URL"]) ??
+    safeImageUrl(logoForOrganization(orgName));
   if (logo) return { src: logo, isLogo: true, textFallback: null };
 
   if (orgName) {
@@ -280,7 +266,7 @@ export function resolveActivityImage(activity: EnrichedActivity): {
   const category =
     normalizePrimaryCategory(activity["Primary Category"]) ?? "default";
   return {
-    src: PLACEHOLDER_IMAGES[category] ?? PLACEHOLDER_IMAGES.default,
+    src: safeImageUrl(PLACEHOLDER_IMAGES[category] ?? PLACEHOLDER_IMAGES.default),
     isLogo: false,
     textFallback: null,
   };
