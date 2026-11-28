@@ -1,5 +1,7 @@
 "use client";
 
+import { safeImageUrl } from "@/lib/url";
+
 /**
  * Logo slot: image when available, otherwise org name in Plus Jakarta Sans.
  * Do not invent placeholder logos.
@@ -19,7 +21,9 @@ export default function OrgLogoMark({
   className?: string;
   textClassName?: string;
 }) {
-  if (textFallback && !src) {
+  const resolved = safeImageUrl(src);
+
+  if (textFallback && !resolved) {
     return (
       <span
         className={`flex h-full w-full items-center justify-center px-2 text-center font-[family-name:var(--font-jakarta)] font-bold leading-tight tracking-tight text-[#1D2B4B] ${textClassName}`}
@@ -31,7 +35,6 @@ export default function OrgLogoMark({
     );
   }
 
-  const resolved = src?.trim() || "";
   if (!resolved) return null;
 
   return (
