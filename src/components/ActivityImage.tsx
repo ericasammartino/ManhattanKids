@@ -1,5 +1,7 @@
 "use client";
 
+import { safeImageUrl } from "@/lib/url";
+
 const FALLBACK = "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop";
 
 interface Props {
@@ -9,7 +11,7 @@ interface Props {
 }
 
 export default function ActivityImage({ src, alt, className }: Props) {
-  const resolvedSrc = src?.trim() ? src : FALLBACK;
+  const resolvedSrc = safeImageUrl(src) ?? FALLBACK;
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
