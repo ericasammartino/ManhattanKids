@@ -1,5 +1,55 @@
 import { normalizeMonth } from "@/lib/taxonomy";
 
+export const START_TIME_OPTIONS = [
+  { id: "2-5pm", label: "2–5 pm" },
+  { id: "5pm-plus", label: "5 pm or later" },
+] as const;
+
+export type StartTimeBucket = (typeof START_TIME_OPTIONS)[number]["id"];
+
+const VALID_START_TIME_IDS = new Set<string>(
+  START_TIME_OPTIONS.map((o) => o.id)
+);
+
+export function parseStartTimeMinutes(
+  raw: string | null | undefined
+): number | null {
+  if (!raw) return null;
+  const trimmed = String(raw).trim();
+  const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
+  if (!match) return null;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return null;
+  if (minutes < 0 || minutes > 59) return null;
+  const meridiem = match[3]?.toLowerCase();
+  if (meridiem === "pm") {
+    if (hours < 1 || hours > 12) return null;
+    if (hours < 12) hours += 12;
+  } else if (meridiem === "am") {
+    if (hours < 1 || hours > 12) return null;
+    if (hours === 12) hours = 0;
+  } else if (hours < 0 || hours > 23) {
+    return null;
+  }
+  return hours * 60 + minutes;
+}
+
+export function sessionMatchesStartTime(
+  startTimeRaw: string | null | undefined,
+  bucket: StartTimeBucket
+): boolean {
+  const mins = parseStartTimeMinutes(startTimeRaw);
+  if (mins === null) return false;
+  if (bucket === "2-5pm") {
+    return mins >= 14 * 60 && mins < 17 * 60;
+  }
+  if (bucket === "5pm-plus") {
+    return mins >= 17 * 60;
+  }
+  return false;
+}
+
 export type ActivityFilters = {
   search: string;
   /** Empty array means all categories. */
@@ -13,6 +63,8 @@ export type ActivityFilters = {
   /** Selected ages; empty = all ages. */
   ages: number[];
   days: string[];
+  /** Selected session start-time buckets; empty = any start time. */
+  startTimes: StartTimeBucket[];
   /** Selected calendar months (e.g. "January"); empty = any month. */
   months: string[];
   /** @deprecated Prefer `ages`. */
@@ -26,6 +78,7 @@ export type ActivityFilters = {
   activityType: string;
   schedulePattern: string;
   day: string;
+  startTime: StartTimeBucket | "all";
   month: string;
 };
 
@@ -80,6 +133,13 @@ export function resolveActivityFilters(
     (s) => s !== "all"
   );
   const days = parseList(searchParams.day).filter((d) => d !== "all");
+  const startTimes = Array.from(
+    new Set(
+      parseList(searchParams.time).filter((t): t is StartTimeBucket =>
+        VALID_START_TIME_IDS.has(t)
+      )
+    )
+  );
   const months = Array.from(
     new Set(
       parseList(searchParams.month)
@@ -125,6 +185,7 @@ export function resolveActivityFilters(
     schedulePatterns,
     ages,
     days,
+    startTimes,
     months,
     age,
     ageMin,
@@ -135,6 +196,7 @@ export function resolveActivityFilters(
     activityType: activityTypes[0] ?? defaultType,
     schedulePattern: schedulePatterns[0] ?? "all",
     day: days[0] ?? "all",
+    startTime: startTimes[0] ?? "all",
     month: months[0] ?? "all",
   };
 }

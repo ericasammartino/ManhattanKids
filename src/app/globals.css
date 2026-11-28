@@ -280,3 +280,38 @@ h6 {
 .interest-orb:hover .interest-orb-circle {
   transform: scale(1.12);
 }
+
+@keyframes sheet-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-slide-up {
+  from {
+    opacity: 0.92;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-backdrop {
+  animation: sheet-backdrop-in 0.2s ease-out both;
+}
+
+.animate-sheet-up {
+  animation: sheet-slide-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-backdrop,
+  .animate-sheet-up {
+    animation: none;
+  }
+}

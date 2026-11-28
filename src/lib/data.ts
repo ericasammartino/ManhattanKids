@@ -27,6 +27,10 @@ import {
 } from "@/lib/taxonomy";
 import { parseMonthsFromText, sessionRunsInMonth } from "@/lib/session-display";
 import { locationBandIdFromCrossStreets } from "@/lib/location-bands";
+import {
+  sessionMatchesStartTime,
+  type StartTimeBucket,
+} from "@/lib/activity-filters";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
 
 export { safeExternalUrl, safeImageUrl };
@@ -520,6 +524,7 @@ export type FilterState = {
   subcategories?: string[];
   locationBands?: string[];
   days?: string[];
+  startTimes?: StartTimeBucket[];
   months?: string[];
   ages?: number[];
   activityTypes?: string[];
@@ -531,6 +536,7 @@ export type FilterState = {
   activityType: string;
   schedulePattern: string;
   day: string;
+  startTime?: StartTimeBucket | "all";
   month: string;
 };
 
@@ -699,8 +705,29 @@ export function filterActivities(
         : filters.day && filters.day !== "all"
           ? [filters.day]
           : [];
-    if (days.length > 0) {
+    const startTimes =
+      filters.startTimes && filters.startTimes.length > 0
+        ? filters.startTimes
+        : filters.startTime && filters.startTime !== "all"
+          ? [filters.startTime]
+          : [];
+
+    if (days.length > 0 && startTimes.length > 0) {
+      const sessions = activity.sessions ?? [];
+      const match = sessions.some(
+        (s) =>
+          days.some((d) => sessionRunsOnDay(s["Days of the Week"], d)) &&
+          startTimes.some((t) => sessionMatchesStartTime(s["Start Time"], t))
+      );
+      if (!match) return false;
+    } else if (days.length > 0) {
       if (!days.some((d) => activityRunsOnDay(activity, d))) return false;
+    } else if (startTimes.length > 0) {
+      const sessions = activity.sessions ?? [];
+      const match = sessions.some((s) =>
+        startTimes.some((t) => sessionMatchesStartTime(s["Start Time"], t))
+      );
+      if (!match) return false;
     }
 
     const months =
