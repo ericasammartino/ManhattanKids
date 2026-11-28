@@ -39,7 +39,7 @@ const MONTH_SHORT_LABELS: Record<string, string> = {
 const YOUNGER_AGES = [0, 1, 2, 3, 4] as const;
 const PRIMARY_AGES = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] as const;
 
-type AccordionSection = "location" | "category" | "more" | null;
+type AccordionSection = "location" | "category" | "subcategory" | "month" | null;
 
 type Props = {
   open: boolean;
@@ -52,9 +52,6 @@ type Props = {
   ) => void;
   onClearAll: () => void;
   matchingCount: number;
-  defaultType: string;
-  activityTypeOptions: string[];
-  scheduleOptions: string[];
   itemNoun?: "program" | "activity";
 };
 
@@ -65,14 +62,24 @@ export default function MobileFilterSheet({
   onUpdate,
   onClearAll,
   matchingCount,
-  defaultType,
-  activityTypeOptions,
-  scheduleOptions,
   itemNoun = "program",
 }: Props) {
+  const [prevOpen, setPrevOpen] = useState(open);
   const [expanded, setExpanded] = useState<AccordionSection>(null);
   const [underFiveOpen, setUnderFiveOpen] = useState(false);
   const [subQuery, setSubQuery] = useState("");
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setSubQuery("");
+      setExpanded(
+        filters.categories.length > 0 || filters.subcategories.length > 0
+          ? "subcategory"
+          : null
+      );
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -112,15 +119,6 @@ export default function MobileFilterSheet({
 
   if (!open) return null;
 
-  const nonDefaultActivityTypes = filters.activityTypes.filter(
-    (t) => t !== defaultType
-  );
-
-  const moreActiveCount =
-    filters.months.length +
-    nonDefaultActivityTypes.length +
-    filters.schedulePatterns.length;
-
   const hasAnyActive =
     filters.days.length > 0 ||
     filters.startTimes.length > 0 ||
@@ -128,7 +126,7 @@ export default function MobileFilterSheet({
     filters.locationBands.length > 0 ||
     filters.categories.length > 0 ||
     filters.subcategories.length > 0 ||
-    moreActiveCount > 0;
+    filters.months.length > 0;
 
   const toggleDay = (day: string) => {
     onUpdate((prev) => {
@@ -177,6 +175,7 @@ export default function MobileFilterSheet({
   };
 
   const toggleCategory = (cat: string) => {
+    setSubQuery("");
     onUpdate((prev) => {
       const nextCategories = prev.categories.includes(cat)
         ? prev.categories.filter((c) => c !== cat)
@@ -212,32 +211,9 @@ export default function MobileFilterSheet({
     });
   };
 
-  const toggleActivityType = (typeVal: string) => {
-    onUpdate((prev) => {
-      const current = prev.activityTypes;
-      let next: string[];
-      if (current.includes(typeVal)) {
-        next = current.filter((t) => t !== typeVal);
-        if (next.length === 0 && defaultType !== "all") {
-          next = [defaultType];
-        }
-      } else {
-        next = [...current, typeVal];
-      }
-      return {
-        activityTypes: next,
-        activityType: next[0] ?? defaultType,
-      };
-    });
-  };
-
-  const toggleSchedule = (pattern: string) => {
-    onUpdate((prev) => {
-      const next = prev.schedulePatterns.includes(pattern)
-        ? prev.schedulePatterns.filter((s) => s !== pattern)
-        : [...prev.schedulePatterns, pattern];
-      return { schedulePatterns: next, schedulePattern: next[0] ?? "all" };
-    });
+  const handleClearAll = () => {
+    setSubQuery("");
+    onClearAll();
   };
 
   const locationSummary =
@@ -248,17 +224,26 @@ export default function MobileFilterSheet({
             ?.label ?? filters.locationBands[0]
         : `${filters.locationBands.length} areas`;
 
-  const categorySummary = (() => {
-    const cLen = filters.categories.length;
-    const sLen = filters.subcategories.length;
-    if (cLen === 0 && sLen === 0) return "All categories";
-    if (cLen === 1 && sLen === 0) return filters.categories[0];
-    if (cLen === 0 && sLen === 1) return filters.subcategories[0];
-    if (cLen === 1 && sLen === 1) {
-      return `${filters.categories[0]} · ${filters.subcategories[0]}`;
-    }
-    return `${cLen + sLen} selected`;
-  })();
+  const categorySummary =
+    filters.categories.length === 0
+      ? "All categories"
+      : filters.categories.length === 1
+        ? filters.categories[0]
+        : `${filters.categories.length} selected`;
+
+  const subcategorySummary =
+    filters.subcategories.length === 0
+      ? "All subcategories"
+      : filters.subcategories.length === 1
+        ? filters.subcategories[0]
+        : `${filters.subcategories.length} selected`;
+
+  const monthSummary =
+    filters.months.length === 0
+      ? "Any month"
+      : filters.months.length === 1
+        ? filters.months[0]
+        : `${filters.months.length} months`;
 
   const toggleAccordion = (section: AccordionSection) => {
     setExpanded((curr) => (curr === section ? null : section));
@@ -430,7 +415,7 @@ export default function MobileFilterSheet({
               type="button"
               onClick={() => toggleAccordion("location")}
               aria-expanded={expanded === "location"}
-              className="flex w-full items-center justify-between gap-3 py-4 text-left"
+              className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
               <span className="text-[15px] font-bold text-[#1D2B4B]">
                 Location
@@ -488,13 +473,13 @@ export default function MobileFilterSheet({
             )}
           </div>
 
-          {/* Category & Subcategory accordion */}
+          {/* Category accordion */}
           <div className="border-b border-[#E9E2D7]">
             <button
               type="button"
               onClick={() => toggleAccordion("category")}
               aria-expanded={expanded === "category"}
-              className="flex w-full items-center justify-between gap-3 py-4 text-left"
+              className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
               <span className="text-[15px] font-bold text-[#1D2B4B]">
                 Category
@@ -502,8 +487,7 @@ export default function MobileFilterSheet({
               <span className="flex min-w-0 items-center gap-1.5">
                 <span
                   className={`max-w-[180px] truncate text-[14px] ${
-                    filters.categories.length > 0 ||
-                    filters.subcategories.length > 0
+                    filters.categories.length > 0
                       ? "font-semibold text-[#1D2B4B]"
                       : "font-medium text-[#6B6578]"
                   }`}
@@ -520,58 +504,84 @@ export default function MobileFilterSheet({
             </button>
 
             {expanded === "category" && (
-              <div className="space-y-4 pb-4">
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    aria-pressed={
-                      filters.categories.length === 0 &&
-                      filters.subcategories.length === 0
-                    }
-                    onClick={() =>
-                      onUpdate({
-                        categories: [],
-                        category: "all",
-                        subcategories: [],
-                        subcategory: "all",
-                      })
-                    }
-                    className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-                      filters.categories.length === 0 &&
-                      filters.subcategories.length === 0
-                        ? pillActive
-                        : pillIdle
-                    }`}
-                  >
-                    All categories
-                  </button>
-                  {CATEGORIES.map((cat) => {
-                    const active = filters.categories.includes(cat);
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => toggleCategory(cat)}
-                        className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-                          active ? pillActive : pillIdle
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="flex flex-wrap gap-2 pb-4">
+                <button
+                  type="button"
+                  aria-pressed={filters.categories.length === 0}
+                  onClick={() => {
+                    setSubQuery("");
+                    onUpdate({
+                      categories: [],
+                      category: "all",
+                    });
+                  }}
+                  className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                    filters.categories.length === 0 ? pillActive : pillIdle
+                  }`}
+                >
+                  All categories
+                </button>
+                {CATEGORIES.map((cat) => {
+                  const active = filters.categories.includes(cat);
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleCategory(cat)}
+                      className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                        active ? pillActive : pillIdle
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
-                <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-[12px] font-bold uppercase tracking-wide text-[#6B6578]">
-                      Subcategory
-                      {filters.subcategories.length > 0 && (
-                        <span className="ml-1.5 text-[#1D2B4B]">
-                          ({filters.subcategories.length})
-                        </span>
-                      )}
+          {/* Subcategory accordion */}
+          <div className="border-b border-[#E9E2D7]">
+            <button
+              type="button"
+              onClick={() => toggleAccordion("subcategory")}
+              aria-expanded={expanded === "subcategory"}
+              className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
+            >
+              <span className="text-[15px] font-bold text-[#1D2B4B]">
+                Subcategory
+              </span>
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span
+                  className={`max-w-[180px] truncate text-[14px] ${
+                    filters.subcategories.length > 0
+                      ? "font-semibold text-[#1D2B4B]"
+                      : "font-medium text-[#6B6578]"
+                  }`}
+                >
+                  {subcategorySummary}
+                </span>
+                <ChevronRight
+                  className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
+                    expanded === "subcategory"
+                      ? "rotate-90 text-[#1D2B4B]"
+                      : ""
+                  }`}
+                  aria-hidden
+                />
+              </span>
+            </button>
+
+            {expanded === "subcategory" && (
+              <div className="pb-4">
+                {(filters.categories.length > 0 ||
+                  filters.subcategories.length > 0) && (
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <span className="truncate text-[12px] font-medium text-[#6B6578]">
+                      {filters.categories.length > 0
+                        ? `In ${filters.categories.join(", ")}`
+                        : `${filters.subcategories.length} selected`}
                     </span>
                     {filters.subcategories.length > 0 && (
                       <button
@@ -579,176 +589,134 @@ export default function MobileFilterSheet({
                         onClick={() =>
                           onUpdate({ subcategories: [], subcategory: "all" })
                         }
-                        className="text-xs font-semibold text-[#1D2B4B] underline"
+                        className="flex-shrink-0 text-xs font-semibold text-[#1D2B4B] underline underline-offset-2"
                       >
                         Clear
                       </button>
                     )}
                   </div>
+                )}
 
-                  {availableSubcategories.length > 12 && (
-                    <div className="relative mb-2.5">
-                      <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8B8494]"
-                        aria-hidden
-                      />
-                      <input
-                        type="text"
-                        value={subQuery}
-                        onChange={(e) => setSubQuery(e.target.value)}
-                        placeholder="Filter subcategories…"
-                        aria-label="Filter subcategories"
-                        className="w-full rounded-full border border-[#DFD8CC] bg-[#FFFEFC] py-1.5 pl-8 pr-8 text-[13px] text-[#1D2B4B] placeholder:text-[#8B8494] focus:border-[#1D2B4B] focus:outline-none"
-                      />
-                      {subQuery && (
+                {(availableSubcategories.length > 12 ||
+                  subQuery.trim().length > 0) && (
+                  <div className="relative mb-2.5">
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8B8494]"
+                      aria-hidden
+                    />
+                    <input
+                      type="text"
+                      value={subQuery}
+                      onChange={(e) => setSubQuery(e.target.value)}
+                      placeholder="Filter subcategories…"
+                      aria-label="Filter subcategories"
+                      className="w-full rounded-full border border-[#DFD8CC] bg-[#FFFEFC] py-1.5 pl-8 pr-8 text-[13px] text-[#1D2B4B] placeholder:text-[#8B8494] focus:border-[#1D2B4B] focus:outline-none"
+                    />
+                    {subQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSubQuery("")}
+                        aria-label="Clear subcategory filter"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#1D2B4B]"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {filteredSubcategories.length === 0 ? (
+                  <p className="py-2 text-xs text-[#6B6578]">
+                    No subcategories match “{subQuery}”.
+                  </p>
+                ) : (
+                  <div className="flex max-h-52 flex-wrap gap-1.5 overflow-y-auto pr-0.5">
+                    {!subQuery.trim() && (
+                      <button
+                        type="button"
+                        aria-pressed={filters.subcategories.length === 0}
+                        onClick={() =>
+                          onUpdate({ subcategories: [], subcategory: "all" })
+                        }
+                        className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                          filters.subcategories.length === 0
+                            ? pillActive
+                            : pillIdle
+                        }`}
+                      >
+                        All subcategories
+                      </button>
+                    )}
+                    {filteredSubcategories.map((sub) => {
+                      const active = filters.subcategories.includes(sub);
+                      return (
                         <button
+                          key={sub}
                           type="button"
-                          onClick={() => setSubQuery("")}
-                          aria-label="Clear subcategory filter"
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#1D2B4B]"
+                          aria-pressed={active}
+                          onClick={() => toggleSubcategory(sub)}
+                          className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                            active ? pillActive : pillIdle
+                          }`}
                         >
-                          <X className="h-3.5 w-3.5" />
+                          {sub}
                         </button>
-                      )}
-                    </div>
-                  )}
-
-                  {filteredSubcategories.length === 0 ? (
-                    <p className="py-2 text-xs text-[#6B6578]">
-                      No subcategories match “{subQuery}”.
-                    </p>
-                  ) : (
-                    <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-0.5">
-                      {filteredSubcategories.map((sub) => {
-                        const active = filters.subcategories.includes(sub);
-                        return (
-                          <button
-                            key={sub}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => toggleSubcategory(sub)}
-                            className={`rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
-                              active ? pillActive : pillIdle
-                            }`}
-                          >
-                            {sub}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
 
-          {/* More filters accordion */}
+          {/* Month accordion */}
           <div>
             <button
               type="button"
-              onClick={() => toggleAccordion("more")}
-              aria-expanded={expanded === "more"}
-              className="flex w-full items-center justify-between gap-3 py-4 text-left"
+              onClick={() => toggleAccordion("month")}
+              aria-expanded={expanded === "month"}
+              className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
-              <span className="min-w-0">
-                <span className="block text-[15px] font-bold text-[#1D2B4B]">
-                  More filters
-                </span>
-                <span className="mt-0.5 block text-[13px] text-[#7A7485]">
-                  Month, activity type, schedule
-                </span>
+              <span className="text-[15px] font-bold text-[#1D2B4B]">
+                Month
               </span>
-              <span className="flex flex-shrink-0 items-center gap-1.5">
-                {moreActiveCount > 0 && (
-                  <span className="text-[13px] font-semibold text-[#1D2B4B]">
-                    {moreActiveCount} active
-                  </span>
-                )}
+              <span className="flex min-w-0 items-center gap-1.5">
+                <span
+                  className={`truncate text-[14px] ${
+                    filters.months.length > 0
+                      ? "font-semibold text-[#1D2B4B]"
+                      : "font-medium text-[#6B6578]"
+                  }`}
+                >
+                  {monthSummary}
+                </span>
                 <ChevronRight
-                  className={`h-4 w-4 text-[#8B8494] transition-transform ${
-                    expanded === "more" ? "rotate-90 text-[#1D2B4B]" : ""
+                  className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
+                    expanded === "month" ? "rotate-90 text-[#1D2B4B]" : ""
                   }`}
                   aria-hidden
                 />
               </span>
             </button>
 
-            {expanded === "more" && (
-              <div className="space-y-4 pb-4">
-                <div>
-                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-[#6B6578]">
-                    Month
-                  </span>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {MONTH_OPTIONS.map((month) => {
-                      const active = filters.months.includes(month);
-                      return (
-                        <button
-                          key={month}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleMonth(month)}
-                          className={`h-9 rounded-full text-[13px] font-semibold transition-colors ${
-                            active ? pillActive : pillIdle
-                          }`}
-                        >
-                          {MONTH_SHORT_LABELS[month] ?? month.slice(0, 3)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-[#6B6578]">
-                    Activity type
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {activityTypeOptions.map((typeVal) => {
-                      const active =
-                        filters.activityTypes.length > 0
-                          ? filters.activityTypes.includes(typeVal)
-                          : typeVal === defaultType;
-                      return (
-                        <button
-                          key={typeVal}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleActivityType(typeVal)}
-                          className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-                            active ? pillActive : pillIdle
-                          }`}
-                        >
-                          {typeVal}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-[#6B6578]">
-                    Schedule
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {scheduleOptions.map((pattern) => {
-                      const active = filters.schedulePatterns.includes(pattern);
-                      return (
-                        <button
-                          key={pattern}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => toggleSchedule(pattern)}
-                          className={`rounded-full px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-                            active ? pillActive : pillIdle
-                          }`}
-                        >
-                          {pattern}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+            {expanded === "month" && (
+              <div className="grid grid-cols-4 gap-1.5 pb-4">
+                {MONTH_OPTIONS.map((month) => {
+                  const active = filters.months.includes(month);
+                  return (
+                    <button
+                      key={month}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => toggleMonth(month)}
+                      className={`h-9 rounded-full text-[13px] font-semibold transition-colors ${
+                        active ? pillActive : pillIdle
+                      }`}
+                    >
+                      {MONTH_SHORT_LABELS[month] ?? month.slice(0, 3)}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -758,7 +726,7 @@ export default function MobileFilterSheet({
         <div className="flex items-center justify-between gap-4 border-t border-[#E9E2D7] bg-[#FAF7F2] px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
-            onClick={onClearAll}
+            onClick={handleClearAll}
             disabled={!hasAnyActive}
             className="px-2 py-2.5 text-[15px] font-semibold text-[#1D2B4B] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
           >

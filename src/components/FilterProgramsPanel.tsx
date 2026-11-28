@@ -24,22 +24,6 @@ const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   label: String(age),
 }));
 
-const ACTIVITY_TYPE_OPTIONS = [
-  "Afterschool Program",
-  "Class",
-  "Camp",
-  "Event",
-  "Drop-in",
-  "Workshop",
-].map((t) => ({ value: t, label: t }));
-
-const SCHEDULE_OPTIONS = [
-  "Recurring Weekly",
-  "One-time",
-  "Daily",
-  "Weekend",
-].map((s) => ({ value: s, label: s }));
-
 type Props = {
   resultsPath?: string;
   defaultType?: string;
@@ -59,11 +43,6 @@ export default function FilterProgramsPanel({
   );
   const urlKey = searchParams.toString();
 
-  const [showMore, setShowMore] = useState(
-    fromUrl.months.length > 0 ||
-      fromUrl.activityTypes.some((t) => t !== defaultType) ||
-      fromUrl.schedulePatterns.length > 0
-  );
   const [prevUrlKey, setPrevUrlKey] = useState(urlKey);
   const [categories, setCategories] = useState(fromUrl.categories);
   const [subcategories, setSubcategories] = useState(fromUrl.subcategories);
@@ -71,12 +50,6 @@ export default function FilterProgramsPanel({
   const [months, setMonths] = useState(fromUrl.months);
   const [locationBands, setLocationBands] = useState(fromUrl.locationBands);
   const [ages, setAges] = useState(fromUrl.ages.map(String));
-  const [activityTypes, setActivityTypes] = useState(
-    fromUrl.activityTypes.filter((t) => t !== defaultType)
-  );
-  const [schedulePatterns, setSchedulePatterns] = useState(
-    fromUrl.schedulePatterns
-  );
 
   if (urlKey !== prevUrlKey) {
     setPrevUrlKey(urlKey);
@@ -86,15 +59,6 @@ export default function FilterProgramsPanel({
     setMonths(fromUrl.months);
     setLocationBands(fromUrl.locationBands);
     setAges(fromUrl.ages.map(String));
-    setActivityTypes(fromUrl.activityTypes.filter((t) => t !== defaultType));
-    setSchedulePatterns(fromUrl.schedulePatterns);
-    if (
-      fromUrl.months.length > 0 ||
-      fromUrl.activityTypes.some((t) => t !== defaultType) ||
-      fromUrl.schedulePatterns.length > 0
-    ) {
-      setShowMore(true);
-    }
   }
 
   const subcategoryOptions = useMemo(
@@ -114,9 +78,7 @@ export default function FilterProgramsPanel({
       months: string[];
       locationBands: string[];
       ages: string[];
-      activityTypes: string[];
-      schedulePatterns: string[];
-      clearStartTimes?: boolean;
+      clearExtras?: boolean;
     }) => {
       const params = new URLSearchParams(searchParams.toString());
       const setList = (key: string, values: string[]) => {
@@ -132,16 +94,10 @@ export default function FilterProgramsPanel({
       setList("location", next.locationBands);
       setList("age", next.ages);
 
-      const types =
-        next.activityTypes.length > 0 ? next.activityTypes : [defaultType];
-      if (types.length === 1 && types[0] === defaultType) {
-        params.delete("type");
-      } else {
-        setList("type", types);
-      }
-      setList("schedule", next.schedulePatterns);
-      if (next.clearStartTimes) {
+      if (next.clearExtras) {
         params.delete("time");
+        params.delete("type");
+        params.delete("schedule");
       }
       params.set("neighborhood", "all");
 
@@ -153,7 +109,7 @@ export default function FilterProgramsPanel({
         });
       });
     },
-    [defaultType, pathname, resultsPath, router, searchParams]
+    [pathname, resultsPath, router, searchParams]
   );
 
   const apply = (patch: Partial<{
@@ -163,8 +119,6 @@ export default function FilterProgramsPanel({
     months: string[];
     locationBands: string[];
     ages: string[];
-    activityTypes: string[];
-    schedulePatterns: string[];
   }>) => {
     let nextSubs = patch.subcategories ?? subcategories;
     if (patch.categories) {
@@ -180,10 +134,6 @@ export default function FilterProgramsPanel({
     if (patch.months !== undefined) setMonths(patch.months);
     if (patch.locationBands !== undefined) setLocationBands(patch.locationBands);
     if (patch.ages !== undefined) setAges(patch.ages);
-    if (patch.activityTypes !== undefined) setActivityTypes(patch.activityTypes);
-    if (patch.schedulePatterns !== undefined) {
-      setSchedulePatterns(patch.schedulePatterns);
-    }
 
     writeUrl({
       categories: patch.categories ?? categories,
@@ -192,8 +142,6 @@ export default function FilterProgramsPanel({
       months: patch.months ?? months,
       locationBands: patch.locationBands ?? locationBands,
       ages: patch.ages ?? ages,
-      activityTypes: patch.activityTypes ?? activityTypes,
-      schedulePatterns: patch.schedulePatterns ?? schedulePatterns,
     });
   };
 
@@ -204,9 +152,6 @@ export default function FilterProgramsPanel({
     setMonths([]);
     setLocationBands([]);
     setAges([]);
-    setActivityTypes([]);
-    setSchedulePatterns([]);
-    setShowMore(false);
     writeUrl({
       categories: [],
       subcategories: [],
@@ -214,9 +159,7 @@ export default function FilterProgramsPanel({
       months: [],
       locationBands: [],
       ages: [],
-      activityTypes: [],
-      schedulePatterns: [],
-      clearStartTimes: true,
+      clearExtras: true,
     });
   };
 
@@ -227,9 +170,7 @@ export default function FilterProgramsPanel({
     fromUrl.startTimes.length > 0 ||
     months.length > 0 ||
     locationBands.length > 0 ||
-    ages.length > 0 ||
-    activityTypes.length > 0 ||
-    schedulePatterns.length > 0;
+    ages.length > 0;
 
   return (
     <section
@@ -307,59 +248,16 @@ export default function FilterProgramsPanel({
             emptyLabel="All Ages"
             onChange={(next) => apply({ ages: next })}
           />
-          <button
-            type="button"
-            onClick={() => setShowMore((open) => !open)}
-            className="flex w-full items-center gap-3 rounded-2xl border border-white/80 bg-white px-4 py-3.5 text-left shadow-sm transition-shadow hover:shadow-md"
-            aria-expanded={showMore}
-          >
-            <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7]">
-              <SlidersHorizontal className="h-4 w-4 text-[#059669]" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
-                More Filters
-              </span>
-              <span className="block truncate text-sm font-medium text-foreground">
-                Month, Activity Type, Schedule
-              </span>
-            </span>
-          </button>
+          <MultiSelectMenu
+            label="Month"
+            icon={<Calendar className="h-4 w-4 text-[#059669]" aria-hidden />}
+            iconBg="#DCFCE7"
+            options={MONTH_OPTIONS.map((m) => ({ value: m, label: m }))}
+            selected={months}
+            emptyLabel="Any Month"
+            onChange={(next) => apply({ months: next })}
+          />
         </div>
-
-        {showMore && (
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <MultiSelectMenu
-              label="Month"
-              icon={<Calendar className="h-4 w-4 text-[#059669]" aria-hidden />}
-              iconBg="#DCFCE7"
-              options={MONTH_OPTIONS.map((m) => ({ value: m, label: m }))}
-              selected={months}
-              emptyLabel="Any Month"
-              onChange={(next) => apply({ months: next })}
-            />
-            <MultiSelectMenu
-              label="Activity Type"
-              icon={<Layers className="h-4 w-4 text-[#059669]" aria-hidden />}
-              iconBg="#DCFCE7"
-              options={ACTIVITY_TYPE_OPTIONS}
-              selected={
-                activityTypes.length > 0 ? activityTypes : [defaultType]
-              }
-              emptyLabel={defaultType}
-              onChange={(next) => apply({ activityTypes: next })}
-            />
-            <MultiSelectMenu
-              label="Schedule"
-              icon={<Calendar className="h-4 w-4 text-[#059669]" aria-hidden />}
-              iconBg="#DCFCE7"
-              options={SCHEDULE_OPTIONS}
-              selected={schedulePatterns}
-              emptyLabel="Any schedule"
-              onChange={(next) => apply({ schedulePatterns: next })}
-            />
-          </div>
-        )}
       </div>
     </section>
   );
