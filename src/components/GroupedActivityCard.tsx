@@ -50,6 +50,21 @@ const DAY_SHORT: Record<string, string> = {
   Sunday: "Sun",
 };
 
+const MONTH_SHORT: Record<string, string> = {
+  January: "Jan",
+  February: "Feb",
+  March: "Mar",
+  April: "Apr",
+  May: "May",
+  June: "Jun",
+  July: "Jul",
+  August: "Aug",
+  September: "Sep",
+  October: "Oct",
+  November: "Nov",
+  December: "Dec",
+};
+
 function shortDaySummary(days: string[]): string | null {
   const range = formatDayRange(days);
   if (!range) return null;
@@ -57,6 +72,16 @@ function shortDaySummary(days: string[]): string | null {
     /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g,
     (day) => DAY_SHORT[day] ?? day
   );
+}
+
+function shortDateRange(range: string | null): string | null {
+  if (!range) return null;
+  return range
+    .replace(
+      /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+      (month) => MONTH_SHORT[month] ?? month
+    )
+    .replace(/\s*[–—-]\s*/g, "–");
 }
 
 function displayPrimaryCategory(raw: string | null | undefined): string | null {
@@ -142,38 +167,41 @@ export default function GroupedActivityCard({
 
   if (expanded) {
     const seasonLine = [seasonBadge, dateRange].filter(Boolean).join(": ");
+    const mobileDateLabel =
+      shortDateRange(dateRange) || seasonBadge || daySummary;
+    const description = activity["Description"]?.trim() || "";
     return (
       <article className="open-class-card flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#E8E2D8] bg-white shadow-[0_12px_32px_rgba(29,43,75,0.08)] xl:col-span-2">
-        <div className="open-class-card__header relative flex flex-1 flex-col gap-4 p-4 sm:p-5">
-          {/* Header: logo | divider | taxonomy + title */}
-          <div className="relative z-[1] flex gap-3 sm:gap-4">
-            <div className="flex w-[120px] flex-shrink-0 flex-col items-center justify-center sm:w-[144px]">
-              <div className="flex h-[88px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5DFD5] bg-white px-2.5 py-2 sm:h-[100px]">
+        <div className="open-class-card__header relative flex flex-1 flex-col gap-3.5 p-4 sm:gap-4 sm:p-5">
+          {/* Header: mobile = [logo | pill + title] then full-width description; sm+ = logo | divider | pill + title + description */}
+          <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 sm:grid-cols-[144px_1px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:items-stretch sm:gap-x-4 sm:gap-y-0">
+            <div className="flex w-[88px] flex-shrink-0 flex-col items-center justify-center sm:row-span-2 sm:w-[144px]">
+              <div className="flex h-[64px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5DFD5] bg-white px-2 py-1.5 sm:h-[100px] sm:px-2.5 sm:py-2">
                 <OrgLogoMark
                   src={imgSrc}
                   alt={provider || activity["Activity Name"]}
                   textFallback={textFallback}
                   isLogo={isLogo}
                   className="max-h-full max-w-full object-contain"
-                  textClassName="text-xs sm:text-[13px]"
+                  textClassName="text-[11px] sm:text-[13px]"
                 />
               </div>
               {provider && !textFallback && (
-                <p className="mt-1.5 line-clamp-2 text-center text-[10px] font-semibold leading-tight text-[#1D2B4B]/80">
+                <p className="mt-1 line-clamp-2 text-center text-[10px] font-semibold leading-tight text-[#1D2B4B]/80 sm:mt-1.5">
                   {provider}
                 </p>
               )}
             </div>
 
             <div
-              className="hidden w-px flex-shrink-0 self-stretch bg-[#E5E0D8] sm:block"
+              className="hidden w-px flex-shrink-0 self-stretch bg-[#E5E0D8] sm:row-span-2 sm:block"
               aria-hidden
             />
 
-            <div className="min-w-0 flex-1 pt-0.5">
+            <div className="min-w-0 pt-0.5 sm:col-start-3 sm:row-start-1">
               {taxonomyPill && (
                 <span
-                  className="inline-flex max-w-full truncate rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide"
+                  className="inline-flex max-w-full truncate rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-wide sm:text-[10px]"
                   style={{
                     backgroundColor: categoryPillStyle.background,
                     color: categoryPillStyle.color,
@@ -182,31 +210,38 @@ export default function GroupedActivityCard({
                   {taxonomyPill}
                 </span>
               )}
-              <h3 className="mt-2 text-[1.05rem] font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:text-[1.15rem]">
+              <h3 className="mt-1.5 text-[1.05rem] font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:mt-2 sm:text-[1.15rem]">
                 {activity["Activity Name"]}
               </h3>
-              {activity["Description"]?.trim() && (
-                <p className="mt-1.5 text-[13px] leading-relaxed text-[#6B6578] sm:text-[14px]">
-                  {activity["Description"].trim()}
-                </p>
-              )}
             </div>
+
+            {description && (
+              <p className="col-span-2 text-[13px] leading-relaxed text-[#6B6578] sm:col-span-1 sm:col-start-3 sm:row-start-2 sm:mt-1.5 sm:self-start sm:text-[14px]">
+                {description}
+              </p>
+            )}
           </div>
 
-          {/* Info row: age pill + season/date + location */}
-          <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
+          {/* Info row: age pill + season/date + location (single row on mobile) */}
+          <div className="relative z-[1] flex flex-nowrap items-center gap-1.5 overflow-hidden sm:flex-wrap sm:gap-x-3.5 sm:gap-y-2.5 sm:overflow-visible">
             {ageRange && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFE8C2] px-3.5 py-1.5 text-[13.5px] font-bold text-[#7A4B2A] sm:text-[14px]">
-                <Users className="h-4 w-4 flex-shrink-0" aria-hidden />
+              <span className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#FFE8C2] px-2 py-0.5 text-[11.5px] font-bold text-[#7A4B2A] sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[14px]">
+                <Users className="h-3 w-3 flex-shrink-0 sm:h-4 sm:w-4" aria-hidden />
                 {ageRange}
               </span>
             )}
             {(seasonLine || daySummary) && (
               <>
-                <span className="hidden h-[18px] w-px bg-[#E5E0D8] sm:block" aria-hidden />
-                <span className="inline-flex min-w-0 items-center gap-1.5 text-[14px] font-semibold text-[#1D2B4B] sm:text-[14.5px]">
-                  <Calendar className="h-4 w-4 flex-shrink-0 text-[#6B6578]" aria-hidden />
-                  <span className="truncate">
+                {ageRange && (
+                  <span
+                    className="h-3.5 w-px flex-shrink-0 bg-[#E5E0D8] sm:h-[18px]"
+                    aria-hidden
+                  />
+                )}
+                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
+                  <Calendar className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-4 sm:w-4" aria-hidden />
+                  <span className="truncate sm:hidden">{mobileDateLabel}</span>
+                  <span className="hidden truncate sm:inline">
                     {seasonLine || daySummary}
                   </span>
                 </span>
@@ -214,9 +249,14 @@ export default function GroupedActivityCard({
             )}
             {locationLabel && (
               <>
-                <span className="hidden h-[18px] w-px bg-[#E5E0D8] sm:block" aria-hidden />
-                <span className="inline-flex min-w-0 items-center gap-1.5 text-[14px] font-semibold text-[#1D2B4B] sm:text-[14.5px]">
-                  <MapPin className="h-4 w-4 flex-shrink-0 text-[#6B6578]" aria-hidden />
+                {(ageRange || seasonLine || daySummary) && (
+                  <span
+                    className="h-3.5 w-px flex-shrink-0 bg-[#E5E0D8] sm:h-[18px]"
+                    aria-hidden
+                  />
+                )}
+                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
+                  <MapPin className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-4 sm:w-4" aria-hidden />
                   <span className="truncate">{locationLabel}</span>
                 </span>
               </>
@@ -338,7 +378,7 @@ export default function GroupedActivityCard({
           <div className="min-w-0 flex-1 pt-0.5">
             {category && (
               <span
-                className="mb-1 inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-[9px] font-semibold tracking-wide"
+                className="mb-1.5 inline-flex max-w-full truncate rounded-full px-2.5 py-[3px] text-[11px] font-semibold leading-[1.3] tracking-wide sm:mb-1 sm:px-2 sm:py-0.5 sm:text-[9px] sm:leading-normal"
                 style={{
                   backgroundColor: categoryPillStyle.background,
                   color: categoryPillStyle.color,
@@ -358,32 +398,48 @@ export default function GroupedActivityCard({
           </div>
         </div>
 
-        {/* Meta: ages + days; location */}
-        <div className="mb-3 mt-3.5 space-y-2 text-[12px] text-[#4B5563]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        {/* Meta: single compact row on mobile; ages + days then location on sm+ */}
+        <div className="mb-3 mt-3.5 flex flex-nowrap items-center gap-2 overflow-hidden text-[11.5px] text-[#4B5563] sm:block sm:overflow-visible sm:text-[12px]">
+          <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5">
             {ageRange && (
-              <p className="inline-flex items-center gap-1.5">
+              <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
                 <Users
-                  className="h-3.5 w-3.5 flex-shrink-0 text-[#6B6578]"
+                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
                   aria-hidden
                 />
                 <span>{ageRange}</span>
               </p>
             )}
+            {ageRange && (daySummary || locationLabel) && (
+              <span
+                className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
+                aria-hidden
+              />
+            )}
             {daySummary && (
-              <p className="inline-flex min-w-0 items-center gap-1.5">
+              <p className="inline-flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
                 <Calendar
-                  className="h-3.5 w-3.5 flex-shrink-0 text-[#6B6578]"
+                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
                   aria-hidden
                 />
                 <span className="truncate">{daySummary}</span>
               </p>
             )}
           </div>
+          {daySummary && locationLabel && (
+            <span
+              className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
+              aria-hidden
+            />
+          )}
           {locationLabel && (
-            <p className="inline-flex min-w-0 items-center gap-1.5">
+            <p
+              className={`inline-flex max-w-full min-w-0 shrink items-center gap-1 sm:gap-1.5 ${
+                ageRange || daySummary ? "sm:mt-2" : ""
+              }`}
+            >
               <MapPin
-                className="h-3.5 w-3.5 flex-shrink-0 text-[#6B6578]"
+                className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
                 aria-hidden
               />
               <span className="truncate">{locationLabel}</span>
