@@ -1,4 +1,6 @@
-import { normalizeMonth } from "@/lib/taxonomy";
+import type { EnrichedActivity } from "@/types";
+import { normalizeMonth, sessionRunsOnDay } from "@/lib/taxonomy";
+import { formatFrequencyLabel, minPriceAmount } from "@/lib/session-display";
 
 export const START_TIME_OPTIONS = [
   { id: "2-5pm", label: "2–5 pm" },
@@ -7,9 +9,22 @@ export const START_TIME_OPTIONS = [
 
 export type StartTimeBucket = (typeof START_TIME_OPTIONS)[number]["id"];
 
+export const SORT_OPTIONS = [
+  { id: "default", label: "Recommended" },
+  { id: "start-asc", label: "Start time: earliest" },
+  { id: "start-desc", label: "Start time: latest" },
+  { id: "age-asc", label: "Age: youngest first" },
+  { id: "price-asc", label: "Price: low to high" },
+  { id: "name-asc", label: "Name: A–Z" },
+] as const;
+
+export type ActivitySort = (typeof SORT_OPTIONS)[number]["id"];
+
 const VALID_START_TIME_IDS = new Set<string>(
   START_TIME_OPTIONS.map((o) => o.id)
 );
+
+const VALID_SORT_IDS = new Set<string>(SORT_OPTIONS.map((o) => o.id));
 
 export function parseStartTimeMinutes(
   raw: string | null | undefined
@@ -67,6 +82,8 @@ export type ActivityFilters = {
   startTimes: StartTimeBucket[];
   /** Selected calendar months (e.g. "January"); empty = any month. */
   months: string[];
+  /** Selected results sort order; "default" preserves daily-shuffled order. */
+  sort: ActivitySort;
   /** @deprecated Prefer `ages`. */
   age: number | null;
   ageMin: number | null;
@@ -175,6 +192,12 @@ export function resolveActivityFilters(
     ages.push(age);
   }
 
+  const rawSort = first(searchParams.sort)?.trim();
+  const sort: ActivitySort =
+    rawSort && VALID_SORT_IDS.has(rawSort)
+      ? (rawSort as ActivitySort)
+      : "default";
+
   return {
     search,
     categories,
@@ -187,6 +210,7 @@ export function resolveActivityFilters(
     days,
     startTimes,
     months,
+    sort,
     age,
     ageMin,
     ageMax,
@@ -204,4 +228,163 @@ export function resolveActivityFilters(
 export function encodeFilterList(values: string[]): string | null {
   const cleaned = values.filter(Boolean);
   return cleaned.length ? cleaned.join(",") : null;
+}
+
+function asFiniteNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function relevantStartTimeMinutes(
+  activity: EnrichedActivity,
+  filters?: Partial<ActivityFilters>
+): number[] {
+  const allSessions = activity.sessions ?? [];
+  if (allSessions.length === 0) return [];
+
+  const activeDays =
+    filters?.days && filters.days.length > 0
+      ? filters.days
+      : filters?.day && filters.day !== "all"
+        ? [filters.day]
+        : [];
+  const activeStartTimes =
+    filters?.startTimes && filters.startTimes.length > 0
+      ? filters.startTimes
+      : filters?.startTime && filters.startTime !== "all"
+        ? [filters.startTime]
+        : [];
+
+  if (activeDays.length > 0 || activeStartTimes.length > 0) {
+    const matchingMins = allSessions
+      .filter(
+        (s) =>
+          (activeDays.length === 0 ||
+            activeDays.some((d) => sessionRunsOnDay(s["Days of the Week"], d))) &&
+          (activeStartTimes.length === 0 ||
+            activeStartTimes.some((t) =>
+              sessionMatchesStartTime(s["Start Time"], t)
+            ))
+      )
+      .map((s) => parseStartTimeMinutes(s["Start Time"]))
+      .filter((m): m is number => m !== null);
+    if (matchingMins.length > 0) return matchingMins;
+  }
+
+  return allSessions
+    .map((s) => parseStartTimeMinutes(s["Start Time"]))
+    .filter((m): m is number => m !== null);
+}
+
+function activitySortAgeBounds(activity: EnrichedActivity): {
+  min: number | null;
+  max: number | null;
+} {
+  let min = asFiniteNumber(activity["Age Minimum"]);
+  let max = asFiniteNumber(activity["Age Maximum"]);
+  if (min !== null || max !== null) return { min, max };
+
+  for (const session of activity.sessions ?? []) {
+    const sMin = asFiniteNumber(session["Minimum Age Override"]);
+    const sMax = asFiniteNumber(session["Maximum Age Override"]);
+    if (sMin !== null) min = min === null ? sMin : Math.min(min, sMin);
+    if (sMax !== null) max = max === null ? sMax : Math.max(max, sMax);
+  }
+  return { min, max };
+}
+
+function activitySortMinPrice(activity: EnrichedActivity): number | null {
+  const sessions = activity.sessions ?? [];
+  const sessionMin = minPriceAmount(sessions);
+  if (sessionMin !== null) return sessionMin;
+  if (sessions.some((s) => formatFrequencyLabel(s.Frequency) === "free")) {
+    return 0;
+  }
+  return asFiniteNumber(activity["Price Minimum"]);
+}
+
+function compareNullableAsc(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a - b;
+}
+
+function compareNullableDesc(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return b - a;
+}
+
+function compareActivityNames(a: EnrichedActivity, b: EnrichedActivity): number {
+  const nameA = (a["Activity Name"] ?? "").trim();
+  const nameB = (b["Activity Name"] ?? "").trim();
+  return nameA.localeCompare(nameB, "en", {
+    sensitivity: "base",
+    numeric: true,
+  });
+}
+
+export function sortActivities(
+  activities: EnrichedActivity[],
+  sort: ActivitySort,
+  filters?: Partial<ActivityFilters>
+): EnrichedActivity[] {
+  if (sort === "default" || activities.length <= 1) return activities;
+
+  if (sort === "name-asc") {
+    return [...activities].sort(compareActivityNames);
+  }
+
+  if (sort === "start-asc" || sort === "start-desc") {
+    const keyed = activities.map((activity) => {
+      const mins = relevantStartTimeMinutes(activity, filters);
+      const value =
+        mins.length === 0
+          ? null
+          : sort === "start-asc"
+            ? Math.min(...mins)
+            : Math.max(...mins);
+      return { activity, value };
+    });
+    keyed.sort((a, b) => {
+      const cmp =
+        sort === "start-asc"
+          ? compareNullableAsc(a.value, b.value)
+          : compareNullableDesc(a.value, b.value);
+      return cmp !== 0 ? cmp : compareActivityNames(a.activity, b.activity);
+    });
+    return keyed.map((k) => k.activity);
+  }
+
+  if (sort === "age-asc") {
+    const keyed = activities.map((activity) => ({
+      activity,
+      bounds: activitySortAgeBounds(activity),
+    }));
+    keyed.sort((a, b) => {
+      const minCmp = compareNullableAsc(a.bounds.min, b.bounds.min);
+      if (minCmp !== 0) return minCmp;
+      const maxCmp = compareNullableAsc(a.bounds.max, b.bounds.max);
+      if (maxCmp !== 0) return maxCmp;
+      return compareActivityNames(a.activity, b.activity);
+    });
+    return keyed.map((k) => k.activity);
+  }
+
+  if (sort === "price-asc") {
+    const keyed = activities.map((activity) => ({
+      activity,
+      price: activitySortMinPrice(activity),
+    }));
+    keyed.sort((a, b) => {
+      const cmp = compareNullableAsc(a.price, b.price);
+      return cmp !== 0 ? cmp : compareActivityNames(a.activity, b.activity);
+    });
+    return keyed.map((k) => k.activity);
+  }
+
+  return activities;
 }

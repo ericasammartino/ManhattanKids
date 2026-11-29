@@ -7,8 +7,17 @@ import {
   type MonthOfYear,
 } from "@/lib/taxonomy";
 
+const PLACEHOLDER_TIME_RE = /^(?:[-–—−]+|n\/?a|none|tbd|tba)$/i;
+
+export function isPlaceholderTime(time: string | null | undefined): boolean {
+  if (!time) return true;
+  const trimmed = String(time).trim();
+  if (!trimmed) return true;
+  return PLACEHOLDER_TIME_RE.test(trimmed);
+}
+
 function formatClock(time: string | null | undefined): string {
-  if (!time) return "";
+  if (isPlaceholderTime(time)) return "";
   const trimmed = String(time).trim();
   if (!/^\d{1,2}:\d{2}(\s*[AaPp][Mm])?$/.test(trimmed)) return trimmed;
   const [hRaw, mRaw] = trimmed.split(":");
@@ -22,31 +31,59 @@ function formatClock(time: string | null | undefined): string {
     : `${hour}:${m.toString().padStart(2, "0")} ${ampm}`;
 }
 
-/** Compact start time for tight mobile metadata lines (e.g. "15:30" → "3:30pm", "16:00" → "4pm"). */
+/** Compact start time for closed-card metadata lines (e.g. "15:30" → "3:30pm", "16:00" → "4pm"). */
 export function formatCompactStartTime(
   time: string | null | undefined
 ): string | null {
-  if (!time) return null;
+  if (isPlaceholderTime(time)) return null;
   const trimmed = String(time).trim();
-  if (!trimmed) return null;
   const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
   if (!match) return trimmed;
   const h = Number(match[1]);
   const m = Number(match[2]);
   const explicitMeridiem = match[3]?.toLowerCase() ?? null;
-  if (!Number.isFinite(h) || !Number.isFinite(m)) return trimmed;
+  if (!Number.isFinite(h) || !Number.isFinite(m) || m < 0 || m > 59) {
+    return null;
+  }
   let ampm: string;
   let hour: number;
   if (explicitMeridiem) {
+    if (h < 1 || h > 12) return null;
     ampm = explicitMeridiem;
-    hour = h === 0 ? 12 : h > 12 ? h - 12 : h;
+    hour = h;
   } else {
+    if (h < 0 || h > 23) return null;
     ampm = h >= 12 ? "pm" : "am";
     hour = h > 12 ? h - 12 : h === 0 ? 12 : h;
   }
   return m === 0
     ? `${hour}${ampm}`
     : `${hour}:${m.toString().padStart(2, "0")}${ampm}`;
+}
+
+/** Summarize valid start times across sessions for closed activity cards, ignoring placeholder times. */
+export function closedCardStartTimeSummary(sessions: Session[]): {
+  singleStartTime: string | null;
+  hasMultipleStartTimes: boolean;
+  validTimeSessionCount: number;
+  distinctStartTimes: string[];
+} {
+  const times = new Set<string>();
+  let validTimeSessionCount = 0;
+  for (const session of sessions) {
+    const formatted = formatCompactStartTime(session["Start Time"]);
+    if (!formatted) continue;
+    validTimeSessionCount += 1;
+    times.add(formatted);
+  }
+  const distinctStartTimes = [...times];
+  return {
+    singleStartTime:
+      distinctStartTimes.length === 1 ? distinctStartTimes[0] : null,
+    hasMultipleStartTimes: distinctStartTimes.length > 1,
+    validTimeSessionCount,
+    distinctStartTimes,
+  };
 }
 
 const MONTHS: Record<string, number> = {

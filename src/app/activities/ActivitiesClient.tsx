@@ -19,8 +19,11 @@ import {
 import {
   encodeFilterList,
   resolveActivityFilters,
+  SORT_OPTIONS,
+  sortActivities,
   START_TIME_OPTIONS,
   type ActivityFilters,
+  type ActivitySort,
 } from "@/lib/activity-filters";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -32,7 +35,14 @@ import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
-import { Info, Search, SlidersHorizontal, X } from "lucide-react";
+import {
+  ArrowUpDown,
+  ChevronDown,
+  Info,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 
 const DAY_CHIP_LABELS: Record<string, string> = {
   Monday: "Mon",
@@ -120,6 +130,9 @@ function buildQuery(filters: ActivityFilters, defaultType: string): string {
         ? [filters.schedulePattern]
         : []
   );
+  if (filters.sort && filters.sort !== "default") {
+    params.set("sort", filters.sort);
+  }
   return params.toString();
 }
 
@@ -136,6 +149,7 @@ function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
     listKey(a.startTimes) === listKey(b.startTimes) &&
     listKey(a.months) === listKey(b.months) &&
     listKey(a.ages.map(String)) === listKey(b.ages.map(String)) &&
+    a.sort === b.sort &&
     a.age === b.age &&
     a.ageMin === b.ageMin &&
     a.ageMax === b.ageMax
@@ -353,6 +367,10 @@ export default function ActivitiesClient({
     () => filterActivities(shuffledActivities, filters),
     [shuffledActivities, filters]
   );
+  const sorted = useMemo(
+    () => sortActivities(filtered, filters.sort, filters),
+    [filtered, filters]
+  );
 
   const availableSubcategories = useMemo(
     () => subcategoriesForCategories(categories),
@@ -385,6 +403,7 @@ export default function ActivitiesClient({
       days: [],
       startTimes: [],
       months: [],
+      sort: filters.sort,
       category: "all",
       subcategory: "all",
       locationBand: "all",
@@ -599,21 +618,64 @@ export default function ActivitiesClient({
         groupedCards ? "max-w-7xl" : "max-w-6xl"
       } mx-auto px-5 pt-2 pb-8 md:px-4 md:py-8 ${isPending ? "opacity-90" : ""}`}
     >
-      <div className="mb-3.5 text-left md:mb-5">
-        <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
-          {title}
-        </h1>
-        <p className="hidden text-sm text-gray-500 md:block">
-          {filtered.length} {emptyLabel}
-          {search.trim() && (
-            <span className="text-gray-400"> matching “{search.trim()}”</span>
-          )}
-        </p>
-        {search.trim() && (
-          <p className="text-xs text-[#6B6578] md:hidden">
-            Matching “{search.trim()}”
+      <div className="mb-3 text-left md:mb-5 md:flex md:items-end md:justify-between md:gap-4">
+        <div>
+          <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
+            {title}
+          </h1>
+          <p className="hidden text-sm text-gray-500 md:block">
+            {filtered.length} {emptyLabel}
+            {search.trim() && (
+              <span className="text-gray-400"> matching “{search.trim()}”</span>
+            )}
           </p>
-        )}
+          <p className="text-[13px] font-medium text-[#6B6578] md:hidden">
+            {filtered.length} {mobileCountNoun}
+            {search.trim() && (
+              <span className="text-[#8A8494]"> · matching “{search.trim()}”</span>
+            )}
+          </p>
+        </div>
+
+        {/* Desktop sort control */}
+        <div className="hidden items-center gap-2 md:flex">
+          <label
+            htmlFor="desktop-sort-select"
+            className="text-[13px] font-semibold text-[#6B6578]"
+          >
+            Sort by
+          </label>
+          <div className="relative inline-flex items-center">
+            <ArrowUpDown
+              className={`pointer-events-none absolute left-3 h-3.5 w-3.5 ${
+                filters.sort !== "default" ? "text-[#1D2B4B]" : "text-[#6B6578]"
+              }`}
+              aria-hidden
+            />
+            <select
+              id="desktop-sort-select"
+              value={filters.sort}
+              onChange={(e) =>
+                update({ sort: e.target.value as ActivitySort })
+              }
+              className={`cursor-pointer appearance-none rounded-full border py-2 pl-8 pr-8 text-[13px] font-semibold text-[#1D2B4B] transition-colors focus:border-[#1D2B4B]/50 focus:outline-none focus:ring-2 focus:ring-[#F6B346]/35 ${
+                filters.sort !== "default"
+                  ? "border-[#1D2B4B]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(29,43,75,0.08)]"
+                  : "border-[#DDD6CA] bg-white shadow-[0_1px_4px_rgba(29,43,75,0.05)] hover:border-[#C7BEB0]"
+              }`}
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#6B6578]"
+              aria-hidden
+            />
+          </div>
+        </div>
       </div>
 
       {/* Mobile search input on /activities where there is no HeroSearch */}
@@ -653,7 +715,7 @@ export default function ActivitiesClient({
         </form>
       )}
 
-      {/* Compact mobile filter trigger bar (< md) */}
+      {/* Compact mobile filter + sort bar (< md) */}
       <div className="mb-4 md:hidden">
         <div className="flex items-center justify-between gap-2">
           <button
@@ -661,7 +723,7 @@ export default function ActivitiesClient({
             onClick={() => setMobileSheetOpen(true)}
             aria-haspopup="dialog"
             aria-expanded={mobileSheetOpen}
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
+            className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
               activeSheetFilterCount > 0
                 ? "border-[#1D2B4B] bg-[#1D2B4B] text-white shadow-[0_2px_8px_rgba(29,43,75,0.2)]"
                 : "border-[#DDD6CA] bg-white text-[#1D2B4B] shadow-[0_1px_4px_rgba(29,43,75,0.06)]"
@@ -676,9 +738,37 @@ export default function ActivitiesClient({
             )}
           </button>
 
-          <span className="truncate text-[13px] font-medium text-[#6B6578]">
-            {filtered.length} {mobileCountNoun}
-          </span>
+          <div className="relative inline-flex min-w-0 max-w-[64%] items-center">
+            <ArrowUpDown
+              className={`pointer-events-none absolute left-3 h-3.5 w-3.5 ${
+                filters.sort !== "default" ? "text-[#1D2B4B]" : "text-[#6B6578]"
+              }`}
+              aria-hidden
+            />
+            <select
+              id="mobile-sort-select"
+              aria-label="Sort programs"
+              value={filters.sort}
+              onChange={(e) =>
+                update({ sort: e.target.value as ActivitySort })
+              }
+              className={`w-full cursor-pointer appearance-none truncate rounded-full border py-2 pl-8 pr-7 text-[13px] font-bold text-[#1D2B4B] transition-colors focus:border-[#1D2B4B]/50 focus:outline-none focus:ring-2 focus:ring-[#F6B346]/35 ${
+                filters.sort !== "default"
+                  ? "border-[#1D2B4B]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(29,43,75,0.08)]"
+                  : "border-[#DDD6CA] bg-white shadow-[0_1px_4px_rgba(29,43,75,0.06)]"
+              }`}
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.id === "default" ? `Sort: ${opt.label}` : opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#6B6578]"
+              aria-hidden
+            />
+          </div>
         </div>
 
         {activeMobileChips.length > 0 && (
@@ -1023,7 +1113,7 @@ export default function ActivitiesClient({
               : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
           }
         >
-          {filtered.map((activity) => {
+          {sorted.map((activity) => {
             const activityId = activity["Activity ID"];
             return groupedCards ? (
               <GroupedActivityCard
