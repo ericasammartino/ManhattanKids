@@ -151,23 +151,23 @@ h6 {
 /* Unselected: bright raised chip — clearly not pressed. */
 .category-pill--idle {
   color: #6b6578;
-  background: #ffffff;
-  border: 1px solid rgba(220, 214, 204, 0.95);
-  border-top-color: #ffffff;
-  border-bottom-color: rgba(196, 182, 162, 0.55);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
+  border: 1px solid rgba(212, 204, 192, 0.92);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 2px 4px rgba(61, 48, 32, 0.05),
-    0 5px 12px rgba(61, 48, 32, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 0 rgba(180, 166, 146, 0.22),
+    0 1px 2px rgba(61, 48, 32, 0.06),
+    0 3px 8px rgba(61, 48, 32, 0.06);
 }
 
 .category-pill--idle:hover {
-  background: #fffdf9;
-  border-color: rgba(196, 182, 162, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #f9f5ee 100%);
+  border-color: rgba(194, 182, 164, 0.92);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 1) inset,
-    0 3px 6px rgba(61, 48, 32, 0.07),
-    0 7px 16px rgba(61, 48, 32, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 0 rgba(170, 154, 134, 0.26),
+    0 2px 4px rgba(61, 48, 32, 0.07),
+    0 5px 12px rgba(61, 48, 32, 0.07);
 }
 
 /* Momentary press on unselected — must not look like the selected state. */
@@ -187,14 +187,12 @@ h6 {
 .category-pill--active {
   color: #3d3428;
   background: linear-gradient(180deg, #d9cebf 0%, #e6dccf 45%, #efe6d8 100%);
-  border: 1px solid rgba(168, 152, 130, 0.95);
-  border-top-color: rgba(140, 122, 98, 0.7);
-  border-bottom-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(158, 142, 120, 0.88);
   box-shadow:
     inset 0 3px 7px rgba(61, 48, 32, 0.18),
     inset 0 1px 2px rgba(61, 48, 32, 0.12),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.7),
-    0 1px 0 rgba(255, 255, 255, 0.45);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .category-pill--active:active {
@@ -202,7 +200,7 @@ h6 {
   box-shadow:
     inset 0 4px 8px rgba(61, 48, 32, 0.2),
     inset 0 1px 2px rgba(61, 48, 32, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /*
@@ -213,27 +211,37 @@ h6 {
 .category-pill--colored {
   background: color-mix(in srgb, var(--pill-bg) 36%, #ffffff);
   color: color-mix(in srgb, var(--pill-fg) 72%, #4a4458);
-  border: 1px solid color-mix(in srgb, var(--pill-fg) 16%, rgba(213, 208, 200, 0.72));
+  border: 1px solid color-mix(in srgb, var(--pill-fg) 18%, rgba(206, 198, 186, 0.78));
 }
 
 .category-pill--colored.category-pill--idle {
-  background: color-mix(in srgb, var(--pill-bg) 36%, #ffffff);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pill-bg) 28%, #ffffff) 0%,
+    color-mix(in srgb, var(--pill-bg) 44%, #ffffff) 100%
+  );
   color: color-mix(in srgb, var(--pill-fg) 72%, #4a4458);
-  border-color: color-mix(in srgb, var(--pill-fg) 16%, rgba(213, 208, 200, 0.72));
-  border-top-color: color-mix(in srgb, #ffffff 82%, var(--pill-bg));
-  border-bottom-color: color-mix(in srgb, var(--pill-fg) 18%, rgba(196, 182, 162, 0.5));
+  border-color: color-mix(in srgb, var(--pill-fg) 18%, rgba(206, 198, 186, 0.78));
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 1px 3px rgba(61, 48, 32, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 0 color-mix(in srgb, var(--pill-fg) 14%, rgba(160, 146, 128, 0.14)),
+    0 1px 2px rgba(61, 48, 32, 0.06),
+    0 3px 7px rgba(61, 48, 32, 0.05);
 }
 
 .category-pill--colored.category-pill--idle:hover {
-  background: color-mix(in srgb, var(--pill-bg) 58%, #ffffff);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pill-bg) 48%, #ffffff) 0%,
+    color-mix(in srgb, var(--pill-bg) 66%, #ffffff) 100%
+  );
   color: var(--pill-fg);
-  border-color: color-mix(in srgb, var(--pill-fg) 26%, rgba(213, 208, 200, 0.6));
+  border-color: color-mix(in srgb, var(--pill-fg) 28%, rgba(206, 198, 186, 0.65));
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 2px 6px rgba(61, 48, 32, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 0 color-mix(in srgb, var(--pill-fg) 18%, rgba(160, 146, 128, 0.16)),
+    0 2px 4px rgba(61, 48, 32, 0.07),
+    0 5px 10px rgba(61, 48, 32, 0.06);
 }
 
 .category-pill--colored.category-pill--idle:active {
@@ -244,13 +252,12 @@ h6 {
 .category-pill--colored.category-pill--active {
   background: color-mix(in srgb, var(--pill-bg) 85%, #ffffff);
   color: var(--pill-fg);
-  border-color: color-mix(in srgb, var(--pill-fg) 34%, transparent);
-  border-top-color: color-mix(in srgb, var(--pill-fg) 40%, transparent);
-  border-bottom-color: color-mix(in srgb, #ffffff 78%, var(--pill-bg));
+  border-color: color-mix(in srgb, var(--pill-fg) 36%, transparent);
   box-shadow:
-    inset 0 2px 5px color-mix(in srgb, var(--pill-fg) 16%, transparent),
-    inset 0 1px 2px color-mix(in srgb, var(--pill-fg) 10%, transparent),
-    0 1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 2px 5px color-mix(in srgb, var(--pill-fg) 18%, transparent),
+    inset 0 1px 2px color-mix(in srgb, var(--pill-fg) 11%, transparent),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .filter-chip {

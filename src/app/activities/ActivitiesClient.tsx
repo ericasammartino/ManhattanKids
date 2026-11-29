@@ -811,7 +811,7 @@ export default function ActivitiesClient({
 
       {showCategoryPills && (
         <div
-          className="no-scrollbar -mx-5 mb-3 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 py-1.5 md:mx-0 md:mb-4 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 md:py-0"
+          className="no-scrollbar -mx-5 -mt-0.5 mb-2 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pt-2 pb-3 md:mx-0 md:mt-0 md:mb-4 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 md:py-0"
           role="group"
           aria-label="Filter by category"
         >
