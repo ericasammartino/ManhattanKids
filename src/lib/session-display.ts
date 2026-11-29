@@ -22,6 +22,33 @@ function formatClock(time: string | null | undefined): string {
     : `${hour}:${m.toString().padStart(2, "0")} ${ampm}`;
 }
 
+/** Compact start time for tight mobile metadata lines (e.g. "15:30" → "3:30pm", "16:00" → "4pm"). */
+export function formatCompactStartTime(
+  time: string | null | undefined
+): string | null {
+  if (!time) return null;
+  const trimmed = String(time).trim();
+  if (!trimmed) return null;
+  const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
+  if (!match) return trimmed;
+  const h = Number(match[1]);
+  const m = Number(match[2]);
+  const explicitMeridiem = match[3]?.toLowerCase() ?? null;
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return trimmed;
+  let ampm: string;
+  let hour: number;
+  if (explicitMeridiem) {
+    ampm = explicitMeridiem;
+    hour = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  } else {
+    ampm = h >= 12 ? "pm" : "am";
+    hour = h > 12 ? h - 12 : h === 0 ? 12 : h;
+  }
+  return m === 0
+    ? `${hour}${ampm}`
+    : `${hour}:${m.toString().padStart(2, "0")}${ampm}`;
+}
+
 const MONTHS: Record<string, number> = {
   jan: 0,
   january: 0,

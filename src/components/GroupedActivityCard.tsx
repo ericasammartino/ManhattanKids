@@ -17,6 +17,7 @@ import {
 } from "@/lib/taxonomy";
 import {
   collectSessionDays,
+  formatCompactStartTime,
   formatPriceWithFrequency,
   formatSessionTimeRange,
   sessionDurationMinutes,
@@ -28,6 +29,7 @@ import {
   ArrowUpRight,
   Calendar,
   ChevronDown,
+  Clock,
   Info,
   MapPin,
   Users,
@@ -160,6 +162,17 @@ export default function GroupedActivityCard({
   const priceLabel = formatPriceWithFrequency(sessions);
   const { src: imgSrc, isLogo, textFallback } = resolveActivityImage(activity);
   const { seasonBadge, dateRange } = sessionSeasonMeta(sessions);
+  const distinctStartTimes = useMemo(() => {
+    const times = new Set<string>();
+    for (const session of sessions) {
+      const formatted = formatCompactStartTime(session["Start Time"]);
+      if (formatted) times.add(formatted);
+    }
+    return [...times];
+  }, [sessions]);
+  const hasMultipleStartTimes = distinctStartTimes.length > 1;
+  const singleStartTime =
+    distinctStartTimes.length === 1 ? distinctStartTimes[0] : null;
 
   function toggleExpanded() {
     onToggle?.();
@@ -174,7 +187,7 @@ export default function GroupedActivityCard({
       <article className="open-class-card flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#E8E2D8] bg-white shadow-[0_12px_32px_rgba(29,43,75,0.08)] xl:col-span-2">
         <div className="open-class-card__header relative flex flex-1 flex-col gap-3.5 p-4 sm:gap-4 sm:p-5">
           {/* Header: mobile = [logo | pill + title] then full-width description; sm+ = logo | divider | pill + title + description */}
-          <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-3 sm:grid-cols-[144px_1px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:items-stretch sm:gap-x-4 sm:gap-y-0">
+          <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 sm:grid-cols-[144px_1px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:items-stretch sm:gap-x-4 sm:gap-y-0">
             <div className="flex w-[88px] flex-shrink-0 flex-col items-center justify-center sm:row-span-2 sm:w-[144px]">
               <div className="flex h-[64px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5DFD5] bg-white px-2 py-1.5 sm:h-[100px] sm:px-2.5 sm:py-2">
                 <OrgLogoMark
@@ -198,10 +211,10 @@ export default function GroupedActivityCard({
               aria-hidden
             />
 
-            <div className="min-w-0 pt-0.5 sm:col-start-3 sm:row-start-1">
+            <div className="flex min-w-0 flex-col items-start sm:col-start-3 sm:row-start-1 sm:pt-0.5">
               {taxonomyPill && (
                 <span
-                  className="inline-flex max-w-full truncate rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-wide sm:text-[10px]"
+                  className="inline-flex max-w-full truncate rounded-full px-2.5 py-[3px] text-[11px] font-semibold leading-[1.25] tracking-wide sm:py-0.5 sm:text-[10px] sm:leading-normal"
                   style={{
                     backgroundColor: categoryPillStyle.background,
                     color: categoryPillStyle.color,
@@ -378,7 +391,7 @@ export default function GroupedActivityCard({
           <div className="min-w-0 flex-1 pt-0.5">
             {category && (
               <span
-                className="mb-1.5 inline-flex max-w-full truncate rounded-full px-2.5 py-[3px] text-[11px] font-semibold leading-[1.3] tracking-wide sm:mb-1 sm:px-2 sm:py-0.5 sm:text-[9px] sm:leading-normal"
+                className="mb-1.5 inline-flex max-w-full truncate rounded-full px-2.5 py-1 text-[11.5px] font-semibold leading-[1.2] tracking-wide sm:mb-1 sm:px-2 sm:py-0.5 sm:text-[9px] sm:leading-normal"
                 style={{
                   backgroundColor: categoryPillStyle.background,
                   color: categoryPillStyle.color,
@@ -398,9 +411,21 @@ export default function GroupedActivityCard({
           </div>
         </div>
 
-        {/* Meta: single compact row on mobile; ages + days then location on sm+ */}
-        <div className="mb-3 mt-3.5 flex flex-nowrap items-center gap-2 overflow-hidden text-[11.5px] text-[#4B5563] sm:block sm:overflow-visible sm:text-[12px]">
-          <div className="contents sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5">
+        {/* Meta: mobile = compact row with start time (or 2 rows when multi-time so "View X class times" + location stay unclipped); sm+ = ages + days then location */}
+        <div
+          className={`mb-3 mt-3.5 text-[11px] text-[#4B5563] sm:block sm:overflow-visible sm:text-[12px] ${
+            hasMultipleStartTimes
+              ? "block"
+              : "flex flex-nowrap items-center gap-1.5 overflow-hidden"
+          }`}
+        >
+          <div
+            className={`${
+              hasMultipleStartTimes
+                ? "flex flex-nowrap items-center gap-1.5 overflow-hidden"
+                : "contents"
+            } sm:flex sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1.5`}
+          >
             {ageRange && (
               <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
                 <Users
@@ -410,33 +435,71 @@ export default function GroupedActivityCard({
                 <span>{ageRange}</span>
               </p>
             )}
-            {ageRange && (daySummary || locationLabel) && (
+            {ageRange &&
+              (daySummary ||
+                singleStartTime ||
+                hasMultipleStartTimes ||
+                (!hasMultipleStartTimes && locationLabel)) && (
+                <span
+                  className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
+                  aria-hidden
+                />
+              )}
+            {daySummary ? (
+              <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:min-w-0 sm:flex-shrink sm:gap-1.5">
+                <Calendar
+                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
+                  aria-hidden
+                />
+                <span className="truncate">
+                  {daySummary}
+                  {singleStartTime && (
+                    <span className="sm:hidden"> · {singleStartTime}</span>
+                  )}
+                </span>
+              </p>
+            ) : singleStartTime ? (
+              <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:hidden">
+                <Clock
+                  className="h-3 w-3 flex-shrink-0 text-[#6B6578]"
+                  aria-hidden
+                />
+                <span>{singleStartTime}</span>
+              </p>
+            ) : null}
+            {hasMultipleStartTimes && (
+              <>
+                {daySummary && (
+                  <span
+                    className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
+                    aria-hidden
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={toggleExpanded}
+                  className="inline-flex flex-shrink-0 items-center whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] sm:hidden"
+                >
+                  View {sessions.length} class times
+                </button>
+              </>
+            )}
+          </div>
+          {!hasMultipleStartTimes &&
+            (daySummary || singleStartTime) &&
+            locationLabel && (
               <span
                 className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
                 aria-hidden
               />
             )}
-            {daySummary && (
-              <p className="inline-flex min-w-0 shrink items-center gap-1 sm:gap-1.5">
-                <Calendar
-                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
-                  aria-hidden
-                />
-                <span className="truncate">{daySummary}</span>
-              </p>
-            )}
-          </div>
-          {daySummary && locationLabel && (
-            <span
-              className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
-              aria-hidden
-            />
-          )}
           {locationLabel && (
             <p
               className={`inline-flex max-w-full min-w-0 shrink items-center gap-1 sm:gap-1.5 ${
-                ageRange || daySummary ? "sm:mt-2" : ""
-              }`}
+                hasMultipleStartTimes && (ageRange || daySummary)
+                  ? "mt-1.5"
+                  : ""
+              } ${ageRange || daySummary ? "sm:mt-2" : ""}`}
             >
               <MapPin
                 className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
