@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { MessageSquare } from "lucide-react";
+import { FEEDBACK_FORM_URL } from "@/lib/constants";
 
 export default function Nav() {
   return (
     <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 md:h-20 md:px-6">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-2.5 px-4 sm:gap-4 sm:px-5 md:h-20 md:px-6">
         <Link
           href="/"
           className="inline-flex flex-shrink-0 items-center"
@@ -16,17 +18,34 @@ export default function Nav() {
             alt="Little City Life"
             width={320}
             height={106}
-            className="h-11 w-auto sm:h-12 md:h-14"
+            className="h-9 w-auto sm:h-12 md:h-14"
             priority
           />
         </Link>
 
-        <Link
-          href="/#programs"
-          className="whitespace-nowrap rounded-full bg-[#1D2B4B] px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-        >
-          Find Programs
-        </Link>
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <a
+            href={FEEDBACK_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share feedback (opens in a new tab)"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0] sm:px-3.5 sm:py-2 sm:text-sm"
+          >
+            <MessageSquare
+              className="h-3.5 w-3.5 flex-shrink-0 text-[#6B6578]"
+              aria-hidden
+            />
+            <span className="sm:hidden">Feedback</span>
+            <span className="hidden sm:inline">Share feedback</span>
+          </a>
+
+          <Link
+            href="/#programs"
+            className="inline-flex items-center whitespace-nowrap rounded-full border border-transparent bg-[#1D2B4B] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-4 sm:py-2 sm:text-sm"
+          >
+            Find Programs
+          </Link>
+        </div>
       </div>
     </nav>
   );
