@@ -3,10 +3,63 @@ import { FEEDBACK_FORM_URL } from "@/lib/constants";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-[#E6DFD4] bg-[#FAF7F2]/85 text-[#6B6578] md:mt-20">
-      <div className="mx-auto max-w-6xl px-5 py-9 md:px-6 md:py-11">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-10">
-          <div className="max-w-2xl space-y-2">
+    <footer className="mt-16 border-t border-[#E8E1D5] bg-[#FAF7F2] text-[#6B6578] md:mt-20">
+      <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-12">
+        <div
+          className="relative overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_8px_28px_rgba(29,43,75,0.06)] sm:p-6 md:rounded-3xl md:px-8 md:py-7"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(246, 179, 70, 0.16), transparent 62%)",
+          }}
+        >
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F6B346] via-[#F6B346]/70 to-[#1D2B4B]/20"
+          />
+
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+            <div className="flex items-start gap-3.5 sm:gap-4">
+              <div
+                aria-hidden
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#F6B346]/45 bg-[#FFF6E5] text-[#1D2B4B] sm:h-12 sm:w-12"
+              >
+                <MessageSquare className="h-5 w-5 text-[#1D2B4B]" />
+              </div>
+
+              <div className="min-w-0 max-w-xl">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B86E08]">
+                  Help shape Little City Life
+                </p>
+                <h2 className="mt-1 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:text-xl">
+                  Spot an update or have a favorite class to suggest?
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#5A5468]">
+                  Share a missing program, correction, or idea — quick feedback
+                  helps keep listings accurate for NYC families.
+                </p>
+              </div>
+            </div>
+
+            <div className="md:shrink-0">
+              <a
+                href={FEEDBACK_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1D2B4B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6B346] sm:w-auto sm:text-[15px]"
+              >
+                <MessageSquare
+                  className="h-4 w-4 text-[#F6B346]"
+                  aria-hidden
+                />
+                <span>Share feedback</span>
+                <ArrowUpRight className="h-4 w-4 text-white/85" aria-hidden />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-[#E8E1D5] pt-7">
+          <div className="max-w-3xl space-y-2">
             <p className="font-heading text-sm font-bold tracking-tight text-[#1D2B4B]">
               Little City Life
             </p>
@@ -19,31 +72,9 @@ export default function Footer() {
               noted.
             </p>
           </div>
-
-          <div className="flex flex-col items-start gap-2 md:items-end md:text-right">
-            <p className="text-xs font-medium text-[#6B6578]">
-              Spot an update or have a suggestion?
-            </p>
-            <a
-              href={FEEDBACK_FORM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D8CFC2] bg-white px-4 py-2 text-[13px] font-semibold text-[#1D2B4B] shadow-[0_1px_2px_rgba(29,43,75,0.05)] transition-colors hover:border-[#1D2B4B]/40 hover:bg-[#FDFBF7]"
-            >
-              <MessageSquare
-                className="h-3.5 w-3.5 text-[#6B6578]"
-                aria-hidden
-              />
-              <span>Share feedback</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-[#6B6578]"
-                aria-hidden
-              />
-            </a>
-          </div>
         </div>
 
-        <div className="mt-7 border-t border-[#E6DFD4]/80 pt-5 text-xs text-[#6B6578]/90">
+        <div className="mt-6 border-t border-[#E8E1D5]/80 pt-5 text-xs text-[#6B6578]/90">
           <p>
             © {new Date().getFullYear()} Little City Life. All rights reserved.
           </p>
