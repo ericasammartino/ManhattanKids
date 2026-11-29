@@ -798,5 +798,37 @@
     "Last Verified": null,
     "Notes": null,
     "External ID": null
+  },
+  {
+    "Organization ID": "ORG-0051",
+    "Organization Name": "Music with Rivka",
+    "Organization Type": "Afterschool Provider",
+    "Description": null,
+    "Website": "https://musicwithrivka.com/classes",
+    "Contact Email": null,
+    "Phone": null,
+    "Logo URL": "/logos/music-with-rivka.png",
+    "Instagram URL": null,
+    "Status": "Active",
+    "Source URL": "https://musicwithrivka.com/classes",
+    "Last Verified": null,
+    "Notes": null,
+    "External ID": null
+  },
+  {
+    "Organization ID": "ORG-0052",
+    "Organization Name": "Abigail Lumsden Piano Studio",
+    "Organization Type": "Afterschool Provider",
+    "Description": null,
+    "Website": "https://pianolessonsnyc7.com/",
+    "Contact Email": null,
+    "Phone": null,
+    "Logo URL": "/logos/abigail-lumsden-piano-studio.png",
+    "Instagram URL": null,
+    "Status": "Active",
+    "Source URL": "https://pianolessonsnyc7.com/",
+    "Last Verified": null,
+    "Notes": null,
+    "External ID": null
   }
 ]

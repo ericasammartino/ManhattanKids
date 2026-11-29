@@ -145,6 +145,8 @@ const ORG_WEBSITES: Record<string, string> = {
   "Silver Music": "https://silvermusic.org/",
   "West Amadeus Music Studio": "https://westamadeus.com/",
   "The Art Studio NY": "https://www.theartstudiony.com/",
+  "Abigail Lumsden Piano Studio": "https://pianolessonsnyc7.com/",
+  "Music with Rivka": "https://musicwithrivka.com/classes",
 };
 
 function normalizeName(name: string): string {
@@ -253,6 +255,7 @@ function inferNeighborhood(
   }
   const a = `${address ?? ""} ${crossStreets ?? ""}`.toLowerCase();
   if (
+    /\bupper west\b/.test(a) ||
     /\bwest end ave/.test(a) ||
     /\briverside(?:\s+(?:blvd|drive|dr))?\b/.test(a) ||
     /\bamsterdam(?:\s+ave)?\b/.test(a) ||

@@ -3931,7 +3931,7 @@
   },
   {
     "Activity ID": "ACT-0132",
-    "Activity Name": "After School Program",
+    "Activity Name": "After School Program - 5 day",
     "Organization ID": "ORG-0016",
     "Default Location ID": "LOC-0017",
     "Default Location Name": "FunFit Kids",
@@ -3948,8 +3948,8 @@
     "Drop-Off Allowed": null,
     "Adult Required": null,
     "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 3200,
-    "Price Maximum": 3200,
+    "Price Minimum": 3465,
+    "Price Maximum": 3465,
     "Registration Requirement": null,
     "Registration URL": "https://www.funfitnyc.com/",
     "Seasonal Tags": null,
@@ -3957,10 +3957,70 @@
     "Source URL": "https://www.funfitnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": null
+    "Notes": "Pick up from The Learning Experience UWS, Bright Horizons at 96th Street, Montclare Children's Program, River Park Nursery School, All My Children Day Care at 91st Street, Goddard Riverside Early Childhood Center, Beit Rabban Day School, PS 84, PS 163 and PS 165 (bus waiver required)"
   },
   {
     "Activity ID": "ACT-0133",
+    "Activity Name": "After School Program - 3 day",
+    "Organization ID": "ORG-0016",
+    "Default Location ID": "LOC-0017",
+    "Default Location Name": "FunFit Kids",
+    "Description": "A drop-off program combining sports, obstacle courses, tumbling, dance, yoga, arts and crafts, and free play to build confidence, independence, and social skills. Children must be potty trained and comfortable participating independently in a group setting.",
+    "Primary Category": "Afterschool Care",
+    "Subcategory": "General Afterschool",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 4,
+    "Age Maximum": 8,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 2650,
+    "Price Maximum": 2650,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.funfitnyc.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.funfitnyc.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": "Pick up from The Learning Experience UWS, Bright Horizons at 96th Street, Montclare Children's Program, River Park Nursery School, All My Children Day Care at 91st Street, Goddard Riverside Early Childhood Center, Beit Rabban Day School, PS 84, PS 163 and PS 165 (bus waiver required)"
+  },
+  {
+    "Activity ID": "ACT-0134",
+    "Activity Name": "After School Program - 2 day",
+    "Organization ID": "ORG-0016",
+    "Default Location ID": "LOC-0017",
+    "Default Location Name": "FunFit Kids",
+    "Description": "A drop-off program combining sports, obstacle courses, tumbling, dance, yoga, arts and crafts, and free play to build confidence, independence, and social skills. Children must be potty trained and comfortable participating independently in a group setting.",
+    "Primary Category": "Afterschool Care",
+    "Subcategory": "General Afterschool",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 4,
+    "Age Maximum": 8,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 2000,
+    "Price Maximum": 2000,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.funfitnyc.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.funfitnyc.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": "Pick up from The Learning Experience UWS, Bright Horizons at 96th Street, Montclare Children's Program, River Park Nursery School, All My Children Day Care at 91st Street, Goddard Riverside Early Childhood Center, Beit Rabban Day School, PS 84, PS 163 and PS 165 (bus waiver required)"
+  },
+  {
+    "Activity ID": "ACT-0135",
     "Activity Name": "Tennis - Junior Program",
     "Organization ID": "ORG-0017",
     "Default Location ID": "LOC-0018",
@@ -3990,7 +4050,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0134",
+    "Activity ID": "ACT-0136",
     "Activity Name": "Tennis - Junior Program",
     "Organization ID": "ORG-0017",
     "Default Location ID": "LOC-0018",
@@ -4020,7 +4080,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0135",
+    "Activity ID": "ACT-0137",
     "Activity Name": "Tennis - Junior Development Program (Intermediate)",
     "Organization ID": "ORG-0017",
     "Default Location ID": "LOC-0018",
@@ -4050,7 +4110,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0136",
+    "Activity ID": "ACT-0138",
     "Activity Name": "Tennis - Junior Program",
     "Organization ID": "ORG-0017",
     "Default Location ID": "LOC-0018",
@@ -4080,66 +4140,6 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0137",
-    "Activity Name": "Gymnastics (Recreational)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 3,
-    "Age Maximum": 4,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 60,
-    "Price Maximum": 60,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0138",
-    "Activity Name": "Gymnastics (Recreational)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 3,
-    "Age Maximum": 5,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 60,
-    "Price Maximum": 60,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
     "Activity ID": "ACT-0139",
     "Activity Name": "Gymnastics (Recreational)",
     "Organization ID": "ORG-0018",
@@ -4151,7 +4151,7 @@
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 4,
+    "Age Minimum": 3,
     "Age Maximum": 4,
     "Grade Minimum": null,
     "Grade Maximum": null,
@@ -4181,7 +4181,7 @@
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 4,
+    "Age Minimum": 3,
     "Age Maximum": 5,
     "Grade Minimum": null,
     "Grade Maximum": null,
@@ -4211,6 +4211,66 @@
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
+    "Age Minimum": 4,
+    "Age Maximum": 4,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 60,
+    "Price Maximum": 60,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0142",
+    "Activity Name": "Gymnastics (Recreational)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 4,
+    "Age Maximum": 5,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 60,
+    "Price Maximum": 60,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0143",
+    "Activity Name": "Gymnastics (Recreational)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
     "Age Minimum": 5,
     "Age Maximum": 6,
     "Grade Minimum": null,
@@ -4230,7 +4290,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0142",
+    "Activity ID": "ACT-0144",
     "Activity Name": "Gymnastics (Advanced Beginner)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4260,7 +4320,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0143",
+    "Activity ID": "ACT-0145",
     "Activity Name": "Gymnastics (Advanced Beginner)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4290,7 +4350,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0144",
+    "Activity ID": "ACT-0146",
     "Activity Name": "Gymnastics (Advanced Beginner)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4320,7 +4380,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0145",
+    "Activity ID": "ACT-0147",
     "Activity Name": "Gymnastics (Advanced Beginner)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4350,7 +4410,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0146",
+    "Activity ID": "ACT-0148",
     "Activity Name": "Gymnastics (Advanced Beginner)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4380,7 +4440,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0147",
+    "Activity ID": "ACT-0149",
     "Activity Name": "Gymnastics (Pre-Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4393,66 +4453,6 @@
     "Setting": null,
     "Age Minimum": 6,
     "Age Maximum": 8,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 77,
-    "Price Maximum": 77,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0148",
-    "Activity Name": "Gymnastics (Pre-Intermediate)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 77,
-    "Price Maximum": 77,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0149",
-    "Activity Name": "Gymnastics (Pre-Intermediate)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 8,
-    "Age Maximum": 10,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -4481,6 +4481,66 @@
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 77,
+    "Price Maximum": 77,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0151",
+    "Activity Name": "Gymnastics (Pre-Intermediate)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 8,
+    "Age Maximum": 10,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 77,
+    "Price Maximum": 77,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0152",
+    "Activity Name": "Gymnastics (Pre-Intermediate)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
     "Age Minimum": 10,
     "Age Maximum": 14,
     "Grade Minimum": null,
@@ -4500,7 +4560,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0151",
+    "Activity ID": "ACT-0153",
     "Activity Name": "Gymnastics (Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4530,7 +4590,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0152",
+    "Activity ID": "ACT-0154",
     "Activity Name": "Gymnastics (Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4560,68 +4620,8 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0153",
-    "Activity Name": "Gymnastics (Intermediate)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 8,
-    "Age Maximum": 10,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 77,
-    "Price Maximum": 77,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0154",
-    "Activity Name": "Gymnastics (Intermediate)",
-    "Organization ID": "ORG-0018",
-    "Default Location ID": "LOC-0019",
-    "Default Location Name": "Discovery Programs",
-    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
-    "Primary Category": "Sports & Movement",
-    "Subcategory": "Gymnastics, Sports",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 10,
-    "Age Maximum": 14,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 77,
-    "Price Maximum": 77,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.discoveryprograms.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.discoveryprograms.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
     "Activity ID": "ACT-0155",
-    "Activity Name": "Gymnastics (Advanced Intermediate)",
+    "Activity Name": "Gymnastics (Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
     "Default Location Name": "Discovery Programs",
@@ -4651,7 +4651,7 @@
   },
   {
     "Activity ID": "ACT-0156",
-    "Activity Name": "Gymnastics (Advanced Intermediate)",
+    "Activity Name": "Gymnastics (Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
     "Default Location Name": "Discovery Programs",
@@ -4662,7 +4662,7 @@
     "Activity Type": "Afterschool Program",
     "Setting": null,
     "Age Minimum": 10,
-    "Age Maximum": 12,
+    "Age Maximum": 14,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -4692,7 +4692,7 @@
     "Activity Type": "Afterschool Program",
     "Setting": null,
     "Age Minimum": 8,
-    "Age Maximum": 11,
+    "Age Maximum": 10,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -4711,6 +4711,66 @@
   },
   {
     "Activity ID": "ACT-0158",
+    "Activity Name": "Gymnastics (Advanced Intermediate)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 10,
+    "Age Maximum": 12,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 77,
+    "Price Maximum": 77,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0159",
+    "Activity Name": "Gymnastics (Advanced Intermediate)",
+    "Organization ID": "ORG-0018",
+    "Default Location ID": "LOC-0019",
+    "Default Location Name": "Discovery Programs",
+    "Description": "A gymnastics class led by safety-certified coaches, featuring training on bars, beam, floor, vault, and Tumbl Trak while developing strength, coordination, focus, perseverance, and physical confidence.",
+    "Primary Category": "Sports & Movement",
+    "Subcategory": "Gymnastics, Sports",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 8,
+    "Age Maximum": 11,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 77,
+    "Price Maximum": 77,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.discoveryprograms.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.discoveryprograms.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0160",
     "Activity Name": "Gymnastics (Advanced Intermediate)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4740,7 +4800,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0159",
+    "Activity ID": "ACT-0161",
     "Activity Name": "Gymnastics (AllStars)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4770,7 +4830,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0160",
+    "Activity ID": "ACT-0162",
     "Activity Name": "Gymnastics (Advanced AllStars)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4800,7 +4860,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0161",
+    "Activity ID": "ACT-0163",
     "Activity Name": "Gymnastics (Specialist Team)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4830,7 +4890,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0162",
+    "Activity ID": "ACT-0164",
     "Activity Name": "Gymnastics (Pre-Team Level 1)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4860,7 +4920,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0163",
+    "Activity ID": "ACT-0165",
     "Activity Name": "Gymnastics (Pre-Team Level 2)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4890,7 +4950,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0164",
+    "Activity ID": "ACT-0166",
     "Activity Name": "Gymnastics (GEMS)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4920,7 +4980,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0165",
+    "Activity ID": "ACT-0167",
     "Activity Name": "Gymnastics (Copper 1)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4950,7 +5010,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0166",
+    "Activity ID": "ACT-0168",
     "Activity Name": "Gymnastics (Copper 2)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -4980,7 +5040,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0167",
+    "Activity ID": "ACT-0169",
     "Activity Name": "Gymnastics (Bronze Teams)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5010,7 +5070,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0168",
+    "Activity ID": "ACT-0170",
     "Activity Name": "Gymnastics (Diamond Teams)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5040,7 +5100,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0169",
+    "Activity ID": "ACT-0171",
     "Activity Name": "Gymnastics (Silver Teams)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5070,7 +5130,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0170",
+    "Activity ID": "ACT-0172",
     "Activity Name": "Little Samurai (White Belt)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5100,7 +5160,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0171",
+    "Activity ID": "ACT-0173",
     "Activity Name": "Samurai (Orange Belt)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5130,7 +5190,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0172",
+    "Activity ID": "ACT-0174",
     "Activity Name": "Samurai (Yellow & Purple Belts)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5160,7 +5220,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0173",
+    "Activity ID": "ACT-0175",
     "Activity Name": "Samurai (Green & Brown Belts)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5190,7 +5250,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0174",
+    "Activity ID": "ACT-0176",
     "Activity Name": "Samurai (New Green Belt)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5220,7 +5280,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0175",
+    "Activity ID": "ACT-0177",
     "Activity Name": "Samurai — Sparring",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5250,7 +5310,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0176",
+    "Activity ID": "ACT-0178",
     "Activity Name": "Ballet",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5280,7 +5340,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0177",
+    "Activity ID": "ACT-0179",
     "Activity Name": "Ballet",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5310,7 +5370,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0178",
+    "Activity ID": "ACT-0180",
     "Activity Name": "Ballet (Level 1)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5340,7 +5400,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0179",
+    "Activity ID": "ACT-0181",
     "Activity Name": "Ballet (Level 2)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5370,7 +5430,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0180",
+    "Activity ID": "ACT-0182",
     "Activity Name": "Ballet (Level 3)",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
@@ -5400,7 +5460,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0181",
+    "Activity ID": "ACT-0183",
     "Activity Name": "Karate",
     "Organization ID": "ORG-0019",
     "Default Location ID": "LOC-0020",
@@ -5430,7 +5490,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0182",
+    "Activity ID": "ACT-0184",
     "Activity Name": "Karate",
     "Organization ID": "ORG-0019",
     "Default Location ID": "LOC-0020",
@@ -5460,7 +5520,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0183",
+    "Activity ID": "ACT-0185",
     "Activity Name": "Karate 1-on-1",
     "Organization ID": "ORG-0019",
     "Default Location ID": "LOC-0020",
@@ -5490,7 +5550,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0184",
+    "Activity ID": "ACT-0186",
     "Activity Name": "Swim - Stroke Mechanics (Stage 6)",
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
@@ -5520,7 +5580,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0185",
+    "Activity ID": "ACT-0187",
     "Activity Name": "Swim - Stroke Development (Stage 5)",
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
@@ -5550,7 +5610,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0186",
+    "Activity ID": "ACT-0188",
     "Activity Name": "Swim - Stroke Introduction (Stage 4)",
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
@@ -5580,7 +5640,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0187",
+    "Activity ID": "ACT-0189",
     "Activity Name": "Swim - Water Movement (Stage 2)",
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
@@ -5610,7 +5670,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0188",
+    "Activity ID": "ACT-0190",
     "Activity Name": "Swim - Water Stamina (Stage 3)",
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
@@ -5640,7 +5700,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0189",
+    "Activity ID": "ACT-0191",
     "Activity Name": "TaeKwonDo (Little Dino)",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0022",
@@ -5670,7 +5730,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0190",
+    "Activity ID": "ACT-0192",
     "Activity Name": "TaeKwonDo (Junior Beginner)",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0023",
@@ -5700,7 +5760,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0191",
+    "Activity ID": "ACT-0193",
     "Activity Name": "TaeKwonDo (Intermediate & Advanced / Black Belt Club)",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0023",
@@ -5730,7 +5790,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0192",
+    "Activity ID": "ACT-0194",
     "Activity Name": "TaeKwonDo (High-Advanced & Black Belt / Black Belt Club)",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0023",
@@ -5760,7 +5820,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0193",
+    "Activity ID": "ACT-0195",
     "Activity Name": "TaeKwonDo - Poomsae Team",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0023",
@@ -5790,7 +5850,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0194",
+    "Activity ID": "ACT-0196",
     "Activity Name": "TaeKwonDo - Sparring Team",
     "Organization ID": "ORG-0020",
     "Default Location ID": "LOC-0023",
@@ -5820,7 +5880,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0195",
+    "Activity ID": "ACT-0197",
     "Activity Name": "Ballet/Tap Combo",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0024",
@@ -5850,7 +5910,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0196",
+    "Activity ID": "ACT-0198",
     "Activity Name": "Hip-Hop (All Levels)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -5880,7 +5940,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0197",
+    "Activity ID": "ACT-0199",
     "Activity Name": "Ballet (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -5910,7 +5970,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0198",
+    "Activity ID": "ACT-0200",
     "Activity Name": "Jazz",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -5940,7 +6000,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0199",
+    "Activity ID": "ACT-0201",
     "Activity Name": "Ballet (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -5970,68 +6030,8 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0200",
-    "Activity Name": "Hip-Hop (Beginner)",
-    "Organization ID": "ORG-0021",
-    "Default Location ID": "LOC-0025",
-    "Default Location Name": "Broadway Dance Center Children & Teens",
-    "Description": "Hip-Hop is a fusion dance genre that combines a variety of freestyle movements. Class work consists of a cardio and strength building warm-up, stretching and developing a vocabulary of steps and combinations.",
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Hip-hop, Dance, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 8,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 741,
-    "Price Maximum": 741,
-    "Registration Requirement": null,
-    "Registration URL": "https://broadwaydancecenter.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://broadwaydancecenter.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0201",
-    "Activity Name": "Jazz (Beginner)",
-    "Organization ID": "ORG-0021",
-    "Default Location ID": "LOC-0025",
-    "Default Location Name": "Broadway Dance Center Children & Teens",
-    "Description": "Jazz incorporates foundations of proper body alignment, technique, flexibility and classic jazz dance vocabulary with an upbeat rhythm-based style.",
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Jazz, Dance, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 8,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 741,
-    "Price Maximum": 741,
-    "Registration Requirement": null,
-    "Registration URL": "https://broadwaydancecenter.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://broadwaydancecenter.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
     "Activity ID": "ACT-0202",
-    "Activity Name": "Hip-Hop (Intermediate)",
+    "Activity Name": "Hip-Hop (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
     "Default Location Name": "Broadway Dance Center Children & Teens",
@@ -6061,6 +6061,66 @@
   },
   {
     "Activity ID": "ACT-0203",
+    "Activity Name": "Jazz (Beginner)",
+    "Organization ID": "ORG-0021",
+    "Default Location ID": "LOC-0025",
+    "Default Location Name": "Broadway Dance Center Children & Teens",
+    "Description": "Jazz incorporates foundations of proper body alignment, technique, flexibility and classic jazz dance vocabulary with an upbeat rhythm-based style.",
+    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Subcategory": "Jazz, Dance, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 8,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 741,
+    "Price Maximum": 741,
+    "Registration Requirement": null,
+    "Registration URL": "https://broadwaydancecenter.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://broadwaydancecenter.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0204",
+    "Activity Name": "Hip-Hop (Intermediate)",
+    "Organization ID": "ORG-0021",
+    "Default Location ID": "LOC-0025",
+    "Default Location Name": "Broadway Dance Center Children & Teens",
+    "Description": "Hip-Hop is a fusion dance genre that combines a variety of freestyle movements. Class work consists of a cardio and strength building warm-up, stretching and developing a vocabulary of steps and combinations.",
+    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Subcategory": "Hip-hop, Dance, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 8,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 741,
+    "Price Maximum": 741,
+    "Registration Requirement": null,
+    "Registration URL": "https://broadwaydancecenter.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://broadwaydancecenter.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0205",
     "Activity Name": "Contemporary (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6090,7 +6150,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0204",
+    "Activity ID": "ACT-0206",
     "Activity Name": "Ballet (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6120,7 +6180,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0205",
+    "Activity ID": "ACT-0207",
     "Activity Name": "Jazz (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6150,7 +6210,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0206",
+    "Activity ID": "ACT-0208",
     "Activity Name": "Tap (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6180,7 +6240,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0207",
+    "Activity ID": "ACT-0209",
     "Activity Name": "Musical Theater (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6210,7 +6270,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0208",
+    "Activity ID": "ACT-0210",
     "Activity Name": "Jazz (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6240,7 +6300,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0209",
+    "Activity ID": "ACT-0211",
     "Activity Name": "Ballet (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6270,7 +6330,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0210",
+    "Activity ID": "ACT-0212",
     "Activity Name": "Hip-Hop (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6300,7 +6360,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0211",
+    "Activity ID": "ACT-0213",
     "Activity Name": "Contemporary (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6330,7 +6390,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0212",
+    "Activity ID": "ACT-0214",
     "Activity Name": "Jazz (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6360,7 +6420,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0213",
+    "Activity ID": "ACT-0215",
     "Activity Name": "Musical Theater (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6390,7 +6450,7 @@
     "Notes": "Must also be enrolled in Jazz or Tap"
   },
   {
-    "Activity ID": "ACT-0214",
+    "Activity ID": "ACT-0216",
     "Activity Name": "Tap (Beginner to Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6420,7 +6480,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0215",
+    "Activity ID": "ACT-0217",
     "Activity Name": "Ballet (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6450,7 +6510,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0216",
+    "Activity ID": "ACT-0218",
     "Activity Name": "Hip-Hop (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6480,7 +6540,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0217",
+    "Activity ID": "ACT-0219",
     "Activity Name": "Jazz (Intermediate/Advanced)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6510,7 +6570,7 @@
     "Notes": "Requires placement audition"
   },
   {
-    "Activity ID": "ACT-0218",
+    "Activity ID": "ACT-0220",
     "Activity Name": "Hip-Hop (Intermediate/Advanced)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6540,7 +6600,7 @@
     "Notes": "Requires placement audition"
   },
   {
-    "Activity ID": "ACT-0219",
+    "Activity ID": "ACT-0221",
     "Activity Name": "Contemporary (Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6570,7 +6630,7 @@
     "Notes": "Must also be enrolled in Jazz, Ballet or Hip-Hop"
   },
   {
-    "Activity ID": "ACT-0220",
+    "Activity ID": "ACT-0222",
     "Activity Name": "Jazz (Beginner/Intermediate)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6600,7 +6660,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0221",
+    "Activity ID": "ACT-0223",
     "Activity Name": "Tap (Beginner)",
     "Organization ID": "ORG-0021",
     "Default Location ID": "LOC-0025",
@@ -6630,7 +6690,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0222",
+    "Activity ID": "ACT-0224",
     "Activity Name": "Musical Theater Revue",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0026",
@@ -6660,7 +6720,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0223",
+    "Activity ID": "ACT-0225",
     "Activity Name": "Musical Theater Revue",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6690,7 +6750,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0224",
+    "Activity ID": "ACT-0226",
     "Activity Name": "Theater Lab",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6720,7 +6780,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0225",
+    "Activity ID": "ACT-0227",
     "Activity Name": "Creative Drama",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6750,7 +6810,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0226",
+    "Activity ID": "ACT-0228",
     "Activity Name": "Creative Drama",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6780,7 +6840,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0227",
+    "Activity ID": "ACT-0229",
     "Activity Name": "Creative Drama",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6810,7 +6870,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0228",
+    "Activity ID": "ACT-0230",
     "Activity Name": "Musical Theater Performance",
     "Organization ID": "ORG-0022",
     "Default Location ID": "LOC-0027",
@@ -6840,7 +6900,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0229",
+    "Activity ID": "ACT-0231",
     "Activity Name": "After School – Single Session",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
@@ -6870,7 +6930,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0230",
+    "Activity ID": "ACT-0232",
     "Activity Name": "After School – 10 Pack",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
@@ -6900,7 +6960,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0231",
+    "Activity ID": "ACT-0233",
     "Activity Name": "After School – Month-to-Month",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
@@ -6930,7 +6990,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0232",
+    "Activity ID": "ACT-0234",
     "Activity Name": "After School – All-Inclusive Membership",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
@@ -6960,7 +7020,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0233",
+    "Activity ID": "ACT-0235",
     "Activity Name": "GREASE",
     "Organization ID": "ORG-0024",
     "Default Location ID": "LOC-0029",
@@ -6990,7 +7050,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0234",
+    "Activity ID": "ACT-0236",
     "Activity Name": "Animal Kingdom/The Lion King",
     "Organization ID": "ORG-0024",
     "Default Location ID": "LOC-0029",
@@ -7020,7 +7080,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0235",
+    "Activity ID": "ACT-0237",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0025",
     "Default Location ID": "LOC-0030",
@@ -7050,7 +7110,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0236",
+    "Activity ID": "ACT-0238",
     "Activity Name": "Hip Hop",
     "Organization ID": "ORG-0025",
     "Default Location ID": "LOC-0030",
@@ -7080,7 +7140,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0237",
+    "Activity ID": "ACT-0239",
     "Activity Name": "Ballet",
     "Organization ID": "ORG-0025",
     "Default Location ID": "LOC-0030",
@@ -7110,7 +7170,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0238",
+    "Activity ID": "ACT-0240",
     "Activity Name": "Jazz",
     "Organization ID": "ORG-0025",
     "Default Location ID": "LOC-0030",
@@ -7140,7 +7200,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0239",
+    "Activity ID": "ACT-0241",
     "Activity Name": "Future Broadway Stars I",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7170,7 +7230,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0240",
+    "Activity ID": "ACT-0242",
     "Activity Name": "Ballet (Twinkle Toes IV)",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7200,7 +7260,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0241",
+    "Activity ID": "ACT-0243",
     "Activity Name": "Ballet (Twinkle Toes III)",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7230,7 +7290,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0242",
+    "Activity ID": "ACT-0244",
     "Activity Name": "Ballet Company II",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7260,7 +7320,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0243",
+    "Activity ID": "ACT-0245",
     "Activity Name": "Future Broadway Stars II",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7290,7 +7350,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0244",
+    "Activity ID": "ACT-0246",
     "Activity Name": "Tutu Tap",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7320,7 +7380,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0245",
+    "Activity ID": "ACT-0247",
     "Activity Name": "Future Broadway Stars III",
     "Organization ID": "ORG-0026",
     "Default Location ID": "LOC-0031",
@@ -7350,7 +7410,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0246",
+    "Activity ID": "ACT-0248",
     "Activity Name": "Juniors UWS",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
@@ -7380,7 +7440,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0247",
+    "Activity ID": "ACT-0249",
     "Activity Name": "Jumpstarters UWS",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
@@ -7410,7 +7470,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0248",
+    "Activity ID": "ACT-0250",
     "Activity Name": "Challengers UWS (500–1000 USCF guidance)",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
@@ -7440,7 +7500,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0249",
+    "Activity ID": "ACT-0251",
     "Activity Name": "STARS UWS (1000–1400 USCF guidance)",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
@@ -7470,7 +7530,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0250",
+    "Activity ID": "ACT-0252",
     "Activity Name": "Little Newtons",
     "Organization ID": "ORG-0028",
     "Default Location ID": "LOC-0033",
@@ -7500,7 +7560,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0251",
+    "Activity ID": "ACT-0253",
     "Activity Name": "Kid Einsteins",
     "Organization ID": "ORG-0028",
     "Default Location ID": "LOC-0033",
@@ -7530,7 +7590,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0252",
+    "Activity ID": "ACT-0254",
     "Activity Name": "Pre-Algebra",
     "Organization ID": "ORG-0028",
     "Default Location ID": "LOC-0033",
@@ -7560,7 +7620,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0253",
+    "Activity ID": "ACT-0255",
     "Activity Name": "Algebra 1",
     "Organization ID": "ORG-0028",
     "Default Location ID": "LOC-0033",
@@ -7590,7 +7650,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0254",
+    "Activity ID": "ACT-0256",
     "Activity Name": "Geometry & Trigonometry",
     "Organization ID": "ORG-0028",
     "Default Location ID": "LOC-0033",
@@ -7620,7 +7680,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0255",
+    "Activity ID": "ACT-0257",
     "Activity Name": "Reading - Kinder Hoots",
     "Organization ID": "ORG-0029",
     "Default Location ID": "LOC-0034",
@@ -7650,7 +7710,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0256",
+    "Activity ID": "ACT-0258",
     "Activity Name": "Reading - Big Hoots",
     "Organization ID": "ORG-0029",
     "Default Location ID": "LOC-0034",
@@ -7680,7 +7740,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0257",
+    "Activity ID": "ACT-0259",
     "Activity Name": "Full Program (Comprehensive Language Program)",
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
@@ -7710,7 +7770,7 @@
     "Notes": "Optional School Pick Up"
   },
   {
-    "Activity ID": "ACT-0258",
+    "Activity ID": "ACT-0260",
     "Activity Name": "Language Workshop",
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
@@ -7740,7 +7800,7 @@
     "Notes": "Optional School Pick Up"
   },
   {
-    "Activity ID": "ACT-0259",
+    "Activity ID": "ACT-0261",
     "Activity Name": "Workshop + Fluency Intensive",
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
@@ -7770,7 +7830,7 @@
     "Notes": "Optional School Pick Up"
   },
   {
-    "Activity ID": "ACT-0260",
+    "Activity ID": "ACT-0262",
     "Activity Name": "1 on 1 Tutoring",
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
@@ -7800,7 +7860,7 @@
     "Notes": "Optional School Pick Up"
   },
   {
-    "Activity ID": "ACT-0261",
+    "Activity ID": "ACT-0263",
     "Activity Name": "Good Friends/Flips/Hot Shots",
     "Organization ID": "ORG-0031",
     "Default Location ID": "LOC-0036",
@@ -7830,7 +7890,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0262",
+    "Activity ID": "ACT-0264",
     "Activity Name": "Gymnastics - Twisters (Intermediate)",
     "Organization ID": "ORG-0031",
     "Default Location ID": "LOC-0036",
@@ -7860,7 +7920,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0263",
+    "Activity ID": "ACT-0265",
     "Activity Name": "Baseball",
     "Organization ID": "ORG-0032",
     "Default Location ID": "LOC-0037",
@@ -7890,7 +7950,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0264",
+    "Activity ID": "ACT-0266",
     "Activity Name": "Baseball",
     "Organization ID": "ORG-0032",
     "Default Location ID": "LOC-0037",
@@ -7920,7 +7980,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0265",
+    "Activity ID": "ACT-0267",
     "Activity Name": "Super Soccer Stars",
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
@@ -7950,7 +8010,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0266",
+    "Activity ID": "ACT-0268",
     "Activity Name": "Super Soccer Stars",
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
@@ -7980,7 +8040,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0267",
+    "Activity ID": "ACT-0269",
     "Activity Name": "Super Soccer Stars",
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
@@ -8010,7 +8070,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0268",
+    "Activity ID": "ACT-0270",
     "Activity Name": "Super Soccer United",
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
@@ -8040,7 +8100,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0269",
+    "Activity ID": "ACT-0271",
     "Activity Name": "Martial Arts - Little Champs",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8070,7 +8130,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0270",
+    "Activity ID": "ACT-0272",
     "Activity Name": "Martial Arts - Little Champs (Black Belt Training)",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8100,7 +8160,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0271",
+    "Activity ID": "ACT-0273",
     "Activity Name": "Martial Arts - Kids Basic",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8130,7 +8190,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0272",
+    "Activity ID": "ACT-0274",
     "Activity Name": "Martial Arts - Kids (Black Belt Training Intermediate)",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8160,7 +8220,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0273",
+    "Activity ID": "ACT-0275",
     "Activity Name": "Martial Arts - Kids (Black Belt Training Advanced)",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8190,7 +8250,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0274",
+    "Activity ID": "ACT-0276",
     "Activity Name": "Brazilian Jiu Jitsu",
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
@@ -8220,74 +8280,14 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0275",
+    "Activity ID": "ACT-0277",
     "Activity Name": "Explore Tap",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Primary Category": "Arts & Creativity",
     "Subcategory": "Dance, Tap, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 5,
-    "Age Maximum": 6,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0276",
-    "Activity Name": "Explore Jazz",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Jazz, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 5,
-    "Age Maximum": 6,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0277",
-    "Activity Name": "Explore Ballet",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Ballet, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8311,18 +8311,18 @@
   },
   {
     "Activity ID": "ACT-0278",
-    "Activity Name": "Ballet (Beginner)",
+    "Activity Name": "Explore Jazz",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Ballet, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Jazz, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
+    "Age Minimum": 5,
+    "Age Maximum": 6,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -8341,18 +8341,18 @@
   },
   {
     "Activity ID": "ACT-0279",
-    "Activity Name": "Ballet (Intermediate/Advanced)",
+    "Activity Name": "Explore Ballet",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Primary Category": "Arts & Creativity",
     "Subcategory": "Dance, Ballet, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
+    "Age Minimum": 5,
+    "Age Maximum": 6,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -8371,13 +8371,13 @@
   },
   {
     "Activity ID": "ACT-0280",
-    "Activity Name": "Jazz & Contemporary (Beginner)",
+    "Activity Name": "Ballet (Beginner)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Jazz, Contemporary, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Ballet, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8401,13 +8401,13 @@
   },
   {
     "Activity ID": "ACT-0281",
-    "Activity Name": "Jazz & Contemporary (Advanced)",
+    "Activity Name": "Ballet (Intermediate/Advanced)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Jazz, Contemporary, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Ballet, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8431,102 +8431,12 @@
   },
   {
     "Activity ID": "ACT-0282",
-    "Activity Name": "Tap (Beginner)",
+    "Activity Name": "Jazz & Contemporary (Beginner)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Tap, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0283",
-    "Activity Name": "Tap (Intermediate/Advanced)",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Tap, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0284",
-    "Activity Name": "Hip Hop",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Hip-hop, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 7,
-    "Age Maximum": 9,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0285",
-    "Activity Name": "Jazz & Contemporary (Intermediate)",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Primary Category": "Arts & Creativity",
     "Subcategory": "Dance, Jazz, Contemporary, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
@@ -8550,19 +8460,109 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0286",
+    "Activity ID": "ACT-0283",
+    "Activity Name": "Jazz & Contemporary (Advanced)",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Jazz, Contemporary, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0284",
+    "Activity Name": "Tap (Beginner)",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Tap, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0285",
     "Activity Name": "Tap (Intermediate/Advanced)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Primary Category": "Arts & Creativity",
     "Subcategory": "Dance, Tap, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 10,
-    "Age Maximum": 12,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0286",
+    "Activity Name": "Hip Hop",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Hip-hop, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -8581,18 +8581,18 @@
   },
   {
     "Activity ID": "ACT-0287",
-    "Activity Name": "Contemporary (Beginner)",
+    "Activity Name": "Jazz & Contemporary (Intermediate)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Contemporary, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Jazz, Contemporary, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
-    "Age Minimum": 10,
-    "Age Maximum": 12,
+    "Age Minimum": 7,
+    "Age Maximum": 9,
     "Grade Minimum": null,
     "Grade Maximum": null,
     "Drop-Off Allowed": null,
@@ -8611,13 +8611,13 @@
   },
   {
     "Activity ID": "ACT-0288",
-    "Activity Name": "Contemporary (Intermediate/Advanced)",
+    "Activity Name": "Tap (Intermediate/Advanced)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Contemporary, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Tap, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8641,13 +8641,13 @@
   },
   {
     "Activity ID": "ACT-0289",
-    "Activity Name": "Hip Hop",
+    "Activity Name": "Contemporary (Beginner)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Hip-hop, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Contemporary, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8671,13 +8671,13 @@
   },
   {
     "Activity ID": "ACT-0290",
-    "Activity Name": "Tap (Beginner)",
+    "Activity Name": "Contemporary (Intermediate/Advanced)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Tap, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Contemporary, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8701,13 +8701,13 @@
   },
   {
     "Activity ID": "ACT-0291",
-    "Activity Name": "Theater Jazz (Beginner)",
+    "Activity Name": "Hip Hop",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Jazz, Performing Arts, Theater",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Hip-hop, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8731,13 +8731,13 @@
   },
   {
     "Activity ID": "ACT-0292",
-    "Activity Name": "Ballet (Intermediate/Advanced)",
+    "Activity Name": "Tap (Beginner)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Ballet, Performing Arts",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Tap, Performing Arts",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -8761,42 +8761,12 @@
   },
   {
     "Activity ID": "ACT-0293",
-    "Activity Name": "Ballet (Beginner)",
+    "Activity Name": "Theater Jazz (Beginner)",
     "Organization ID": "ORG-0035",
     "Default Location ID": "LOC-0040",
     "Default Location Name": "Steps on Broadway Academy",
     "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
-    "Subcategory": "Dance, Ballet, Performing Arts",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 10,
-    "Age Maximum": 12,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1462,
-    "Price Maximum": 1462,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.stepsnyc.com/academy/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.stepsnyc.com/academy/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": null
-  },
-  {
-    "Activity ID": "ACT-0294",
-    "Activity Name": "Theater Jazz (Intermediate/Advanced)",
-    "Organization ID": "ORG-0035",
-    "Default Location ID": "LOC-0040",
-    "Default Location Name": "Steps on Broadway Academy",
-    "Description": null,
-    "Primary Category": "Arts & Creativity, Sports & Movement",
+    "Primary Category": "Arts & Creativity",
     "Subcategory": "Dance, Jazz, Performing Arts, Theater",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
@@ -8820,7 +8790,97 @@
     "Notes": null
   },
   {
+    "Activity ID": "ACT-0294",
+    "Activity Name": "Ballet (Intermediate/Advanced)",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Ballet, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 10,
+    "Age Maximum": 12,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
     "Activity ID": "ACT-0295",
+    "Activity Name": "Ballet (Beginner)",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Ballet, Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 10,
+    "Age Maximum": 12,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0296",
+    "Activity Name": "Theater Jazz (Intermediate/Advanced)",
+    "Organization ID": "ORG-0035",
+    "Default Location ID": "LOC-0040",
+    "Default Location Name": "Steps on Broadway Academy",
+    "Description": null,
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance, Jazz, Performing Arts, Theater",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 10,
+    "Age Maximum": 12,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1462,
+    "Price Maximum": 1462,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.stepsnyc.com/academy/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.stepsnyc.com/academy/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0297",
     "Activity Name": "Private Piano Lessons",
     "Organization ID": "ORG-0036",
     "Default Location ID": "LOC-0041",
@@ -8850,7 +8910,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0296",
+    "Activity ID": "ACT-0298",
     "Activity Name": "Private Piano Lessons – In-studio (30 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
@@ -8880,7 +8940,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0297",
+    "Activity ID": "ACT-0299",
     "Activity Name": "Private Piano Lessons – In-studio (45 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
@@ -8910,7 +8970,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0298",
+    "Activity ID": "ACT-0300",
     "Activity Name": "Private Piano Lessons – In-studio (60 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
@@ -8940,7 +9000,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0299",
+    "Activity ID": "ACT-0301",
     "Activity Name": "Private Piano Lessons – In-home (30 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
@@ -8970,7 +9030,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0300",
+    "Activity ID": "ACT-0302",
     "Activity Name": "Private Piano Lessons – In-home (45 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
@@ -9000,7 +9060,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0301",
+    "Activity ID": "ACT-0303",
     "Activity Name": "Private Piano Lessons – In-home (60 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
@@ -9030,7 +9090,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0302",
+    "Activity ID": "ACT-0304",
     "Activity Name": "Karate (Beginner)",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9060,7 +9120,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0303",
+    "Activity ID": "ACT-0305",
     "Activity Name": "Karate – Sparring Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9090,7 +9150,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0304",
+    "Activity ID": "ACT-0306",
     "Activity Name": "Karate (Intermediate/Advanced)",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9120,7 +9180,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0305",
+    "Activity ID": "ACT-0307",
     "Activity Name": "Karate / Brazilian Jiu-Jitsu",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9150,7 +9210,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0306",
+    "Activity ID": "ACT-0308",
     "Activity Name": "Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9180,7 +9240,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0307",
+    "Activity ID": "ACT-0309",
     "Activity Name": "Brazilian Jiu-Jitsu – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9210,7 +9270,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0308",
+    "Activity ID": "ACT-0310",
     "Activity Name": "Brazilian Jiu-Jitsu for Young Women – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9240,7 +9300,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0309",
+    "Activity ID": "ACT-0311",
     "Activity Name": "Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9270,7 +9330,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0310",
+    "Activity ID": "ACT-0312",
     "Activity Name": "Kids Karate – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9300,7 +9360,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0311",
+    "Activity ID": "ACT-0313",
     "Activity Name": "Kids Karate / Brazilian Jiu-Jitsu",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9330,7 +9390,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0312",
+    "Activity ID": "ACT-0314",
     "Activity Name": "Kids Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9360,7 +9420,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0313",
+    "Activity ID": "ACT-0315",
     "Activity Name": "Kids Brazilian Jiu-Jitsu – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9390,7 +9450,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0314",
+    "Activity ID": "ACT-0316",
     "Activity Name": "Kids Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9420,7 +9480,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0315",
+    "Activity ID": "ACT-0317",
     "Activity Name": "Kids Karate – Private 1:1",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
@@ -9450,7 +9510,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0316",
+    "Activity ID": "ACT-0318",
     "Activity Name": "How to Draw Everything",
     "Organization ID": "ORG-0039",
     "Default Location ID": "LOC-0045",
@@ -9480,7 +9540,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0317",
+    "Activity ID": "ACT-0319",
     "Activity Name": "Painting, Drawing and Creative Crafts",
     "Organization ID": "ORG-0039",
     "Default Location ID": "LOC-0045",
@@ -9510,7 +9570,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0318",
+    "Activity ID": "ACT-0320",
     "Activity Name": "Comics, Cartooning and Manga",
     "Organization ID": "ORG-0039",
     "Default Location ID": "LOC-0045",
@@ -9540,7 +9600,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0319",
+    "Activity ID": "ACT-0321",
     "Activity Name": "Drawing and Painting Portfolio",
     "Organization ID": "ORG-0039",
     "Default Location ID": "LOC-0045",
@@ -9570,7 +9630,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0320",
+    "Activity ID": "ACT-0322",
     "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9600,7 +9660,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0321",
+    "Activity ID": "ACT-0323",
     "Activity Name": "Graphic + Digital Design",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9630,7 +9690,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0322",
+    "Activity ID": "ACT-0324",
     "Activity Name": "Kerbal Space Program",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9660,7 +9720,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0323",
+    "Activity ID": "ACT-0325",
     "Activity Name": "Launch Learning",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9690,7 +9750,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0324",
+    "Activity ID": "ACT-0326",
     "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9720,7 +9780,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0325",
+    "Activity ID": "ACT-0327",
     "Activity Name": "Coding AI With Scratch",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9750,7 +9810,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0326",
+    "Activity ID": "ACT-0328",
     "Activity Name": "Architecture + Engineering",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9780,7 +9840,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0327",
+    "Activity ID": "ACT-0329",
     "Activity Name": "Launch Innovation Lab",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9810,7 +9870,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0328",
+    "Activity ID": "ACT-0330",
     "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9840,7 +9900,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0329",
+    "Activity ID": "ACT-0331",
     "Activity Name": "Remarkable Robots + Marvelous Machines",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9870,7 +9930,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0330",
+    "Activity ID": "ACT-0332",
     "Activity Name": "Python AI Coders",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9900,7 +9960,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0331",
+    "Activity ID": "ACT-0333",
     "Activity Name": "Success Academy Half Day Program: STEM Mash-Up + Coding",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9930,7 +9990,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0332",
+    "Activity ID": "ACT-0334",
     "Activity Name": "Kids Crime Lab",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9960,7 +10020,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0333",
+    "Activity ID": "ACT-0335",
     "Activity Name": "Mini Mathematicians",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -9990,7 +10050,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0334",
+    "Activity ID": "ACT-0336",
     "Activity Name": "Little Architects",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
@@ -10020,7 +10080,7 @@
     "Notes": "Message about school pick up"
   },
   {
-    "Activity ID": "ACT-0335",
+    "Activity ID": "ACT-0337",
     "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10050,7 +10110,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0336",
+    "Activity ID": "ACT-0338",
     "Activity Name": "Graphic + Digital Design",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10080,7 +10140,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0337",
+    "Activity ID": "ACT-0339",
     "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10110,7 +10170,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0338",
+    "Activity ID": "ACT-0340",
     "Activity Name": "Kids Crime Lab",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10140,7 +10200,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0339",
+    "Activity ID": "ACT-0341",
     "Activity Name": "Launch Innovation Lab",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10170,7 +10230,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0340",
+    "Activity ID": "ACT-0342",
     "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10200,7 +10260,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0341",
+    "Activity ID": "ACT-0343",
     "Activity Name": "Coding AI With Scratch",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10230,7 +10290,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0342",
+    "Activity ID": "ACT-0344",
     "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10260,7 +10320,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0343",
+    "Activity ID": "ACT-0345",
     "Activity Name": "Remarkable Robots + Marvelous Machines",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10290,7 +10350,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0344",
+    "Activity ID": "ACT-0346",
     "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10320,7 +10380,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0345",
+    "Activity ID": "ACT-0347",
     "Activity Name": "Kids Crime Lab",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10350,7 +10410,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0346",
+    "Activity ID": "ACT-0348",
     "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
@@ -10380,7 +10440,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0347",
+    "Activity ID": "ACT-0349",
     "Activity Name": "Introduction to Art",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
@@ -10410,7 +10470,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0348",
+    "Activity ID": "ACT-0350",
     "Activity Name": "Beginning Art",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
@@ -10440,7 +10500,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0349",
+    "Activity ID": "ACT-0351",
     "Activity Name": "Art 1",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
@@ -10470,7 +10530,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0350",
+    "Activity ID": "ACT-0352",
     "Activity Name": "Art 2 (Advanced)",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
@@ -10500,7 +10560,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0351",
+    "Activity ID": "ACT-0353",
     "Activity Name": "Private Lessons",
     "Organization ID": "ORG-0043",
     "Default Location ID": "LOC-0049",
@@ -10530,7 +10590,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0352",
+    "Activity ID": "ACT-0354",
     "Activity Name": "Private Music Lessons — 30 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
@@ -10560,7 +10620,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0353",
+    "Activity ID": "ACT-0355",
     "Activity Name": "Private Music Lessons — 45 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
@@ -10590,7 +10650,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0354",
+    "Activity ID": "ACT-0356",
     "Activity Name": "Private Music Lessons — 60 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
@@ -10620,7 +10680,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0355",
+    "Activity ID": "ACT-0357",
     "Activity Name": "Violin Program (30 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10650,7 +10710,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0356",
+    "Activity ID": "ACT-0358",
     "Activity Name": "Violin Program (45 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10680,7 +10740,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0357",
+    "Activity ID": "ACT-0359",
     "Activity Name": "Violin Program (60 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10710,7 +10770,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0358",
+    "Activity ID": "ACT-0360",
     "Activity Name": "Viola Program (30 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10740,7 +10800,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0359",
+    "Activity ID": "ACT-0361",
     "Activity Name": "Viola Program (45 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10770,7 +10830,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0360",
+    "Activity ID": "ACT-0362",
     "Activity Name": "Viola Program (60 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10800,7 +10860,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0361",
+    "Activity ID": "ACT-0363",
     "Activity Name": "Cello Program (30 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10830,7 +10890,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0362",
+    "Activity ID": "ACT-0364",
     "Activity Name": "Cello Program (45 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10860,7 +10920,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0363",
+    "Activity ID": "ACT-0365",
     "Activity Name": "Cello Program (60 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10890,7 +10950,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0364",
+    "Activity ID": "ACT-0366",
     "Activity Name": "Flute Program (30 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10920,7 +10980,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0365",
+    "Activity ID": "ACT-0367",
     "Activity Name": "Flute Program (45 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10950,7 +11010,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0366",
+    "Activity ID": "ACT-0368",
     "Activity Name": "Flute Program (60 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -10980,7 +11040,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0367",
+    "Activity ID": "ACT-0369",
     "Activity Name": "Piano Program (30 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -11010,7 +11070,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0368",
+    "Activity ID": "ACT-0370",
     "Activity Name": "Piano Program (45 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -11040,7 +11100,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0369",
+    "Activity ID": "ACT-0371",
     "Activity Name": "Piano Program (60 min private lesson)",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -11070,7 +11130,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0370",
+    "Activity ID": "ACT-0372",
     "Activity Name": "Orchestra",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -11100,7 +11160,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0371",
+    "Activity ID": "ACT-0373",
     "Activity Name": "Junior Orchestra",
     "Organization ID": "ORG-0045",
     "Default Location ID": "LOC-0051",
@@ -11130,7 +11190,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0372",
+    "Activity ID": "ACT-0374",
     "Activity Name": "Skateboard Lessons",
     "Organization ID": "ORG-0046",
     "Default Location ID": "LOC-0052",
@@ -11160,7 +11220,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0373",
+    "Activity ID": "ACT-0375",
     "Activity Name": "Private Skateboard Lessons",
     "Organization ID": "ORG-0046",
     "Default Location ID": "LOC-0052",
@@ -11190,7 +11250,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0374",
+    "Activity ID": "ACT-0376",
     "Activity Name": "Ninja Warrior",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11220,7 +11280,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0375",
+    "Activity ID": "ACT-0377",
     "Activity Name": "Super Ninja",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11250,7 +11310,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0376",
+    "Activity ID": "ACT-0378",
     "Activity Name": "Super Ninja",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11280,7 +11340,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0377",
+    "Activity ID": "ACT-0379",
     "Activity Name": "Little & Brave Ninja",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11310,7 +11370,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0378",
+    "Activity ID": "ACT-0380",
     "Activity Name": "Taekwondo",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11340,7 +11400,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0379",
+    "Activity ID": "ACT-0381",
     "Activity Name": "Taekwondo",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11370,7 +11430,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0380",
+    "Activity ID": "ACT-0382",
     "Activity Name": "Taekwondo & Kickboxing",
     "Organization ID": "ORG-0047",
     "Default Location ID": "LOC-0053",
@@ -11400,7 +11460,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0381",
+    "Activity ID": "ACT-0383",
     "Activity Name": "Russian - Soviata",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11430,7 +11490,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0382",
+    "Activity ID": "ACT-0384",
     "Activity Name": "Literature - Soviata",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11460,7 +11520,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0383",
+    "Activity ID": "ACT-0385",
     "Activity Name": "The World Around Us - Soviata",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11490,7 +11550,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0384",
+    "Activity ID": "ACT-0386",
     "Activity Name": "Theater - Soviata",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11520,7 +11580,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0385",
+    "Activity ID": "ACT-0387",
     "Activity Name": "The World Around Us - Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11550,7 +11610,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0386",
+    "Activity ID": "ACT-0388",
     "Activity Name": "Russian – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11580,7 +11640,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0387",
+    "Activity ID": "ACT-0389",
     "Activity Name": "Theater – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11610,7 +11670,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0388",
+    "Activity ID": "ACT-0390",
     "Activity Name": "Literature – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11640,7 +11700,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0389",
+    "Activity ID": "ACT-0391",
     "Activity Name": "Theater – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11670,7 +11730,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0390",
+    "Activity ID": "ACT-0392",
     "Activity Name": "Literature – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11700,7 +11760,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0391",
+    "Activity ID": "ACT-0393",
     "Activity Name": "The World Around Us – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11730,7 +11790,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0392",
+    "Activity ID": "ACT-0394",
     "Activity Name": "Russian – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11760,7 +11820,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0393",
+    "Activity ID": "ACT-0395",
     "Activity Name": "Theater – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11790,7 +11850,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0394",
+    "Activity ID": "ACT-0396",
     "Activity Name": "Literature – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11820,7 +11880,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0395",
+    "Activity ID": "ACT-0397",
     "Activity Name": "Russian – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11850,7 +11910,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0396",
+    "Activity ID": "ACT-0398",
     "Activity Name": "Theater – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11880,7 +11940,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0397",
+    "Activity ID": "ACT-0399",
     "Activity Name": "Literature – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11910,7 +11970,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0398",
+    "Activity ID": "ACT-0400",
     "Activity Name": "Russian – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11940,7 +12000,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0399",
+    "Activity ID": "ACT-0401",
     "Activity Name": "Art History – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -11970,7 +12030,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0400",
+    "Activity ID": "ACT-0402",
     "Activity Name": "Literature – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12000,7 +12060,7 @@
     "Notes": "Pick up from PS 145"
   },
   {
-    "Activity ID": "ACT-0401",
+    "Activity ID": "ACT-0403",
     "Activity Name": "Russian – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12030,7 +12090,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0402",
+    "Activity ID": "ACT-0404",
     "Activity Name": "Theater – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12060,7 +12120,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0403",
+    "Activity ID": "ACT-0405",
     "Activity Name": "Book Club – Snusmumriki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12090,7 +12150,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0404",
+    "Activity ID": "ACT-0406",
     "Activity Name": "Activity Class – Vishenki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12120,7 +12180,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0405",
+    "Activity ID": "ACT-0407",
     "Activity Name": "Language Class – Vishenki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12150,7 +12210,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0406",
+    "Activity ID": "ACT-0408",
     "Activity Name": "Grammar & Writing – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12180,7 +12240,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0407",
+    "Activity ID": "ACT-0409",
     "Activity Name": "Activity Class – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12210,7 +12270,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0408",
+    "Activity ID": "ACT-0410",
     "Activity Name": "Reading & Speaking – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
@@ -12240,7 +12300,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0409",
+    "Activity ID": "ACT-0411",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12270,7 +12330,7 @@
     "Notes": "0–1 years training · 2–3 years training"
   },
   {
-    "Activity ID": "ACT-0410",
+    "Activity ID": "ACT-0412",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12300,7 +12360,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0411",
+    "Activity ID": "ACT-0413",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12330,7 +12390,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0412",
+    "Activity ID": "ACT-0414",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12360,7 +12420,7 @@
     "Notes": "0–1 years training"
   },
   {
-    "Activity ID": "ACT-0413",
+    "Activity ID": "ACT-0415",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12390,7 +12450,7 @@
     "Notes": "1–2 years training"
   },
   {
-    "Activity ID": "ACT-0414",
+    "Activity ID": "ACT-0416",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12420,74 +12480,14 @@
     "Notes": "Director approval required"
   },
   {
-    "Activity ID": "ACT-0415",
-    "Activity Name": "Tap",
-    "Organization ID": "ORG-0049",
-    "Default Location ID": "LOC-0055",
-    "Default Location Name": "Shuffles NYC",
-    "Description": "A tap dance class focused on rhythmic footwork and technique.",
-    "Primary Category": "Arts & Creativity",
-    "Subcategory": "Dance",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 11,
-    "Age Maximum": null,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1580,
-    "Price Maximum": 1580,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.shufflesnyc.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.shufflesnyc.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": "Director approval required; Published age range is 11+; maximum not specified."
-  },
-  {
-    "Activity ID": "ACT-0416",
-    "Activity Name": "Tap",
-    "Organization ID": "ORG-0049",
-    "Default Location ID": "LOC-0055",
-    "Default Location Name": "Shuffles NYC",
-    "Description": "A tap dance class focused on rhythmic footwork and technique.",
-    "Primary Category": "Arts & Creativity",
-    "Subcategory": "Dance",
-    "Secondary Categories": null,
-    "Activity Type": "Afterschool Program",
-    "Setting": null,
-    "Age Minimum": 8,
-    "Age Maximum": 10,
-    "Grade Minimum": null,
-    "Grade Maximum": null,
-    "Drop-Off Allowed": null,
-    "Adult Required": null,
-    "Schedule Pattern": "Recurring Weekly",
-    "Price Minimum": 1580,
-    "Price Maximum": 1580,
-    "Registration Requirement": null,
-    "Registration URL": "https://www.shufflesnyc.com/",
-    "Seasonal Tags": null,
-    "Image URL": null,
-    "Source URL": "https://www.shufflesnyc.com/",
-    "Status": "Active",
-    "Last Verified": null,
-    "Notes": "Director approval required"
-  },
-  {
     "Activity ID": "ACT-0417",
-    "Activity Name": "Musical Theater",
+    "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
     "Default Location Name": "Shuffles NYC",
-    "Description": "A musical theater class exploring performance through singing, acting and movement.",
+    "Description": "A tap dance class focused on rhythmic footwork and technique.",
     "Primary Category": "Arts & Creativity",
-    "Subcategory": "Performing Arts",
+    "Subcategory": "Dance",
     "Secondary Categories": null,
     "Activity Type": "Afterschool Program",
     "Setting": null,
@@ -12511,6 +12511,66 @@
   },
   {
     "Activity ID": "ACT-0418",
+    "Activity Name": "Tap",
+    "Organization ID": "ORG-0049",
+    "Default Location ID": "LOC-0055",
+    "Default Location Name": "Shuffles NYC",
+    "Description": "A tap dance class focused on rhythmic footwork and technique.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Dance",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 8,
+    "Age Maximum": 10,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1580,
+    "Price Maximum": 1580,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.shufflesnyc.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.shufflesnyc.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": "Director approval required"
+  },
+  {
+    "Activity ID": "ACT-0419",
+    "Activity Name": "Musical Theater",
+    "Organization ID": "ORG-0049",
+    "Default Location ID": "LOC-0055",
+    "Default Location Name": "Shuffles NYC",
+    "Description": "A musical theater class exploring performance through singing, acting and movement.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Performing Arts",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 11,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 1580,
+    "Price Maximum": 1580,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.shufflesnyc.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.shufflesnyc.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": "Director approval required; Published age range is 11+; maximum not specified."
+  },
+  {
+    "Activity ID": "ACT-0420",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12540,7 +12600,7 @@
     "Notes": "Director approval required"
   },
   {
-    "Activity ID": "ACT-0419",
+    "Activity ID": "ACT-0421",
     "Activity Name": "Broadway Ballet/Jazz",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12570,7 +12630,7 @@
     "Notes": "Published age range is 11+; maximum not specified."
   },
   {
-    "Activity ID": "ACT-0420",
+    "Activity ID": "ACT-0422",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12600,7 +12660,7 @@
     "Notes": "Director approval required"
   },
   {
-    "Activity ID": "ACT-0421",
+    "Activity ID": "ACT-0423",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12630,7 +12690,7 @@
     "Notes": "Director approval required; Published age range is 12+; maximum not specified."
   },
   {
-    "Activity ID": "ACT-0422",
+    "Activity ID": "ACT-0424",
     "Activity Name": "Theater Ballet",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12660,7 +12720,7 @@
     "Notes": "Director approval required; Published age range is 11+; maximum not specified."
   },
   {
-    "Activity ID": "ACT-0423",
+    "Activity ID": "ACT-0425",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12690,7 +12750,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0424",
+    "Activity ID": "ACT-0426",
     "Activity Name": "Theater Jazz",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12720,7 +12780,7 @@
     "Notes": "Director approval required"
   },
   {
-    "Activity ID": "ACT-0425",
+    "Activity ID": "ACT-0427",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12750,7 +12810,7 @@
     "Notes": "0–1 years training"
   },
   {
-    "Activity ID": "ACT-0426",
+    "Activity ID": "ACT-0428",
     "Activity Name": "Tap",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12780,7 +12840,7 @@
     "Notes": "2–3 years training"
   },
   {
-    "Activity ID": "ACT-0427",
+    "Activity ID": "ACT-0429",
     "Activity Name": "Musical Theater",
     "Organization ID": "ORG-0049",
     "Default Location ID": "LOC-0055",
@@ -12810,7 +12870,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0428",
+    "Activity ID": "ACT-0430",
     "Activity Name": "Broadway Bright Stars",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12840,7 +12900,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0429",
+    "Activity ID": "ACT-0431",
     "Activity Name": "Elementary Musical Production – Red Cast",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12870,7 +12930,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0430",
+    "Activity ID": "ACT-0432",
     "Activity Name": "Vocal Mastery",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12900,7 +12960,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0431",
+    "Activity ID": "ACT-0433",
     "Activity Name": "Elementary Acting",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12930,7 +12990,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0432",
+    "Activity ID": "ACT-0434",
     "Activity Name": "Junior Acting",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12960,7 +13020,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0433",
+    "Activity ID": "ACT-0435",
     "Activity Name": "Elementary Musical Theater",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -12990,7 +13050,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0434",
+    "Activity ID": "ACT-0436",
     "Activity Name": "Junior Musical Production – Red Cast",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
@@ -13020,7 +13080,7 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0435",
+    "Activity ID": "ACT-0437",
     "Activity Name": "Junior Broadway Dance: Ballet, Tap & Jazz",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0057",
@@ -13045,6 +13105,216 @@
     "Seasonal Tags": null,
     "Image URL": null,
     "Source URL": "https://broadwayrise.com/broadway-dance-spring-2027",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0438",
+    "Activity Name": "Private Music Lessons (In-Home)",
+    "Organization ID": "ORG-0051",
+    "Default Location ID": "LOC-0058",
+    "Default Location Name": "Music with Rivka",
+    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children’s songs to folk, jazz, and rock.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 0,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 100,
+    "Price Maximum": 100,
+    "Registration Requirement": null,
+    "Registration URL": "https://musicwithrivka.com/classes",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://musicwithrivka.com/classes",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0439",
+    "Activity Name": "Private Music Lessons (UWS Studio)",
+    "Organization ID": "ORG-0051",
+    "Default Location ID": "LOC-0059",
+    "Default Location Name": "Music with Rivka",
+    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children’s songs to folk, jazz, and rock.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 0,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 100,
+    "Price Maximum": 100,
+    "Registration Requirement": null,
+    "Registration URL": "https://musicwithrivka.com/classes",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://musicwithrivka.com/classes",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0440",
+    "Activity Name": "Small-Group Music Classes (In-Home)",
+    "Organization ID": "ORG-0051",
+    "Default Location ID": "LOC-0058",
+    "Default Location Name": "Music with Rivka",
+    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children’s songs, folk, jazz, and rock.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 3,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 70,
+    "Price Maximum": 70,
+    "Registration Requirement": null,
+    "Registration URL": "https://musicwithrivka.com/classes",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://musicwithrivka.com/classes",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0441",
+    "Activity Name": "Small-Group Music Classes (UWS Studio)",
+    "Organization ID": "ORG-0051",
+    "Default Location ID": "LOC-0059",
+    "Default Location Name": "Music with Rivka",
+    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children’s songs, folk, jazz, and rock.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": 3,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 70,
+    "Price Maximum": 70,
+    "Registration Requirement": null,
+    "Registration URL": "https://musicwithrivka.com/classes",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://musicwithrivka.com/classes",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0442",
+    "Activity Name": "Piano Lessons (30 min)",
+    "Organization ID": "ORG-0052",
+    "Default Location ID": "LOC-0060",
+    "Default Location Name": "Abigail Lumsden Piano Studio",
+    "Description": "Explore piano technique, music theory, and a range of musical styles. Students can also try singing while playing or explore songwriting.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music, Piano",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": null,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 50,
+    "Price Maximum": 50,
+    "Registration Requirement": null,
+    "Registration URL": "https://pianolessonsnyc7.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://pianolessonsnyc7.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0443",
+    "Activity Name": "Piano Lessons (45 min)",
+    "Organization ID": "ORG-0052",
+    "Default Location ID": "LOC-0060",
+    "Default Location Name": "Abigail Lumsden Piano Studio",
+    "Description": "Explore piano technique, music theory, and a range of musical styles. Students can also try singing while playing or explore songwriting.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music, Piano",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": null,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 75,
+    "Price Maximum": 75,
+    "Registration Requirement": null,
+    "Registration URL": "https://pianolessonsnyc7.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://pianolessonsnyc7.com/",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0444",
+    "Activity Name": "Piano Lessons (60 min)",
+    "Organization ID": "ORG-0052",
+    "Default Location ID": "LOC-0060",
+    "Default Location Name": "Abigail Lumsden Piano Studio",
+    "Description": "Explore piano technique, music theory, and a range of musical styles. Students can also try singing while playing or explore songwriting.",
+    "Primary Category": "Arts & Creativity",
+    "Subcategory": "Music, Piano",
+    "Secondary Categories": null,
+    "Activity Type": "Afterschool Program",
+    "Setting": null,
+    "Age Minimum": null,
+    "Age Maximum": null,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Recurring Weekly",
+    "Price Minimum": 100,
+    "Price Maximum": 100,
+    "Registration Requirement": null,
+    "Registration URL": "https://pianolessonsnyc7.com/",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://pianolessonsnyc7.com/",
     "Status": "Active",
     "Last Verified": null,
     "Notes": null
