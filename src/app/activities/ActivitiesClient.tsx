@@ -32,7 +32,7 @@ import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Info, Search, SlidersHorizontal, X } from "lucide-react";
 
 const DAY_CHIP_LABELS: Record<string, string> = {
   Monday: "Mon",
@@ -711,7 +711,7 @@ export default function ActivitiesClient({
 
       {showCategoryPills && (
         <div
-          className="no-scrollbar -mx-5 mb-4 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 py-1.5 md:mx-0 md:mb-6 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 md:py-0"
+          className="no-scrollbar -mx-5 mb-3 flex flex-nowrap items-center justify-start gap-2 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 py-1.5 md:mx-0 md:mb-4 md:flex-wrap md:gap-2.5 md:overflow-visible md:px-0 md:py-0"
           role="group"
           aria-label="Filter by category"
         >
@@ -982,6 +982,17 @@ export default function ActivitiesClient({
         )}
       </form>
       )}
+
+      <div className="mb-3.5 flex items-start gap-2 rounded-xl border border-[#EBE4D8]/90 bg-[#FAF7F2] px-3 py-2 text-[12px] leading-snug text-[#6B6578] sm:mb-4 sm:inline-flex sm:items-center sm:px-3.5 sm:py-1.5 sm:text-[12.5px]">
+        <Info
+          className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094] sm:mt-0"
+          aria-hidden
+        />
+        <p>
+          Details may change. Always check the program’s website for the latest
+          info.
+        </p>
+      </div>
 
       {filtered.length === 0 ? (
         <div className="text-center py-16">

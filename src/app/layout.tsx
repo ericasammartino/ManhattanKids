@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -31,11 +32,7 @@ export default function RootLayout({
       <body className="min-h-screen font-sans antialiased">
         <Nav />
         <main>{children}</main>
-        <footer className="mt-20 border-t border-border/70 py-10 text-center text-sm text-muted">
-          <p>
-            © {new Date().getFullYear()} Little City Life. All rights reserved.
-          </p>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
