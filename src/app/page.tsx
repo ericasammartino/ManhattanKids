@@ -32,7 +32,7 @@ export default async function Home({ searchParams }: Props) {
           </div>
 
           <p className="animate-fade-up mt-3 text-[15px] leading-[1.5] text-muted md:col-start-1 md:row-start-3 md:mt-3.5 md:max-w-lg md:text-base md:leading-relaxed">
-            Filter by age, day, and neighborhood to find programs that fit your
+            Filter by age, day, and location to find programs that fit your
             family’s schedule.
           </p>
 
