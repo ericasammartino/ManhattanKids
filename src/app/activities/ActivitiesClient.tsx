@@ -18,6 +18,8 @@ import {
 } from "@/lib/data";
 import {
   encodeFilterList,
+  getActiveFilterDays,
+  getActiveStartTimes,
   resolveActivityFilters,
   SORT_OPTIONS,
   sortActivities,
@@ -370,6 +372,14 @@ export default function ActivitiesClient({
   const sorted = useMemo(
     () => sortActivities(filtered, filters.sort, filters),
     [filtered, filters]
+  );
+  const activeFilterDays = useMemo(
+    () => getActiveFilterDays(filters),
+    [filters]
+  );
+  const activeStartTimes = useMemo(
+    () => getActiveStartTimes(filters),
+    [filters]
   );
 
   const availableSubcategories = useMemo(
@@ -1119,6 +1129,8 @@ export default function ActivitiesClient({
               <GroupedActivityCard
                 key={activityId}
                 activity={activity}
+                selectedDays={activeFilterDays}
+                selectedStartTimes={activeStartTimes}
                 expanded={expandedActivityId === activityId}
                 onToggle={() =>
                   setExpandedActivityId((current) =>

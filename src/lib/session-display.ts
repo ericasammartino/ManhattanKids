@@ -2,8 +2,10 @@ import type { Session } from "@/types";
 import {
   formatDayRange,
   MONTHS_OF_YEAR,
+  normalizeDay,
   normalizeMonth,
   parseDaysOfWeek,
+  sessionRunsOnDay,
   type MonthOfYear,
 } from "@/lib/taxonomy";
 
@@ -83,6 +85,60 @@ export function closedCardStartTimeSummary(sessions: Session[]): {
     hasMultipleStartTimes: distinctStartTimes.length > 1,
     validTimeSessionCount,
     distinctStartTimes,
+  };
+}
+
+/**
+ * Scope closed-card sessions and displayed days when one or more specific days
+ * are filtered or searched. When no days are active, returns all sessions and
+ * their full day list unchanged.
+ */
+export function scopeSessionsForClosedCard(
+  sessions: Session[],
+  options?: {
+    selectedDays?: string[];
+    matchesStartTime?: (startTime: string | null | undefined) => boolean;
+  }
+): {
+  sessions: Session[];
+  days: string[];
+} {
+  const normalizedDays = Array.from(
+    new Set(
+      (options?.selectedDays ?? [])
+        .map((d) => normalizeDay(d))
+        .filter((d): d is NonNullable<typeof d> => Boolean(d))
+    )
+  );
+
+  if (normalizedDays.length === 0) {
+    return {
+      sessions,
+      days: collectSessionDays(sessions),
+    };
+  }
+
+  const dayMatched = sessions.filter((s) =>
+    normalizedDays.some((d) => sessionRunsOnDay(s["Days of the Week"], d))
+  );
+  if (dayMatched.length === 0) {
+    return {
+      sessions,
+      days: collectSessionDays(sessions),
+    };
+  }
+
+  const timeMatched = options?.matchesStartTime
+    ? dayMatched.filter((s) => options.matchesStartTime!(s["Start Time"]))
+    : [];
+  const scoped = timeMatched.length > 0 ? timeMatched : dayMatched;
+
+  const matchedDays = collectSessionDays(scoped).filter((d) =>
+    normalizedDays.includes(d as (typeof normalizedDays)[number])
+  );
+  return {
+    sessions: scoped,
+    days: matchedDays.length > 0 ? matchedDays : collectSessionDays(scoped),
   };
 }
 

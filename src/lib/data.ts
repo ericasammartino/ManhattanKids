@@ -19,6 +19,7 @@ import {
   MONTHS_OF_YEAR,
   normalizePrimaryCategory,
   normalizeMonth,
+  extractSearchDays,
   activityMatchesSubcategory,
   sessionRunsOnDay,
   splitSubcategories,
@@ -373,12 +374,7 @@ function organizationSearchText(activity: EnrichedActivity): string {
   );
 }
 
-/**
- * Match title + org/provider names.
- * Supports substring, compacted near-misses ("westside" → "west side"),
- * and light fuzzy token matching so org near-misses still hit.
- */
-export function matchesSearch(activity: EnrichedActivity, query: string): boolean {
+function matchesTextQuery(activity: EnrichedActivity, query: string): boolean {
   const q = normalizeSearchText(query);
   if (!q) return true;
 
@@ -418,6 +414,32 @@ export function matchesSearch(activity: EnrichedActivity, query: string): boolea
     return true;
   }
   return tokens.every((token) => tokenFuzzyMatch(token, haystack));
+}
+
+/**
+ * Match title, org/provider names, and day tokens in session schedules.
+ * Supports substring, compacted near-misses ("westside" → "west side"),
+ * light fuzzy token matching, and day names like "Tuesday" or "Tue".
+ */
+export function matchesSearch(activity: EnrichedActivity, query: string): boolean {
+  const q = normalizeSearchText(query);
+  if (!q) return true;
+
+  const { days: searchDays, remainingQuery } = extractSearchDays(query);
+  if (searchDays.length > 0) {
+    const runsOnSearchDay = searchDays.some((d) =>
+      activityRunsOnDay(activity, d)
+    );
+    if (
+      runsOnSearchDay &&
+      (!remainingQuery || matchesTextQuery(activity, remainingQuery))
+    ) {
+      return true;
+    }
+    return matchesTextQuery(activity, query);
+  }
+
+  return matchesTextQuery(activity, query);
 }
 
 export const AFTERSCHOOL_ACTIVITY_TYPE = "Afterschool Program";
@@ -712,6 +734,9 @@ export function filterActivities(
           ? [filters.startTime]
           : [];
 
+    const searchDays = filters.search
+      ? extractSearchDays(filters.search).days
+      : [];
     if (days.length > 0 && startTimes.length > 0) {
       const sessions = activity.sessions ?? [];
       const match = sessions.some(
@@ -724,9 +749,22 @@ export function filterActivities(
       if (!days.some((d) => activityRunsOnDay(activity, d))) return false;
     } else if (startTimes.length > 0) {
       const sessions = activity.sessions ?? [];
-      const match = sessions.some((s) =>
-        startTimes.some((t) => sessionMatchesStartTime(s["Start Time"], t))
-      );
+      const match =
+        searchDays.length > 0
+          ? sessions.some(
+              (s) =>
+                searchDays.some((d) =>
+                  sessionRunsOnDay(s["Days of the Week"], d)
+                ) &&
+                startTimes.some((t) =>
+                  sessionMatchesStartTime(s["Start Time"], t)
+                )
+            )
+          : sessions.some((s) =>
+              startTimes.some((t) =>
+                sessionMatchesStartTime(s["Start Time"], t)
+              )
+            );
       if (!match) return false;
     }
 

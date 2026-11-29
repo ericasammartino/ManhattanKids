@@ -435,6 +435,95 @@ export function activityMatchesSubcategory(
 
 const DAY_ORDER = DAYS_OF_WEEK as readonly string[];
 
+const DAY_TOKEN_MAP: Record<string, DayOfWeek> = {
+  monday: "Monday",
+  mondays: "Monday",
+  mon: "Monday",
+  tuesday: "Tuesday",
+  tuesdays: "Tuesday",
+  tue: "Tuesday",
+  tues: "Tuesday",
+  wednesday: "Wednesday",
+  wednesdays: "Wednesday",
+  wed: "Wednesday",
+  weds: "Wednesday",
+  thursday: "Thursday",
+  thursdays: "Thursday",
+  thu: "Thursday",
+  thur: "Thursday",
+  thurs: "Thursday",
+  friday: "Friday",
+  fridays: "Friday",
+  fri: "Friday",
+  saturday: "Saturday",
+  saturdays: "Saturday",
+  sat: "Saturday",
+  sunday: "Sunday",
+  sundays: "Sunday",
+  sun: "Sunday",
+};
+
+/** Normalize full, plural, or abbreviated day names ("Tue" / "tuesdays" → "Tuesday"). */
+export function normalizeDay(
+  value: string | null | undefined
+): DayOfWeek | null {
+  if (!value) return null;
+  const trimmed = value.trim().toLowerCase();
+  if (!trimmed) return null;
+  return DAY_TOKEN_MAP[trimmed] ?? null;
+}
+
+/**
+ * Extract canonical day tokens from a free-text search query
+ * (e.g. "Tuesday", "Tue", "soccer on Tue") and return the remaining terms.
+ */
+export function extractSearchDays(
+  query: string | null | undefined
+): { days: DayOfWeek[]; remainingQuery: string } {
+  if (!query) return { days: [], remainingQuery: "" };
+  const normalized = String(query)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u2018\u2019\u201A\u2032`']/g, "")
+    .replace(/[\u201C\u201D\u201E"]/g, "")
+    .replace(/[\u2013\u2014—–-]+/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!normalized) return { days: [], remainingQuery: "" };
+
+  const tokens = normalized.split(" ");
+  const matchedDays = tokens.map((token) => DAY_TOKEN_MAP[token] ?? null);
+  const foundSet = new Set<DayOfWeek>();
+  for (const day of matchedDays) {
+    if (day) foundSet.add(day);
+  }
+  if (foundSet.size === 0) {
+    return { days: [], remainingQuery: normalized };
+  }
+
+  const remainingTokens: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (matchedDays[i]) continue;
+    const token = tokens[i];
+    if (token === "on" && matchedDays[i + 1]) continue;
+    if (
+      (token === "and" || token === "or") &&
+      matchedDays[i - 1] &&
+      matchedDays[i + 1]
+    ) {
+      continue;
+    }
+    remainingTokens.push(token);
+  }
+
+  return {
+    days: DAYS_OF_WEEK.filter((d) => foundSet.has(d)),
+    remainingQuery: remainingTokens.join(" "),
+  };
+}
+
 /** Parse "Monday, Wednesday" / "Monday–Thursday" / "Tue" into day names. */
 export function parseDaysOfWeek(raw: string | null | undefined): string[] {
   if (!raw) return [];
@@ -491,7 +580,8 @@ export function sessionRunsOnDay(
   daysRaw: string | null | undefined,
   day: string
 ): boolean {
-  return parseDaysOfWeek(daysRaw).includes(day);
+  const canonical = normalizeDay(day) ?? day;
+  return parseDaysOfWeek(daysRaw).includes(canonical);
 }
 
 /** Compact day span for cards: "Tuesday–Friday" or "Mon, Wed". */
