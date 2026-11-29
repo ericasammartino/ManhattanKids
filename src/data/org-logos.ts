@@ -71,6 +71,8 @@ export const ORG_LOGOS: Record<string, string> = {
   SayNinja: "/logos/say-ninja.png",
   "Say Ninja": "/logos/say-ninja.png",
   "Imagine Skateboarding": "/logos/imagine-skateboarding.png",
+  "Abigail Lumsden Piano Studio": "/logos/abigail-lumsden-piano-studio.png",
+  "Music with Rivka": "/logos/music-with-rivka.png",
 };
 
 function normalizeOrgName(name: string): string {
