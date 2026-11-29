@@ -16,8 +16,8 @@ import {
   splitSubcategories,
 } from "@/lib/taxonomy";
 import {
+  closedCardStartTimeSummary,
   collectSessionDays,
-  formatCompactStartTime,
   formatPriceWithFrequency,
   formatSessionTimeRange,
   sessionDurationMinutes,
@@ -162,17 +162,11 @@ export default function GroupedActivityCard({
   const priceLabel = formatPriceWithFrequency(sessions);
   const { src: imgSrc, isLogo, textFallback } = resolveActivityImage(activity);
   const { seasonBadge, dateRange } = sessionSeasonMeta(sessions);
-  const distinctStartTimes = useMemo(() => {
-    const times = new Set<string>();
-    for (const session of sessions) {
-      const formatted = formatCompactStartTime(session["Start Time"]);
-      if (formatted) times.add(formatted);
-    }
-    return [...times];
-  }, [sessions]);
-  const hasMultipleStartTimes = distinctStartTimes.length > 1;
-  const singleStartTime =
-    distinctStartTimes.length === 1 ? distinctStartTimes[0] : null;
+  const {
+    singleStartTime,
+    hasMultipleStartTimes,
+    validTimeSessionCount,
+  } = useMemo(() => closedCardStartTimeSummary(sessions), [sessions]);
 
   function toggleExpanded() {
     onToggle?.();
@@ -411,7 +405,7 @@ export default function GroupedActivityCard({
           </div>
         </div>
 
-        {/* Meta: mobile = compact row with start time (or 2 rows when multi-time so "View X class times" + location stay unclipped); sm+ = ages + days then location */}
+        {/* Meta: ages + days + valid start time (or "View X class times") then location on both mobile and desktop */}
         <div
           className={`mb-3 mt-3.5 text-[11px] text-[#4B5563] sm:block sm:overflow-visible sm:text-[12px] ${
             hasMultipleStartTimes
@@ -453,15 +447,13 @@ export default function GroupedActivityCard({
                 />
                 <span className="truncate">
                   {daySummary}
-                  {singleStartTime && (
-                    <span className="sm:hidden"> · {singleStartTime}</span>
-                  )}
+                  {singleStartTime && <span> · {singleStartTime}</span>}
                 </span>
               </p>
             ) : singleStartTime ? (
-              <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:hidden">
+              <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
                 <Clock
-                  className="h-3 w-3 flex-shrink-0 text-[#6B6578]"
+                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
                   aria-hidden
                 />
                 <span>{singleStartTime}</span>
@@ -478,9 +470,13 @@ export default function GroupedActivityCard({
                 <button
                   type="button"
                   onClick={toggleExpanded}
-                  className="inline-flex flex-shrink-0 items-center whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] sm:hidden"
+                  className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline sm:gap-1.5"
                 >
-                  View {sessions.length} class times
+                  <Clock
+                    className="hidden h-3.5 w-3.5 flex-shrink-0 sm:inline-block"
+                    aria-hidden
+                  />
+                  <span>View {validTimeSessionCount} class times</span>
                 </button>
               </>
             )}
@@ -496,10 +492,12 @@ export default function GroupedActivityCard({
           {locationLabel && (
             <p
               className={`inline-flex max-w-full min-w-0 shrink items-center gap-1 sm:gap-1.5 ${
-                hasMultipleStartTimes && (ageRange || daySummary)
-                  ? "mt-1.5"
+                hasMultipleStartTimes ? "mt-1.5" : ""
+              } ${
+                ageRange || daySummary || singleStartTime || hasMultipleStartTimes
+                  ? "sm:mt-2"
                   : ""
-              } ${ageRange || daySummary ? "sm:mt-2" : ""}`}
+              }`}
             >
               <MapPin
                 className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
