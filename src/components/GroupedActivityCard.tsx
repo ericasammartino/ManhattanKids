@@ -20,10 +20,15 @@ import {
   collectSessionDays,
   formatPriceWithFrequency,
   formatSessionTimeRange,
+  scopeSessionsForClosedCard,
   sessionDurationMinutes,
   sessionSeasonMeta,
   sortSessionsByDay,
 } from "@/lib/session-display";
+import {
+  sessionMatchesStartTime,
+  type StartTimeBucket,
+} from "@/lib/activity-filters";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import {
   ArrowUpRight,
@@ -37,6 +42,10 @@ import {
 
 interface Props {
   activity: EnrichedActivity;
+  /** Active day filters (including days parsed from search) to scope closed-card times. */
+  selectedDays?: string[];
+  /** Active start-time bucket filters to further scope closed-card times when day-filtered. */
+  selectedStartTimes?: StartTimeBucket[];
   /** Controlled expand state for accordion (one open at a time). */
   expanded?: boolean;
   onToggle?: () => void;
@@ -96,6 +105,8 @@ function displayPrimaryCategory(raw: string | null | undefined): string | null {
 
 export default function GroupedActivityCard({
   activity,
+  selectedDays,
+  selectedStartTimes,
   expanded: expandedProp,
   onToggle,
 }: Props) {
@@ -163,10 +174,27 @@ export default function GroupedActivityCard({
   const { src: imgSrc, isLogo, textFallback } = resolveActivityImage(activity);
   const { seasonBadge, dateRange } = sessionSeasonMeta(sessions);
   const {
+    closedDaySummary,
     singleStartTime,
     hasMultipleStartTimes,
     validTimeSessionCount,
-  } = useMemo(() => closedCardStartTimeSummary(sessions), [sessions]);
+  } = useMemo(() => {
+    const scoped = scopeSessionsForClosedCard(sessions, {
+      selectedDays,
+      matchesStartTime:
+        selectedStartTimes && selectedStartTimes.length > 0
+          ? (startTime) =>
+              selectedStartTimes.some((bucket) =>
+                sessionMatchesStartTime(startTime, bucket)
+              )
+          : undefined,
+    });
+    const summary = closedCardStartTimeSummary(scoped.sessions);
+    return {
+      closedDaySummary: shortDaySummary(scoped.days),
+      ...summary,
+    };
+  }, [sessions, selectedDays, selectedStartTimes]);
 
   function toggleExpanded() {
     onToggle?.();
@@ -430,7 +458,7 @@ export default function GroupedActivityCard({
               </p>
             )}
             {ageRange &&
-              (daySummary ||
+              (closedDaySummary ||
                 singleStartTime ||
                 hasMultipleStartTimes ||
                 (!hasMultipleStartTimes && locationLabel)) && (
@@ -439,14 +467,14 @@ export default function GroupedActivityCard({
                   aria-hidden
                 />
               )}
-            {daySummary ? (
+            {closedDaySummary ? (
               <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:min-w-0 sm:flex-shrink sm:gap-1.5">
                 <Calendar
                   className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
                   aria-hidden
                 />
                 <span className="truncate">
-                  {daySummary}
+                  {closedDaySummary}
                   {singleStartTime && <span> · {singleStartTime}</span>}
                 </span>
               </p>
@@ -461,7 +489,7 @@ export default function GroupedActivityCard({
             ) : null}
             {hasMultipleStartTimes && (
               <>
-                {daySummary && (
+                {closedDaySummary && (
                   <span
                     className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
                     aria-hidden
@@ -482,7 +510,7 @@ export default function GroupedActivityCard({
             )}
           </div>
           {!hasMultipleStartTimes &&
-            (daySummary || singleStartTime) &&
+            (closedDaySummary || singleStartTime) &&
             locationLabel && (
               <span
                 className="h-3 w-px flex-shrink-0 bg-[#E5E0D8] sm:hidden"
@@ -494,7 +522,10 @@ export default function GroupedActivityCard({
               className={`inline-flex max-w-full min-w-0 shrink items-center gap-1 sm:gap-1.5 ${
                 hasMultipleStartTimes ? "mt-1.5" : ""
               } ${
-                ageRange || daySummary || singleStartTime || hasMultipleStartTimes
+                ageRange ||
+                closedDaySummary ||
+                singleStartTime ||
+                hasMultipleStartTimes
                   ? "sm:mt-2"
                   : ""
               }`}

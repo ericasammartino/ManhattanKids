@@ -1,5 +1,11 @@
 import type { EnrichedActivity } from "@/types";
-import { normalizeMonth, sessionRunsOnDay } from "@/lib/taxonomy";
+import {
+  extractSearchDays,
+  normalizeDay,
+  normalizeMonth,
+  sessionRunsOnDay,
+  type DayOfWeek,
+} from "@/lib/taxonomy";
 import { formatFrequencyLabel, minPriceAmount } from "@/lib/session-display";
 
 export const START_TIME_OPTIONS = [
@@ -149,7 +155,14 @@ export function resolveActivityFilters(
   const subcategories = parseList(searchParams.subcategory).filter(
     (s) => s !== "all"
   );
-  const days = parseList(searchParams.day).filter((d) => d !== "all");
+  const days = Array.from(
+    new Set(
+      parseList(searchParams.day)
+        .filter((d) => d !== "all")
+        .map((d) => normalizeDay(d))
+        .filter((d): d is DayOfWeek => Boolean(d))
+    )
+  );
   const startTimes = Array.from(
     new Set(
       parseList(searchParams.time).filter((t): t is StartTimeBucket =>
@@ -236,6 +249,48 @@ function asFiniteNumber(value: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+export function getActiveStartTimes(
+  filters?: Partial<Pick<ActivityFilters, "startTimes" | "startTime">>
+): StartTimeBucket[] {
+  if (filters?.startTimes && filters.startTimes.length > 0) {
+    return filters.startTimes;
+  }
+  if (filters?.startTime && filters.startTime !== "all") {
+    return [filters.startTime];
+  }
+  return [];
+}
+
+/**
+ * Resolve active day constraints from both the explicit Day filter and any
+ * day names typed in the search bar.
+ */
+export function getActiveFilterDays(
+  filters?: Partial<Pick<ActivityFilters, "days" | "day" | "search">>
+): DayOfWeek[] {
+  const rawExplicit =
+    filters?.days && filters.days.length > 0
+      ? filters.days
+      : filters?.day && filters.day !== "all"
+        ? [filters.day]
+        : [];
+  const explicitDays = Array.from(
+    new Set(
+      rawExplicit
+        .map((d) => normalizeDay(d))
+        .filter((d): d is DayOfWeek => Boolean(d))
+    )
+  );
+  const searchDays = extractSearchDays(filters?.search).days;
+
+  if (explicitDays.length > 0 && searchDays.length > 0) {
+    const overlap = explicitDays.filter((d) => searchDays.includes(d));
+    if (overlap.length > 0) return overlap;
+    return Array.from(new Set([...explicitDays, ...searchDays]));
+  }
+  return explicitDays.length > 0 ? explicitDays : searchDays;
+}
+
 function relevantStartTimeMinutes(
   activity: EnrichedActivity,
   filters?: Partial<ActivityFilters>
@@ -243,18 +298,8 @@ function relevantStartTimeMinutes(
   const allSessions = activity.sessions ?? [];
   if (allSessions.length === 0) return [];
 
-  const activeDays =
-    filters?.days && filters.days.length > 0
-      ? filters.days
-      : filters?.day && filters.day !== "all"
-        ? [filters.day]
-        : [];
-  const activeStartTimes =
-    filters?.startTimes && filters.startTimes.length > 0
-      ? filters.startTimes
-      : filters?.startTime && filters.startTime !== "all"
-        ? [filters.startTime]
-        : [];
+  const activeDays = getActiveFilterDays(filters);
+  const activeStartTimes = getActiveStartTimes(filters);
 
   if (activeDays.length > 0 || activeStartTimes.length > 0) {
     const matchingMins = allSessions
