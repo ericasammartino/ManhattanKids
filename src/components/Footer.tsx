@@ -31,11 +31,12 @@ export default function Footer() {
                   Help shape Little City Life
                 </p>
                 <h2 className="mt-1 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:text-xl">
-                  Spot an update or have a favorite class to suggest?
+                  Tell us what you think of the site
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5A5468]">
-                  Share a missing program, correction, or idea — quick feedback
-                  helps keep listings accurate for NYC families.
+                  We&apos;re in early testing. Share what&apos;s working,
+                  what&apos;s confusing, or what you&apos;d like to see next.
+                  Your feedback shapes what we build.
                 </p>
               </div>
             </div>
