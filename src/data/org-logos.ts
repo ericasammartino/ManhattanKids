@@ -73,6 +73,15 @@ export const ORG_LOGOS: Record<string, string> = {
   "Imagine Skateboarding": "/logos/imagine-skateboarding.png",
   "Abigail Lumsden Piano Studio": "/logos/abigail-lumsden-piano-studio.png",
   "Music with Rivka": "/logos/music-with-rivka.png",
+  "Hippo Playground": "/logos/riverside-park-conservancy.png",
+  "Riverside Park Conservancy": "/logos/riverside-park-conservancy.png",
+  "Play Street Museum – Upper West Side": "/logos/play-street-museum.png",
+  "Play Street Museum - Upper West Side": "/logos/play-street-museum.png",
+  "Play Street Museum": "/logos/play-street-museum.png",
+  "American Museum of Natural History": "/logos/amnh.png",
+  "Children's Museum of Manhattan": "/logos/cmom.png",
+  "Children’s Museum of Manhattan": "/logos/cmom.png",
+  Kidville: "/logos/kidville.png",
 };
 
 function normalizeOrgName(name: string): string {
