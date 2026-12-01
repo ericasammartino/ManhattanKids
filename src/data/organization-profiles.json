@@ -770,6 +770,639 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Also uses other venues; verify individual session locations."
+  },
+  {
+    "slug": "new-york-historical-society",
+    "organizationId": "ORG-0010",
+    "name": "The New York Historical Society",
+    "organizationType": "Nonprofit",
+    "venueType": "Museum",
+    "description": "History museum with exhibitions and a dedicated children’s history museum.",
+    "categories": [
+      "Museums & Culture"
+    ],
+    "subcategories": [
+      "History",
+      "Museums"
+    ],
+    "activityTypes": [
+      "Event",
+      "Exhibit",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0010",
+    "locationName": "The New York Historical Society",
+    "address": "170 Central Park West",
+    "crossStreets": "77th St & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Tue–Thu and Sat–Sun 11am–5pm; Fri 11am–8pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Adults $24; ages 5–13 $6",
+    "admissionNotes": "under 5 free; Fri 5–8pm pay what you wish",
+    "costStructure": "Visit",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Children's Section"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nyhistory.org/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/images/organizations/new-york-historical-society.jpg",
+    "featuredImageAlt": "DiMenna Children’s History Museum banners on the New-York Historical Society facade",
+    "logoUrl": "/logos/nyhs.png",
+    "logoAlt": "New-York Historical Society Museum & Library logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://newyorkcityauthority.com/en/attractions/new-york-historical-society",
+      "https://mommypoppins.com/index.php/newyorkcitykids/upper-west-side-thing-to-do-kids-nyc-families"
+    ],
+    "lastVerified": null,
+    "notes": "Needs Review: official visit page inaccessible; hours and admission from secondary source.; Activity Types: Drop-In Activities; Accessibility/Amenities: ADA compliant (secondary source)"
+  },
+  {
+    "slug": "playday-uws",
+    "organizationId": "ORG-0011",
+    "name": "Playday",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Art studio offering guided projects, caregiver-and-child art, afterschool enrichment and school-break camps.",
+    "categories": [
+      "Arts & Creativity",
+      "Afterschool Care"
+    ],
+    "subcategories": [
+      "Visual Arts",
+      "Painting",
+      "Drawing",
+      "Arts & Crafts"
+    ],
+    "activityTypes": [
+      "Class",
+      "Drop-in Class",
+      "Afterschool Program",
+      "Camp",
+      "Event"
+    ],
+    "locationId": "LOC-0011",
+    "locationName": "Playday",
+    "address": "469 Amsterdam Ave",
+    "crossStreets": "82nd & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Grown Up & Me (ages 1–4) requires a caregiver; most other programs ages 5+.",
+    "hoursOfOperation": "After-school Mon–Fri 3pm–6pm; camps 9am–5pm",
+    "hoursNotes": "Schedule varies by booking. After-school runs Sept–June; camps on school breaks and July–Aug; weekend party slots.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "hoursUrl": "https://www.playday.com/uws",
+    "admission": "Hourly Art sessions from $45",
+    "admissionNotes": "Prices vary by studio; session, credit-pack and membership options; first activity free.",
+    "costStructure": "Class",
+    "minimumAge": 1,
+    "maximumAge": 12,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities",
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
+    "website": "https://www.playday.com/uws",
+    "contactEmail": "uws@playday.com",
+    "phone": "551-349-1100",
+    "instagramUrl": "https://www.instagram.com/myplayday/",
+    "facebookUrl": "https://www.facebook.com/playdayart",
+    "featuredImage": "/images/organizations/playday.jpg",
+    "featuredImageAlt": "Playday Upper West Side storefront on Amsterdam Avenue",
+    "logoUrl": "/logos/playday-uws.png",
+    "logoAlt": "Playday logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.playday.com/uws",
+      "https://www.playday.com/kids-art-classes-nyc"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Birthday parties available; first eligible art class free. Hours vary by booking schedule."
+  },
+  {
+    "slug": "swedish-cottage-marionette-theater",
+    "organizationId": "ORG-0014",
+    "name": "Swedish Cottage Marionette Theater",
+    "organizationType": "Nonprofit",
+    "venueType": "Theater",
+    "description": "Historic Central Park cottage presenting puppet theater for families.",
+    "categories": [
+      "Entertainment",
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Theater",
+      "Performing Arts"
+    ],
+    "activityTypes": [
+      "Performance"
+    ],
+    "locationId": "LOC-0014",
+    "locationName": "Swedish Cottage Marionette Theater",
+    "address": "Central Park, W 79th St & West Drive",
+    "crossStreets": "79th St & West Drive",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Inside Central Park near the W 79th St entrance.",
+    "hoursOfOperation": "Weekend performances (shows run ~40–45 min)",
+    "hoursNotes": "Weekend-only schedule during the 2026 renovation. Ticketing line Wed–Sun 9am–5pm.",
+    "daysOpen": [
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/",
+    "admission": "$10 children; $15 adults; under 2 free",
+    "admissionNotes": "Tickets must be bought online in advance; no walk-up sales. School trips and party rentals paused during renovation.",
+    "costStructure": "Visit",
+    "minimumAge": 3,
+    "maximumAge": 7,
+    "reservationRequired": "Required",
+    "amenities": [
+      "Accessible Entrance",
+      "Restrooms",
+      "Stroller Parking",
+      "Changing Table"
+    ],
+    "kidFriendlyFeatures": [
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/",
+    "contactEmail": "swedishcottage@cityparksfoundation.org",
+    "phone": "646-670-7989",
+    "instagramUrl": "https://www.instagram.com/cpfnyc/",
+    "facebookUrl": "https://www.facebook.com/CityParksFoundation",
+    "featuredImage": "/images/organizations/swedish-cottage-marionette-theater.jpg",
+    "featuredImageAlt": "Historic Swedish Cottage Marionette Theater in Central Park",
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Suggested ages 3–7, not admission limits. Renovations affect schedule; verify before visiting."
+  },
+  {
+    "slug": "little-shop-of-crafts",
+    "organizationId": "ORG-0015",
+    "name": "Little Shop of Crafts",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Walk-in craft studio for pottery and plaster painting, mosaics and other creative projects.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Arts & Crafts",
+      "Ceramics",
+      "Painting"
+    ],
+    "activityTypes": [
+      "Drop-in Class",
+      "Workshop"
+    ],
+    "locationId": "LOC-0015",
+    "locationName": "Little Shop of Crafts",
+    "address": "711 Amsterdam Ave",
+    "crossStreets": "94th St & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Daily 11am–7pm",
+    "hoursNotes": "Last seating 90 min before closing; call to confirm hours in case of private events.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://littleshopny.com/",
+    "admission": "$25–$45 per project",
+    "admissionNotes": "No sitting fee or time charge. Reservations needed for groups of 5+.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities"
+    ],
+    "seasonalTags": [],
+    "website": "https://littleshopny.com/",
+    "contactEmail": "info@LittleShopNY.com",
+    "phone": "212-531-2723",
+    "instagramUrl": "https://www.instagram.com/littleshopny/",
+    "facebookUrl": "https://www.facebook.com/LittleShopofCraftsNY/",
+    "featuredImage": "/images/organizations/little-shop-of-crafts.jpg",
+    "featuredImageAlt": "Kids painting craft projects at a studio table",
+    "logoUrl": "/logos/little-shop-of-crafts.png",
+    "logoAlt": "Little Shop of Crafts logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://littleshopny.com/",
+      "https://www.yellowpages.com/new-york-ny/mip/little-shop-of-crafts-1078022"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Birthday parties offered; pricing varies by project."
+  },
+  {
+    "slug": "color-me-mine",
+    "organizationId": "ORG-0016",
+    "name": "Color Me Mine",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Paint-your-own pottery studio with ceramic projects, workshops and parties for families.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Ceramics",
+      "Painting",
+      "Arts & Crafts"
+    ],
+    "activityTypes": [
+      "Workshop",
+      "Class",
+      "Event"
+    ],
+    "locationId": "LOC-0016",
+    "locationName": "Color Me Mine",
+    "address": "177 Amsterdam Ave",
+    "crossStreets": "68th St & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Daily 10am–9pm",
+    "hoursNotes": "Official site says daily 10am–9pm; a 2025 Lincoln Square BID listing shows Mon–Thu 10am–8pm.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://upperwestside.colormemine.com/",
+    "admission": "Studio fee plus cost of piece",
+    "admissionNotes": "Third-party listings report a ~$15–$16 per-painter studio fee; not confirmed on the official site.",
+    "costStructure": "Visit, Class",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities"
+    ],
+    "seasonalTags": [],
+    "website": "https://upperwestside.colormemine.com/",
+    "contactEmail": "upperwestside@colormemine.com",
+    "phone": "212-877-0007",
+    "instagramUrl": "https://www.instagram.com/colormemine_uws/",
+    "facebookUrl": "https://www.facebook.com/CMMUPPERWESTSIDE",
+    "featuredImage": "/images/organizations/color-me-mine.jpg",
+    "featuredImageAlt": "Color Me Mine Upper West Side pottery studio storefront",
+    "logoUrl": "/logos/color-me-mine.png",
+    "logoAlt": "Color Me Mine logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://upperwestside.colormemine.com/",
+      "https://upperwestside.colormemine.com/kids-fall-classes/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Birthday parties available; general studio pricing not verified."
+  },
+  {
+    "slug": "childrens-art-classes-nyc",
+    "organizationId": "ORG-0017",
+    "name": "Children's Art Classes",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Progressive art instruction for children, from introductory projects to advanced multi-year art studies.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Visual Arts",
+      "Painting",
+      "Drawing",
+      "Arts & Crafts"
+    ],
+    "activityTypes": [
+      "Class",
+      "Workshop"
+    ],
+    "locationId": "LOC-0017",
+    "locationName": "Children's Art Classes",
+    "address": "752 West End Ave",
+    "crossStreets": "97th & West End",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "See the 2026–2027 class schedule PDF on the website.",
+    "daysOpen": [],
+    "hoursUrl": "https://ny-new-york.childrensartclasses.com/",
+    "admission": null,
+    "admissionNotes": "Tuition not published; contact the studio.",
+    "costStructure": "Class",
+    "minimumAge": 3,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Hands-On Activities"
+    ],
+    "seasonalTags": [],
+    "website": "https://ny-new-york.childrensartclasses.com/",
+    "contactEmail": "sueb@childrensartclasses.com",
+    "phone": "516-643-9319",
+    "instagramUrl": "https://www.instagram.com/cac.nyc/",
+    "facebookUrl": "https://www.facebook.com/people/Childrens-Art-Classes-NYC/100095421815346/",
+    "featuredImage": "/images/organizations/childrens-art-classes.jpg",
+    "featuredImageAlt": "Young student drawing at a table in a children’s art classroom",
+    "logoUrl": "/logos/childrens-art-classes.png",
+    "logoAlt": "Children's Art Classes logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://ny-new-york.childrensartclasses.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Age tiers: Tiny Hands 3–4, Intro to Art 5–6, Beginning Art 7–8, Art 1 9+, Art 2 by prerequisite; teen portfolio prep."
+  },
+  {
+    "slug": "the-art-studio-ny",
+    "organizationId": "ORG-0018",
+    "name": "The Art Studio",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Art instruction for children, teens and adults with drawing, painting and mixed-media projects.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Visual Arts",
+      "Painting",
+      "Drawing",
+      "Arts & Crafts"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0018",
+    "locationName": "The Art Studio",
+    "address": "243 W 72nd St, 2nd Floor",
+    "crossStreets": "72nd St & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Kids classes weekday afternoons/evenings (~3:30pm–8:30pm)",
+    "hoursNotes": "Runs in session blocks (Dec–Jan, Jan–Jun); occasional Saturday open studio; winter-break and summer camps.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "hoursUrl": "https://www.theartstudiony.com/kids-painting-classes/",
+    "admission": "$175–$664 per session block",
+    "admissionNotes": "Winter break camp $120/day; Summer Art Safari $499–$950/week; open studio $65.",
+    "costStructure": "Class",
+    "minimumAge": 5,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Hands-On Activities"
+    ],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
+    "website": "https://www.theartstudiony.com/",
+    "contactEmail": "info@theartstudiony.com",
+    "phone": "212-932-8484",
+    "instagramUrl": "https://www.instagram.com/theartstudiony/",
+    "facebookUrl": "https://www.facebook.com/TheArtStudioNYBestArtClassesInNYC",
+    "featuredImage": "/images/organizations/the-art-studio.jpg",
+    "featuredImageAlt": "Student artwork covering the wall above a paint-splattered studio table",
+    "logoUrl": "/logos/art-studio-ny.png",
+    "logoAlt": "The Art Studio NY logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.theartstudiony.com/kids-painting-classes/",
+      "https://www.theartstudiony.com/classes/kids-ages-7-12-painting-drawing-and-creative-crafts-art-class-nyc-in-person-w-72-street-art-studio-fri-wor/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Matched to The Art Studio NY; confirm intended provider."
+  },
+  {
+    "slug": "art-on-the-block",
+    "organizationId": "ORG-0019",
+    "name": "Art on the Block",
+    "organizationType": "Business",
+    "venueType": "Cultural Center",
+    "description": "Community art space hosting artist residencies, exhibitions and free hands-on family workshops.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Visual Arts",
+      "Arts & Crafts"
+    ],
+    "activityTypes": [
+      "Workshop",
+      "Exhibit",
+      "Event"
+    ],
+    "locationId": "LOC-0019",
+    "locationName": "Art on the Block",
+    "address": "107 W 86th St, Store 4",
+    "crossStreets": "W 86th St between Columbus & Amsterdam Ave",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Tue–Sat 11am–6pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "hoursUrl": "https://artontheblocknyc.org/find-us/",
+    "admission": "Free programming",
+    "admissionNotes": "Family workshops free; some require online registration, drop-ins do not.",
+    "costStructure": "Free",
+    "minimumAge": 3,
+    "maximumAge": 10,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Family Programming",
+      "Hands-On Activities"
+    ],
+    "seasonalTags": [],
+    "website": "https://artontheblocknyc.org/",
+    "contactEmail": "hello@artontheblocknyc.org",
+    "phone": "917-409-6474",
+    "instagramUrl": "https://www.instagram.com/artontheblocknyc",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61556848892213",
+    "featuredImage": "/images/organizations/art-on-the-block.jpg",
+    "featuredImageAlt": "Children holding collage projects inside Art on the Block studio",
+    "logoUrl": "/logos/art-on-the-block.png",
+    "logoAlt": "Art on the Block NYC logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://artontheblocknyc.org/find-us/",
+      "https://artontheblocknyc.org/programs/",
+      "https://artontheblocknyc.org/visit/",
+      "https://artistcommunities.org/directory/organizations/art-block-nyc"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Family workshops ages 3–10 with an adult; other programs serve adults. Some workshops require registration; drop-ins do not."
+  },
+  {
+    "slug": "juliette-ellas-playdate",
+    "organizationId": "ORG-0020",
+    "name": "Juliette & Ella's Playdate",
+    "organizationType": "Business",
+    "venueType": "Indoor Play Center",
+    "description": "Music and movement classes for babies and toddlers featuring songs, dance, stories and sign language; also offers party entertainment.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music",
+      "Dance"
+    ],
+    "activityTypes": [
+      "Class",
+      "Event",
+      "Afterschool Program"
+    ],
+    "locationId": null,
+    "locationName": "Juliette & Ella's Playdate",
+    "address": null,
+    "crossStreets": null,
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor, Outdoor",
+    "locationNotes": "UWS sessions listed at Pure Yoga West (204 W 77th St), Momentum Fitness (246 Columbus Ave), Yeoryia Studios (2067 Broadway) and Central Park lawns at W 67th, W 81st and W 93rd St.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Weekend classes and pop-ups; book through the online booking site.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class",
+    "minimumAge": 0,
+    "maximumAge": 3,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.julietteandellasplaydate.com/",
+    "contactEmail": "info@julietteandellasplaydate.com",
+    "phone": "646-725-7457",
+    "instagramUrl": "https://www.instagram.com/julietteandellasplaydate/",
+    "facebookUrl": "https://www.facebook.com/JulietteAndElla/",
+    "featuredImage": "/images/organizations/juliette-ellas-playdate.jpg",
+    "featuredImageAlt": "Smiling baby on a picnic blanket with colorful balls in a park",
+    "logoUrl": "/logos/juliette-ellas-playdate.png",
+    "logoAlt": "Juliette & Ella's Playdate logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.julietteandellasplaydate.com/",
+      "https://kindredvillages.com/things-to-do/upper-west-side/music"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0–10."
   }
 ]
-

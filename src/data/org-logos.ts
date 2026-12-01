@@ -85,6 +85,15 @@ export const ORG_LOGOS: Record<string, string> = {
   "My Gym Upper West 79th": "/logos/my-gym.png",
   "My Gym": "/logos/my-gym.png",
   SPARK: "/logos/spark.png",
+  "The New York Historical Society": "/logos/nyhs.png",
+  "New-York Historical Society": "/logos/nyhs.png",
+  Playday: "/logos/playday-uws.png",
+  "Little Shop of Crafts": "/logos/little-shop-of-crafts.png",
+  "Color Me Mine": "/logos/color-me-mine.png",
+  "Children's Art Classes": "/logos/childrens-art-classes.png",
+  "The Art Studio": "/logos/art-studio-ny.png",
+  "Art on the Block": "/logos/art-on-the-block.png",
+  "Juliette & Ella's Playdate": "/logos/juliette-ellas-playdate.png",
 };
 
 function normalizeOrgName(name: string): string {
