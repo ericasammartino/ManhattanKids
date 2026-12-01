@@ -153,32 +153,78 @@ export interface OrganizationLinkedActivities {
   programs: EnrichedActivity[];
 }
 
+interface OrganizationLookupCandidate {
+  organizationId?: string | null;
+  organizationName?: string | null;
+  slug?: string | null;
+}
+
+function matchesOrganizationProfile(
+  profile: OrganizationProfile,
+  candidate: OrganizationLookupCandidate
+): boolean {
+  const candidateSlug = candidate.slug?.trim().toLowerCase();
+  if (candidateSlug && profile.slug.toLowerCase() === candidateSlug) {
+    return true;
+  }
+
+  const targetName = normalizeSearchText(profile.name);
+  const candidateName = normalizeSearchText(candidate.organizationName ?? "");
+
+  if (candidateName && targetName && candidateName === targetName) {
+    return true;
+  }
+
+  if (candidateName && normalizeSearchText(profile.slug) === candidateName) {
+    return true;
+  }
+
+  if (
+    profile.organizationId &&
+    candidate.organizationId &&
+    candidate.organizationId === profile.organizationId
+  ) {
+    // Only trust an organizationId match when there is no conflicting org name
+    // (afterschool imports reuse ORG-0001..ORG-0013 for separate providers).
+    return !candidateName;
+  }
+
+  return false;
+}
+
+export function findOrganizationProfile(
+  candidate: OrganizationLookupCandidate
+): OrganizationProfile | undefined {
+  return PROFILES.find((profile) =>
+    matchesOrganizationProfile(profile, candidate)
+  );
+}
+
+export function getOrganizationProfileForActivity(
+  activity: Pick<EnrichedActivity, "Organization ID" | "organization">
+): OrganizationProfile | undefined {
+  return findOrganizationProfile({
+    organizationId: activity["Organization ID"],
+    organizationName: activity.organization?.["Organization Name"],
+  });
+}
+
 /**
  * Find verified activities in src/data/activities.json belonging to this org.
- * Matches by Organization ID first, or by normalized org name as a fallback
- * (e.g. if afterschool imports use different ORG-* IDs).
  */
 export function getLinkedActivitiesForOrganization(
   profile: OrganizationProfile
 ): OrganizationLinkedActivities {
-  const targetName = normalizeSearchText(profile.name);
   const all = getEnrichedActivities();
 
   const matched = all.filter((activity) => {
     const status = (activity.Status ?? "").trim().toLowerCase();
     if (status === "needs review") return false;
 
-    if (
-      profile.organizationId &&
-      activity["Organization ID"] === profile.organizationId
-    ) {
-      return true;
-    }
-
-    const orgName = normalizeSearchText(
-      activity.organization?.["Organization Name"] ?? ""
-    );
-    return Boolean(orgName && targetName && orgName === targetName);
+    return matchesOrganizationProfile(profile, {
+      organizationId: activity["Organization ID"],
+      organizationName: activity.organization?.["Organization Name"],
+    });
   });
 
   const afterschool = matched.filter(isAfterschoolProgram);
