@@ -82,6 +82,8 @@ export const ORG_LOGOS: Record<string, string> = {
   "Children's Museum of Manhattan": "/logos/cmom.png",
   "Children’s Museum of Manhattan": "/logos/cmom.png",
   Kidville: "/logos/kidville.png",
+  "My Gym Upper West 79th": "/logos/my-gym.png",
+  "My Gym": "/logos/my-gym.png",
 };
 
 function normalizeOrgName(name: string): string {
