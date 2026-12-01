@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import OrganizationProfileView from "@/components/OrganizationProfileView";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import {
   getLinkedActivitiesForOrganization,
   getOrganizationProfileBySlug,
@@ -13,10 +14,22 @@ type Props = {
 };
 
 export async function generateStaticParams() {
+  if (!ORGANIZATION_PAGES_ENABLED) {
+    return [];
+  }
   return getOrganizationSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!ORGANIZATION_PAGES_ENABLED) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
   const { slug } = await params;
   const profile = getOrganizationProfileBySlug(slug);
 
@@ -33,6 +46,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function OrganizationDetailPage({ params }: Props) {
+  if (!ORGANIZATION_PAGES_ENABLED) {
+    notFound();
+  }
+
   const { slug } = await params;
   const profile = getOrganizationProfileBySlug(slug);
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   ArrowRight,
   Building2,
@@ -10,6 +11,7 @@ import {
   Ticket,
   Users,
 } from "lucide-react";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import {
   formatDaysOpenSummary,
   formatOrganizationAgeRange,
@@ -17,13 +19,28 @@ import {
 } from "@/lib/organization-profiles";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 
-export const metadata: Metadata = {
-  title: "Organizations | Little City Life",
-  description:
-    "Explore Upper West Side museums, playgrounds, and indoor play centers for NYC families on Little City Life.",
-};
+export function generateMetadata(): Metadata {
+  if (!ORGANIZATION_PAGES_ENABLED) {
+    return {
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return {
+    title: "Organizations | Little City Life",
+    description:
+      "Explore Upper West Side museums, playgrounds, and indoor play centers for NYC families on Little City Life.",
+  };
+}
 
 export default function OrganizationsDirectoryPage() {
+  if (!ORGANIZATION_PAGES_ENABLED) {
+    notFound();
+  }
+
   const organizations = getOrganizationProfiles();
 
   return (
