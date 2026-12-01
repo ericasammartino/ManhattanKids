@@ -1,1 +1,1 @@
-export const ORGANIZATION_PAGES_ENABLED = false;
+export const ORGANIZATION_PAGES_ENABLED = true;
