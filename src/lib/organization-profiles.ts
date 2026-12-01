@@ -87,14 +87,32 @@ export function getOrganizationProfileBySlug(
   return PROFILES.find((profile) => profile.slug === slug);
 }
 
+function formatMonthsAge(age: number): string {
+  const months = Math.round(age * 12);
+  return `${months} mos`;
+}
+
 export function formatOrganizationAgeRange(
   min: number | null,
   max: number | null
 ): string {
   if (min === null && max === null) return "All ages";
   if (min === 0 && max === null) return "All ages (0+)";
-  if (min === null && max !== null) return `Up to age ${max}`;
-  if (min !== null && max === null) return `Ages ${min}+`;
+  if (min === null && max !== null) {
+    return max > 0 && max < 1
+      ? `Up to ${formatMonthsAge(max)}`
+      : `Up to age ${max}`;
+  }
+  if (min !== null && max === null) {
+    return min > 0 && min < 1
+      ? `Ages ${formatMonthsAge(min)}+`
+      : `Ages ${min}+`;
+  }
+  if (min !== null && min > 0 && min < 1 && max !== null) {
+    return `${formatMonthsAge(min)}–${
+      max > 0 && max < 1 ? formatMonthsAge(max) : `${max} yrs`
+    }`;
+  }
   return `Ages ${min}–${max}`;
 }
 

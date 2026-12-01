@@ -13,14 +13,9 @@ import {
   CalendarCheck,
   CheckCircle2,
   Clock,
-  ExternalLink,
-  Globe,
   Info,
-  Mail,
   MapPin,
   Navigation,
-  Phone,
-  ShieldCheck,
   Sparkles,
   Sun,
   Tag,
@@ -33,8 +28,6 @@ import {
   buildGoogleMapsUrl,
   formatDaysOpenSummary,
   formatOrganizationAgeRange,
-  formatSourceUrlLabel,
-  formatVerificationDate,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
@@ -90,14 +83,6 @@ function AmenityIcon({ label }: { label: string }) {
   );
 }
 
-function cleanHostname(rawUrl: string): string {
-  try {
-    return new URL(rawUrl).hostname.replace(/^www\./, "");
-  } catch {
-    return rawUrl;
-  }
-}
-
 function conciseHoursHeadline(hours: string | null): string {
   if (!hours) return "Check website";
   const firstSegment = hours.split(";")[0]?.trim() || hours;
@@ -132,27 +117,10 @@ export default function OrganizationProfileView({
     profile.maximumAge
   );
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
-  const verifiedDate = formatVerificationDate(profile.lastVerified);
   const mapsUrl = buildGoogleMapsUrl(profile);
   const isOutdoor = profile.setting?.toLowerCase() === "outdoor";
   const openDaySet = new Set(profile.daysOpen);
   const hasPhoto = Boolean(profile.featuredImage);
-
-  const fullAddressLine = [
-    profile.address,
-    profile.borough || "Manhattan",
-    profile.zipCode ? `NY ${profile.zipCode}` : "NY",
-  ]
-    .filter(Boolean)
-    .join(", ");
-
-  const distinctLocationName =
-    profile.locationName &&
-    profile.locationName.toLowerCase() !== profile.name.toLowerCase() &&
-    profile.locationName.toLowerCase() !==
-      (profile.neighborhood ?? "").toLowerCase()
-      ? profile.locationName
-      : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:px-6 sm:pt-7">
@@ -761,9 +729,8 @@ export default function OrganizationProfileView({
           />
         </div>
 
-        {/* RIGHT COLUMN: Sticky Plan Your Visit + Location & Contact Sidebar */}
-        <aside className="space-y-5 lg:sticky lg:top-24">
-          {/* Plan Your Visit Card */}
+        {/* RIGHT COLUMN: Sticky Plan Your Visit */}
+        <aside className="lg:sticky lg:top-24">
           <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
             <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
               Plan Your Visit
@@ -881,158 +848,6 @@ export default function OrganizationProfileView({
                 </div>
               )}
             </div>
-          </section>
-
-          {/* Location & Contact Card */}
-          <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-            <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
-              Location &amp; Contact
-            </h2>
-
-            <div className="mt-4 space-y-3.5">
-              {/* Address block */}
-              {profile.address && (
-                <div className="flex items-start gap-2.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#B86E08]"
-                    aria-hidden
-                  />
-                  <div className="min-w-0">
-                    {distinctLocationName && (
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                        {distinctLocationName}
-                      </p>
-                    )}
-                    <p className="text-sm font-bold leading-snug text-[#1D2B4B]">
-                      {profile.address}
-                    </p>
-                    <p className="text-xs text-[#5A5466]">
-                      {[
-                        profile.neighborhood,
-                        profile.borough,
-                        profile.zipCode ? `NY ${profile.zipCode}` : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                    {profile.crossStreets && (
-                      <p className="mt-1 inline-flex rounded-full bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#5A5466] border border-[#E8E1D5]">
-                        Near {profile.crossStreets}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {mapsUrl && (
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open ${fullAddressLine} in Google Maps`}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-                >
-                  <Navigation className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-                  <span>Open in Google Maps</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
-                </a>
-              )}
-
-              {/* Contact links */}
-              {(profile.phone || profile.contactEmail || profile.website) && (
-                <div className="space-y-2.5 border-t border-[#EFE9DF] pt-3.5 text-sm">
-                  {profile.phone && (
-                    <a
-                      href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
-                      className="flex items-center gap-2.5 font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-                    >
-                      <Phone
-                        className="h-4 w-4 shrink-0 text-[#6B6578]"
-                        aria-hidden
-                      />
-                      <span>{profile.phone}</span>
-                    </a>
-                  )}
-
-                  {profile.contactEmail && (
-                    <a
-                      href={`mailto:${profile.contactEmail}`}
-                      className="flex items-center gap-2.5 font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-                    >
-                      <Mail
-                        className="h-4 w-4 shrink-0 text-[#6B6578]"
-                        aria-hidden
-                      />
-                      <span className="truncate">{profile.contactEmail}</span>
-                    </a>
-                  )}
-
-                  {profile.website && (
-                    <a
-                      href={profile.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
-                    >
-                      <Globe
-                        className="h-4 w-4 shrink-0 text-[#6B6578]"
-                        aria-hidden
-                      />
-                      <span className="truncate">
-                        {cleanHostname(profile.website)}
-                      </span>
-                      <ExternalLink
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden
-                      />
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* Verification & Official Sources */}
-          <section className="rounded-2xl border border-[#EAE2D6] bg-[#FAF7F2] px-4 py-3.5 text-xs text-[#5A5466]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#1D2B4B]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#2F6B66]" aria-hidden />
-                <span>{profile.status ?? "Active"} listing</span>
-              </span>
-              {verifiedDate && (
-                <span className="text-[11px] font-medium text-[#6B6578]">
-                  Verified {verifiedDate}
-                </span>
-              )}
-            </div>
-
-            {profile.sourceUrls.length > 0 && (
-              <div className="mt-2.5 border-t border-[#E8E1D5] pt-2.5">
-                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8A8494]">
-                  Official Sources
-                </p>
-                <ul className="mt-1.5 space-y-1">
-                  {profile.sourceUrls.map((src) => (
-                    <li key={src}>
-                      <a
-                        href={src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex max-w-full items-center gap-1 text-[11.5px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
-                      >
-                        <span className="truncate">
-                          {formatSourceUrlLabel(src)}
-                        </span>
-                        <ArrowUpRight
-                          className="h-3 w-3 shrink-0"
-                          aria-hidden
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </section>
         </aside>
       </div>
