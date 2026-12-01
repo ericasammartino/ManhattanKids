@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { ArrowUpRight, MessageSquare } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 
 export default function Footer() {
   return (
@@ -75,10 +77,29 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-[#E8E1D5]/80 pt-5 text-xs text-[#6B6578]/90">
+        <div className="mt-6 flex flex-col gap-2 border-t border-[#E8E1D5]/80 pt-5 text-xs text-[#6B6578]/90 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Little City Life. All rights reserved.
           </p>
+          {ORGANIZATION_PAGES_ENABLED && (
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-4 font-semibold text-[#5A5466]"
+            >
+              <Link
+                href="/#programs"
+                className="transition-colors hover:text-[#1D2B4B] hover:underline underline-offset-4"
+              >
+                Programs
+              </Link>
+              <Link
+                href="/organizations"
+                className="transition-colors hover:text-[#1D2B4B] hover:underline underline-offset-4"
+              >
+                Organizations
+              </Link>
+            </nav>
+          )}
         </div>
       </div>
     </footer>

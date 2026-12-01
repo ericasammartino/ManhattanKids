@@ -1,12 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
+import Link from "next/link";
 import type { EnrichedActivity } from "@/types";
 import {
   formatAgeRange,
   resolveActivityImage,
   safeExternalUrl,
 } from "@/lib/data";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
+import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import {
   displaySubcategory,
   formatDayRange,
@@ -31,6 +34,7 @@ import {
 } from "@/lib/activity-filters";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import {
+  ArrowRight,
   ArrowUpRight,
   Calendar,
   ChevronDown,
@@ -125,6 +129,9 @@ export default function GroupedActivityCard({
     activity.organization?.["Organization Name"] ??
     activity["Default Location Name"] ??
     "";
+  const organizationProfile = ORGANIZATION_PAGES_ENABLED
+    ? getOrganizationProfileForActivity(activity)
+    : undefined;
   const ageRange = formatAgeRange(
     activity["Age Minimum"],
     activity["Age Maximum"]
@@ -223,7 +230,16 @@ export default function GroupedActivityCard({
               </div>
               {provider && !textFallback && (
                 <p className="mt-1 line-clamp-2 text-center text-[10px] font-semibold leading-tight text-[#1D2B4B]/80 sm:mt-1.5">
-                  {provider}
+                  {organizationProfile ? (
+                    <Link
+                      href={`/organizations/${organizationProfile.slug}`}
+                      className="underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#1D2B4B] hover:decoration-[#F6B346]"
+                    >
+                      {provider}
+                    </Link>
+                  ) : (
+                    provider
+                  )}
                 </p>
               )}
             </div>
@@ -298,16 +314,29 @@ export default function GroupedActivityCard({
             )}
           </div>
 
-          {website && (
-            <a
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-[1] -mt-1 inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
-            >
-              <span>Website</span>
-              <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden />
-            </a>
+          {(website || organizationProfile) && (
+            <div className="relative z-[1] -mt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              {website && (
+                <a
+                  href={website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
+                >
+                  <span>Website</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden />
+                </a>
+              )}
+              {organizationProfile && (
+                <Link
+                  href={`/organizations/${organizationProfile.slug}`}
+                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08] hover:underline"
+                >
+                  <span>View organization page</span>
+                  <ArrowRight className="h-3.5 w-3.5 flex-shrink-0 text-[#B86E08]" aria-hidden />
+                </Link>
+              )}
+            </div>
           )}
 
           <p className="relative z-[1] text-[13px] font-bold text-[#1D2B4B]">
@@ -427,7 +456,16 @@ export default function GroupedActivityCard({
             </h3>
             {provider && (
               <p className="mt-0.5 truncate text-[13px] text-[#8A8494]">
-                {provider}
+                {organizationProfile ? (
+                  <Link
+                    href={`/organizations/${organizationProfile.slug}`}
+                    className="text-[#5A5466] underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#1D2B4B] hover:decoration-[#F6B346]"
+                  >
+                    {provider}
+                  </Link>
+                ) : (
+                  provider
+                )}
               </p>
             )}
           </div>

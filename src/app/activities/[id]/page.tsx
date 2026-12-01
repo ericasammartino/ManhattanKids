@@ -14,7 +14,20 @@ import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
 } from "@/lib/taxonomy";
-import { MapPin, Clock, Calendar, ExternalLink, ArrowUpRight, ArrowLeft, Info, Tag } from "lucide-react";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
+import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
+import {
+  MapPin,
+  Clock,
+  Calendar,
+  ExternalLink,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Info,
+  Tag,
+} from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 
 interface Props {
@@ -44,6 +57,9 @@ export default async function ActivityDetailPage({ params }: Props) {
   const registrationUrl = safeExternalUrl(activity["Registration URL"]);
   const sourceUrl = safeExternalUrl(activity["Source URL"]);
   const locationWebsite = safeExternalUrl(activity.location?.["Website"]);
+  const organizationProfile = ORGANIZATION_PAGES_ENABLED
+    ? getOrganizationProfileForActivity(activity)
+    : undefined;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
@@ -95,9 +111,25 @@ export default async function ActivityDetailPage({ params }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Main content */}
         <div className="md:col-span-2">
-          <div className="mb-1 text-sm text-gray-500 font-medium">
-            {activity.organization?.["Organization Name"]}
-          </div>
+          {organizationProfile ? (
+            <div className="mb-2">
+              <Link
+                href={`/organizations/${organizationProfile.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#F6B346] hover:bg-[#FFF6E5]"
+              >
+                <Building2 className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+                <span>
+                  {activity.organization?.["Organization Name"] ??
+                    organizationProfile.name}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+              </Link>
+            </div>
+          ) : (
+            <div className="mb-1 text-sm text-gray-500 font-medium">
+              {activity.organization?.["Organization Name"]}
+            </div>
+          )}
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
             {activity["Activity Name"]}
           </h1>
@@ -279,6 +311,33 @@ export default async function ActivityDetailPage({ params }: Props) {
               </a>
             )}
           </div>
+
+          {/* Organization profile card */}
+          {organizationProfile && (
+            <div className="rounded-2xl border border-[#E8E1D5] bg-[#FAF7F2] p-5 space-y-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#5A5466]">
+                Organization
+              </h3>
+              <div className="text-sm font-bold text-[#1D2B4B]">
+                {organizationProfile.name}
+              </div>
+              {organizationProfile.venueType && (
+                <p className="text-xs text-[#5A5466]">
+                  {organizationProfile.venueType}
+                  {organizationProfile.crossStreets
+                    ? ` · ${organizationProfile.crossStreets}`
+                    : ""}
+                </p>
+              )}
+              <Link
+                href={`/organizations/${organizationProfile.slug}`}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+              >
+                <span>View organization page</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+              </Link>
+            </div>
+          )}
 
           {/* Location card */}
           {activity.location && (

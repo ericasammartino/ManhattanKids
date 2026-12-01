@@ -61,12 +61,12 @@ export default function OrganizationsDirectoryPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-bold text-[#1D2B4B]">
             {organizations.length} organizations
           </span>
           <Link
-            href="/"
+            href="/#programs"
             className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-white px-4 py-1.5 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
           >
             <span>Afterschool Programs</span>

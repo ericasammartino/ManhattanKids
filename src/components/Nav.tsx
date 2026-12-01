@@ -1,13 +1,27 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageSquare } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Building2, MessageSquare } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
+import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 
 export default function Nav() {
+  const pathname = usePathname();
+  const isOrganizationsActive =
+    pathname === "/organizations" || pathname.startsWith("/organizations/");
+  const isProgramsActive =
+    pathname === "/" ||
+    pathname === "/activities" ||
+    pathname.startsWith("/activities/");
+
   return (
     <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-2.5 px-4 sm:gap-4 sm:px-5 md:h-20 md:px-6">
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-2.5 px-4 sm:gap-4 sm:px-5 md:h-20 md:px-6 ${
+          ORGANIZATION_PAGES_ENABLED ? "h-[3.75rem]" : "h-[4.25rem]"
+        }`}
+      >
         <Link
           href="/"
           className="inline-flex flex-shrink-0 items-center"
@@ -24,6 +38,26 @@ export default function Nav() {
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
+          {ORGANIZATION_PAGES_ENABLED && (
+            <Link
+              href="/organizations"
+              aria-current={isOrganizationsActive ? "page" : undefined}
+              className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors md:inline-flex ${
+                isOrganizationsActive
+                  ? "border-[#F6B346] bg-[#FFF6E5] text-[#1D2B4B] shadow-[0_1px_4px_rgba(246,179,70,0.2)]"
+                  : "border-transparent bg-transparent text-[#1D2B4B] hover:border-[#E8E1D5] hover:bg-[#FAF7F2]"
+              }`}
+            >
+              <Building2
+                className={`h-3.5 w-3.5 flex-shrink-0 ${
+                  isOrganizationsActive ? "text-[#B86E08]" : "text-[#5A5466]"
+                }`}
+                aria-hidden
+              />
+              <span>Organizations</span>
+            </Link>
+          )}
+
           <a
             href={FEEDBACK_FORM_URL}
             target="_blank"
@@ -41,12 +75,49 @@ export default function Nav() {
 
           <Link
             href="/#programs"
-            className="inline-flex items-center whitespace-nowrap rounded-full border border-transparent bg-[#1D2B4B] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-4 sm:py-2 sm:text-sm"
+            className={`${
+              ORGANIZATION_PAGES_ENABLED ? "hidden md:inline-flex" : "inline-flex"
+            } items-center whitespace-nowrap rounded-full border border-transparent bg-[#1D2B4B] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-4 sm:py-2 sm:text-sm`}
           >
             Find Programs
           </Link>
         </div>
       </div>
+
+      {ORGANIZATION_PAGES_ENABLED && (
+        <div className="border-t border-[#E8E1D5]/80 bg-[#FAF7F2]/90 md:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-5">
+            <Link
+              href="/#programs"
+              aria-current={isProgramsActive ? "page" : undefined}
+              className={`inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                isProgramsActive
+                  ? "border-transparent bg-[#1D2B4B] text-white"
+                  : "border-[#E8E1D5] bg-white text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-[#F3ECE0]"
+              }`}
+            >
+              Find Programs
+            </Link>
+            <Link
+              href="/organizations"
+              aria-current={isOrganizationsActive ? "page" : undefined}
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                isOrganizationsActive
+                  ? "border-[#F6B346] bg-[#FFF6E5] text-[#1D2B4B] shadow-[0_1px_3px_rgba(246,179,70,0.2)]"
+                  : "border-[#E8E1D5] bg-white text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-[#F3ECE0]"
+              }`}
+            >
+              <Building2
+                className={`h-3.5 w-3.5 flex-shrink-0 ${
+                  isOrganizationsActive ? "text-[#B86E08]" : "text-[#5A5466]"
+                }`}
+                aria-hidden
+              />
+              <span>Organizations</span>
+            </Link>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
