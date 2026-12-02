@@ -2232,8 +2232,8 @@
     "phone": "212-600-1010",
     "instagramUrl": "https://www.instagram.com/launchmathscience/",
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/launch.jpg",
+    "featuredImageAlt": "Children in a STEM class at Launch",
     "logoUrl": "/logos/launch-math.png",
     "logoAlt": "Launch Math logo",
     "logoCaption": null,
@@ -2441,8 +2441,8 @@
     "phone": "212-310-6600",
     "instagramUrl": "https://www.instagram.com/centralparknyc/",
     "facebookUrl": "https://www.facebook.com/CentralParkNYC/",
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/central-park.jpg",
+    "featuredImageAlt": "Central Park lawns and paths",
     "logoUrl": "/logos/central-park-conservancy.png",
     "logoAlt": "Central Park Conservancy logo",
     "logoCaption": null,
@@ -2514,8 +2514,8 @@
     "phone": "212-870-3070",
     "instagramUrl": "https://www.instagram.com/riversideparknyc/",
     "facebookUrl": "https://www.facebook.com/Riverside.Park.Conservancy/",
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/riverside-park.jpg",
+    "featuredImageAlt": "Hudson River waterfront in Riverside Park",
     "logoUrl": "/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
@@ -2526,67 +2526,6 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Park extends beyond UWS; permits and certain facilities may cost extra."
-  },
-  {
-    "slug": "my-gym",
-    "organizationId": "ORG-0035",
-    "name": "My Gym",
-    "organizationType": "Business",
-    "venueType": "Sports Facility / Gym",
-    "description": "Children's fitness franchise offering gymnastics-based movement classes and birthday parties.",
-    "categories": [
-      "Sports & Movement"
-    ],
-    "subcategories": [
-      "Gymnastics"
-    ],
-    "activityTypes": [
-      "Class",
-      "Birthday Party"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": "209 W 79th St, New York, NY 10024",
-    "crossStreets": "79th & Amsterdam",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": "Likely branch: My Gym West 79th, 209 W 79th St between Broadway & Amsterdam (opened Sept 2020). Not assigned pending your duplicate decision.",
-    "hoursOfOperation": null,
-    "hoursNotes": null,
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": null,
-    "costStructure": "Class",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [
-      "Kids' Classes",
-      "Toddler-Friendly"
-    ],
-    "seasonalTags": [],
-    "website": "https://www.mygym.com/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": "/logos/my-gym.png",
-    "logoAlt": "My Gym logo",
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://www.ilovetheupperwestside.com/my-gym-now-open-on-79th-street/"
-    ],
-    "lastVerified": "2026-11-30",
-    "notes": "Likely duplicate of My Gym Upper West 79th (209 W 79th St); generic record has no confirmed branch. Retained pending decision."
   },
   {
     "slug": "central-rock-gym",
@@ -3354,71 +3293,6 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Existing address retained; confirm whether it is an office or activity venue. Published office hours are not class hours."
-  },
-  {
-    "slug": "shakespeare-in-the-park",
-    "organizationId": "ORG-0051",
-    "name": "Shakespeare in the Park",
-    "organizationType": "Nonprofit",
-    "venueType": "Performance Venue",
-    "description": "The Public Theater presents free outdoor theatrical productions in Central Park each summer.",
-    "categories": [
-      "Entertainment"
-    ],
-    "subcategories": [
-      "Theater"
-    ],
-    "activityTypes": [
-      "Performance",
-      "Event"
-    ],
-    "locationId": "LOC-0051",
-    "locationName": "Delacorte Theater",
-    "address": "Central Park, mid-park at 80th Street, New York, NY",
-    "crossStreets": "81st & Central Park West (entrance)",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10024",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Outdoor",
-    "locationNotes": "Enter at W 81st St & Central Park West or E 79th St & Fifth Ave. Delacorte recently revitalized; restroom renovated.",
-    "hoursOfOperation": null,
-    "hoursNotes": "2026 season: Romeo & Juliet May 22–Jun 28; The Winter's Tale ended Aug 23. Performance days vary weekly; 2027 dates not yet announced.",
-    "daysOpen": [],
-    "hoursUrl": "https://publictheater.org/free-shakespeare-in-the-park/",
-    "admission": "Free tickets required",
-    "admissionNotes": "Free tickets handed out at noon on performance days at the Delacorte, vouchers at ~50 citywide locations, plus a TodayTix digital lottery.",
-    "costStructure": "Free",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Required",
-    "amenities": [
-      "Wheelchair Accessible",
-      "Restrooms",
-      "Seating"
-    ],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [
-      "Summer"
-    ],
-    "website": "https://publictheater.org/free-shakespeare-in-the-park/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://publictheater.org/media/svpd2erk/ticketing-guide-to-the-delacorte-2026.pdf",
-      "https://www.centralparknyc.org/locations/delacorte-theater"
-    ],
-    "lastVerified": "2026-11-30",
-    "notes": "Seasonal program, not a year-round venue; check next season calendar."
   },
   {
     "slug": "west-side-community-garden",
