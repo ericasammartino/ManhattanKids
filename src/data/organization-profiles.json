@@ -1,7 +1,7 @@
 [
   {
     "slug": "hippo-playground",
-    "organizationId": "ORG-0013",
+    "organizationId": "ORG-0053",
     "name": "Hippo Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -29,7 +29,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "7am–dusk",
+    "hoursOfOperation": "7am\u2013dusk",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -80,8 +80,8 @@
   },
   {
     "slug": "play-street-museum",
-    "organizationId": "ORG-0003",
-    "name": "Play Street Museum – Upper West Side",
+    "organizationId": "ORG-0057",
+    "name": "Play Street Museum \u2013 Upper West Side",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
     "description": "Imaginative town-themed play space with creative crafts, timed play and family events.",
@@ -97,7 +97,7 @@
       "Birthday Party"
     ],
     "locationId": "LOC-0003",
-    "locationName": "Play Street Museum – Upper West Side",
+    "locationName": "Play Street Museum \u2013 Upper West Side",
     "address": "805 Columbus Ave",
     "crossStreets": "100th & Columbus",
     "neighborhood": "Upper West Side",
@@ -107,7 +107,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 8:30am–6pm; Sat–Sun 9–10:30am limited public play",
+    "hoursOfOperation": "Mon\u2013Fri 8:30am\u20136pm; Sat\u2013Sun 9\u201310:30am limited public play",
     "hoursNotes": "In timed sessions",
     "daysOpen": [
       "Monday",
@@ -119,7 +119,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.uws.playstreetmuseum.com/contact",
-    "admission": "$35 child ages 1–8; $10 adult",
+    "admission": "$35 child ages 1\u20138; $10 adult",
     "admissionNotes": null,
     "costStructure": "Visit",
     "minimumAge": 1,
@@ -157,7 +157,7 @@
   },
   {
     "slug": "american-museum-of-natural-history",
-    "organizationId": "ORG-0002",
+    "organizationId": "ORG-0056",
     "name": "American Museum of Natural History",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
@@ -188,7 +188,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "10am–5:30pm",
+    "hoursOfOperation": "10am\u20135:30pm",
     "hoursNotes": "Closed Thanksgiving and Christmas",
     "daysOpen": [
       "Monday",
@@ -200,7 +200,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.amnh.org/plan-your-visit",
-    "admission": "Standard adult $37, child 3–12 $22",
+    "admission": "Standard adult $37, child 3\u201312 $22",
     "admissionNotes": "NY residents pay what you wish for general admission, under 3 free; Special exhibitions cost extra.",
     "costStructure": "Visit",
     "minimumAge": 0,
@@ -240,7 +240,7 @@
   },
   {
     "slug": "childrens-museum-of-manhattan",
-    "organizationId": "ORG-0001",
+    "organizationId": "ORG-0054",
     "name": "Children's Museum of Manhattan",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
@@ -266,7 +266,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "10am–5pm",
+    "hoursOfOperation": "10am\u20135pm",
     "hoursNotes": "Summer and holiday Mondays vary",
     "daysOpen": [
       "Tuesday",
@@ -322,7 +322,7 @@
   },
   {
     "slug": "kidville",
-    "organizationId": "ORG-0012",
+    "organizationId": "ORG-0055",
     "name": "Kidville",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
@@ -359,7 +359,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "9am–6pm",
+    "hoursOfOperation": "9am\u20136pm",
     "hoursNotes": "Weekends by party schedule",
     "daysOpen": [
       "Monday",
@@ -408,7 +408,7 @@
   },
   {
     "slug": "marlene-meyerson-jcc-manhattan",
-    "organizationId": "ORG-0004",
+    "organizationId": "ORG-0001",
     "name": "Marlene Meyerson JCC Manhattan",
     "organizationType": "Nonprofit",
     "venueType": "Community Center",
@@ -443,7 +443,7 @@
     "longitude": null,
     "setting": "Indoor & Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 6am–10pm; Sat–Sun 7am–9pm",
+    "hoursOfOperation": "Mon\u2013Fri 6am\u201310pm; Sat\u2013Sun 7am\u20139pm",
     "hoursNotes": "Building hours differ from individual facilities and programs.",
     "daysOpen": [
       "Monday",
@@ -471,7 +471,7 @@
       "Wheelchair Accessible",
       "Pool",
       "Gym",
-      "Café",
+      "Caf\u00e9",
       "Rooftop Playground"
     ],
     "kidFriendlyFeatures": [
@@ -505,7 +505,7 @@
   },
   {
     "slug": "funfit-kids",
-    "organizationId": "ORG-0005",
+    "organizationId": "ORG-0016",
     "name": "FunFit Kids",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -536,7 +536,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–5pm; Fri 9am–4pm; Sat 10am–5pm; Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Thu 9am\u20135pm; Fri 9am\u20134pm; Sat 10am\u20135pm; Sun 10am\u20136pm",
     "hoursNotes": "Hours vary by program.",
     "daysOpen": [
       "Monday",
@@ -593,7 +593,7 @@
   },
   {
     "slug": "my-gym-upper-west-79th",
-    "organizationId": "ORG-0006",
+    "organizationId": "ORG-0058",
     "name": "My Gym Upper West 79th",
     "organizationType": "Business",
     "venueType": "Studio, Sports Facility / Gym",
@@ -619,7 +619,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon, Tue, Thu 9am–6pm; Wed 9am–5pm; Fri 9am–2pm; Sat 9am–1pm",
+    "hoursOfOperation": "Mon, Tue, Thu 9am\u20136pm; Wed 9am\u20135pm; Fri 9am\u20132pm; Sat 9am\u20131pm",
     "hoursNotes": "Members may arrive up to 15 minutes before class and remain up to 15 minutes afterward.",
     "daysOpen": [
       "Monday",
@@ -658,7 +658,7 @@
   },
   {
     "slug": "robofun",
-    "organizationId": "ORG-0007",
+    "organizationId": "ORG-0010",
     "name": "Robofun",
     "organizationType": "Business",
     "venueType": "School / Education Center",
@@ -686,7 +686,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Sun–Fri 9am–6pm; Sat 9am–5pm",
+    "hoursOfOperation": "Sun\u2013Fri 9am\u20136pm; Sat 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -731,7 +731,7 @@
   },
   {
     "slug": "spark",
-    "organizationId": "ORG-0008",
+    "organizationId": "ORG-0059",
     "name": "SPARK",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -761,7 +761,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 9am–4pm; Sat 9am–3pm; Sun 9am–5pm",
+    "hoursOfOperation": "Mon\u2013Fri 9am\u20134pm; Sat 9am\u20133pm; Sun 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -813,7 +813,7 @@
   },
   {
     "slug": "discovery-programs",
-    "organizationId": "ORG-0009",
+    "organizationId": "ORG-0018",
     "name": "Discovery Programs",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -845,7 +845,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–8pm; Fri 9am–6pm; Sat 9:30am–1pm",
+    "hoursOfOperation": "Mon\u2013Thu 9am\u20138pm; Fri 9am\u20136pm; Sat 9:30am\u20131pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -898,11 +898,11 @@
   },
   {
     "slug": "new-york-historical-society",
-    "organizationId": "ORG-0010",
+    "organizationId": "ORG-0060",
     "name": "The New York Historical Society",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
-    "description": "History museum with exhibitions and a dedicated children’s history museum.",
+    "description": "History museum with exhibitions and a dedicated children\u2019s history museum.",
     "categories": [
       "Museums & Culture"
     ],
@@ -926,7 +926,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Tue–Thu and Sat–Sun 11am–5pm; Fri 11am–8pm",
+    "hoursOfOperation": "Tue\u2013Thu and Sat\u2013Sun 11am\u20135pm; Fri 11am\u20138pm",
     "hoursNotes": null,
     "daysOpen": [
       "Tuesday",
@@ -937,8 +937,8 @@
       "Sunday"
     ],
     "hoursUrl": null,
-    "admission": "Adults $24; ages 5–13 $6",
-    "admissionNotes": "under 5 free; Fri 5–8pm pay what you wish",
+    "admission": "Adults $24; ages 5\u201313 $6",
+    "admissionNotes": "under 5 free; Fri 5\u20138pm pay what you wish",
     "costStructure": "Visit",
     "minimumAge": 0,
     "maximumAge": null,
@@ -954,7 +954,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/images/organizations/new-york-historical-society.jpg",
-    "featuredImageAlt": "DiMenna Children’s History Museum banners on the New-York Historical Society facade",
+    "featuredImageAlt": "DiMenna Children\u2019s History Museum banners on the New-York Historical Society facade",
     "logoUrl": "/logos/nyhs.png",
     "logoAlt": "New-York Historical Society Museum & Library logo",
     "logoCaption": null,
@@ -968,7 +968,7 @@
   },
   {
     "slug": "playday-uws",
-    "organizationId": "ORG-0011",
+    "organizationId": "ORG-0061",
     "name": "Playday",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1000,9 +1000,9 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Grown Up & Me (ages 1–4) requires a caregiver; most other programs ages 5+.",
-    "hoursOfOperation": "After-school Mon–Fri 3pm–6pm; camps 9am–5pm",
-    "hoursNotes": "Schedule varies by booking. After-school runs Sept–June; camps on school breaks and July–Aug; weekend party slots.",
+    "locationNotes": "Grown Up & Me (ages 1\u20134) requires a caregiver; most other programs ages 5+.",
+    "hoursOfOperation": "After-school Mon\u2013Fri 3pm\u20136pm; camps 9am\u20135pm",
+    "hoursNotes": "Schedule varies by booking. After-school runs Sept\u2013June; camps on school breaks and July\u2013Aug; weekend party slots.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1047,7 +1047,7 @@
   },
   {
     "slug": "swedish-cottage-marionette-theater",
-    "organizationId": "ORG-0014",
+    "organizationId": "ORG-0062",
     "name": "Swedish Cottage Marionette Theater",
     "organizationType": "Nonprofit",
     "venueType": "Theater",
@@ -1074,8 +1074,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Inside Central Park near the W 79th St entrance.",
-    "hoursOfOperation": "Weekend performances (shows run ~40–45 min)",
-    "hoursNotes": "Weekend-only schedule during the 2026 renovation. Ticketing line Wed–Sun 9am–5pm.",
+    "hoursOfOperation": "Weekend performances (shows run ~40\u201345 min)",
+    "hoursNotes": "Weekend-only schedule during the 2026 renovation. Ticketing line Wed\u2013Sun 9am\u20135pm.",
     "daysOpen": [
       "Saturday",
       "Sunday"
@@ -1112,11 +1112,11 @@
       "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Suggested ages 3–7, not admission limits. Renovations affect schedule; verify before visiting."
+    "notes": "Suggested ages 3\u20137, not admission limits. Renovations affect schedule; verify before visiting."
   },
   {
     "slug": "little-shop-of-crafts",
-    "organizationId": "ORG-0015",
+    "organizationId": "ORG-0063",
     "name": "Little Shop of Crafts",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1144,7 +1144,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Daily 11am–7pm",
+    "hoursOfOperation": "Daily 11am\u20137pm",
     "hoursNotes": "Last seating 90 min before closing; call to confirm hours in case of private events.",
     "daysOpen": [
       "Monday",
@@ -1156,7 +1156,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://littleshopny.com/",
-    "admission": "$25–$45 per project",
+    "admission": "$25\u2013$45 per project",
     "admissionNotes": "No sitting fee or time charge. Reservations needed for groups of 5+.",
     "costStructure": "Visit",
     "minimumAge": null,
@@ -1187,7 +1187,7 @@
   },
   {
     "slug": "color-me-mine",
-    "organizationId": "ORG-0016",
+    "organizationId": "ORG-0064",
     "name": "Color Me Mine",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1216,8 +1216,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Daily 10am–9pm",
-    "hoursNotes": "Official site says daily 10am–9pm; a 2025 Lincoln Square BID listing shows Mon–Thu 10am–8pm.",
+    "hoursOfOperation": "Daily 10am\u20139pm",
+    "hoursNotes": "Official site says daily 10am\u20139pm; a 2025 Lincoln Square BID listing shows Mon\u2013Thu 10am\u20138pm.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1229,7 +1229,7 @@
     ],
     "hoursUrl": "https://upperwestside.colormemine.com/",
     "admission": "Studio fee plus cost of piece",
-    "admissionNotes": "Third-party listings report a ~$15–$16 per-painter studio fee; not confirmed on the official site.",
+    "admissionNotes": "Third-party listings report a ~$15\u2013$16 per-painter studio fee; not confirmed on the official site.",
     "costStructure": "Visit, Class",
     "minimumAge": null,
     "maximumAge": null,
@@ -1259,7 +1259,7 @@
   },
   {
     "slug": "childrens-art-classes-nyc",
-    "organizationId": "ORG-0017",
+    "organizationId": "ORG-0065",
     "name": "Children's Art Classes",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1289,7 +1289,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "See the 2026–2027 class schedule PDF on the website.",
+    "hoursNotes": "See the 2026\u20132027 class schedule PDF on the website.",
     "daysOpen": [],
     "hoursUrl": "https://ny-new-york.childrensartclasses.com/",
     "admission": null,
@@ -1310,7 +1310,7 @@
     "instagramUrl": "https://www.instagram.com/cac.nyc/",
     "facebookUrl": "https://www.facebook.com/people/Childrens-Art-Classes-NYC/100095421815346/",
     "featuredImage": "/images/organizations/childrens-art-classes.jpg",
-    "featuredImageAlt": "Young student drawing at a table in a children’s art classroom",
+    "featuredImageAlt": "Young student drawing at a table in a children\u2019s art classroom",
     "logoUrl": "/logos/childrens-art-classes.png",
     "logoAlt": "Children's Art Classes logo",
     "logoCaption": null,
@@ -1319,11 +1319,11 @@
       "https://ny-new-york.childrensartclasses.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Age tiers: Tiny Hands 3–4, Intro to Art 5–6, Beginning Art 7–8, Art 1 9+, Art 2 by prerequisite; teen portfolio prep."
+    "notes": "Age tiers: Tiny Hands 3\u20134, Intro to Art 5\u20136, Beginning Art 7\u20138, Art 1 9+, Art 2 by prerequisite; teen portfolio prep."
   },
   {
     "slug": "the-art-studio-ny",
-    "organizationId": "ORG-0018",
+    "organizationId": "ORG-0066",
     "name": "The Art Studio",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1351,8 +1351,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Kids classes weekday afternoons/evenings (~3:30pm–8:30pm)",
-    "hoursNotes": "Runs in session blocks (Dec–Jan, Jan–Jun); occasional Saturday open studio; winter-break and summer camps.",
+    "hoursOfOperation": "Kids classes weekday afternoons/evenings (~3:30pm\u20138:30pm)",
+    "hoursNotes": "Runs in session blocks (Dec\u2013Jan, Jan\u2013Jun); occasional Saturday open studio; winter-break and summer camps.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1361,8 +1361,8 @@
       "Friday"
     ],
     "hoursUrl": "https://www.theartstudiony.com/kids-painting-classes/",
-    "admission": "$175–$664 per session block",
-    "admissionNotes": "Winter break camp $120/day; Summer Art Safari $499–$950/week; open studio $65.",
+    "admission": "$175\u2013$664 per session block",
+    "admissionNotes": "Winter break camp $120/day; Summer Art Safari $499\u2013$950/week; open studio $65.",
     "costStructure": "Class",
     "minimumAge": 5,
     "maximumAge": null,
@@ -1396,7 +1396,7 @@
   },
   {
     "slug": "art-on-the-block",
-    "organizationId": "ORG-0019",
+    "organizationId": "ORG-0067",
     "name": "Art on the Block",
     "organizationType": "Business",
     "venueType": "Cultural Center",
@@ -1424,7 +1424,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Tue–Sat 11am–6pm",
+    "hoursOfOperation": "Tue\u2013Sat 11am\u20136pm",
     "hoursNotes": null,
     "daysOpen": [
       "Tuesday",
@@ -1464,11 +1464,11 @@
       "https://artistcommunities.org/directory/organizations/art-block-nyc"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Family workshops ages 3–10 with an adult; other programs serve adults. Some workshops require registration; drop-ins do not."
+    "notes": "Family workshops ages 3\u201310 with an adult; other programs serve adults. Some workshops require registration; drop-ins do not."
   },
   {
     "slug": "juliette-ellas-playdate",
-    "organizationId": "ORG-0020",
+    "organizationId": "ORG-0068",
     "name": "Juliette & Ella's Playdate",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
@@ -1528,11 +1528,11 @@
       "https://kindredvillages.com/things-to-do/upper-west-side/music"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0–10."
+    "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0\u201310."
   },
   {
     "slug": "symphony-space",
-    "organizationId": "ORG-0021",
+    "organizationId": "ORG-0069",
     "name": "Symphony Space",
     "organizationType": "Nonprofit",
     "venueType": "Performance Venue",
@@ -1563,8 +1563,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Box office Tue–Sat 2pm–6pm (phone); 3pm–6pm at window on performance days",
-    "hoursNotes": "Window open only on performance days and closes 30 min after curtain; remote office Tue–Sat 11am–6pm on non-event days.",
+    "hoursOfOperation": "Box office Tue\u2013Sat 2pm\u20136pm (phone); 3pm\u20136pm at window on performance days",
+    "hoursNotes": "Window open only on performance days and closes 30 min after curtain; remote office Tue\u2013Sat 11am\u20136pm on non-event days.",
     "daysOpen": [
       "Tuesday",
       "Wednesday",
@@ -1607,7 +1607,7 @@
   },
   {
     "slug": "paint-play",
-    "organizationId": "ORG-0022",
+    "organizationId": "ORG-0070",
     "name": "Paint Play",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1633,7 +1633,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Monday–Friday 9am–5pm",
+    "hoursOfOperation": "Monday\u2013Friday 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -1674,7 +1674,7 @@
   },
   {
     "slug": "riverrun-playground",
-    "organizationId": "ORG-0023",
+    "organizationId": "ORG-0071",
     "name": "Riverrun Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -1700,7 +1700,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
-    "locationNotes": "Stream-like water channel with sprinklers, sculptural sandbox, swings; play equipment for ages 5–12. Public restroom on site.",
+    "locationNotes": "Stream-like water channel with sprinklers, sculptural sandbox, swings; play equipment for ages 5\u201312. Public restroom on site.",
     "hoursOfOperation": null,
     "hoursNotes": "Follow hours posted at the playground entrance; spray showers run in warm weather.",
     "daysOpen": [
@@ -1748,7 +1748,7 @@
   },
   {
     "slug": "adventure-playground",
-    "organizationId": "ORG-0024",
+    "organizationId": "ORG-0072",
     "name": "Adventure Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -1775,8 +1775,8 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Near the W 67th St entrance. Recommended for school-age kids; accessible surface, water feature and sand table.",
-    "hoursOfOperation": "8am–sunset, weather permitting",
-    "hoursNotes": "Central Park Conservancy lists 8am–sunset; NYC Parks lists 7am–6pm (Nov–Mar 1) and 7am–9pm (Mar 2–Oct 31).",
+    "hoursOfOperation": "8am\u2013sunset, weather permitting",
+    "hoursNotes": "Central Park Conservancy lists 8am\u2013sunset; NYC Parks lists 7am\u20136pm (Nov\u2013Mar 1) and 7am\u20139pm (Mar 2\u2013Oct 31).",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1821,11 +1821,11 @@
   },
   {
     "slug": "alices-tea-cup",
-    "organizationId": "ORG-0025",
+    "organizationId": "ORG-0073",
     "name": "Alice's Tea Cup",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café",
-    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children’s menu.",
+    "venueType": "Restaurant / Caf\u00e9",
+    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children\u2019s menu.",
     "categories": [
       "Entertainment"
     ],
@@ -1848,7 +1848,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 11am–6pm; Sat–Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Fri 11am\u20136pm; Sat\u2013Sun 10am\u20136pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -1861,7 +1861,7 @@
     ],
     "hoursUrl": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
     "admission": "Wee Tea (kids) $39",
-    "admissionNotes": "$15 per person minimum on Sat–Sun; last dining-room seating 5:30pm.",
+    "admissionNotes": "$15 per person minimum on Sat\u2013Sun; last dining-room seating 5:30pm.",
     "costStructure": "Visit",
     "minimumAge": null,
     "maximumAge": null,
@@ -1893,7 +1893,7 @@
   },
   {
     "slug": "columbus-gym",
-    "organizationId": "ORG-0026",
+    "organizationId": "ORG-0074",
     "name": "Columbus Gym",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -1920,7 +1920,7 @@
     "setting": "Indoor",
     "locationNotes": "2nd floor; caregivers can watch classes through a viewing window.",
     "hoursOfOperation": null,
-    "hoursNotes": "Hours not published on the website; a directory lists Mon–Fri 8:30am–5:30pm, Sat 9:30am–5:30pm (unconfirmed).",
+    "hoursNotes": "Hours not published on the website; a directory lists Mon\u2013Fri 8:30am\u20135:30pm, Sat 9:30am\u20135:30pm (unconfirmed).",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -1954,7 +1954,7 @@
   },
   {
     "slug": "tarr-coyne-wild-west-playground",
-    "organizationId": "ORG-0027",
+    "organizationId": "ORG-0075",
     "name": "Tarr-Coyne Wild West Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -1981,7 +1981,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Near the W 93rd St entrance. Preschool and school-age; accessible surface, water feature, sand table and adaptive swings.",
-    "hoursOfOperation": "8am–sunset, weather permitting",
+    "hoursOfOperation": "8am\u2013sunset, weather permitting",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2029,7 +2029,7 @@
   },
   {
     "slug": "dinosaur-playground",
-    "organizationId": "ORG-0030",
+    "organizationId": "ORG-0078",
     "name": "Dinosaur Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -2106,7 +2106,7 @@
     "organizationId": "ORG-0032",
     "name": "Ellington in the Park",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café, Park",
+    "venueType": "Restaurant / Caf\u00e9, Park",
     "description": "Seasonal outdoor restaurant overlooking the Hudson River in Riverside Park.",
     "categories": [
       "Play & Exploration"
@@ -2130,7 +2130,7 @@
     "setting": "Outdoor",
     "locationNotes": "Enter at W 103rd St; ramp and stairs available.",
     "hoursOfOperation": "Daily in season; published closing times differ (8 PM or 11 PM). Weather dependent.",
-    "hoursNotes": "2026 season opened Apr 23; open daily late April–October and closes in November. FAQ lists 11am–11pm; location page lists 11am–8pm. Check Instagram on rainy days.",
+    "hoursNotes": "2026 season opened Apr 23; open daily late April\u2013October and closes in November. FAQ lists 11am\u201311pm; location page lists 11am\u20138pm. Check Instagram on rainy days.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2177,7 +2177,7 @@
   },
   {
     "slug": "launch",
-    "organizationId": "ORG-0028",
+    "organizationId": "ORG-0076",
     "name": "Launch",
     "organizationType": "Business",
     "venueType": "School / Education Center",
@@ -2246,7 +2246,7 @@
   },
   {
     "slug": "the-little-gym",
-    "organizationId": "ORG-0029",
+    "organizationId": "ORG-0077",
     "name": "The Little Gym",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -2272,7 +2272,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "2nd floor.",
-    "hoursOfOperation": "Daily 9am–7pm",
+    "hoursOfOperation": "Daily 9am\u20137pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2284,7 +2284,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.thelittlegym.com/new-york-upper-westside/",
-    "admission": "$205–$450 per month",
+    "admission": "$205\u2013$450 per month",
     "admissionNotes": "Monthly 1 class/week $225; 12-month 1 class/week $205/mo; Premium 2 classes/week $450/mo.",
     "costStructure": "Monthly Membership, Yearly Membership",
     "minimumAge": 0.333333333,
@@ -2342,7 +2342,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Phone and social links are for Riverside Park Conservancy, which manages the park.",
-    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2379,7 +2379,7 @@
       "https://riversideparknyc.org/park-faqs/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Public pier, not Pier I Café; confirm if café was intended. Park hours apply."
+    "notes": "Public pier, not Pier I Caf\u00e9; confirm if caf\u00e9 was intended. Park hours apply."
   },
   {
     "slug": "central-park",
@@ -2401,8 +2401,8 @@
     ],
     "locationId": "LOC-0033",
     "locationName": null,
-    "address": "Central Park West to Fifth Avenue, W 59th–110th St, New York, NY",
-    "crossStreets": "59th–110th & Central Park West",
+    "address": "Central Park West to Fifth Avenue, W 59th\u2013110th St, New York, NY",
+    "crossStreets": "59th\u2013110th & Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": null,
@@ -2410,8 +2410,8 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "6 AM–1 AM daily",
-    "hoursNotes": "Playgrounds open 8am–sunset, weather permitting.",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
+    "hoursNotes": "Playgrounds open 8am\u2013sunset, weather permitting.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2483,7 +2483,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2555,8 +2555,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "About 10,000 sq ft of climbing plus bouldering, auto belay, tension board and a fitness area.",
-    "hoursOfOperation": "Mon/Fri 8 AM–11 PM; Tue/Thu 10 AM–11 PM; Wed 6 AM–11 PM; Sat/Sun 8 AM–9 PM",
-    "hoursNotes": "Kids 12 and under: Mon/Fri 8am–6pm, Tue/Thu 10am–6pm, Wed 6am–6pm, Sat/Sun 8am–4pm.",
+    "hoursOfOperation": "Mon/Fri 8 AM\u201311 PM; Tue/Thu 10 AM\u201311 PM; Wed 6 AM\u201311 PM; Sat/Sun 8 AM\u20139 PM",
+    "hoursNotes": "Kids 12 and under: Mon/Fri 8am\u20136pm, Tue/Thu 10am\u20136pm, Wed 6am\u20136pm, Sat/Sun 8am\u20134pm.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2642,7 +2642,7 @@
     ],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Pricing not published on homepage. After-school grades PreK–8; camps grades PreK–9.",
+    "admissionNotes": "Pricing not published on homepage. After-school grades PreK\u20138; camps grades PreK\u20139.",
     "costStructure": "Class",
     "minimumAge": null,
     "maximumAge": null,
@@ -2670,7 +2670,7 @@
       "https://www.playonstudios.com/camps"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Summer camps cover grades K–9; exact organization-wide age limits not established. Existing coordinates and external ID retained."
+    "notes": "Summer camps cover grades K\u20139; exact organization-wide age limits not established. Existing coordinates and external ID retained."
   },
   {
     "slug": "bloomingdale-playground",
@@ -2797,15 +2797,15 @@
       "https://kidsgolfandtennis.com/contact"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Play-based tennis programs ages 2–7; contact provider for schedule and pricing."
+    "notes": "Play-based tennis programs ages 2\u20137; contact provider for schedule and pricing."
   },
   {
     "slug": "chaotic-good",
     "organizationId": "ORG-0041",
     "name": "Chaotic Good",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café",
-    "description": "Neighborhood café with tabletop games, family play opportunities and organized gaming events.",
+    "venueType": "Restaurant / Caf\u00e9",
+    "description": "Neighborhood caf\u00e9 with tabletop games, family play opportunities and organized gaming events.",
     "categories": [
       "Entertainment"
     ],
@@ -2829,7 +2829,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 8am–10pm; Fri 8am–11pm; Sat 9am–11pm; Sun 9am–10pm",
+    "hoursOfOperation": "Mon\u2013Thu 8am\u201310pm; Fri 8am\u201311pm; Sat 9am\u201311pm; Sun 9am\u201310pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2858,7 +2858,7 @@
     "instagramUrl": "https://www.instagram.com/chaoticgoodcafe/",
     "facebookUrl": null,
     "featuredImage": "/images/organizations/chaotic-good.jpg",
-    "featuredImageAlt": "Tabletop games and seating at Chaotic Good café",
+    "featuredImageAlt": "Tabletop games and seating at Chaotic Good caf\u00e9",
     "logoUrl": "/logos/chaotic-good.png",
     "logoAlt": "Chaotic Good logo",
     "logoCaption": null,
@@ -2874,8 +2874,8 @@
     "organizationId": "ORG-0042",
     "name": "Hex & Co",
     "organizationType": "Business",
-    "venueType": "Toy / Game Store, Restaurant / Café",
-    "description": "Board game café and gaming store with tabletop play, youth enrichment and role-playing programs.",
+    "venueType": "Toy / Game Store, Restaurant / Caf\u00e9",
+    "description": "Board game caf\u00e9 and gaming store with tabletop play, youth enrichment and role-playing programs.",
     "categories": [
       "Entertainment"
     ],
@@ -2900,7 +2900,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Near Columbia (Morningside Heights edge); 1,000+ game library. Weekend Kids Clubs plus after-school and day camps.",
-    "hoursOfOperation": "Mon–Thu 8am–11pm; Fri–Sat 9am–midnight; Sun 9am–11pm",
+    "hoursOfOperation": "Mon\u2013Thu 8am\u201311pm; Fri\u2013Sat 9am\u2013midnight; Sun 9am\u201311pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2912,7 +2912,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.hexnyc.com/",
-    "admission": "$15 walk-in; $10 child/student Mon–Thu excluding holidays; reservations from $17",
+    "admission": "$15 walk-in; $10 child/student Mon\u2013Thu excluding holidays; reservations from $17",
     "admissionNotes": "Kids clubs and camps register separately through the Hex camp site.",
     "costStructure": "Visit",
     "minimumAge": null,
@@ -2940,7 +2940,7 @@
       "https://www.hexnyc.com/bookings/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "West Side location near Columbia; reservations guarantee seating. Café seating rules differ from gameplay."
+    "notes": "West Side location near Columbia; reservations guarantee seating. Caf\u00e9 seating rules differ from gameplay."
   },
   {
     "slug": "dazzling-discoveries",
@@ -3011,7 +3011,7 @@
       "https://www.dazzlingdiscoveries.com/parties-events"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Camp ages 5–17; some camps use Skill Mill at 949 Amsterdam Ave; confirm assigned location."
+    "notes": "Camp ages 5\u201317; some camps use Skill Mill at 949 Amsterdam Ave; confirm assigned location."
   },
   {
     "slug": "cocoon",
@@ -3113,7 +3113,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": "Outdoor practice in Riverside Park in season.",
-    "hoursOfOperation": "Mon–Fri noon–8pm; Sat–Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Fri noon\u20138pm; Sat\u2013Sun 10am\u20136pm",
     "hoursNotes": "Website lists no separate summer schedule; confirm summer hours.",
     "daysOpen": [
       "Monday",
@@ -3229,11 +3229,11 @@
       "https://newyorkpreschool.com/location/upper-west-side/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Provider states ages 2 months–12 years."
+    "notes": "Provider states ages 2 months\u201312 years."
   },
   {
     "slug": "super-soccer-stars",
-    "organizationId": "ORG-0049",
+    "organizationId": "ORG-0033",
     "name": "Super Soccer Stars",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -3264,7 +3264,7 @@
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Pricing through registration. Parent & Me 1–2 yrs; Super Soccer Stars 2.5–10; Soccer Stars United 5–12.",
+    "admissionNotes": "Pricing through registration. Parent & Me 1\u20132 yrs; Super Soccer Stars 2.5\u201310; Soccer Stars United 5\u201312.",
     "costStructure": "Class",
     "minimumAge": 1,
     "maximumAge": 12,
@@ -3456,11 +3456,11 @@
     "setting": "Indoor",
     "locationNotes": "Six exterior and five interior steps; collapsible strollers recommended.",
     "hoursOfOperation": null,
-    "hoursNotes": "See the 2026–2027 Schedule & Registration page.",
+    "hoursNotes": "See the 2026\u20132027 Schedule & Registration page.",
     "daysOpen": [],
     "hoursUrl": "https://www.museartsnyc.com/",
     "admission": null,
-    "admissionNotes": "Tuition on the Tuition & Rates page. Music Together 0–5, Rhythm Kids 4–8, beginner piano 4–8.",
+    "admissionNotes": "Tuition on the Tuition & Rates page. Music Together 0\u20135, Rhythm Kids 4\u20138, beginner piano 4\u20138.",
     "costStructure": "Monthly Membership",
     "minimumAge": 0,
     "maximumAge": 8,
@@ -3491,7 +3491,7 @@
   },
   {
     "slug": "silver-music",
-    "organizationId": "ORG-0055",
+    "organizationId": "ORG-0045",
     "name": "Silver Music",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -3522,7 +3522,7 @@
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Tuition on the 2026–2027 Tuition page. Ready, Set, Play! early childhood class is ages 2–6.",
+    "admissionNotes": "Tuition on the 2026\u20132027 Tuition page. Ready, Set, Play! early childhood class is ages 2\u20136.",
     "costStructure": null,
     "minimumAge": 1.5,
     "maximumAge": null,
@@ -3554,7 +3554,7 @@
   },
   {
     "slug": "bloomingdale-school-of-music",
-    "organizationId": "ORG-0056",
+    "organizationId": "ORG-0044",
     "name": "Bloomingdale School of Music",
     "organizationType": "Nonprofit",
     "venueType": "School / Education Center",
@@ -3579,8 +3579,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Basement entrance",
-    "hoursOfOperation": "Office: Mon–Fri 10am–8pm; Sat 9am–5pm; Sun 10am–6pm",
-    "hoursNotes": "Summer office hours Mon–Thu 9am–7pm, Fri 9am–3pm, Sat 10am–2pm, Sun closed.",
+    "hoursOfOperation": "Office: Mon\u2013Fri 10am\u20138pm; Sat 9am\u20135pm; Sun 10am\u20136pm",
+    "hoursNotes": "Summer office hours Mon\u2013Thu 9am\u20137pm, Fri 9am\u20133pm, Sat 10am\u20132pm, Sun closed.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -3689,7 +3689,7 @@
     "name": "Katie Dwyer Music",
     "organizationType": "Individual Provider",
     "venueType": "Studio",
-    "description": "Katie’s Corner offers outdoor music classes for babies and young children.",
+    "description": "Katie\u2019s Corner offers outdoor music classes for babies and young children.",
     "categories": [
       "Arts & Creativity"
     ],
@@ -3710,8 +3710,8 @@
     "longitude": null,
     "setting": "Outdoor, Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Wed 10:30am & 11:30am classes; Mon 3:45pm",
-    "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9–Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
+    "hoursOfOperation": "Mon\u2013Wed 10:30am & 11:30am classes; Mon 3:45pm",
+    "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9\u2013Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
     "daysOpen": [
       "Monday",
       "Tuesday",
