@@ -94,6 +94,15 @@ export const ORG_LOGOS: Record<string, string> = {
   "The Art Studio": "/logos/art-studio-ny.png",
   "Art on the Block": "/logos/art-on-the-block.png",
   "Juliette & Ella's Playdate": "/logos/juliette-ellas-playdate.png",
+  "Symphony Space": "/logos/symphony-space.png",
+  "Paint Play": "/logos/paint-play.png",
+  "Alice's Tea Cup": "/logos/alices-tea-cup.png",
+  "Columbus Gym": "/logos/columbus-gym.png",
+  "Riverrun Playground": "/logos/riverside-park-conservancy.png",
+  "Dinosaur Playground": "/logos/riverside-park-conservancy.png",
+  "Adventure Playground": "/logos/central-park-conservancy.png",
+  "Tarr-Coyne Wild West Playground": "/logos/central-park-conservancy.png",
+  "Central Park Conservancy": "/logos/central-park-conservancy.png",
 };
 
 function normalizeOrgName(name: string): string {
