@@ -2174,5 +2174,1702 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Dining category and cost structure not in approved lists; closed in winter; confirm seasonal hours."
+  },
+  {
+    "slug": "launch",
+    "organizationId": "ORG-0028",
+    "name": "Launch",
+    "organizationType": "Business",
+    "venueType": "School / Education Center",
+    "description": "Hands-on STEM classes, math enrichment, tutoring and school-break camps for children from preschool through middle school.",
+    "categories": [
+      "STEM",
+      "Learning & Enrichment"
+    ],
+    "subcategories": [
+      "Math",
+      "Science",
+      "Coding",
+      "Tutoring"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Afterschool Program"
+    ],
+    "locationId": "LOC-0028",
+    "locationName": "UWS-81st flagship",
+    "address": "173 W 81st St",
+    "crossStreets": "81st & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Lower level, down a short flight of stairs from the sidewalk.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Class and camp times vary by session; holiday camps sold by the day or week.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Pricing listed on the registration site.",
+    "costStructure": "Class",
+    "minimumAge": 3,
+    "maximumAge": 14,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
+    "website": "https://launchmath.com/",
+    "contactEmail": "info@launchmath.com",
+    "phone": "212-600-1010",
+    "instagramUrl": "https://www.instagram.com/launchmathscience/",
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/launch-math.png",
+    "logoAlt": "Launch Math logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://launchmath.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Separate 97th Street partner location at FunFit Kids; also lists a 65th Street camp location. Keep flagship row distinct."
+  },
+  {
+    "slug": "the-little-gym",
+    "organizationId": "ORG-0029",
+    "name": "The Little Gym",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Progressive gymnastics and movement classes for babies through grade-school children, with organized birthday celebrations.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Gymnastics"
+    ],
+    "activityTypes": [
+      "Class",
+      "Birthday Party"
+    ],
+    "locationId": "LOC-0029",
+    "locationName": "Upper West Side",
+    "address": "2121 Broadway",
+    "crossStreets": "74th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "2nd floor.",
+    "hoursOfOperation": "Daily 9am–7pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.thelittlegym.com/new-york-upper-westside/",
+    "admission": "$205–$450 per month",
+    "admissionNotes": "Monthly 1 class/week $225; 12-month 1 class/week $205/mo; Premium 2 classes/week $450/mo.",
+    "costStructure": "Monthly Membership, Yearly Membership",
+    "minimumAge": 0.333333333,
+    "maximumAge": 12,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.thelittlegym.com/new-york-upper-westside/",
+    "contactEmail": "tlgupperwestsideny@thelittlegym.com",
+    "phone": "212-981-6238",
+    "instagramUrl": "https://www.instagram.com/thelittlegym/",
+    "facebookUrl": "http://www.facebook.com/pages/NY/The-Little-Gym-of-The-Upper-West-Side/93275901289",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/the-little-gym.png",
+    "logoAlt": "The Little Gym logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.thelittlegym.com/new-york-upper-westside/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Minimum age 4 months (decimal years). Access for registered members and party guests only."
+  },
+  {
+    "slug": "pier-i",
+    "organizationId": "ORG-0031",
+    "name": "Pier I",
+    "organizationType": "Government/Public",
+    "venueType": "Park",
+    "description": "Public waterfront pier with Hudson River views and seasonal community events.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Outdoor Activities",
+      "Attractions"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Event"
+    ],
+    "locationId": "LOC-0031",
+    "locationName": "Pier I",
+    "address": "Riverside Park South, W 70th St, New York, NY 10069",
+    "crossStreets": "70th & Hudson River",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10069",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Phone and social links are for Riverside Park Conservancy, which manages the park.",
+    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://riversideparknyc.org/park-faqs/",
+    "admission": "Free general access",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/parks/pier-i/",
+    "contactEmail": null,
+    "phone": "212-870-3070",
+    "instagramUrl": "https://www.instagram.com/riversideparknyc/",
+    "facebookUrl": "https://www.facebook.com/Riverside.Park.Conservancy/",
+    "featuredImage": "/images/organizations/pier-i.jpg",
+    "featuredImageAlt": "Pier I along the Hudson River in Riverside Park South",
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/parks/pier-i/",
+      "https://riversideparknyc.org/park-faqs/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Public pier, not Pier I Café; confirm if café was intended. Park hours apply."
+  },
+  {
+    "slug": "central-park",
+    "organizationId": "ORG-0033",
+    "name": "Central Park",
+    "organizationType": "Government/Public",
+    "venueType": "Park",
+    "description": "Large public park with playgrounds, lawns, walking paths, sports facilities and family attractions.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Event"
+    ],
+    "locationId": "LOC-0033",
+    "locationName": null,
+    "address": "Central Park West to Fifth Avenue, W 59th–110th St, New York, NY",
+    "crossStreets": "59th–110th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursNotes": "Playgrounds open 8am–sunset, weather permitting.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/visit",
+    "admission": "Free general access",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [
+      "Restrooms",
+      "Food Available"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.centralparknyc.org/",
+    "contactEmail": null,
+    "phone": "212-310-6600",
+    "instagramUrl": "https://www.instagram.com/centralparknyc/",
+    "facebookUrl": "https://www.facebook.com/CentralParkNYC/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://nycgovparks.org/parks/central-park",
+      "https://www.centralparknyc.org/visit"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Park spans multiple neighborhoods; individual attractions may charge admission."
+  },
+  {
+    "slug": "riverside-park",
+    "organizationId": "ORG-0034",
+    "name": "Riverside Park",
+    "organizationType": "Government/Public",
+    "venueType": "Park",
+    "description": "Hudson River waterfront park with playgrounds, lawns, cycling paths and sports facilities.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Event"
+    ],
+    "locationId": "LOC-0034",
+    "locationName": null,
+    "address": "Riverside Drive to Hudson River, W 72nd St northward, New York, NY",
+    "crossStreets": "72nd - 110th & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://riversideparknyc.org/park-faqs/",
+    "admission": "Free general access",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [
+      "Restrooms",
+      "Food Available"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/",
+    "contactEmail": null,
+    "phone": "212-870-3070",
+    "instagramUrl": "https://www.instagram.com/riversideparknyc/",
+    "facebookUrl": "https://www.facebook.com/Riverside.Park.Conservancy/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://nycgovparks.org/parks/riversidepark",
+      "https://riversideparknyc.org/park-faqs/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Park extends beyond UWS; permits and certain facilities may cost extra."
+  },
+  {
+    "slug": "my-gym",
+    "organizationId": "ORG-0035",
+    "name": "My Gym",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Children's fitness franchise offering gymnastics-based movement classes and birthday parties.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Gymnastics"
+    ],
+    "activityTypes": [
+      "Class",
+      "Birthday Party"
+    ],
+    "locationId": null,
+    "locationName": null,
+    "address": "209 W 79th St, New York, NY 10024",
+    "crossStreets": "79th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Likely branch: My Gym West 79th, 209 W 79th St between Broadway & Amsterdam (opened Sept 2020). Not assigned pending your duplicate decision.",
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.mygym.com/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/my-gym.png",
+    "logoAlt": "My Gym logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.ilovetheupperwestside.com/my-gym-now-open-on-79th-street/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Likely duplicate of My Gym Upper West 79th (209 W 79th St); generic record has no confirmed branch. Retained pending decision."
+  },
+  {
+    "slug": "central-rock-gym",
+    "organizationId": "ORG-0036",
+    "name": "Central Rock Gym",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Indoor climbing gym with bouldering, rope climbing and youth climbing programs.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Sports"
+    ],
+    "activityTypes": [
+      "Class",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0036",
+    "locationName": "Manhattan",
+    "address": "21 West End Ave, New York, NY 10069",
+    "crossStreets": "60th & West End",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10069",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "About 10,000 sq ft of climbing plus bouldering, auto belay, tension board and a fitness area.",
+    "hoursOfOperation": "Mon/Fri 8 AM–11 PM; Tue/Thu 10 AM–11 PM; Wed 6 AM–11 PM; Sat/Sun 8 AM–9 PM",
+    "hoursNotes": "Kids 12 and under: Mon/Fri 8am–6pm, Tue/Thu 10am–6pm, Wed 6am–6pm, Sat/Sun 8am–4pm.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://centralrockgym.com/manhattan/",
+    "admission": "Youth membership $105/month",
+    "admissionNotes": "Day pass price not listed on site; nonmembers need autobelay reservations at peak times.",
+    "costStructure": "Visit, Monthly Membership",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "Summer Camp"
+    ],
+    "website": "https://centralrockgym.com/manhattan/",
+    "contactEmail": "manhattan@centralrockgym.com",
+    "phone": "212-265-7625",
+    "instagramUrl": "https://www.instagram.com/centralrockmanhattan",
+    "facebookUrl": "https://www.facebook.com/centralrockgymmanhattan",
+    "featuredImage": "/images/organizations/central-rock-gym.jpg",
+    "featuredImageAlt": "Climbers on indoor walls at Central Rock Gym Manhattan",
+    "logoUrl": "/logos/central-rock-gym.png",
+    "logoAlt": "Central Rock Gym Manhattan logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://centralrockgym.com/manhattan/",
+      "https://centralrockgym.com/manhattan/weekend-autobelay-reservation/",
+      "https://centralrockgym.com/membership/?location=Manhattan"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Age 12 and under may climb only until 6 PM weekdays or 4 PM weekends; peak autobelay reservations required for nonmembers. Youth membership $105/month; day-pass fee not verified. Birthday parties not verified for this branch."
+  },
+  {
+    "slug": "playon-studios",
+    "organizationId": "ORG-0037",
+    "name": "PlayOn! Studios",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Theater classes and camps where children develop acting and musical theater skills through rehearsals and performances.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Drama",
+      "Music",
+      "Performing Arts",
+      "Theater"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp"
+    ],
+    "locationId": "LOC-0037",
+    "locationName": "Church of St Paul and St Andrew",
+    "address": "263 W 86th St, New York, NY 10024, USA",
+    "crossStreets": "86th & West End",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "After-school programs run weekdays and Saturdays; camps on school holidays and summer.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Pricing not published on homepage. After-school grades PreK–8; camps grades PreK–9.",
+    "costStructure": "Class",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Yes",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "Summer Camp"
+    ],
+    "website": "https://www.playonstudios.com/",
+    "contactEmail": "info@playonstudios.com",
+    "phone": "347-709-4149",
+    "instagramUrl": "https://www.instagram.com/playonstudios/",
+    "facebookUrl": "https://www.facebook.com/playonstudios/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/play-on-studios.png",
+    "logoAlt": "PlayOn! Studios logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.playonstudios.com/contact",
+      "https://www.playonstudios.com/camps"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Summer camps cover grades K–9; exact organization-wide age limits not established. Existing coordinates and external ID retained."
+  },
+  {
+    "slug": "bloomingdale-playground",
+    "organizationId": "ORG-0038",
+    "name": "Bloomingdale Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Public neighborhood playground near PS 145 with play equipment and recreation space.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0038",
+    "locationName": null,
+    "address": "Amsterdam Ave between W 104th and W 105th St, New York, NY",
+    "crossStreets": "104th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Rebuilt in 2019 ($7.1M): ADA-accessible play equipment, turf field, basketball court, spray shower and rebuilt restroom. Jointly operated with the Board of Education (next to P.S. 145).",
+    "hoursOfOperation": null,
+    "hoursNotes": "School-adjacent; follow hours posted at the entrance.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://nycgovparks.org/facilities/playgrounds",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://data.cityofnewyork.us/api/views/e4ej-j6hn/rows.pdf?accessType=DOWNLOAD",
+      "https://www.nyc.gov/assets/manhattancb7/downloads/pdf/Frederick-Douglass-Playground.pdf"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Shared school access may restrict hours; current hours and specific accessibility features not confirmed."
+  },
+  {
+    "slug": "kids-tennis-co",
+    "organizationId": "ORG-0039",
+    "name": "Kids Tennis Co",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Play-based tennis instruction for young children.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Tennis"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0039",
+    "locationName": "Church of St Matthew and St Timothy",
+    "address": "26 W 84th St, New York, NY 10024",
+    "crossStreets": "84th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "See the Fall/Winter and Winter/Spring schedule pages on the website.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Pricing not published; parties also offered.",
+    "costStructure": "Class",
+    "minimumAge": 2,
+    "maximumAge": 7,
+    "reservationRequired": "Yes",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://kidstennisco.com/",
+    "contactEmail": "office@kidstennisco.com",
+    "phone": null,
+    "instagramUrl": "https://www.instagram.com/kidstennisco/",
+    "facebookUrl": "https://www.facebook.com/KidsTennisCo/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://kidstennisco.com/",
+      "https://kidsgolfandtennis.com/contact"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Play-based tennis programs ages 2–7; contact provider for schedule and pricing."
+  },
+  {
+    "slug": "chaotic-good",
+    "organizationId": "ORG-0041",
+    "name": "Chaotic Good",
+    "organizationType": "Business",
+    "venueType": "Restaurant / Café",
+    "description": "Neighborhood café with tabletop games, family play opportunities and organized gaming events.",
+    "categories": [
+      "Entertainment"
+    ],
+    "subcategories": [
+      "Gaming"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Event",
+      "Class",
+      "Camp"
+    ],
+    "locationId": "LOC-0041",
+    "locationName": null,
+    "address": "200 W 84th St, New York, NY 10024",
+    "crossStreets": "84th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon–Thu 8am–10pm; Fri 8am–11pm; Sat 9am–11pm; Sun 9am–10pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.chaoticgoodcafe.com/",
+    "admission": "Free kids play on weekend mornings; other game fees vary",
+    "admissionNotes": "No prices posted; email for kids programs, after-school and party details.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": null,
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.chaoticgoodcafe.com/",
+    "contactEmail": "info@chaoticgoodcafe.com",
+    "phone": "646-640-7034",
+    "instagramUrl": "https://www.instagram.com/chaoticgoodcafe/",
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.chaoticgoodcafe.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "No reliable matching source identified in this pass; requires individual research."
+  },
+  {
+    "slug": "hex-and-co",
+    "organizationId": "ORG-0042",
+    "name": "Hex & Co",
+    "organizationType": "Business",
+    "venueType": "Toy / Game Store, Restaurant / Café",
+    "description": "Board game café and gaming store with tabletop play, youth enrichment and role-playing programs.",
+    "categories": [
+      "Entertainment"
+    ],
+    "subcategories": [
+      "Gaming"
+    ],
+    "activityTypes": [
+      "Camp",
+      "Class",
+      "Event",
+      "Birthday Party",
+      "Open Play"
+    ],
+    "locationId": "LOC-0042",
+    "locationName": null,
+    "address": "2911 Broadway, New York, NY 10025",
+    "crossStreets": "113th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Near Columbia (Morningside Heights edge); 1,000+ game library. Weekend Kids Clubs plus after-school and day camps.",
+    "hoursOfOperation": "Mon–Thu 8am–11pm; Fri–Sat 9am–midnight; Sun 9am–11pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.hexnyc.com/",
+    "admission": "$15 walk-in; $10 child/student Mon–Thu excluding holidays; reservations from $17",
+    "admissionNotes": "Kids clubs and camps register separately through the Hex camp site.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Family Programming",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.hexnyc.com/",
+    "contactEmail": null,
+    "phone": "212-439-1008",
+    "instagramUrl": "https://www.instagram.com/hexandcompany/",
+    "facebookUrl": "https://www.facebook.com/hexandcompany/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.hexnyc.com/",
+      "https://www.hexnyc.com/bookings/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "West Side location near Columbia; reservations guarantee seating. Café seating rules differ from gameplay."
+  },
+  {
+    "slug": "dazzling-discoveries",
+    "organizationId": "ORG-0045",
+    "name": "Dazzling Discoveries",
+    "organizationType": "Business",
+    "venueType": "School / Education Center",
+    "description": "Hands-on STEM center offering engineering, science, robotics and creative technology projects for children and teens.",
+    "categories": [
+      "STEM"
+    ],
+    "subcategories": [
+      "Engineering",
+      "Science",
+      "Coding",
+      "Robotics",
+      "Technology"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Birthday Party"
+    ],
+    "locationId": "LOC-0045",
+    "locationName": null,
+    "address": "971 Columbus Ave, New York, NY 10025",
+    "crossStreets": "107th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Both",
+    "locationNotes": "Sister makerspace Skill Mill NYC (teens/adults) is at 949 Amsterdam Ave between 106th & 107th St.",
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Pricing not listed.",
+    "costStructure": "Class",
+    "minimumAge": 5,
+    "maximumAge": 17,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
+    "website": "https://www.dazzlingdiscoveries.com/",
+    "contactEmail": "info@dazzlingdiscoveries.com",
+    "phone": "917-288-9975",
+    "instagramUrl": "https://www.instagram.com/dazzlingdiscoveries/",
+    "facebookUrl": "https://www.facebook.com/pages/category/Education/Dazzling-Discoveries-190071354373026/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.dazzlingdiscoveries.com/about",
+      "https://www.dazzlingdiscoveries.com/stemcamp",
+      "https://www.dazzlingdiscoveries.com/parties-events"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Camp ages 5–17; some camps use Skill Mill at 949 Amsterdam Ave; confirm assigned location."
+  },
+  {
+    "slug": "cocoon",
+    "organizationId": "ORG-0046",
+    "name": "Cocoon",
+    "organizationType": "Business",
+    "venueType": "Indoor Play Center",
+    "description": "Membership-based family clubhouse with play spaces, classes and opportunities for families to connect.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Indoor Play"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Class"
+    ],
+    "locationId": "LOC-0046",
+    "locationName": null,
+    "address": "408 Columbus Ave, New York, NY",
+    "crossStreets": "79th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Across from the American Museum of Natural History; 14,000 sq ft on basement, ground floor and mezzanine. Opened January 2025.",
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Membership required",
+    "admissionNotes": "Members get seven-day access; nonmembers can rent the space for birthday parties. Pricing not published.",
+    "costStructure": null,
+    "minimumAge": 0,
+    "maximumAge": 8,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Kids' Classes",
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.joincocoon.com/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.joincocoon.com/locations",
+      "https://commercialobserver.com/2025/02/cocoon-lease-408-columbus-avenue/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "UWS clubhouse is members-only; membership pricing and current hours not confirmed."
+  },
+  {
+    "slug": "the-baseball-center",
+    "organizationId": "ORG-0047",
+    "name": "The Baseball Center",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Baseball and softball training facility offering player development and seasonal camps, including outdoor practice in Riverside Park.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Baseball",
+      "Sports"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp"
+    ],
+    "locationId": "LOC-0047",
+    "locationName": null,
+    "address": "202 W 74th St, New York, NY 10023",
+    "crossStreets": "74th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Both",
+    "locationNotes": "Outdoor practice in Riverside Park in season.",
+    "hoursOfOperation": "Mon–Fri noon–8pm; Sat–Sun 10am–6pm",
+    "hoursNotes": "Website lists no separate summer schedule; confirm summer hours.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://thebaseballcenter.com/new/tbcnyc/",
+    "admission": null,
+    "admissionNotes": "Pricing not listed. Camps include Camp Pre-Game, Camp Extra-Innings, Diamond Camp and NYC Stars Camp.",
+    "costStructure": "Class",
+    "minimumAge": 4,
+    "maximumAge": 13,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "Summer Camp"
+    ],
+    "website": "https://thebaseballcenter.com/",
+    "contactEmail": "jason@thebaseballcenter.com",
+    "phone": "212-362-0344",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://thebaseballcenter.com/new/tbcnyc/",
+      "https://thebaseballcenter.com/development-2026/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Summer hours differ; minimum age based on camp eligibility."
+  },
+  {
+    "slug": "ny-kids-club",
+    "organizationId": "ORG-0048",
+    "name": "NY Kids Club",
+    "organizationType": "Business",
+    "venueType": "School / Education Center",
+    "description": "Early childhood enrichment center with gymnastics facilities, preschool, classes, camps and family events.",
+    "categories": [
+      "Sports & Movement",
+      "Arts & Creativity",
+      "Play & Exploration",
+      "STEM"
+    ],
+    "subcategories": [
+      "Gymnastics",
+      "Music",
+      "Dance",
+      "Indoor Play",
+      "Science"
+    ],
+    "activityTypes": [
+      "Camp",
+      "Class",
+      "Birthday Party",
+      "Event",
+      "Open Play"
+    ],
+    "locationId": "LOC-0048",
+    "locationName": "68th Street",
+    "address": "168 Amsterdam Ave, New York, NY 10023",
+    "crossStreets": "68th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Two blocks from Central Park near Lincoln Center; gym with a 20-ft trampoline.",
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": "https://newyorkpreschool.com/location/upper-west-side/",
+    "admission": null,
+    "admissionNotes": "Tuition on a separate page; drop-in play, birthday and PJ parties also offered.",
+    "costStructure": "Class",
+    "minimumAge": 0.1667,
+    "maximumAge": 12,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Kids' Classes",
+      "Play Area"
+    ],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
+    "website": "https://newyorkpreschool.com/",
+    "contactEmail": "nykidsclub68@nypreschoolandkidsclub.com",
+    "phone": "917-708-8440",
+    "instagramUrl": "https://www.instagram.com/nypreschoolandkidsclub",
+    "facebookUrl": "https://www.facebook.com/nykidsclub/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://newyorkpreschool.com/location/upper-west-side/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Provider states ages 2 months–12 years."
+  },
+  {
+    "slug": "super-soccer-stars",
+    "organizationId": "ORG-0049",
+    "name": "Super Soccer Stars",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Youth soccer instruction and school partnerships with age-appropriate coaching and programs at various venues.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Soccer",
+      "Sports"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": null,
+    "locationName": null,
+    "address": "606 Columbus Ave, 2nd floor",
+    "crossStreets": "89th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Pricing through registration. Parent & Me 1–2 yrs; Super Soccer Stars 2.5–10; Soccer Stars United 5–12.",
+    "costStructure": "Class",
+    "minimumAge": 1,
+    "maximumAge": 12,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "Summer Camp",
+      "School Break"
+    ],
+    "website": "https://www.soccerstars.com/NY/nyc/",
+    "contactEmail": "info@soccerstars.com",
+    "phone": "212-877-7171",
+    "instagramUrl": "https://www.instagram.com/supersoccerstars/",
+    "facebookUrl": "https://www.facebook.com/supersoccerstars/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/soccer-stars.png",
+    "logoAlt": "Super Soccer Stars logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.soccerstars.com/NY/nyc/contact-us/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Existing address retained; confirm whether it is an office or activity venue. Published office hours are not class hours."
+  },
+  {
+    "slug": "shakespeare-in-the-park",
+    "organizationId": "ORG-0051",
+    "name": "Shakespeare in the Park",
+    "organizationType": "Nonprofit",
+    "venueType": "Performance Venue",
+    "description": "The Public Theater presents free outdoor theatrical productions in Central Park each summer.",
+    "categories": [
+      "Entertainment"
+    ],
+    "subcategories": [
+      "Theater"
+    ],
+    "activityTypes": [
+      "Performance",
+      "Event"
+    ],
+    "locationId": "LOC-0051",
+    "locationName": "Delacorte Theater",
+    "address": "Central Park, mid-park at 80th Street, New York, NY",
+    "crossStreets": "81st & Central Park West (entrance)",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Enter at W 81st St & Central Park West or E 79th St & Fifth Ave. Delacorte recently revitalized; restroom renovated.",
+    "hoursOfOperation": null,
+    "hoursNotes": "2026 season: Romeo & Juliet May 22–Jun 28; The Winter's Tale ended Aug 23. Performance days vary weekly; 2027 dates not yet announced.",
+    "daysOpen": [],
+    "hoursUrl": "https://publictheater.org/free-shakespeare-in-the-park/",
+    "admission": "Free tickets required",
+    "admissionNotes": "Free tickets handed out at noon on performance days at the Delacorte, vouchers at ~50 citywide locations, plus a TodayTix digital lottery.",
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms",
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://publictheater.org/free-shakespeare-in-the-park/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://publictheater.org/media/svpd2erk/ticketing-guide-to-the-delacorte-2026.pdf",
+      "https://www.centralparknyc.org/locations/delacorte-theater"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Seasonal program, not a year-round venue; check next season calendar."
+  },
+  {
+    "slug": "west-side-community-garden",
+    "organizationId": "ORG-0052",
+    "name": "West Side Community Garden",
+    "organizationType": "Nonprofit",
+    "venueType": "Garden / Nature Center",
+    "description": "Volunteer-maintained neighborhood garden with flower displays, community gardening and seasonal events.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Event"
+    ],
+    "locationId": "LOC-0052",
+    "locationName": null,
+    "address": "123 W 89th St, New York, NY 10024",
+    "crossStreets": "89th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Enter through the wrought-iron gate on W 89th St. Flower garden in front, member vegetable plots in back; annual spring tulip festival.",
+    "hoursOfOperation": "Dawn to dusk (confirm posted hours)",
+    "hoursNotes": "Open to the public every day from early morning until dusk.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.westsidecommunitygarden.org/",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "Spring"
+    ],
+    "website": "https://www.westsidecommunitygarden.org/",
+    "contactEmail": null,
+    "phone": "212-316-5490",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.google.com/maps/search/?api=1&query=West+Side+Community+Garden+123+W+89th+St"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Public business listing; official garden hours and contact details not independently confirmed."
+  },
+  {
+    "slug": "ramblin-dan",
+    "organizationId": "ORG-0053",
+    "name": "Ramblin' Dan",
+    "organizationType": "Business",
+    "venueType": "Community Center",
+    "description": "Live, interactive music classes for babies and toddlers, private groups and party entertainment.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
+    "activityTypes": [
+      "Class",
+      "Drop-in Class",
+      "Birthday Party"
+    ],
+    "locationId": "LOC-0053",
+    "locationName": "The Jewish Center",
+    "address": "30 W 68th St, 1M, New York, NY 10023",
+    "crossStreets": "68th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Website now lists the second UWS venue as Stephen Wise Free Synagogue, 30 W 68th St (not Momentum Fitness).",
+    "hoursOfOperation": null,
+    "hoursNotes": "Class days and times on each location's registration page.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.ramblindanmusic.com/uws",
+    "admission": null,
+    "admissionNotes": "Free trials available; pricing on the registration page.",
+    "costStructure": "Semester",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.ramblindanmusic.com/uws",
+    "contactEmail": "help@ramblindanmusic.com",
+    "phone": "646-906-1917",
+    "instagramUrl": "https://www.instagram.com/ramblindanmusic",
+    "facebookUrl": "https://www.facebook.com/ramblindanmusic",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.ramblindanmusic.com/uws",
+      "https://www.ramblindanmusic.com/calendar"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Second UWS venue: Momentum Fitness, 246 Columbus Ave (72nd St); add separate location row during cleanup."
+  },
+  {
+    "slug": "muse-arts",
+    "organizationId": "ORG-0054",
+    "name": "Muse Arts",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Caregiver-inclusive music and movement classes, rhythm classes and beginner piano instruction.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
+    "activityTypes": [
+      "Class",
+      "Birthday Party"
+    ],
+    "locationId": "LOC-0054",
+    "locationName": "Center for Family Music",
+    "address": "102 W 75th St, Garden Level, New York, NY 10023",
+    "crossStreets": "75th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Six exterior and five interior steps; collapsible strollers recommended.",
+    "hoursOfOperation": null,
+    "hoursNotes": "See the 2026–2027 Schedule & Registration page.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.museartsnyc.com/",
+    "admission": null,
+    "admissionNotes": "Tuition on the Tuition & Rates page. Music Together 0–5, Rhythm Kids 4–8, beginner piano 4–8.",
+    "costStructure": "Monthly Membership",
+    "minimumAge": 0,
+    "maximumAge": 8,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.museartsnyc.com/",
+    "contactEmail": "info@museartsnyc.com",
+    "phone": null,
+    "instagramUrl": "https://www.instagram.com/museartsnyc/",
+    "facebookUrl": "https://www.facebook.com/museartsnyc",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.museartsnyc.com/locations.html",
+      "https://www.museartsnyc.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Formerly Eastside Westside Music Together; second UWS venue listed at Workplayce, 154 W 70th St, second floor. Add separate location row during cleanup."
+  },
+  {
+    "slug": "silver-music",
+    "organizationId": "ORG-0055",
+    "name": "Silver Music",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Early-childhood music exploration, Suzuki instrumental lessons, ensembles and music camps.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp"
+    ],
+    "locationId": "LOC-0055",
+    "locationName": null,
+    "address": "218 W 72nd St, New York, NY 10023",
+    "crossStreets": "72nd & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Second floor",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours not published.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Tuition on the 2026–2027 Tuition page. Ready, Set, Play! early childhood class is ages 2–6.",
+    "costStructure": null,
+    "minimumAge": 1.5,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "Summer Camp"
+    ],
+    "website": "https://silvermusic.org/",
+    "contactEmail": "silvermusic@silvermusic.org",
+    "phone": "212-600-0212",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/silver-music.png",
+    "logoAlt": "Silver Music logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://silvermusic.org/",
+      "https://www.google.com/maps/search/?api=1&query=Silver+Music+218+W+72nd+St"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Early-childhood classes begin at 18 months; instrumental programs extend beyond age 6. Hours and fees vary."
+  },
+  {
+    "slug": "bloomingdale-school-of-music",
+    "organizationId": "ORG-0056",
+    "name": "Bloomingdale School of Music",
+    "organizationType": "Nonprofit",
+    "venueType": "School / Education Center",
+    "description": "Community music school offering instruction, classes and ensembles.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0056",
+    "locationName": null,
+    "address": "323 W 108th St, New York, NY 10025",
+    "crossStreets": "108th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Basement entrance",
+    "hoursOfOperation": "Office: Mon–Fri 10am–8pm; Sat 9am–5pm; Sun 10am–6pm",
+    "hoursNotes": "Summer office hours Mon–Thu 9am–7pm, Fri 9am–3pm, Sat 10am–2pm, Sun closed.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.bsmny.org/",
+    "admission": "30-min trial private lesson $30",
+    "admissionNotes": "Class tuition not listed; financial aid and scholarships available.",
+    "costStructure": "Semester",
+    "minimumAge": 0.25,
+    "maximumAge": 18,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.bsmny.org/",
+    "contactEmail": "registrar@bsmny.org",
+    "phone": "212-663-6021",
+    "instagramUrl": "https://www.instagram.com/bloomingdale_music/",
+    "facebookUrl": "https://www.facebook.com/BSMNYC",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/bloomingdale-school-of-music.png",
+    "logoAlt": "Bloomingdale School of Music logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.bsmny.org/about-us/contact-us/",
+      "https://www.bsmny.org/about-us/faculty-and-staff/staff-directory/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Classes offered daily during school and summer semesters. Existing coordinates retained, not independently verified."
+  },
+  {
+    "slug": "gymboree",
+    "organizationId": "ORG-0057",
+    "name": "Gymboree",
+    "organizationType": "Business",
+    "venueType": "Indoor Play Center",
+    "description": "Play-based classes and open gym for babies, toddlers and preschoolers with caregivers.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Indoor Play",
+      "Music"
+    ],
+    "activityTypes": [
+      "Class",
+      "Open Play"
+    ],
+    "locationId": "LOC-0057",
+    "locationName": null,
+    "address": "120 Riverside Blvd, New York, NY 10069",
+    "crossStreets": "66th & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10069",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Open gym times change weekly; late open gyms and added afternoon classes start in December.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.gymboreeclasses.com/en/locations/NY/Upper-West-Side/pricing.html",
+    "admission": "Membership or class pass; select free preview classes",
+    "admissionNotes": "Memberships renew monthly and cancel anytime; class passes expire 6 months after purchase.",
+    "costStructure": "Monthly Membership",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.gymboreeclasses.com/en/locations/NY/Upper-West-Side/pricing.html",
+    "contactEmail": "uwsny@gymboreeclasses.com",
+    "phone": "518-654-3387",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.gymboreeclasses.com/en/locations/NY/Upper-West-Side/pricing.html",
+      "https://www.care.com/connect/gymboupperwestside/activities/7973803-open-gym"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Verify upper age limit and current open gym hours."
+  },
+  {
+    "slug": "katie-dwyer-music",
+    "organizationId": "ORG-0058",
+    "name": "Katie Dwyer Music",
+    "organizationType": "Individual Provider",
+    "venueType": "Studio",
+    "description": "Katie’s Corner offers outdoor music classes for babies and young children.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0058",
+    "locationName": "Adventure Lawn",
+    "address": "Studio Maestro 48 W 68th Street",
+    "crossStreets": "69th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor, Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon–Wed 10:30am & 11:30am classes; Mon 3:45pm",
+    "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9–Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "hoursUrl": "https://www.katiedwyermusic.com/schedule",
+    "admission": "$240 per Fall II semester",
+    "admissionNotes": "Prorated for late starts; credit card payments carry an extra fee.",
+    "costStructure": "Semester",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.katiedwyermusic.com/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": "https://www.instagram.com/katiedwyermusic",
+    "facebookUrl": "https://www.facebook.com/Katies-Corner-NYC-101402624673279",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.katiedwyermusic.com/schedule"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Published outdoor fall session ended Oct 28; confirm winter venue and schedule before publishing."
   }
 ]
