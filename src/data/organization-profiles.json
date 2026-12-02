@@ -6,9 +6,18 @@
     "organizationType": "Government/Public",
     "venueType": "Playground",
     "description": "Riverside Park playground with climbable hippo sculptures, swings, slides, sand and seasonal water play.",
-    "categories": ["Play & Exploration"],
-    "subcategories": ["Parks & Playgrounds", "Outdoor Activities"],
-    "activityTypes": ["Open Play", "Ongoing Attraction", "Birthday Party"],
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0013",
     "locationName": "Upper West Side",
     "address": "Riverside Park at W 91st St",
@@ -45,8 +54,13 @@
       "Stroller Parking",
       "Accessible Entrance"
     ],
-    "kidFriendlyFeatures": ["Play Area", "Toddler-Friendly"],
-    "seasonalTags": ["Halloween"],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [
+      "Halloween"
+    ],
     "website": "https://riversideparknyc.org/parks/hippo-playground/",
     "contactEmail": null,
     "phone": null,
@@ -58,7 +72,9 @@
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
-    "sourceUrls": ["https://riversideparknyc.org/parks/hippo-playground/"],
+    "sourceUrls": [
+      "https://riversideparknyc.org/parks/hippo-playground/"
+    ],
     "lastVerified": "2026-11-30",
     "notes": "Adjacent parkhouse can be rented for parties; playground remains public."
   },
@@ -69,9 +85,17 @@
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
     "description": "Imaginative town-themed play space with creative crafts, timed play and family events.",
-    "categories": ["Play & Exploration"],
-    "subcategories": ["Indoor Play"],
-    "activityTypes": ["Open Play", "Event", "Birthday Party"],
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Indoor Play"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Event",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0003",
     "locationName": "Play Street Museum – Upper West Side",
     "address": "805 Columbus Ave",
@@ -101,13 +125,18 @@
     "minimumAge": 1,
     "maximumAge": 8,
     "reservationRequired": "Recommended",
-    "amenities": ["Changing Table", "Wi-Fi"],
+    "amenities": [
+      "Changing Table",
+      "Wi-Fi"
+    ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Hands-On Activities",
       "Sensory Kits"
     ],
-    "seasonalTags": ["Holiday Season"],
+    "seasonalTags": [
+      "Holiday Season"
+    ],
     "website": "https://www.uws.playstreetmuseum.com/",
     "contactEmail": null,
     "phone": "646-825-2005",
@@ -133,9 +162,21 @@
     "organizationType": "Nonprofit",
     "venueType": "Museum",
     "description": "Natural history and science museum with fossil halls, space shows and interactive exhibitions.",
-    "categories": ["Museums & Culture"],
-    "subcategories": ["Educational", "Science", "Museums"],
-    "activityTypes": ["Event", "Exhibit", "Class", "Camp", "Birthday Party"],
+    "categories": [
+      "Museums & Culture"
+    ],
+    "subcategories": [
+      "Educational",
+      "Science",
+      "Museums"
+    ],
+    "activityTypes": [
+      "Event",
+      "Exhibit",
+      "Class",
+      "Camp",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0002",
     "locationName": "American Museum of Natural History",
     "address": "200 Central Park West",
@@ -175,7 +216,9 @@
       "Stroller Accessible",
       "Wheelchair Accessible"
     ],
-    "kidFriendlyFeatures": ["Hands-On Activities"],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities"
+    ],
     "seasonalTags": [],
     "website": "https://www.amnh.org/",
     "contactEmail": null,
@@ -202,9 +245,16 @@
     "organizationType": "Nonprofit",
     "venueType": "Museum",
     "description": "Hands-on exhibits and daily creative learning programs designed primarily for young children.",
-    "categories": ["Museums & Culture"],
-    "subcategories": ["Museums"],
-    "activityTypes": ["Class", "Exhibit"],
+    "categories": [
+      "Museums & Culture"
+    ],
+    "subcategories": [
+      "Museums"
+    ],
+    "activityTypes": [
+      "Class",
+      "Exhibit"
+    ],
     "locationId": "LOC-0001",
     "locationName": "Children's Museum of Manhattan",
     "address": "212 W 83rd St",
@@ -257,8 +307,8 @@
     "phone": "212-721-1223",
     "instagramUrl": null,
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/cmom.jpg",
+    "featuredImageAlt": "Entrance to the Children's Museum of Manhattan",
     "logoUrl": "/logos/cmom.png",
     "logoAlt": "Children's Museum of Manhattan logo",
     "logoCaption": null,
@@ -291,7 +341,13 @@
       "Science",
       "Indoor Play"
     ],
-    "activityTypes": ["Class", "Drop-in Class", "Camp", "Open Play", "Event"],
+    "activityTypes": [
+      "Class",
+      "Drop-in Class",
+      "Camp",
+      "Open Play",
+      "Event"
+    ],
     "locationId": "LOC-0012",
     "locationName": "Upper West Side",
     "address": "205 W 88th St",
@@ -305,7 +361,13 @@
     "locationNotes": null,
     "hoursOfOperation": "9am–6pm",
     "hoursNotes": "Weekends by party schedule",
-    "daysOpen": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
     "hoursUrl": "https://kidville.com/westside/contact/",
     "admission": "$219/month for class; $31/playspace visit",
     "admissionNotes": null,
@@ -313,20 +375,25 @@
     "minimumAge": 0,
     "maximumAge": 6,
     "reservationRequired": null,
-    "amenities": ["Stroller Parking"],
+    "amenities": [
+      "Stroller Parking"
+    ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Kids' Classes",
       "Toddler-Friendly"
     ],
-    "seasonalTags": ["Summer Camp", "School Break"],
+    "seasonalTags": [
+      "Summer Camp",
+      "School Break"
+    ],
     "website": "https://kidville.com/westside/",
     "contactEmail": "mayor.uws@mykidville.com",
     "phone": "212-362-7792",
     "instagramUrl": null,
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/kidville.jpg",
+    "featuredImageAlt": "Children at a Kidville camp activity",
     "logoUrl": "/logos/kidville.png",
     "logoAlt": "Kidville logo",
     "logoCaption": null,
@@ -359,7 +426,12 @@
       "Dance",
       "General Afterschool"
     ],
-    "activityTypes": ["Class", "Camp", "Event", "Afterschool Program"],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Event",
+      "Afterschool Program"
+    ],
     "locationId": "LOC-0004",
     "locationName": "Marlene Meyerson JCC Manhattan",
     "address": "334 Amsterdam Ave",
@@ -407,7 +479,10 @@
       "Kids' Classes",
       "Play Area"
     ],
-    "seasonalTags": ["School Break", "Summer Camp"],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
     "website": "https://www.mmjccm.org/",
     "contactEmail": "info@mmjccm.org",
     "phone": "646-505-4444",
@@ -435,8 +510,14 @@
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
     "description": "Children's movement and sports center with gymnastics, open play, enrichment and afterschool care.",
-    "categories": ["Sports & Movement", "Afterschool Care"],
-    "subcategories": ["Gymnastics", "Sports"],
+    "categories": [
+      "Sports & Movement",
+      "Afterschool Care"
+    ],
+    "subcategories": [
+      "Gymnastics",
+      "Sports"
+    ],
     "activityTypes": [
       "Class",
       "Open Play",
@@ -496,8 +577,8 @@
     "phone": "646-580-3758",
     "instagramUrl": null,
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/funfit-kids.jpg",
+    "featuredImageAlt": "Colorful indoor play and gymnastics space at FunFit Kids",
     "logoUrl": "/logos/funfit.png",
     "logoAlt": "FunFit Kids logo",
     "logoCaption": null,
@@ -517,9 +598,16 @@
     "organizationType": "Business",
     "venueType": "Studio, Sports Facility / Gym",
     "description": "Children's movement and gymnastics activities with play equipment and birthday parties.",
-    "categories": ["Sports & Movement"],
-    "subcategories": ["Gymnastics"],
-    "activityTypes": ["Class", "Birthday Party"],
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Gymnastics"
+    ],
+    "activityTypes": [
+      "Class",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0006",
     "locationName": "My Gym Upper West 79th",
     "address": "209 W 79th St",
@@ -575,9 +663,18 @@
     "organizationType": "Business",
     "venueType": "School / Education Center",
     "description": "Hands-on technology instruction in robotics, coding, game design and animation.",
-    "categories": ["STEM"],
-    "subcategories": ["Coding", "Robotics"],
-    "activityTypes": ["Class", "Camp", "Birthday Party"],
+    "categories": [
+      "STEM"
+    ],
+    "subcategories": [
+      "Coding",
+      "Robotics"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0007",
     "locationName": "Robofun",
     "address": "110 West End Ave",
@@ -608,8 +705,12 @@
     "maximumAge": 14,
     "reservationRequired": "Required",
     "amenities": [],
-    "kidFriendlyFeatures": ["Kids' Classes"],
-    "seasonalTags": ["School Break"],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "School Break"
+    ],
     "website": "https://www.robofun.org/",
     "contactEmail": "info@robofun.org",
     "phone": "212-245-0444",
@@ -635,9 +736,20 @@
     "organizationType": "Business",
     "venueType": "Studio",
     "description": "Creative enrichment combining visual art, yoga, mindfulness and nature exploration.",
-    "categories": ["Arts & Creativity", "Sports & Movement"],
-    "subcategories": ["Visual Arts", "Yoga"],
-    "activityTypes": ["Class", "Camp", "Private Lesson", "Birthday Party"],
+    "categories": [
+      "Arts & Creativity",
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Visual Arts",
+      "Yoga"
+    ],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Private Lesson",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0008",
     "locationName": "Upper West Side",
     "address": "162 W 72nd St, 5th Floor",
@@ -675,7 +787,10 @@
       "Small classes",
       "Parent-child yoga"
     ],
-    "seasonalTags": ["School Break", "Summer Camp"],
+    "seasonalTags": [
+      "School Break",
+      "Summer Camp"
+    ],
     "website": "https://www.thespark.nyc/",
     "contactEmail": "start@thespark.nyc",
     "phone": null,
@@ -703,7 +818,10 @@
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
     "description": "Early childhood and recreational programs including dance, music, gymnastics, martial arts and art.",
-    "categories": ["Arts & Creativity", "Sports & Movement"],
+    "categories": [
+      "Arts & Creativity",
+      "Sports & Movement"
+    ],
     "subcategories": [
       "Dance",
       "Gymnastics",
@@ -711,7 +829,11 @@
       "Martial Arts",
       "Visual Arts"
     ],
-    "activityTypes": ["Class", "Camp", "Birthday Party"],
+    "activityTypes": [
+      "Class",
+      "Camp",
+      "Birthday Party"
+    ],
     "locationId": "LOC-0009",
     "locationName": "Discovery Programs",
     "address": "251 W 100th St",
@@ -749,7 +871,10 @@
       "Stroller Parking",
       "Wheelchair Accessible"
     ],
-    "kidFriendlyFeatures": ["Toddler-Friendly", "Kids' Classes"],
+    "kidFriendlyFeatures": [
+      "Toddler-Friendly",
+      "Kids' Classes"
+    ],
     "seasonalTags": [],
     "website": "https://www.discoveryprograms.com/",
     "contactEmail": "info@discoveryprograms.com",
@@ -977,8 +1102,8 @@
     "phone": "646-670-7989",
     "instagramUrl": "https://www.instagram.com/cpfnyc/",
     "facebookUrl": "https://www.facebook.com/CityParksFoundation",
-    "featuredImage": "/images/organizations/swedish-cottage-marionette-theater.jpg",
-    "featuredImageAlt": "Historic Swedish Cottage Marionette Theater in Central Park",
+    "featuredImage": "/images/organizations/park-garden.jpg",
+    "featuredImageAlt": "Garden beds and park lampposts near the Swedish Cottage in Central Park",
     "logoUrl": null,
     "logoAlt": null,
     "logoCaption": null,
@@ -1610,7 +1735,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/images/organizations/riverrun-playground.jpg",
-    "featuredImageAlt": "Urban playground equipment in Riverside Park",
+    "featuredImageAlt": "Geometric climbing pods and green play structure at Riverrun Playground in Riverside Park",
     "logoUrl": "/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
@@ -1682,8 +1807,8 @@
     "phone": null,
     "instagramUrl": "https://www.instagram.com/centralparknyc/",
     "facebookUrl": "https://www.facebook.com/CentralParkNYC/",
-    "featuredImage": "/images/organizations/adventure-playground.jpg",
-    "featuredImageAlt": "Adventure Playground climbing structures in Central Park",
+    "featuredImage": "/images/organizations/central-park-lake.jpg",
+    "featuredImageAlt": "Rowboats on The Lake in Central Park with the San Remo towers beyond the willows",
     "logoUrl": "/logos/central-park-conservancy.png",
     "logoAlt": "Central Park Conservancy logo",
     "logoCaption": null,
@@ -1816,7 +1941,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/images/organizations/columbus-gym.jpg",
-    "featuredImageAlt": "Children practicing gymnastics inside Columbus Gym",
+    "featuredImageAlt": "Boy smiling on red parallel bars during gymnastics at Columbus Gym",
     "logoUrl": "/logos/columbus-gym.png",
     "logoAlt": "Columbus Gym logo",
     "logoCaption": null,
@@ -1965,7 +2090,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/images/organizations/dinosaur-playground.jpg",
-    "featuredImageAlt": "Climbing play structures at Dinosaur Playground in Riverside Park",
+    "featuredImageAlt": "Triceratops and T. rex sculptures in the sand at Dinosaur Playground in Riverside Park",
     "logoUrl": "/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
@@ -1975,5 +2100,79 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Official directory lists accessible play and sensory-friendly designation; confirm renovation status and specific equipment."
+  },
+  {
+    "slug": "ellington-in-the-park",
+    "organizationId": "ORG-0032",
+    "name": "Ellington in the Park",
+    "organizationType": "Business",
+    "venueType": "Restaurant / Café, Park",
+    "description": "Seasonal outdoor restaurant overlooking the Hudson River in Riverside Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Outdoor Activities",
+      "Parks & Playgrounds"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0032",
+    "locationName": null,
+    "address": "Riverside Drive & W 105th St",
+    "crossStreets": "105th & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Enter at W 103rd St; ramp and stairs available.",
+    "hoursOfOperation": "Daily in season; published closing times differ (8 PM or 11 PM). Weather dependent.",
+    "hoursNotes": "2026 season opened Apr 23; open daily late April–October and closes in November. FAQ lists 11am–11pm; location page lists 11am–8pm. Check Instagram on rainy days.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.ellingtoninthepark.com/location/ellington-in-the-park/",
+    "admission": null,
+    "admissionNotes": "Walk-in only, first come first served; private events for groups of 25+. Children welcome at all hours.",
+    "costStructure": null,
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [
+      "Restrooms",
+      "Food Available"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "Spring",
+      "Summer",
+      "Fall"
+    ],
+    "website": "https://www.ellingtoninthepark.com/",
+    "contactEmail": null,
+    "phone": "929-325-1004",
+    "instagramUrl": "https://www.instagram.com/ellingtoninthepark/",
+    "facebookUrl": "https://www.facebook.com/ellingtoninthepark/",
+    "featuredImage": "/images/organizations/ellington-in-the-park.jpg",
+    "featuredImageAlt": "Outdoor terrace with red umbrellas at Ellington in the Park in Riverside Park",
+    "logoUrl": "/logos/ellington-in-the-park.png",
+    "logoAlt": "Ellington in the Park logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.ellingtoninthepark.com/faq/",
+      "https://www.ellingtoninthepark.com/location/ellington-in-the-park/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Dining category and cost structure not in approved lists; closed in winter; confirm seasonal hours."
   }
 ]
