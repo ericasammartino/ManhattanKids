@@ -83,11 +83,20 @@ export default function OrganizationActivitiesSection({
   afterschool,
   programs,
 }: Props) {
+  const [showAllAfterschool, setShowAllAfterschool] = useState(false);
   const [showAllPrograms, setShowAllPrograms] = useState(false);
 
   if (afterschool.length === 0 && programs.length === 0) {
     return null;
   }
+
+  const visibleAfterschool = showAllAfterschool
+    ? afterschool
+    : afterschool.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenAfterschoolCount = Math.max(
+    0,
+    afterschool.length - INITIAL_VISIBLE_COUNT
+  );
 
   const visiblePrograms = showAllPrograms
     ? programs
@@ -96,6 +105,8 @@ export default function OrganizationActivitiesSection({
     0,
     programs.length - INITIAL_VISIBLE_COUNT
   );
+
+  const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
   return (
     <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
@@ -110,11 +121,22 @@ export default function OrganizationActivitiesSection({
               : `Programs & Exhibits at ${organizationName}`}
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#5A5466] border border-[#E8E1D5]">
-          <Sparkles className="h-3.5 w-3.5 text-[#F6B346]" aria-hidden />
-          {afterschool.length + programs.length}{" "}
-          {afterschool.length + programs.length === 1 ? "listing" : "listings"}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#5A5466] border border-[#E8E1D5]">
+            <Sparkles className="h-3.5 w-3.5 text-[#F6B346]" aria-hidden />
+            {afterschool.length + programs.length}{" "}
+            {afterschool.length + programs.length === 1 ? "listing" : "listings"}
+          </span>
+          {afterschool.length > 0 && (
+            <Link
+              href={browseAllHref}
+              className="inline-flex items-center gap-1 rounded-full border border-[#DDD6CA] bg-white px-3 py-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
+            >
+              <span>Browse all on homepage</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          )}
+        </div>
       </div>
 
       {afterschool.length > 0 && (
@@ -125,13 +147,37 @@ export default function OrganizationActivitiesSection({
             </h3>
           )}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {afterschool.map((activity) => (
+            {visibleAfterschool.map((activity) => (
               <ActivityItemCard
                 key={activity["Activity ID"]}
                 activity={activity}
               />
             ))}
           </div>
+
+          {hiddenAfterschoolCount > 0 && (
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllAfterschool((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
+              >
+                <span>
+                  {showAllAfterschool
+                    ? "Show fewer afterschool listings"
+                    : `Show ${hiddenAfterschoolCount} more afterschool ${
+                        hiddenAfterschoolCount === 1 ? "listing" : "listings"
+                      }`}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    showAllAfterschool ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            </div>
+          )}
         </div>
       )}
 

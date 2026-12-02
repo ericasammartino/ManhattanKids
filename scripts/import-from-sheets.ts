@@ -12,6 +12,9 @@
  *
  * Usage:
  *   GOOGLE_SHEETS_ID=xxx GOOGLE_API_KEY=xxx npx tsx scripts/import-from-sheets.ts
+ *
+ * Afterschool Manual Entry rows (Activity Type = "Afterschool Program") are
+ * preserved and merged when Sheets sync would otherwise wipe them.
  */
 
 import * as fs from "fs";
@@ -25,6 +28,10 @@ const SHEET_NAMES: Record<string, string> = {
   Sessions: "sessions",
   "Incoming Data": "incoming",
 };
+
+const AFTERSCHOOL_TYPE = "Afterschool Program";
+
+type Row = Record<string, string | null>;
 
 function httpsGet(url: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -42,7 +49,7 @@ async function fetchSheet(
   sheetsId: string,
   apiKey: string,
   sheetName: string
-): Promise<Record<string, string | null>[]> {
+): Promise<Row[]> {
   const encodedName = encodeURIComponent(sheetName);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetsId}/values/${encodedName}?key=${apiKey}`;
 
@@ -61,7 +68,7 @@ async function fetchSheet(
     .slice(1)
     .filter((row) => row[0] !== undefined && row[0] !== "")
     .map((row) => {
-      const record: Record<string, string | null> = {};
+      const record: Row = {};
       headers.forEach((header, i) => {
         if (header) {
           record[header] = row[i] ?? null;
@@ -69,6 +76,134 @@ async function fetchSheet(
       });
       return record;
     });
+}
+
+function readExistingJson(filePath: string): Row[] {
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? (parsed as Row[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function isAfterschoolActivity(row: Row): boolean {
+  return (row["Activity Type"] ?? "").trim() === AFTERSCHOOL_TYPE;
+}
+
+function collectIds(rows: Row[], key: string): Set<string> {
+  const ids = new Set<string>();
+  for (const row of rows) {
+    const id = (row[key] ?? "").trim();
+    if (id) ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * Prefer Manual Entry afterschool over a Sheets wipe: keep existing afterschool
+ * activities/sessions and the organizations/locations they reference, then add
+ * any non-conflicting Sheets rows on top.
+ */
+function mergePreservingAfterschool(args: {
+  outputDir: string;
+  incoming: Record<string, Row[]>;
+}): Record<string, Row[]> {
+  const { outputDir, incoming } = args;
+  const existingActivities = readExistingJson(
+    path.join(outputDir, "activities.json")
+  );
+  const existingSessions = readExistingJson(
+    path.join(outputDir, "sessions.json")
+  );
+  const existingOrgs = readExistingJson(
+    path.join(outputDir, "organizations.json")
+  );
+  const existingLocs = readExistingJson(path.join(outputDir, "locations.json"));
+
+  const preservedActivities = existingActivities.filter(isAfterschoolActivity);
+  if (preservedActivities.length === 0) {
+    return incoming;
+  }
+
+  const preservedActivityIds = collectIds(preservedActivities, "Activity ID");
+  const preservedSessions = existingSessions.filter((session) =>
+    preservedActivityIds.has((session["Activity ID"] ?? "").trim())
+  );
+  const preservedOrgIds = collectIds(preservedActivities, "Organization ID");
+  const preservedLocIds = new Set<string>([
+    ...collectIds(preservedActivities, "Default Location ID"),
+    ...collectIds(preservedSessions, "Location ID"),
+  ]);
+
+  const preservedOrgs = existingOrgs.filter((org) =>
+    preservedOrgIds.has((org["Organization ID"] ?? "").trim())
+  );
+  const preservedLocs = existingLocs.filter((loc) =>
+    preservedLocIds.has((loc["Location ID"] ?? "").trim())
+  );
+
+  const sheetActivities = (incoming.activities ?? []).filter(
+    (row) => !isAfterschoolActivity(row)
+  );
+  const sheetActivityIds = collectIds(sheetActivities, "Activity ID");
+  // Only keep Sheets sessions that belong to the non-afterschool activities
+  // we are actually writing (drops wiped afterschool ids and shifted rows).
+  const sheetSessions = (incoming.sessions ?? []).filter((session) => {
+    const activityId = (session["Activity ID"] ?? "").trim();
+    if (!activityId) return false;
+    if (preservedActivityIds.has(activityId)) return false;
+    return sheetActivityIds.has(activityId);
+  });
+
+  const orgIds = new Set(preservedOrgIds);
+  const mergedOrgs = [...preservedOrgs];
+  for (const org of incoming.organizations ?? []) {
+    const id = (org["Organization ID"] ?? "").trim();
+    if (!id || orgIds.has(id)) continue;
+    orgIds.add(id);
+    mergedOrgs.push(org);
+  }
+
+  const locIds = new Set(preservedLocIds);
+  const mergedLocs = [...preservedLocs];
+  for (const loc of incoming.locations ?? []) {
+    const id = (loc["Location ID"] ?? "").trim();
+    if (!id || locIds.has(id)) continue;
+    locIds.add(id);
+    mergedLocs.push(loc);
+  }
+
+  const activityIds = new Set(preservedActivityIds);
+  const mergedActivities = [...preservedActivities];
+  for (const activity of sheetActivities) {
+    const id = (activity["Activity ID"] ?? "").trim();
+    if (!id || activityIds.has(id)) continue;
+    activityIds.add(id);
+    mergedActivities.push(activity);
+  }
+
+  const sessionIds = collectIds(preservedSessions, "Session ID");
+  const mergedSessions = [...preservedSessions];
+  for (const session of sheetSessions) {
+    const id = (session["Session ID"] ?? "").trim();
+    if (!id || sessionIds.has(id)) continue;
+    sessionIds.add(id);
+    mergedSessions.push(session);
+  }
+
+  console.log(
+    `🛡️  Preserved ${preservedActivities.length} afterschool activities / ${preservedSessions.length} sessions from Manual Entry.`
+  );
+
+  return {
+    ...incoming,
+    organizations: mergedOrgs,
+    locations: mergedLocs,
+    activities: mergedActivities,
+    sessions: mergedSessions,
+  };
 }
 
 async function main() {
@@ -88,16 +223,25 @@ async function main() {
   const outputDir = "src/data";
   fs.mkdirSync(outputDir, { recursive: true });
 
+  const incoming: Record<string, Row[]> = {};
+
   for (const [sheetName, outputName] of Object.entries(SHEET_NAMES)) {
     try {
       console.log(`📡 Fetching sheet: ${sheetName}…`);
       const records = await fetchSheet(sheetsId, apiKey, sheetName);
-      const outputPath = path.join(outputDir, `${outputName}.json`);
-      fs.writeFileSync(outputPath, JSON.stringify(records, null, 2));
-      console.log(`✅ ${sheetName} → ${outputPath} (${records.length} records)`);
+      incoming[outputName] = records;
+      console.log(`✅ ${sheetName} fetched (${records.length} records)`);
     } catch (err) {
       console.error(`❌ Failed to fetch "${sheetName}":`, err);
     }
+  }
+
+  const merged = mergePreservingAfterschool({ outputDir, incoming });
+
+  for (const [outputName, records] of Object.entries(merged)) {
+    const outputPath = path.join(outputDir, `${outputName}.json`);
+    fs.writeFileSync(outputPath, JSON.stringify(records, null, 2) + "\n");
+    console.log(`✅ wrote ${outputPath} (${records.length} records)`);
   }
 
   console.log("\n🎉 Sync complete! Run `npm run build` to publish the updates.");

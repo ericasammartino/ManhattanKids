@@ -177,6 +177,16 @@ interface OrganizationLookupCandidate {
   slug?: string | null;
 }
 
+function namesReferToSameOrganization(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  // Accept "Playday" ↔ "Playday UWS" / "Children's Art Classes" ↔ "… NYC"
+  // only as a prefix extension — not suffix hits like "Launch @ FunFit Kids".
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  if (shorter.length < 4) return false;
+  return longer.startsWith(`${shorter} `);
+}
+
 function matchesOrganizationProfile(
   profile: OrganizationProfile,
   candidate: OrganizationLookupCandidate
@@ -189,11 +199,17 @@ function matchesOrganizationProfile(
   const targetName = normalizeSearchText(profile.name);
   const candidateName = normalizeSearchText(candidate.organizationName ?? "");
 
-  if (candidateName && targetName && candidateName === targetName) {
+  if (namesReferToSameOrganization(candidateName, targetName)) {
     return true;
   }
 
-  if (candidateName && normalizeSearchText(profile.slug) === candidateName) {
+  if (
+    candidateName &&
+    namesReferToSameOrganization(
+      candidateName,
+      normalizeSearchText(profile.slug)
+    )
+  ) {
     return true;
   }
 
@@ -202,9 +218,11 @@ function matchesOrganizationProfile(
     candidate.organizationId &&
     candidate.organizationId === profile.organizationId
   ) {
-    // Only trust an organizationId match when there is no conflicting org name
-    // (afterschool imports reuse ORG-0001..ORG-0013 for separate providers).
-    return !candidateName;
+    // Afterschool Manual Entry and the Organizations sheet reuse ORG-0001…
+    // for different providers. Trust an id match only when the candidate has
+    // no org name, or the name clearly refers to this same profile.
+    if (!candidateName) return true;
+    return namesReferToSameOrganization(candidateName, targetName);
   }
 
   return false;
@@ -227,25 +245,46 @@ export function getOrganizationProfileForActivity(
   });
 }
 
+function sortActivitiesByName(activities: EnrichedActivity[]): EnrichedActivity[] {
+  return [...activities].sort((a, b) =>
+    (a["Activity Name"] ?? "").localeCompare(b["Activity Name"] ?? "", "en", {
+      sensitivity: "base",
+    })
+  );
+}
+
 /**
  * Find verified activities in src/data/activities.json belonging to this org.
+ * Matches by organization name (including light prefix aliases) or a
+ * non-conflicting organization id — no artificial result cap.
  */
 export function getLinkedActivitiesForOrganization(
   profile: OrganizationProfile
 ): OrganizationLinkedActivities {
   const all = getEnrichedActivities();
+  const seen = new Set<string>();
 
   const matched = all.filter((activity) => {
     const status = (activity.Status ?? "").trim().toLowerCase();
     if (status === "needs review") return false;
 
-    return matchesOrganizationProfile(profile, {
+    const activityId = activity["Activity ID"];
+    if (activityId && seen.has(activityId)) return false;
+
+    const isMatch = matchesOrganizationProfile(profile, {
       organizationId: activity["Organization ID"],
       organizationName: activity.organization?.["Organization Name"],
     });
+    if (!isMatch) return false;
+    if (activityId) seen.add(activityId);
+    return true;
   });
 
-  const afterschool = matched.filter(isAfterschoolProgram);
-  const programs = matched.filter((a) => !isAfterschoolProgram(a));
+  const afterschool = sortActivitiesByName(
+    matched.filter(isAfterschoolProgram)
+  );
+  const programs = sortActivitiesByName(
+    matched.filter((a) => !isAfterschoolProgram(a))
+  );
   return { afterschool, programs };
 }
