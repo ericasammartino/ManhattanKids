@@ -1404,5 +1404,576 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0–10."
+  },
+  {
+    "slug": "symphony-space",
+    "organizationId": "ORG-0021",
+    "name": "Symphony Space",
+    "organizationType": "Nonprofit",
+    "venueType": "Performance Venue",
+    "description": "Performing arts center presenting family shows, music, films and literary events.",
+    "categories": [
+      "Entertainment",
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Performing Arts",
+      "Music",
+      "Movies",
+      "Theater"
+    ],
+    "activityTypes": [
+      "Performance",
+      "Movie Screening",
+      "Event"
+    ],
+    "locationId": "LOC-0021",
+    "locationName": "Peter Norton Symphony Space",
+    "address": "2537 Broadway",
+    "crossStreets": "95th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Box office Tue–Sat 2pm–6pm (phone); 3pm–6pm at window on performance days",
+    "hoursNotes": "Window open only on performance days and closes 30 min after curtain; remote office Tue–Sat 11am–6pm on non-event days.",
+    "daysOpen": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "hoursUrl": "https://symphonyspace.org/about/contact-us",
+    "admission": "Varies by event",
+    "admissionNotes": "Buy online, by phone or at the box office.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [
+      "Accessible Entrance",
+      "Elevator",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://symphonyspace.org/",
+    "contactEmail": "boxoffice@symphonyspace.org",
+    "phone": "212-864-5400",
+    "instagramUrl": "https://www.instagram.com/symphonyspace/",
+    "facebookUrl": "https://www.facebook.com/symphonyspace/",
+    "featuredImage": "/images/organizations/symphony-space.jpg",
+    "featuredImageAlt": "Symphony Space theater marquee on Broadway at night",
+    "logoUrl": "/logos/symphony-space.png",
+    "logoAlt": "Symphony Space logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://symphonyspace.org/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": null
+  },
+  {
+    "slug": "paint-play",
+    "organizationId": "ORG-0022",
+    "name": "Paint Play",
+    "organizationType": "Business",
+    "venueType": "Studio",
+    "description": "Children explore creative expression through guided arts and crafts projects.",
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Arts & Crafts",
+      "Visual Arts"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0022",
+    "locationName": null,
+    "address": "1 Riverside Drive",
+    "crossStreets": "72nd & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Monday–Friday 9am–5pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "hoursUrl": "https://paintplaynyc.com/",
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": null,
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [],
+    "website": "https://paintplaynyc.com/",
+    "contactEmail": "desirockerz@gmail.com",
+    "phone": "917-945-2027",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/images/organizations/paint-play.jpg",
+    "featuredImageAlt": "Child painting outdoors during a nature art activity",
+    "logoUrl": "/logos/paint-play.png",
+    "logoAlt": "Paint Play logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://paintplaynyc.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Published contact address and hours; confirm class venue separately."
+  },
+  {
+    "slug": "riverrun-playground",
+    "organizationId": "ORG-0023",
+    "name": "Riverrun Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Riverside Park playground known for its stream-like water play, sand area and climbing equipment.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0023",
+    "locationName": null,
+    "address": "Riverside Park at W 83rd St",
+    "crossStreets": "83rd & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Stream-like water channel with sprinklers, sculptural sandbox, swings; play equipment for ages 5–12. Public restroom on site.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Follow hours posted at the playground entrance; spray showers run in warm weather.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/images/organizations/riverrun-playground.jpg",
+    "featuredImageAlt": "Urban playground equipment in Riverside Park",
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Check posted hours and reconstruction status; water features seasonal."
+  },
+  {
+    "slug": "adventure-playground",
+    "organizationId": "ORG-0024",
+    "name": "Adventure Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Adventure-style Central Park playground with climbing structures, tunnels, sand and water play.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0024",
+    "locationName": null,
+    "address": "Central Park at W 67th St",
+    "crossStreets": "67th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Near the W 67th St entrance. Recommended for school-age kids; accessible surface, water feature and sand table.",
+    "hoursOfOperation": "8am–sunset, weather permitting",
+    "hoursNotes": "Central Park Conservancy lists 8am–sunset; NYC Parks lists 7am–6pm (Nov–Mar 1) and 7am–9pm (Mar 2–Oct 31).",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/locations/adventure-playground",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://www.centralparknyc.org/locations/adventure-playground",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": "https://www.instagram.com/centralparknyc/",
+    "facebookUrl": "https://www.facebook.com/CentralParkNYC/",
+    "featuredImage": "/images/organizations/adventure-playground.jpg",
+    "featuredImageAlt": "Adventure Playground climbing structures in Central Park",
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.centralparknyc.org/locations/adventure-playground"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Designed for school-age children; no on-site restrooms. Water play seasonal."
+  },
+  {
+    "slug": "alices-tea-cup",
+    "organizationId": "ORG-0025",
+    "name": "Alice's Tea Cup",
+    "organizationType": "Business",
+    "venueType": "Restaurant / Café",
+    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children’s menu.",
+    "categories": [
+      "Entertainment"
+    ],
+    "subcategories": [
+      "Dining"
+    ],
+    "activityTypes": [
+      "Birthday Party",
+      "Event",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0025",
+    "locationName": "Chapter I",
+    "address": "102 W 73rd St",
+    "crossStreets": "73rd St & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon–Fri 11am–6pm; Sat–Sun 10am–6pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
+    "admission": "Wee Tea (kids) $39",
+    "admissionNotes": "$15 per person minimum on Sat–Sun; last dining-room seating 5:30pm.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [
+      "Food Available",
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [
+      "Children's Menu"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
+    "contactEmail": null,
+    "phone": "212-799-3006",
+    "instagramUrl": "https://www.instagram.com/alicesteacupnyc",
+    "facebookUrl": "https://www.facebook.com/alicesteacup",
+    "featuredImage": "/images/organizations/alices-tea-cup.jpg",
+    "featuredImageAlt": "Alice's Tea Cup Chapter I storefront on the Upper West Side",
+    "logoUrl": "/logos/alices-tea-cup.png",
+    "logoAlt": "Alice's Tea Cup logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Dining category/activity type absent from Lists; left blank. Wee Tea $39; weekend minimum $15/person; last seating 5:30pm."
+  },
+  {
+    "slug": "columbus-gym",
+    "organizationId": "ORG-0026",
+    "name": "Columbus Gym",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Gymnastics and movement classes for babies, toddlers and school-age children, including caregiver-participation and independent instruction.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Gymnastics",
+      "Fitness"
+    ],
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0026",
+    "locationName": null,
+    "address": "606 Columbus Ave",
+    "crossStreets": "89th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "2nd floor; caregivers can watch classes through a viewing window.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours not published on the website; a directory lists Mon–Fri 8:30am–5:30pm, Sat 9:30am–5:30pm (unconfirmed).",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Tuition not published; birthday parties and gymnastics camps offered.",
+    "costStructure": "Class",
+    "minimumAge": 0.833333333,
+    "maximumAge": 12,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://columbusgymnyc.com/",
+    "contactEmail": null,
+    "phone": "212-721-0090",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/images/organizations/columbus-gym.jpg",
+    "featuredImageAlt": "Children practicing gymnastics inside Columbus Gym",
+    "logoUrl": "/logos/columbus-gym.png",
+    "logoAlt": "Columbus Gym logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://columbusgymnyc.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Minimum age 10 months (stored as decimal years)."
+  },
+  {
+    "slug": "tarr-coyne-wild-west-playground",
+    "organizationId": "ORG-0027",
+    "name": "Tarr-Coyne Wild West Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Central Park playground with wooden frontier-town climbing structures, sand and seasonal water play.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0027",
+    "locationName": null,
+    "address": "Central Park at W 93rd St",
+    "crossStreets": "93rd & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Near the W 93rd St entrance. Preschool and school-age; accessible surface, water feature, sand table and adaptive swings.",
+    "hoursOfOperation": "8am–sunset, weather permitting",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/locations/tarr-coyne-wild-west-playground",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://www.centralparknyc.org/locations/tarr-coyne-wild-west-playground",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": "https://www.instagram.com/centralparknyc/",
+    "facebookUrl": "https://www.facebook.com/CentralParkNYC/",
+    "featuredImage": "/images/organizations/tarr-coyne-wild-west-playground.jpg",
+    "featuredImageAlt": "Wooden frontier-town climbing structures at Tarr-Coyne Wild West Playground",
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.centralparknyc.org/locations/tarr-coyne-wild-west-playground",
+      "https://nycgovparks.org/facilities/playgrounds/306"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Preschool and school-age; adaptive swings and accessible sand table; no restrooms."
+  },
+  {
+    "slug": "dinosaur-playground",
+    "organizationId": "ORG-0030",
+    "name": "Dinosaur Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Public playground in Riverside Park with climbable dinosaur structures.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0030",
+    "locationName": null,
+    "address": "Riverside Park at W 97th St",
+    "crossStreets": "97th & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Triceratops and hadrosaur sculptures, toddler and big-kid swings, spray shower, two sandboxes; public restroom at 97th St.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Follow hours posted at the playground entrance; spray shower runs in warm weather.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Sensory-Friendly Options"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/images/organizations/dinosaur-playground.jpg",
+    "featuredImageAlt": "Climbing play structures at Dinosaur Playground in Riverside Park",
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": "Official directory lists accessible play and sensory-friendly designation; confirm renovation status and specific equipment."
   }
 ]
