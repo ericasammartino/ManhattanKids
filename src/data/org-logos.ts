@@ -103,6 +103,7 @@ export const ORG_LOGOS: Record<string, string> = {
   "Adventure Playground": "/logos/central-park-conservancy.png",
   "Tarr-Coyne Wild West Playground": "/logos/central-park-conservancy.png",
   "Central Park Conservancy": "/logos/central-park-conservancy.png",
+  "Ellington in the Park": "/logos/ellington-in-the-park.png",
 };
 
 function normalizeOrgName(name: string): string {
