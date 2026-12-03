@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -18,6 +17,8 @@ import {
   getOrganizationProfiles,
 } from "@/lib/organization-profiles";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
+import OrgLogoMark from "@/components/OrgLogoMark";
+import SafeFillImage from "@/components/SafeFillImage";
 
 export function generateMetadata(): Metadata {
   if (!ORGANIZATION_PAGES_ENABLED) {
@@ -95,10 +96,9 @@ export default function OrganizationsDirectoryPage() {
               {/* Card Visual Header */}
               {hasPhoto ? (
                 <div className="relative h-48 w-full overflow-hidden bg-[#EFE9DF]">
-                  <Image
+                  <SafeFillImage
                     src={org.featuredImage!}
                     alt={org.featuredImageAlt ?? org.name}
-                    fill
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
@@ -126,10 +126,10 @@ export default function OrganizationsDirectoryPage() {
                   </div>
                   {org.logoUrl && (
                     <div className="absolute bottom-3 left-3.5 flex h-11 max-w-[160px] items-center justify-center rounded-xl border border-[#E8E1D5] bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <OrgLogoMark
                         src={org.logoUrl}
                         alt={org.logoAlt ?? `${org.name} logo`}
+                        isLogo
                         className="max-h-full w-auto max-w-full object-contain"
                       />
                     </div>
@@ -160,10 +160,10 @@ export default function OrganizationsDirectoryPage() {
                   </div>
                   {org.logoUrl && (
                     <div className="mt-4 flex h-24 w-full max-w-[240px] items-center justify-center rounded-2xl border border-[#E8E1D5] bg-white px-5 py-3.5 shadow-[0_6px_18px_rgba(29,43,75,0.06)] transition-transform duration-300 group-hover:scale-[1.02]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <OrgLogoMark
                         src={org.logoUrl}
                         alt={org.logoAlt ?? `${org.name} logo`}
+                        isLogo
                         className="max-h-full w-auto max-w-full object-contain"
                       />
                     </div>

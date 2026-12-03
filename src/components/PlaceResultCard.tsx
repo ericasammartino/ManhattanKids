@@ -1,11 +1,15 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { Building2, MapPin, Sun, Ticket, Users } from "lucide-react";
 import {
   formatOrganizationAgeRange,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
+import OrgLogoMark from "@/components/OrgLogoMark";
+import SafeFillImage from "@/components/SafeFillImage";
 
 type Props = {
   org: OrganizationProfile;
@@ -14,7 +18,8 @@ type Props = {
 export default function PlaceResultCard({ org }: Props) {
   const ageRange = formatOrganizationAgeRange(org.minimumAge, org.maximumAge);
   const isOutdoor = org.setting?.toLowerCase() === "outdoor";
-  const hasPhoto = Boolean(org.featuredImage);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const hasPhoto = Boolean(org.featuredImage) && !photoFailed;
 
   return (
     <Link
@@ -23,12 +28,12 @@ export default function PlaceResultCard({ org }: Props) {
     >
       {hasPhoto ? (
         <div className="relative h-40 w-full overflow-hidden bg-[#EFE9DF]">
-          <Image
+          <SafeFillImage
             src={org.featuredImage!}
             alt={org.featuredImageAlt ?? org.name}
-            fill
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onFailed={() => setPhotoFailed(true)}
           />
           <div className="absolute left-3 top-3">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm">
@@ -42,12 +47,14 @@ export default function PlaceResultCard({ org }: Props) {
             Place
           </span>
           {org.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={org.logoUrl}
-              alt={org.logoAlt ?? `${org.name} logo`}
-              className="mt-4 max-h-14 w-auto max-w-[180px] object-contain"
-            />
+            <div className="mt-4 flex h-14 max-w-[180px] items-center justify-center">
+              <OrgLogoMark
+                src={org.logoUrl}
+                alt={org.logoAlt ?? `${org.name} logo`}
+                isLogo
+                className="max-h-14 w-auto max-w-[180px] object-contain"
+              />
+            </div>
           ) : (
             <Building2 className="mt-4 h-8 w-8 text-[#B86E08]" aria-hidden />
           )}

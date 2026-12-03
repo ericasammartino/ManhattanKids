@@ -44,6 +44,7 @@ import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSe
 import OrganizationHeroCarousel, {
   type HeroCarouselImage,
 } from "@/components/OrganizationHeroCarousel";
+import OrgLogoMark from "@/components/OrgLogoMark";
 
 interface Props {
   profile: OrganizationProfile;
@@ -378,10 +379,10 @@ export default function OrganizationProfileView({
               {profile.logoUrl && (
                 <div className="mb-4">
                   <div className="inline-flex h-14 max-w-[220px] items-center justify-center sm:h-16 sm:max-w-[240px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <OrgLogoMark
                       src={profile.logoUrl}
                       alt={profile.logoAlt ?? `${profile.name} logo`}
+                      isLogo
                       className="max-h-full w-auto max-w-full object-contain"
                     />
                   </div>
@@ -483,10 +484,10 @@ export default function OrganizationProfileView({
             ) : (
               <div className="flex min-h-[260px] flex-col items-center justify-center rounded-[1.35rem] border border-[#EAE2D6] bg-[#FAF7F2] px-6 py-8 text-center">
                 {profile.logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <OrgLogoMark
                     src={profile.logoUrl}
                     alt={profile.logoAlt ?? `${profile.name} logo`}
+                    isLogo
                     className="max-h-24 w-auto max-w-full object-contain"
                   />
                 ) : (
@@ -960,10 +961,10 @@ export default function OrganizationProfileView({
                 <div>
                   <div className="flex h-12 w-full items-center justify-start rounded-xl border border-[#EFE9DF] bg-[#FDFBF7] px-3 py-2">
                     {org.logoUrl && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <OrgLogoMark
                         src={org.logoUrl}
                         alt={org.logoAlt ?? `${org.name} logo`}
+                        isLogo
                         className="max-h-full w-auto max-w-[140px] object-contain"
                       />
                     )}
