@@ -122,6 +122,234 @@ export function formatDaysOpenSummary(daysOpen: string[]): string | null {
   return formatDayRange(daysOpen);
 }
 
+/** `100 Riverside Blvd (@ 65th St) Upper West Side` — omit missing parts. */
+export function formatOrganizationAddressLine(
+  profile: Pick<
+    OrganizationProfile,
+    "address" | "crossStreets" | "neighborhood"
+  >
+): string | null {
+  const street = profile.address?.trim() || null;
+  const cross = profile.crossStreets?.trim() || null;
+  const neighborhood = profile.neighborhood?.trim() || null;
+
+  const parts: string[] = [];
+  if (street) parts.push(street);
+  if (cross) parts.push(`(@ ${cross})`);
+  if (neighborhood) parts.push(neighborhood);
+  if (parts.length === 0) return null;
+  return parts.join(" ");
+}
+
+const DAY_TOKEN_TO_FULL: Record<string, (typeof DAYS_OF_WEEK)[number]> = {
+  mon: "Monday",
+  monday: "Monday",
+  tue: "Tuesday",
+  tues: "Tuesday",
+  tuesday: "Tuesday",
+  wed: "Wednesday",
+  wednesday: "Wednesday",
+  thu: "Thursday",
+  thur: "Thursday",
+  thurs: "Thursday",
+  thursday: "Thursday",
+  fri: "Friday",
+  friday: "Friday",
+  sat: "Saturday",
+  saturday: "Saturday",
+  sun: "Sunday",
+  sunday: "Sunday",
+};
+
+const DAY_TOKEN_PATTERN =
+  "Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?";
+
+function expandDayTokenRange(
+  startToken: string,
+  endToken: string
+): (typeof DAYS_OF_WEEK)[number][] {
+  const start = DAY_TOKEN_TO_FULL[startToken.toLowerCase()];
+  const end = DAY_TOKEN_TO_FULL[endToken.toLowerCase()];
+  if (!start || !end) return [];
+  const startIdx = DAYS_OF_WEEK.indexOf(start);
+  const endIdx = DAYS_OF_WEEK.indexOf(end);
+  if (startIdx < 0 || endIdx < 0) return [];
+  if (startIdx <= endIdx) {
+    return DAYS_OF_WEEK.slice(startIdx, endIdx + 1);
+  }
+  // Wrap (e.g. Sun–Fri)
+  return [
+    ...DAYS_OF_WEEK.slice(startIdx),
+    ...DAYS_OF_WEEK.slice(0, endIdx + 1),
+  ];
+}
+
+function parseDaysFromPrefix(
+  prefix: string
+): (typeof DAYS_OF_WEEK)[number][] | null {
+  const cleaned = prefix
+    .replace(/\b(?:and|&)\b/gi, " ")
+    .replace(/[/,]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return null;
+
+  if (/^daily$/i.test(cleaned) || /^every\s+day$/i.test(cleaned)) {
+    return [...DAYS_OF_WEEK];
+  }
+  if (/^weekdays?$/i.test(cleaned)) {
+    return DAYS_OF_WEEK.slice(0, 5);
+  }
+  if (/^weekends?$/i.test(cleaned)) {
+    return DAYS_OF_WEEK.slice(5);
+  }
+
+  const days = new Set<(typeof DAYS_OF_WEEK)[number]>();
+  const rangeRe = new RegExp(
+    `\\b(${DAY_TOKEN_PATTERN})\\s*[–—\\-]\\s*(${DAY_TOKEN_PATTERN})\\b`,
+    "gi"
+  );
+  let matchedAny = false;
+  const withoutRanges = cleaned.replace(rangeRe, (_full, start, end) => {
+    matchedAny = true;
+    for (const day of expandDayTokenRange(start, end)) days.add(day);
+    return " ";
+  });
+
+  const singleRe = new RegExp(`\\b(${DAY_TOKEN_PATTERN})\\b`, "gi");
+  let singleMatch: RegExpExecArray | null;
+  while ((singleMatch = singleRe.exec(withoutRanges)) !== null) {
+    matchedAny = true;
+    const day = DAY_TOKEN_TO_FULL[singleMatch[1].toLowerCase()];
+    if (day) days.add(day);
+  }
+
+  if (!matchedAny) return null;
+  return DAYS_OF_WEEK.filter((day) => days.has(day));
+}
+
+function splitHoursSegment(
+  segment: string
+): { days: (typeof DAYS_OF_WEEK)[number][] | null; hoursText: string } {
+  const trimmed = segment.trim();
+  if (!trimmed) return { days: null, hoursText: "" };
+
+  // "Daily 11am–7pm"
+  const dailyLeading = trimmed.match(/^daily\b[,:]?\s*(.*)$/i);
+  if (dailyLeading) {
+    return {
+      days: [...DAYS_OF_WEEK],
+      hoursText: (dailyLeading[1] || trimmed).trim() || trimmed,
+    };
+  }
+  // "6 AM–1 AM daily"
+  const dailyTrailing = trimmed.match(/^(.*?)\bdaily\b\.?$/i);
+  if (dailyTrailing && dailyTrailing[1].trim()) {
+    return {
+      days: [...DAYS_OF_WEEK],
+      hoursText: dailyTrailing[1].trim(),
+    };
+  }
+
+  // Split on the first hours-like token so day ranges stay intact:
+  // "Mon–Thu 9am–5pm", "Tue–Thu and Sat–Sun 11am–5pm", "Fri closed"
+  const hoursStart = trimmed.search(
+    /\b(?:closed|open|noon|midnight|dusk|\d{1,2}(?::\d{2})?(?:\s*[AaPp][Mm])?)\b/
+  );
+  if (hoursStart > 0) {
+    const prefix = trimmed.slice(0, hoursStart).replace(/[:\-–—]+\s*$/, "").trim();
+    const hoursText = trimmed.slice(hoursStart).trim();
+    const days = parseDaysFromPrefix(prefix);
+    if (days && days.length > 0) {
+      return { days, hoursText: hoursText || trimmed };
+    }
+  }
+
+  // Day-only segment with no hours token ("Sunday" alone) — uncommon
+  const daysOnly = parseDaysFromPrefix(trimmed);
+  if (daysOnly && daysOnly.length > 0 && !/\d/.test(trimmed)) {
+    return { days: daysOnly, hoursText: "Open" };
+  }
+
+  return { days: null, hoursText: trimmed };
+}
+
+export interface WeeklyHoursRow {
+  day: (typeof DAYS_OF_WEEK)[number];
+  short: string;
+  label: string;
+  isClosed: boolean;
+}
+
+/**
+ * Always returns Mon–Sun rows. Expands day-prefixed hour segments when
+ * possible; otherwise applies the raw hours string to open days.
+ */
+export function buildWeeklyHoursRows(
+  profile: Pick<OrganizationProfile, "hoursOfOperation" | "daysOpen">
+): WeeklyHoursRow[] {
+  const shortLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] as const;
+  const openDaySet = new Set(profile.daysOpen);
+  const byDay = new Map<(typeof DAYS_OF_WEEK)[number], string>();
+
+  const raw = profile.hoursOfOperation?.trim() || "";
+  let parsedAnyDayPrefix = false;
+
+  if (raw) {
+    const segments = raw
+      .split(/\s*;\s*/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+
+    for (const segment of segments) {
+      const { days, hoursText } = splitHoursSegment(segment);
+      if (!days || days.length === 0) continue;
+      parsedAnyDayPrefix = true;
+      const normalized = hoursText.replace(/\s+/g, " ").trim();
+      const closed = /^closed\.?$/i.test(normalized);
+      for (const day of days) {
+        byDay.set(day, closed ? "Closed" : normalized || raw);
+      }
+    }
+
+    // No day prefixes — same hours text for each open day (or all days if
+    // daysOpen is empty).
+    if (!parsedAnyDayPrefix) {
+      const targets =
+        openDaySet.size > 0 ? DAYS_OF_WEEK.filter((d) => openDaySet.has(d)) : [...DAYS_OF_WEEK];
+      for (const day of targets) {
+        byDay.set(day, raw);
+      }
+    }
+  } else if (openDaySet.size > 0) {
+    for (const day of DAYS_OF_WEEK) {
+      if (openDaySet.has(day)) byDay.set(day, "Open");
+    }
+  }
+
+  return DAYS_OF_WEEK.map((day, index) => {
+    const label = byDay.get(day);
+    if (label) {
+      const isClosed = /^closed\.?$/i.test(label);
+      return {
+        day,
+        short: shortLabels[index],
+        label: isClosed ? "Closed" : label,
+        isClosed,
+      };
+    }
+    // Known closed via daysOpen, or unknown → Closed when we have any schedule
+    const isClosed =
+      openDaySet.size > 0 ? !openDaySet.has(day) : byDay.size > 0;
+    return {
+      day,
+      short: shortLabels[index],
+      label: isClosed || byDay.size > 0 || openDaySet.size > 0 ? "Closed" : "—",
+      isClosed: true,
+    };
+  });
+}
+
 export function formatVerificationDate(isoDate: string | null): string | null {
   if (!isoDate) return null;
   const parts = isoDate.split("-");

@@ -22,7 +22,6 @@ import {
   Mail,
   MapPin,
   Music2,
-  Navigation,
   Palette,
   Phone,
   Sparkles,
@@ -33,7 +32,9 @@ import {
 } from "lucide-react";
 import {
   buildGoogleMapsUrl,
+  buildWeeklyHoursRows,
   formatDaysOpenSummary,
+  formatOrganizationAddressLine,
   formatOrganizationAgeRange,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
@@ -51,16 +52,6 @@ interface Props {
   linkedActivities: OrganizationLinkedActivities;
   otherOrganizations: OrganizationProfile[];
 }
-
-const DAY_LABELS: { full: string; short: string }[] = [
-  { full: "Monday", short: "Mon" },
-  { full: "Tuesday", short: "Tue" },
-  { full: "Wednesday", short: "Wed" },
-  { full: "Thursday", short: "Thu" },
-  { full: "Friday", short: "Fri" },
-  { full: "Saturday", short: "Sat" },
-  { full: "Sunday", short: "Sun" },
-];
 
 const ACTIVITY_TILE_PALETTE = [
   { bg: "#FDE8EF", fg: "#9B3B5A" },
@@ -162,7 +153,8 @@ function conciseHoursHeadline(hours: string | null): string {
 
 function buildGoodToKnowTips(profile: OrganizationProfile): string[] {
   const tips: string[] = [];
-  for (const raw of [profile.notes, profile.locationNotes, profile.hoursNotes, profile.admissionNotes]) {
+  // admissionNotes belong under Plan Your Visit → Admission
+  for (const raw of [profile.notes, profile.locationNotes, profile.hoursNotes]) {
     if (!raw?.trim()) continue;
     const parts = raw
       .split(/(?<=[.!;])\s+|\s*[•·]\s*/)
@@ -248,7 +240,10 @@ export default function OrganizationProfileView({
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
   const mapsUrl = buildGoogleMapsUrl(profile);
   const mapsEmbedUrl = buildMapsEmbedUrl(profile);
-  const openDaySet = new Set(profile.daysOpen);
+  const addressLine = formatOrganizationAddressLine(profile);
+  const weeklyHoursRows = buildWeeklyHoursRows(profile);
+  const hasWeeklyHours =
+    Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
   const goodToKnowTips = buildGoodToKnowTips(profile);
   const activityTiles =
@@ -276,9 +271,6 @@ export default function OrganizationProfileView({
       profile.reservationRequired &&
         /required|recommend|reserv/i.test(profile.reservationRequired)
     );
-  const locationLine = [profile.address, profile.neighborhood]
-    .filter(Boolean)
-    .join(", ");
   const breadcrumbCategory =
     profile.venueType ||
     profile.categories[0] ||
@@ -422,27 +414,13 @@ export default function OrganizationProfileView({
                 {profile.description}
               </p>
 
-              {locationLine && (
+              {addressLine && (
                 <p className="mt-3.5 inline-flex items-start gap-1.5 text-sm font-semibold text-[#1D2B4B]">
                   <MapPin
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#B86E08]"
                     aria-hidden
                   />
-                  <span>
-                    {profile.address}
-                    {profile.neighborhood && (
-                      <span className="font-normal text-[#5A5466]">
-                        {profile.address ? ", " : ""}
-                        {profile.neighborhood}
-                      </span>
-                    )}
-                    {profile.crossStreets && (
-                      <span className="font-normal text-[#5A5466]">
-                        {" "}
-                        ({profile.crossStreets})
-                      </span>
-                    )}
-                  </span>
+                  <span>{addressLine}</span>
                 </p>
               )}
             </div>
@@ -457,18 +435,6 @@ export default function OrganizationProfileView({
                 >
                   <span>Visit Website</span>
                   <ArrowUpRight className="h-4 w-4 text-[#F6B346]" aria-hidden />
-                </a>
-              )}
-
-              {mapsUrl && (
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1D2B4B]/25 bg-white px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B]/45 hover:bg-[#FAF7F2]"
-                >
-                  <Navigation className="h-4 w-4" aria-hidden />
-                  <span>Get Directions</span>
                 </a>
               )}
             </div>
@@ -705,11 +671,12 @@ export default function OrganizationProfileView({
               Plan Your Visit
             </h2>
 
-            {profile.daysOpen.length > 0 && (
+            {(hasWeeklyHours || profile.hoursNotes) && (
               <div className="mt-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                    Days Open
+                  <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B6578]">
+                    <Clock className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+                    <span>Hours</span>
                   </span>
                   {daysOpenSummary && (
                     <span className="text-xs font-bold text-[#1D2B4B]">
@@ -717,51 +684,47 @@ export default function OrganizationProfileView({
                     </span>
                   )}
                 </div>
-                <div
-                  className="mt-2.5 grid grid-cols-7 gap-1.5"
-                  aria-label={`Open ${profile.daysOpen.join(", ")}`}
-                >
-                  {DAY_LABELS.map(({ full, short }) => {
-                    const isOpen = openDaySet.has(full);
-                    return (
-                      <div
-                        key={full}
-                        title={isOpen ? `${full}: Open` : `${full}: Closed`}
-                        className={`flex aspect-square items-center justify-center rounded-full text-[10px] font-bold sm:text-[11px] ${
-                          isOpen
-                            ? "bg-[#1D2B4B] text-white"
-                            : "border border-[#E4DDD2] bg-white text-[#A49DAC]"
-                        }`}
+                {hasWeeklyHours && (
+                  <ul className="mt-2.5 space-y-1.5" aria-label="Hours by day">
+                    {weeklyHoursRows.map((row) => (
+                      <li
+                        key={row.day}
+                        className="flex items-baseline justify-between gap-3 text-sm"
                       >
-                        {short}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {(profile.hoursOfOperation || profile.hoursNotes) && (
-              <div className="mt-4 border-t border-[#EFE9DF] pt-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                  <Clock className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-                  <span>Hours of Operation</span>
-                </div>
-                {profile.hoursOfOperation && (
-                  <p className="mt-1.5 text-sm font-bold leading-snug text-[#1D2B4B]">
-                    {profile.hoursOfOperation}
-                  </p>
+                        <span className="font-bold text-[#1D2B4B]">
+                          {row.short}
+                        </span>
+                        <span
+                          className={`min-w-0 flex-1 text-right leading-snug ${
+                            row.isClosed
+                              ? "font-semibold text-[#A49DAC]"
+                              : "font-semibold text-[#5A5466]"
+                          }`}
+                        >
+                          {row.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {profile.hoursNotes && (
-                  <p className="mt-1 text-xs leading-relaxed text-[#5A5466]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#5A5466]">
                     {profile.hoursNotes}
                   </p>
                 )}
               </div>
             )}
 
-            {(profile.admission || profile.costStructure) && (
-              <div className="mt-4 border-t border-[#EFE9DF] pt-4">
+            {(profile.admission ||
+              profile.costStructure ||
+              profile.admissionNotes) && (
+              <div
+                className={`mt-4 pt-4 ${
+                  hasWeeklyHours || profile.hoursNotes
+                    ? "border-t border-[#EFE9DF]"
+                    : ""
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B6578]">
                     <Ticket className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
@@ -776,6 +739,11 @@ export default function OrganizationProfileView({
                 {profile.admission && (
                   <p className="mt-1.5 text-sm font-bold leading-snug text-[#1D2B4B]">
                     {profile.admission}
+                  </p>
+                )}
+                {profile.admissionNotes && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5A5466]">
+                    {profile.admissionNotes}
                   </p>
                 )}
               </div>
@@ -795,21 +763,15 @@ export default function OrganizationProfileView({
             )}
           </SectionCard>
 
-          {(profile.address || mapsEmbedUrl) && (
+          {(addressLine || mapsEmbedUrl) && (
             <SectionCard>
               <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
                 Location
               </h2>
-              {profile.address && (
+              {addressLine && (
                 <p className="mt-2 text-sm font-semibold leading-snug text-[#1D2B4B]">
-                  {profile.address}
-                  {profile.neighborhood ? `, ${profile.neighborhood}` : ""}
+                  {addressLine}
                   {profile.zipCode ? ` ${profile.zipCode}` : ""}
-                </p>
-              )}
-              {profile.crossStreets && (
-                <p className="mt-1 text-xs text-[#5A5466]">
-                  Near {profile.crossStreets}
                 </p>
               )}
               {mapsEmbedUrl && (
