@@ -1,4 +1,4 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   Accessibility,
@@ -10,19 +10,26 @@ import {
   Baby,
   Building2,
   Calendar,
-  CalendarCheck,
   CheckCircle2,
+  ChevronRight,
   Clock,
-  Info,
+  Coins,
+  Dumbbell,
+  Flower2,
+  Footprints,
+  Globe,
+  Layers,
+  Mail,
   MapPin,
+  Music2,
   Navigation,
+  Palette,
+  Phone,
   Sparkles,
-  Sun,
-  Tag,
   Ticket,
-  Users,
   Utensils,
   Wifi,
+  type LucideIcon,
 } from "lucide-react";
 import {
   buildGoogleMapsUrl,
@@ -32,7 +39,11 @@ import {
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
+import { safeImageUrl } from "@/lib/url";
 import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSection";
+import OrganizationHeroCarousel, {
+  type HeroCarouselImage,
+} from "@/components/OrganizationHeroCarousel";
 
 interface Props {
   profile: OrganizationProfile;
@@ -50,61 +61,178 @@ const DAY_LABELS: { full: string; short: string }[] = [
   { full: "Sunday", short: "Sun" },
 ];
 
+const ACTIVITY_TILE_PALETTE = [
+  { bg: "#FDE8EF", fg: "#9B3B5A" },
+  { bg: "#FFF3D6", fg: "#9A6A12" },
+  { bg: "#EDE7F8", fg: "#5B4A8A" },
+  { bg: "#FFE4D6", fg: "#A14E2A" },
+  { bg: "#E4F5EE", fg: "#2F6B55" },
+  { bg: "#E7F0FB", fg: "#3B5F8A" },
+];
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      className={className}
+      aria-hidden
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v7h3v-7h2.2l.8-3H14V9z" />
+    </svg>
+  );
+}
+
 function AmenityIcon({ label }: { label: string }) {
   const lower = label.toLowerCase();
   if (lower.includes("wheelchair") || lower.includes("accessible")) {
-    return (
-      <Accessibility className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />
-    );
+    return <Accessibility className="h-4 w-4 shrink-0" aria-hidden />;
   }
-  if (lower.includes("stroller") || lower.includes("changing")) {
-    return <Baby className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />;
+  if (lower.includes("stroller") || lower.includes("changing") || lower.includes("toddler")) {
+    return <Baby className="h-4 w-4 shrink-0" aria-hidden />;
   }
   if (lower.includes("elevator")) {
-    return (
-      <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />
-    );
+    return <ArrowUpDown className="h-4 w-4 shrink-0" aria-hidden />;
   }
   if (lower.includes("food")) {
-    return (
-      <Utensils className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />
-    );
+    return <Utensils className="h-4 w-4 shrink-0" aria-hidden />;
   }
   if (lower.includes("seating")) {
-    return (
-      <Armchair className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />
-    );
+    return <Armchair className="h-4 w-4 shrink-0" aria-hidden />;
   }
   if (lower.includes("wi-fi") || lower.includes("wifi")) {
-    return <Wifi className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />;
+    return <Wifi className="h-4 w-4 shrink-0" aria-hidden />;
   }
-  return (
-    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#B86E08]" aria-hidden />
-  );
+  if (lower.includes("restroom")) {
+    return <Building2 className="h-4 w-4 shrink-0" aria-hidden />;
+  }
+  return <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />;
+}
+
+function activityTypeIcon(label: string): LucideIcon {
+  const lower = label.toLowerCase();
+  if (lower.includes("dance") || lower.includes("ballet") || lower.includes("tap") || lower.includes("hip")) {
+    return Footprints;
+  }
+  if (lower.includes("gym") || lower.includes("fitness") || lower.includes("sport") || lower.includes("ninja")) {
+    return Dumbbell;
+  }
+  if (lower.includes("music") || lower.includes("piano") || lower.includes("choir")) {
+    return Music2;
+  }
+  if (lower.includes("martial") || lower.includes("karate")) {
+    return Sparkles;
+  }
+  if (lower.includes("art") || lower.includes("paint") || lower.includes("draw") || lower.includes("visual")) {
+    return Palette;
+  }
+  if (lower.includes("outdoor") || lower.includes("park") || lower.includes("garden")) {
+    return Flower2;
+  }
+  if (lower.includes("class") || lower.includes("camp") || lower.includes("program")) {
+    return Layers;
+  }
+  return Sparkles;
 }
 
 function conciseHoursHeadline(hours: string | null): string {
   if (!hours) return "Check website";
   const firstSegment = hours.split(";")[0]?.trim() || hours;
-  return firstSegment.length <= 28 ? firstSegment : "See schedule below";
+  if (firstSegment.length <= 42) return firstSegment;
+  return "See schedule below";
 }
 
-function conciseAdmissionHeadline(admission: string | null): string {
-  if (!admission) return "See website";
-  if (admission.length <= 36) return admission;
-  return admission.replace(/^Standard\s+/i, "");
-}
-
-function conciseHoursSubtext(
-  hours: string | null,
-  daysSummary: string | null
-): string | null {
-  if (hours && hours.includes(";")) {
-    return daysSummary
-      ? `${daysSummary} · weekend hours vary`
-      : "Weekend hours vary";
+function buildGoodToKnowTips(profile: OrganizationProfile): string[] {
+  const tips: string[] = [];
+  for (const raw of [profile.notes, profile.locationNotes, profile.hoursNotes, profile.admissionNotes]) {
+    if (!raw?.trim()) continue;
+    const parts = raw
+      .split(/(?<=[.!;])\s+|\s*[•·]\s*/)
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0);
+    tips.push(...parts);
   }
-  return daysSummary;
+  // De-dupe while preserving order
+  return [...new Set(tips)].slice(0, 6);
+}
+
+function buildMapsEmbedUrl(profile: OrganizationProfile): string | null {
+  const parts = [
+    profile.address,
+    profile.neighborhood,
+    profile.borough || "Manhattan",
+    "NY",
+    profile.zipCode,
+  ].filter(Boolean);
+  if (parts.length === 0) return null;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(parts.join(", "))}&z=15&output=embed`;
+}
+
+function formatWebsiteHost(website: string): string {
+  try {
+    return new URL(website).hostname.replace(/^www\./, "");
+  } catch {
+    return website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  }
+}
+
+function collectHeroImages(
+  profile: OrganizationProfile,
+  linkedActivities: OrganizationLinkedActivities
+): HeroCarouselImage[] {
+  const images: HeroCarouselImage[] = [];
+  const seen = new Set<string>();
+
+  function push(src: string | null | undefined, alt: string) {
+    const safe = safeImageUrl(src);
+    if (!safe || seen.has(safe)) return;
+    seen.add(safe);
+    images.push({ src: safe, alt });
+  }
+
+  push(profile.featuredImage, profile.featuredImageAlt ?? profile.name);
+
+  for (const activity of [
+    ...linkedActivities.programs,
+    ...linkedActivities.afterschool,
+  ]) {
+    push(activity["Image URL"], activity["Activity Name"] ?? profile.name);
+  }
+
+  return images;
+}
+
+function SectionCard({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      className={`rounded-[1.5rem] border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6 ${className}`}
+    >
+      {children}
+    </section>
+  );
 }
 
 export default function OrganizationProfileView({
@@ -118,105 +246,154 @@ export default function OrganizationProfileView({
   );
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
   const mapsUrl = buildGoogleMapsUrl(profile);
-  const isOutdoor = profile.setting?.toLowerCase() === "outdoor";
+  const mapsEmbedUrl = buildMapsEmbedUrl(profile);
   const openDaySet = new Set(profile.daysOpen);
-  const hasPhoto = Boolean(profile.featuredImage);
+  const heroImages = collectHeroImages(profile, linkedActivities);
+  const goodToKnowTips = buildGoodToKnowTips(profile);
+  const activityTiles =
+    profile.subcategories.length > 0
+      ? profile.subcategories
+      : profile.activityTypes;
+  const programTypesLabel =
+    profile.activityTypes.length > 0
+      ? profile.activityTypes.join(", ")
+      : null;
+  const pricingLabel =
+    profile.admission ??
+    (profile.costStructure
+      ? profile.costStructure === "Free"
+        ? "Free"
+        : `Priced per ${profile.costStructure.toLowerCase()}`
+      : null);
+  const entryLabel = [profile.reservationRequired, profile.setting]
+    .filter(Boolean)
+    .join(" · ");
+  const reservationCtaUrl = profile.hoursUrl ?? profile.website;
+  const showReservationCta =
+    Boolean(reservationCtaUrl) &&
+    Boolean(
+      profile.reservationRequired &&
+        /required|recommend|reserv/i.test(profile.reservationRequired)
+    );
+  const locationLine = [profile.address, profile.neighborhood]
+    .filter(Boolean)
+    .join(", ");
+  const breadcrumbCategory =
+    profile.venueType ||
+    profile.categories[0] ||
+    profile.organizationType;
+  const whatYoullFindCopy =
+    profile.description ||
+    (activityTiles.length > 0
+      ? `Programs and experiences spanning ${activityTiles.slice(0, 4).join(", ")}${
+          activityTiles.length > 4 ? ", and more" : ""
+        }.`
+      : null);
+
+  const quickInfoItems = [
+    {
+      key: "ages",
+      label: "Ages",
+      value: ageRange,
+      icon: Calendar,
+      show: true,
+    },
+    {
+      key: "program-types",
+      label: "Program Types",
+      value: programTypesLabel,
+      icon: Layers,
+      show: Boolean(programTypesLabel),
+    },
+    {
+      key: "hours",
+      label: "Hours",
+      value: profile.hoursOfOperation
+        ? conciseHoursHeadline(profile.hoursOfOperation)
+        : daysOpenSummary,
+      icon: Clock,
+      show: Boolean(profile.hoursOfOperation || daysOpenSummary),
+    },
+    {
+      key: "entry",
+      label: "Entry & Setting",
+      value: entryLabel || profile.venueType,
+      icon: Ticket,
+      show: Boolean(entryLabel || profile.venueType),
+    },
+    {
+      key: "pricing",
+      label: "Pricing",
+      value: pricingLabel,
+      icon: Coins,
+      show: Boolean(pricingLabel),
+    },
+  ].filter((item) => item.show && item.value);
+
+  const amenityItems = [
+    ...profile.kidFriendlyFeatures.map((label) => ({
+      label,
+      kind: "feature" as const,
+    })),
+    ...profile.amenities.map((label) => ({
+      label,
+      kind: "amenity" as const,
+    })),
+  ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:px-6 sm:pt-7">
-      {/* Breadcrumb bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+    <div className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-7">
+      {/* Top bar: back link + breadcrumbs */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Link
           href="/organizations"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E1D5] bg-white px-3.5 py-1.5 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#D0C5B2] hover:bg-[#FAF7F2]"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-          <span>All organizations</span>
+          <ArrowLeft className="h-4 w-4" aria-hidden />
+          <span>All Organizations</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5A5466]">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#5A5466] sm:text-sm"
+        >
           {profile.neighborhood && (
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
               {profile.neighborhood}
             </span>
           )}
-          {profile.venueType && (
-            <>
-              <span aria-hidden className="text-[#D0C5B2]">
-                ·
-              </span>
-              <span>{profile.venueType}</span>
-            </>
+          {profile.neighborhood && breadcrumbCategory && (
+            <ChevronRight className="h-3.5 w-3.5 text-[#C9C0B2]" aria-hidden />
           )}
-        </div>
+          {breadcrumbCategory && <span>{breadcrumbCategory}</span>}
+        </nav>
       </div>
 
-      {/* HERO SECTION: Photo-backed split hero vs. intentional editorial crest hero */}
-      {hasPhoto ? (
-        <header className="overflow-hidden rounded-3xl border border-[#E8E1D5] bg-white shadow-[0_12px_36px_rgba(29,43,75,0.07)]">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-            {/* Hero Photo: top on mobile, right column on desktop */}
-            <div className="relative h-60 w-full bg-[#EFE9DF] sm:h-72 lg:order-2 lg:h-auto lg:min-h-[360px]">
-              <Image
-                src={profile.featuredImage!}
-                alt={profile.featuredImageAlt ?? profile.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 48vw"
-              />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1D2B4B]/45 via-[#1D2B4B]/10 to-transparent"
-              />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
-                {profile.setting && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#1D2B4B] shadow-sm backdrop-blur-sm">
-                    {isOutdoor ? (
-                      <Sun className="h-3.5 w-3.5 text-[#D9820B]" aria-hidden />
-                    ) : (
-                      <Building2
-                        className="h-3.5 w-3.5 text-[#1D2B4B]"
-                        aria-hidden
-                      />
-                    )}
-                    {profile.setting}
-                    {profile.venueType ? ` · ${profile.venueType}` : ""}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Hero Details */}
-            <div
-              className="relative flex flex-col justify-between p-5 sm:p-7 lg:order-1 lg:p-8"
-              style={{
-                backgroundImage:
-                  "radial-gradient(ellipse 75% 75% at 0% 0%, rgba(246, 179, 70, 0.13), transparent 62%)",
-              }}
-            >
-              <div>
-                {/* Crisp white logo plaque */}
-                {profile.logoUrl && (
-                  <div className="mb-4 flex flex-wrap items-center gap-3">
-                    <div className="inline-flex h-14 max-w-[220px] items-center justify-center rounded-2xl border border-[#E8E1D5] bg-white px-3.5 py-2 shadow-[0_3px_12px_rgba(29,43,75,0.06)] sm:h-16 sm:max-w-[240px] sm:px-4">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={profile.logoUrl}
-                        alt={profile.logoAlt ?? `${profile.name} logo`}
-                        className="max-h-full w-auto max-w-full object-contain"
-                      />
-                    </div>
-                    {profile.logoCaption && (
-                      <span className="text-xs font-semibold text-[#6B6578]">
-                        {profile.logoCaption}
-                      </span>
-                    )}
+      {/* Hero card */}
+      <header className="overflow-hidden rounded-[1.75rem] border border-[#E8E1D5] bg-white p-4 shadow-[0_12px_36px_rgba(29,43,75,0.07)] sm:p-5 lg:p-6">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch lg:gap-7">
+          <div className="flex flex-col justify-between lg:order-1">
+            <div>
+              {profile.logoUrl && (
+                <div className="mb-4">
+                  <div className="inline-flex h-14 max-w-[220px] items-center justify-center sm:h-16 sm:max-w-[240px]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={profile.logoUrl}
+                      alt={profile.logoAlt ?? `${profile.name} logo`}
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
                   </div>
-                )}
+                  {profile.logoCaption && (
+                    <p className="mt-1 text-xs font-semibold text-[#6B6578]">
+                      {profile.logoCaption}
+                    </p>
+                  )}
+                </div>
+              )}
 
-                {/* Category pills */}
+              {profile.categories.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   {profile.categories.map((cat) => {
                     const style = getCategoryPillStyle(cat);
@@ -233,135 +410,31 @@ export default function OrganizationProfileView({
                       </span>
                     );
                   })}
-                  {profile.organizationType && (
-                    <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#5A5466]">
-                      {profile.organizationType}
-                    </span>
-                  )}
                 </div>
+              )}
 
-                <h1 className="mt-3 font-heading text-2xl font-extrabold leading-[1.12] tracking-tight text-[#1D2B4B] sm:text-3xl lg:text-[2.2rem]">
-                  {profile.name}
-                </h1>
-
-                <p className="mt-3 text-[15px] leading-relaxed text-[#5A5466] sm:text-base">
-                  {profile.description}
-                </p>
-
-                {profile.crossStreets && (
-                  <p className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D2B4B]">
-                    <MapPin
-                      className="h-4 w-4 shrink-0 text-[#B86E08]"
-                      aria-hidden
-                    />
-                    <span>
-                      {profile.address}
-                      <span className="font-normal text-[#5A5466]">
-                        {" "}
-                        ({profile.crossStreets})
-                      </span>
-                    </span>
-                  </p>
-                )}
-              </div>
-
-              {/* Primary CTAs */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {profile.website && (
-                  <a
-                    href={profile.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63]"
-                  >
-                    <span>Visit Website</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#F6B346]" aria-hidden />
-                  </a>
-                )}
-
-                {profile.hoursUrl ? (
-                  <a
-                    href={profile.hoursUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-                  >
-                    <Clock className="h-4 w-4 text-[#6B6578]" aria-hidden />
-                    <span>Hours &amp; Visitor Info</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
-                  </a>
-                ) : mapsUrl ? (
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-                  >
-                    <Navigation className="h-4 w-4 text-[#6B6578]" aria-hidden />
-                    <span>Directions</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </header>
-      ) : (
-        <header
-          className="relative overflow-hidden rounded-3xl border border-[#E8E1D5] bg-white shadow-[0_12px_36px_rgba(29,43,75,0.07)]"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 65% 85% at 96% 0%, rgba(246, 179, 70, 0.16), transparent 62%), radial-gradient(ellipse 50% 60% at 0% 100%, rgba(29, 43, 75, 0.04), transparent 55%)",
-          }}
-        >
-          {/* Warm gold-to-navy top editorial accent bar */}
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#F6B346] via-[#F6B346]/75 to-[#1D2B4B]/25"
-          />
-
-          <div className="grid grid-cols-1 gap-6 p-5 pt-7 sm:p-7 sm:pt-8 md:grid-cols-[minmax(0,1fr)_272px] md:items-center lg:gap-10 lg:p-9">
-            {/* Left: Main org overview */}
-            <div className="order-2 md:order-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {profile.categories.map((cat) => {
-                  const style = getCategoryPillStyle(cat);
-                  return (
-                    <span
-                      key={cat}
-                      className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide"
-                      style={{
-                        backgroundColor: style.background,
-                        color: style.color,
-                      }}
-                    >
-                      {cat}
-                    </span>
-                  );
-                })}
-                {profile.organizationType && (
-                  <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#5A5466]">
-                    {profile.organizationType}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="mt-3 font-heading text-2xl font-extrabold leading-[1.12] tracking-tight text-[#1D2B4B] sm:text-3xl lg:text-[2.25rem]">
+              <h1 className="mt-3 font-heading text-2xl font-extrabold leading-[1.12] tracking-tight text-[#1D2B4B] sm:text-3xl lg:text-[2.15rem]">
                 {profile.name}
               </h1>
 
-              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#5A5466] sm:text-base">
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#5A5466] sm:text-base">
                 {profile.description}
               </p>
 
-              {profile.address && (
-                <p className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D2B4B]">
+              {locationLine && (
+                <p className="mt-3.5 inline-flex items-start gap-1.5 text-sm font-semibold text-[#1D2B4B]">
                   <MapPin
-                    className="h-4 w-4 shrink-0 text-[#B86E08]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#B86E08]"
                     aria-hidden
                   />
                   <span>
                     {profile.address}
+                    {profile.neighborhood && (
+                      <span className="font-normal text-[#5A5466]">
+                        {profile.address ? ", " : ""}
+                        {profile.neighborhood}
+                      </span>
+                    )}
                     {profile.crossStreets && (
                       <span className="font-normal text-[#5A5466]">
                         {" "}
@@ -371,372 +444,266 @@ export default function OrganizationProfileView({
                   </span>
                 </p>
               )}
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                {profile.website && (
-                  <a
-                    href={profile.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63]"
-                  >
-                    <span>Visit Website</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#F6B346]" aria-hidden />
-                  </a>
-                )}
-
-                {profile.hoursUrl && (
-                  <a
-                    href={profile.hoursUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-                  >
-                    <Clock className="h-4 w-4 text-[#6B6578]" aria-hidden />
-                    <span>Hours &amp; Visitor Info</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
-                  </a>
-                )}
-              </div>
             </div>
 
-            {/* Right (top on mobile): Intentional architectural logo crest panel */}
-            <div className="order-1 md:order-2">
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#EAE2D6] bg-[#FAF7F2]/90 p-5 text-center sm:p-6">
-                {profile.logoUrl && (
-                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-[#E8E1D5] bg-white px-5 py-4 shadow-[0_4px_16px_rgba(29,43,75,0.06)] sm:h-28">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={profile.logoUrl}
-                      alt={profile.logoAlt ?? `${profile.name} logo`}
-                      className="max-h-full w-auto max-w-full object-contain"
-                    />
-                  </div>
-                )}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              {profile.website && (
+                <a
+                  href={profile.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63]"
+                >
+                  <span>Visit Website</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#F6B346]" aria-hidden />
+                </a>
+              )}
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-center gap-1.5">
-                  {profile.venueType && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
-                      <Building2
-                        className="h-3 w-3 text-[#B86E08]"
-                        aria-hidden
-                      />
-                      {profile.venueType}
-                    </span>
-                  )}
-                  {profile.setting && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF2D6] px-2.5 py-1 text-[11px] font-bold text-[#7A4B2A]">
-                      {profile.setting}
-                    </span>
-                  )}
-                </div>
-              </div>
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1D2B4B]/25 bg-white px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B]/45 hover:bg-[#FAF7F2]"
+                >
+                  <Navigation className="h-4 w-4" aria-hidden />
+                  <span>Get Directions</span>
+                </a>
+              )}
             </div>
           </div>
-        </header>
+
+          <div className="lg:order-2">
+            {heroImages.length > 0 ? (
+              <OrganizationHeroCarousel
+                images={heroImages}
+                setting={profile.setting}
+                venueType={profile.venueType}
+              />
+            ) : (
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-[1.35rem] border border-[#EAE2D6] bg-[#FAF7F2] px-6 py-8 text-center">
+                {profile.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={profile.logoUrl}
+                    alt={profile.logoAlt ?? `${profile.name} logo`}
+                    className="max-h-24 w-auto max-w-full object-contain"
+                  />
+                ) : (
+                  <Building2 className="h-10 w-10 text-[#C9C0B2]" aria-hidden />
+                )}
+                {(profile.setting || profile.venueType) && (
+                  <p className="mt-4 text-xs font-bold text-[#5A5466]">
+                    {[profile.setting, profile.venueType]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Quick info bar */}
+      {quickInfoItems.length > 0 && (
+        <section
+          aria-label="Quick info"
+          className="mt-5 overflow-hidden rounded-[1.35rem] border border-[#E8E1D5] bg-white shadow-[0_2px_12px_rgba(29,43,75,0.03)]"
+        >
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 ${
+              quickInfoItems.length >= 5
+                ? "lg:grid-cols-5"
+                : quickInfoItems.length === 4
+                  ? "lg:grid-cols-4"
+                  : quickInfoItems.length === 3
+                    ? "lg:grid-cols-3"
+                    : "lg:grid-cols-2"
+            }`}
+          >
+            {quickInfoItems.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.key}
+                  className={`flex gap-3 px-4 py-4 sm:px-5 ${
+                    index > 0 ? "border-t border-[#EFE9DF] lg:border-t-0 lg:border-l" : ""
+                  }`}
+                >
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FAF7F2] text-[#1D2B4B]">
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8A8494]">
+                      {item.label}
+                    </div>
+                    <p className="mt-1 text-sm font-bold leading-snug text-[#1D2B4B]">
+                      {item.value}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
 
-      {/* AT-A-GLANCE QUICK FACTS STRIP */}
-      <section
-        aria-label="At-a-glance details"
-        className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4"
-      >
-        <div className="rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-            <Ticket className="h-3.5 w-3.5" aria-hidden />
-            <span>Admission</span>
-          </div>
-          <p className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] sm:text-[15px]">
-            {conciseAdmissionHeadline(profile.admission)}
-          </p>
-          {profile.costStructure && (
-            <p className="mt-1 text-xs font-medium text-[#5A5466]">
-              {profile.costStructure === "Free"
-                ? "Free public access"
-                : `Priced per ${profile.costStructure.toLowerCase()}`}
-            </p>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-            <Users className="h-3.5 w-3.5" aria-hidden />
-            <span>Ages</span>
-          </div>
-          <p className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] sm:text-[15px]">
-            {ageRange}
-          </p>
-          <p className="mt-1 text-xs font-medium text-[#5A5466]">
-            {profile.minimumAge !== null || profile.maximumAge !== null
-              ? "Recommended age group"
-              : "Family-friendly space"}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-            <Clock className="h-3.5 w-3.5" aria-hidden />
-            <span>Hours</span>
-          </div>
-          <p className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] sm:text-[15px]">
-            {conciseHoursHeadline(profile.hoursOfOperation)}
-          </p>
-          {conciseHoursSubtext(profile.hoursOfOperation, daysOpenSummary) && (
-            <p className="mt-1 text-xs font-medium text-[#5A5466]">
-              {conciseHoursSubtext(profile.hoursOfOperation, daysOpenSummary)}
-            </p>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-            <CalendarCheck className="h-3.5 w-3.5" aria-hidden />
-            <span>Entry &amp; Setting</span>
-          </div>
-          <p className="mt-1.5 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] sm:text-[15px]">
-            {profile.reservationRequired ?? profile.venueType ?? "Active"}
-          </p>
-          {profile.setting && (
-            <p className="mt-1 text-xs font-medium text-[#5A5466]">
-              {profile.setting}
-              {profile.venueType ? ` · ${profile.venueType}` : ""}
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* MAIN TWO-COLUMN CONTENT */}
-      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
-        {/* LEFT COLUMN */}
+      {/* Main + sidebar */}
+      <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.9fr)] lg:items-start lg:gap-7">
         <div className="space-y-6">
-          {/* Good to Know / Parent Notes Callout */}
-          {(profile.notes || profile.locationNotes) && (
-            <section
-              aria-label="Good to know"
-              className="rounded-2xl border border-[#F6B346]/50 bg-[#FFF9EE] p-5 shadow-[0_4px_16px_rgba(246,179,70,0.08)]"
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFE8C2] text-[#7A4B2A]"
-                >
-                  <Info className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="font-heading text-sm font-extrabold uppercase tracking-[0.1em] text-[#7A4B2A]">
-                    Good to Know
-                  </h2>
-                  {profile.notes && (
-                    <p className="mt-1 text-sm leading-relaxed text-[#3F374C]">
-                      {profile.notes}
-                    </p>
-                  )}
-                  {profile.locationNotes && (
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#5A5466]">
-                      {profile.locationNotes}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </section>
-          )}
+          {/* What You'll Find Here */}
+          {(whatYoullFindCopy || activityTiles.length > 0) && (
+            <SectionCard>
+              <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
+                What You&apos;ll Find Here
+              </h2>
+              {whatYoullFindCopy && (
+                <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
+                  {whatYoullFindCopy}
+                </p>
+              )}
 
-          {/* What's Offered: Activity Types, Categories, Subcategories, Seasonal */}
-          <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B86E08]">
-              Overview
-            </p>
-            <h2 className="mt-0.5 font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-              What You&apos;ll Find Here
-            </h2>
-
-            <div className="mt-4 space-y-5">
-              {/* Activity Types */}
-              {profile.activityTypes.length > 0 && (
-                <div>
+              {activityTiles.length > 0 && (
+                <div className="mt-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
                     Activity Types
                   </h3>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {profile.activityTypes.map((type) => (
-                      <span
-                        key={type}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#1D2B4B]"
-                      >
-                        <Tag className="h-3 w-3 text-[#B86E08]" aria-hidden />
-                        {type}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Categories & Subcategories */}
-              {(profile.categories.length > 0 ||
-                profile.subcategories.length > 0) && (
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                    Categories &amp; Focus Areas
-                  </h3>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {profile.categories.map((cat) => {
-                      const style = getCategoryPillStyle(cat);
+                  <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
+                    {activityTiles.map((tile, index) => {
+                      const Icon = activityTypeIcon(tile);
+                      const palette =
+                        ACTIVITY_TILE_PALETTE[index % ACTIVITY_TILE_PALETTE.length];
                       return (
-                        <span
-                          key={cat}
-                          className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
-                          style={{
-                            backgroundColor: style.background,
-                            color: style.color,
-                          }}
+                        <li
+                          key={tile}
+                          className="flex flex-col items-center gap-2 rounded-2xl border border-[#EFE9DF] bg-[#FDFBF7] px-2.5 py-3 text-center"
                         >
-                          {cat}
-                        </span>
+                          <span
+                            className="flex h-11 w-11 items-center justify-center rounded-2xl"
+                            style={{
+                              backgroundColor: palette.bg,
+                              color: palette.fg,
+                            }}
+                          >
+                            <Icon className="h-5 w-5" aria-hidden />
+                          </span>
+                          <span className="text-[12px] font-bold leading-snug text-[#1D2B4B]">
+                            {tile}
+                          </span>
+                        </li>
                       );
                     })}
-                    {profile.subcategories.map((sub) => (
-                      <span
-                        key={sub}
-                        className="inline-flex rounded-full border border-[#E8E1D5] bg-white px-3 py-1 text-xs font-semibold text-[#5A5466]"
-                      >
-                        {sub}
-                      </span>
-                    ))}
-                  </div>
+                  </ul>
                 </div>
               )}
-
-              {/* Seasonal Tags */}
-              {profile.seasonalTags.length > 0 && (
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                    Seasonal Highlights
-                  </h3>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {profile.seasonalTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#F3DFB8] bg-[#FFF6E5] px-3 py-1 text-xs font-bold text-[#7A4B2A]"
-                      >
-                        <Sparkles
-                          className="h-3 w-3 text-[#D9820B]"
-                          aria-hidden
-                        />
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Venue Profile Metadata Strip */}
-              <div className="grid grid-cols-2 gap-3 border-t border-[#EFE9DF] pt-4 sm:grid-cols-3">
-                {profile.venueType && (
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8494]">
-                      Venue Type
-                    </div>
-                    <div className="mt-0.5 text-sm font-bold text-[#1D2B4B]">
-                      {profile.venueType}
-                    </div>
-                  </div>
-                )}
-                {profile.organizationType && (
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8494]">
-                      Organization Type
-                    </div>
-                    <div className="mt-0.5 text-sm font-bold text-[#1D2B4B]">
-                      {profile.organizationType}
-                    </div>
-                  </div>
-                )}
-                {profile.setting && (
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8494]">
-                      Setting
-                    </div>
-                    <div className="mt-0.5 text-sm font-bold text-[#1D2B4B]">
-                      {profile.setting}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          {/* Family Features & Accessibility / Amenities */}
-          {(profile.kidFriendlyFeatures.length > 0 ||
-            profile.amenities.length > 0) && (
-            <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B86E08]">
-                Family Comfort
-              </p>
-              <h2 className="mt-0.5 font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-                Kid-Friendly Features &amp; Amenities
-              </h2>
-
-              <div className="mt-4 space-y-5">
-                {profile.kidFriendlyFeatures.length > 0 && (
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                      Kid-Friendly Features
-                    </h3>
-                    <ul className="mt-2.5 flex flex-wrap gap-2">
-                      {profile.kidFriendlyFeatures.map((feature) => (
-                        <li
-                          key={feature}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3DFB8] bg-[#FFF8EB] px-3 py-1.5 text-xs font-bold text-[#6E4514]"
-                        >
-                          <Sparkles
-                            className="h-3.5 w-3.5 shrink-0 text-[#D9820B]"
-                            aria-hidden
-                          />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {profile.amenities.length > 0 && (
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                      Accessibility &amp; Amenities
-                    </h3>
-                    <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {profile.amenities.map((amenity) => (
-                        <li
-                          key={amenity}
-                          className="flex items-center gap-2 rounded-xl border border-[#E8E1D5] bg-[#FAF7F2] px-3 py-2 text-xs font-semibold text-[#1D2B4B]"
-                        >
-                          <AmenityIcon label={amenity} />
-                          <span>{amenity}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </section>
+            </SectionCard>
           )}
 
-          {/* Linked Activities / Exhibits from src/data/activities.json */}
           <OrganizationActivitiesSection
             organizationName={profile.name}
             afterschool={linkedActivities.afterschool}
             programs={linkedActivities.programs}
           />
+
+          {/* Kid-Friendly Features & Amenities */}
+          {amenityItems.length > 0 && (
+            <SectionCard>
+              <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
+                Kid-Friendly Features &amp; Amenities
+              </h2>
+              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {amenityItems.map((item) => (
+                  <li
+                    key={`${item.kind}-${item.label}`}
+                    className="flex items-center gap-3 rounded-2xl border border-[#EFE9DF] bg-[#FDFBF7] px-3.5 py-3 text-sm font-semibold text-[#1D2B4B]"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF2D6] text-[#B86E08]">
+                      <AmenityIcon label={item.label} />
+                    </span>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+          )}
+
+          {/* About & Good to Know */}
+          {(profile.description || goodToKnowTips.length > 0) && (
+            <SectionCard>
+              <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
+                About &amp; Good to Know
+              </h2>
+              <div
+                className={`mt-4 grid grid-cols-1 gap-4 ${
+                  goodToKnowTips.length > 0 ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]" : ""
+                }`}
+              >
+                {profile.description && (
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
+                      About
+                    </h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
+                      {profile.description}
+                    </p>
+                    {profile.seasonalTags.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {profile.seasonalTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#F3DFB8] bg-[#FFF6E5] px-2.5 py-1 text-[11px] font-bold text-[#7A4B2A]"
+                          >
+                            <Sparkles
+                              className="h-3 w-3 text-[#D9820B]"
+                              aria-hidden
+                            />
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {goodToKnowTips.length > 0 && (
+                  <aside className="rounded-2xl border border-[#F0E2C8] bg-[#FFF9EE] p-4">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFE8C2] text-[#7A4B2A]">
+                        <Calendar className="h-4 w-4" aria-hidden />
+                      </span>
+                      <h3 className="font-heading text-sm font-extrabold text-[#7A4B2A]">
+                        Good to Know
+                      </h3>
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {goodToKnowTips.map((tip) => (
+                        <li
+                          key={tip}
+                          className="flex gap-2 text-sm leading-relaxed text-[#3F374C]"
+                        >
+                          <span
+                            aria-hidden
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9820B]"
+                          />
+                          <span>{tip}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                )}
+              </div>
+            </SectionCard>
+          )}
         </div>
 
-        {/* RIGHT COLUMN: Sticky Plan Your Visit */}
-        <aside className="lg:sticky lg:top-24">
-          <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
+        {/* Sidebar */}
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          <SectionCard>
             <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
               Plan Your Visit
             </h2>
 
-            {/* Days Open 7-day strip */}
             {profile.daysOpen.length > 0 && (
               <div className="mt-4">
                 <div className="flex items-center justify-between gap-2">
@@ -750,7 +717,7 @@ export default function OrganizationProfileView({
                   )}
                 </div>
                 <div
-                  className="mt-2 grid grid-cols-7 gap-1"
+                  className="mt-2.5 grid grid-cols-7 gap-1.5"
                   aria-label={`Open ${profile.daysOpen.join(", ")}`}
                 >
                   {DAY_LABELS.map(({ full, short }) => {
@@ -759,13 +726,13 @@ export default function OrganizationProfileView({
                       <div
                         key={full}
                         title={isOpen ? `${full}: Open` : `${full}: Closed`}
-                        className={`flex flex-col items-center justify-center rounded-lg py-1.5 text-[11px] font-bold ${
+                        className={`flex aspect-square items-center justify-center rounded-full text-[10px] font-bold sm:text-[11px] ${
                           isOpen
                             ? "bg-[#1D2B4B] text-white"
-                            : "border border-[#ECE6DC] bg-[#FAF7F2] text-[#A49DAC]"
+                            : "border border-[#E4DDD2] bg-white text-[#A49DAC]"
                         }`}
                       >
-                        <span>{short}</span>
+                        {short}
                       </div>
                     );
                   })}
@@ -773,7 +740,6 @@ export default function OrganizationProfileView({
               </div>
             )}
 
-            {/* Hours of Operation */}
             {(profile.hoursOfOperation || profile.hoursNotes) && (
               <div className="mt-4 border-t border-[#EFE9DF] pt-4">
                 <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B6578]">
@@ -787,36 +753,21 @@ export default function OrganizationProfileView({
                 )}
                 {profile.hoursNotes && (
                   <p className="mt-1 text-xs leading-relaxed text-[#5A5466]">
-                    Note: {profile.hoursNotes}
+                    {profile.hoursNotes}
                   </p>
-                )}
-                {profile.hoursUrl && (
-                  <a
-                    href={profile.hoursUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
-                  >
-                    <span>Official hours &amp; schedule</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                  </a>
                 )}
               </div>
             )}
 
-            {/* Admission & Reservations */}
-            <div className="mt-4 border-t border-[#EFE9DF] pt-4 space-y-3">
-              <div>
+            {(profile.admission || profile.costStructure) && (
+              <div className="mt-4 border-t border-[#EFE9DF] pt-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                    <Ticket
-                      className="h-3.5 w-3.5 text-[#B86E08]"
-                      aria-hidden
-                    />
+                    <Ticket className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
                     <span>Admission</span>
                   </span>
                   {profile.costStructure && (
-                    <span className="rounded-full bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466] border border-[#E8E1D5]">
+                    <span className="rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
                       {profile.costStructure}
                     </span>
                   )}
@@ -826,33 +777,144 @@ export default function OrganizationProfileView({
                     {profile.admission}
                   </p>
                 )}
-                {profile.admissionNotes && (
-                  <p className="mt-1.5 rounded-xl border border-[#EFE9DF] bg-[#FAF7F2] px-3 py-2 text-xs leading-relaxed text-[#5A5466]">
-                    {profile.admissionNotes}
-                  </p>
-                )}
               </div>
+            )}
 
-              {profile.reservationRequired && (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EFE9DF] bg-[#FDFBF7] px-3 py-2.5">
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#5A5466]">
-                    <Calendar
-                      className="h-3.5 w-3.5 text-[#B86E08]"
-                      aria-hidden
-                    />
-                    <span>Reservations</span>
-                  </span>
-                  <span className="text-right text-xs font-extrabold text-[#1D2B4B]">
-                    {profile.reservationRequired}
-                  </span>
+            {showReservationCta && reservationCtaUrl && (
+              <a
+                href={reservationCtaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1D2B4B] px-4 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.16)] transition hover:bg-[#273A63]"
+              >
+                <Calendar className="h-4 w-4 text-[#F6B346]" aria-hidden />
+                <span>Make a Reservation</span>
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            )}
+          </SectionCard>
+
+          {(profile.address || mapsEmbedUrl) && (
+            <SectionCard>
+              <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
+                Location
+              </h2>
+              {profile.address && (
+                <p className="mt-2 text-sm font-semibold leading-snug text-[#1D2B4B]">
+                  {profile.address}
+                  {profile.neighborhood ? `, ${profile.neighborhood}` : ""}
+                  {profile.zipCode ? ` ${profile.zipCode}` : ""}
+                </p>
+              )}
+              {profile.crossStreets && (
+                <p className="mt-1 text-xs text-[#5A5466]">
+                  Near {profile.crossStreets}
+                </p>
+              )}
+              {mapsEmbedUrl && (
+                <div className="mt-3 overflow-hidden rounded-2xl border border-[#EFE9DF]">
+                  <iframe
+                    title={`${profile.name} map`}
+                    src={mapsEmbedUrl}
+                    className="h-44 w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
               )}
-            </div>
-          </section>
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
+                >
+                  <span>Open in Google Maps</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              )}
+            </SectionCard>
+          )}
+
+          {(profile.phone ||
+            profile.contactEmail ||
+            profile.website ||
+            profile.instagramUrl ||
+            profile.facebookUrl) && (
+            <SectionCard>
+              <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
+                Contact
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {profile.phone && (
+                  <li>
+                    <a
+                      href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
+                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+                    >
+                      <Phone className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                      <span>{profile.phone}</span>
+                    </a>
+                  </li>
+                )}
+                {profile.contactEmail && (
+                  <li>
+                    <a
+                      href={`mailto:${profile.contactEmail}`}
+                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+                    >
+                      <Mail className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                      <span className="break-all">{profile.contactEmail}</span>
+                    </a>
+                  </li>
+                )}
+                {profile.website && (
+                  <li>
+                    <a
+                      href={profile.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+                    >
+                      <Globe className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                      <span>{formatWebsiteHost(profile.website)}</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+
+              {(profile.instagramUrl || profile.facebookUrl) && (
+                <div className="mt-4 flex items-center gap-2 border-t border-[#EFE9DF] pt-3">
+                  {profile.instagramUrl && (
+                    <a
+                      href={profile.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E1D5] text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                    >
+                      <InstagramIcon className="h-4 w-4" />
+                    </a>
+                  )}
+                  {profile.facebookUrl && (
+                    <a
+                      href={profile.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Facebook"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E1D5] text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                    >
+                      <FacebookIcon className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              )}
+            </SectionCard>
+          )}
         </aside>
       </div>
 
-      {/* EXPLORE OTHER ORGANIZATIONS */}
+      {/* Explore other organizations */}
       {otherOrganizations.length > 0 && (
         <section className="mt-12 border-t border-[#E8E1D5] pt-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -861,7 +923,10 @@ export default function OrganizationProfileView({
                 Keep Exploring
               </p>
               <h2 className="mt-0.5 font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B]">
-                More Upper West Side Places
+                More{" "}
+                {profile.neighborhood
+                  ? `${profile.neighborhood} Places`
+                  : "Organizations"}
               </h2>
             </div>
             <Link
@@ -874,7 +939,19 @@ export default function OrganizationProfileView({
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {otherOrganizations.map((org) => (
+            {(profile.neighborhood
+              ? [
+                  ...otherOrganizations.filter(
+                    (org) => org.neighborhood === profile.neighborhood
+                  ),
+                  ...otherOrganizations.filter(
+                    (org) => org.neighborhood !== profile.neighborhood
+                  ),
+                ]
+              : otherOrganizations
+            )
+              .slice(0, 4)
+              .map((org) => (
               <Link
                 key={org.slug}
                 href={`/organizations/${org.slug}`}

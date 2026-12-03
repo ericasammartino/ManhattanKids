@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
-import { formatAgeRange, safeExternalUrl } from "@/lib/data";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { resolveActivityImage, safeExternalUrl } from "@/lib/data";
+import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import type { EnrichedActivity } from "@/types";
 
 interface Props {
@@ -12,36 +14,136 @@ interface Props {
   programs: EnrichedActivity[];
 }
 
-const INITIAL_VISIBLE_COUNT = 6;
+interface ProgramTab {
+  id: string;
+  label: string;
+  hint: string | null;
+  activities: EnrichedActivity[];
+}
 
-function ActivityItemCard({ activity }: { activity: EnrichedActivity }) {
-  const ageLabel = formatAgeRange(
+function tabLabelForType(activityType: string): { label: string; hint: string | null } {
+  const lower = activityType.toLowerCase();
+  if (lower.includes("afterschool")) {
+    return { label: "Afterschool", hint: "ongoing" };
+  }
+  if (lower === "class" || lower === "classes") {
+    return { label: "Classes", hint: "ongoing" };
+  }
+  if (lower.includes("camp")) {
+    return { label: "Camps", hint: "seasonal" };
+  }
+  if (lower.includes("birthday")) {
+    return { label: "Birthday Parties", hint: null };
+  }
+  if (lower.includes("private")) {
+    return { label: "Private Lessons", hint: null };
+  }
+  if (lower.includes("event")) {
+    return { label: "Events", hint: null };
+  }
+  return { label: activityType, hint: null };
+}
+
+function buildTabs(
+  afterschool: EnrichedActivity[],
+  programs: EnrichedActivity[]
+): ProgramTab[] {
+  const tabs: ProgramTab[] = [];
+  const typeBuckets = new Map<string, EnrichedActivity[]>();
+
+  for (const activity of programs) {
+    const raw = activity["Activity Type"]?.trim();
+    const key = raw || "Classes";
+    const list = typeBuckets.get(key) ?? [];
+    list.push(activity);
+    typeBuckets.set(key, list);
+  }
+
+  // Prefer Class / Camp / Birthday ordering when present
+  const preferredOrder = [
+    "Class",
+    "Classes",
+    "Camp",
+    "Birthday Party",
+    "Private Lesson",
+    "Event",
+  ];
+  const orderedKeys = [
+    ...preferredOrder.filter((key) => typeBuckets.has(key)),
+    ...[...typeBuckets.keys()].filter((key) => !preferredOrder.includes(key)),
+  ];
+
+  for (const key of orderedKeys) {
+    const activities = typeBuckets.get(key) ?? [];
+    if (activities.length === 0) continue;
+    const { label, hint } = tabLabelForType(key);
+    tabs.push({
+      id: `type:${key}`,
+      label,
+      hint,
+      activities,
+    });
+  }
+
+  if (afterschool.length > 0) {
+    tabs.push({
+      id: "afterschool",
+      label: "Afterschool",
+      hint: "programs",
+      activities: afterschool,
+    });
+  }
+
+  // If only afterschool existed under programs somehow, still show it once
+  if (tabs.length === 0 && afterschool.length > 0) {
+    tabs.push({
+      id: "afterschool",
+      label: "Afterschool",
+      hint: "programs",
+      activities: afterschool,
+    });
+  }
+
+  return tabs;
+}
+
+function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
+  const ageLabel = formatOrganizationAgeRange(
     activity["Age Minimum"],
     activity["Age Maximum"]
   );
-  const regUrl = safeExternalUrl(activity["Registration URL"]);
   const description = activity.Description?.trim();
-  const activityType = activity["Activity Type"]?.trim();
+  const image = resolveActivityImage(activity);
+  const href = `/activities/${activity["Activity ID"]}`;
+  const regUrl = safeExternalUrl(activity["Registration URL"]);
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-[#E8E1D5] bg-[#FDFBF7] p-4 transition-colors hover:border-[#D6CBB8] hover:bg-white">
-      <div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {activityType && (
-            <span className="inline-flex rounded-full bg-[#FFF2D6] px-2.5 py-0.5 text-[11px] font-bold text-[#8A520B]">
-              {activityType}
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)]">
+      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
+        {image.src ? (
+          <Image
+            src={image.src}
+            alt={activity["Activity Name"] ?? "Program"}
+            fill
+            className={
+              image.isLogo
+                ? "object-contain p-5 transition duration-300 group-hover:scale-[1.02]"
+                : "object-cover transition duration-300 group-hover:scale-[1.03]"
+            }
+            sizes="(max-width: 768px) 100vw, 240px"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center px-4 text-center">
+            <span className="font-heading text-sm font-extrabold text-[#1D2B4B]/70">
+              {image.textFallback ?? activity["Activity Name"]}
             </span>
-          )}
-          <span className="inline-flex rounded-full border border-[#E8E1D5] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#5A5466]">
-            {ageLabel}
-          </span>
-        </div>
+          </div>
+        )}
+      </Link>
 
-        <h3 className="mt-2 font-heading text-[15px] font-bold leading-snug text-[#1D2B4B]">
-          <Link
-            href={`/activities/${activity["Activity ID"]}`}
-            className="transition-colors hover:text-[#B86E08]"
-          >
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+          <Link href={href} className="transition-colors hover:text-[#B86E08]">
             {activity["Activity Name"]}
           </Link>
         </h3>
@@ -51,30 +153,34 @@ function ActivityItemCard({ activity }: { activity: EnrichedActivity }) {
             {description}
           </p>
         )}
-      </div>
 
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE9DF] pt-2.5">
-        <Link
-          href={`/activities/${activity["Activity ID"]}`}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-        >
-          <span>View listing</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </Link>
-
-        {regUrl && (
-          <a
-            href={regUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
-          >
-            <span>Provider page</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-        )}
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
+            {ageLabel}
+          </span>
+          <div className="flex items-center gap-1.5">
+            {regUrl && (
+              <a
+                href={regUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open provider page"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            )}
+            <Link
+              href={href}
+              aria-label={`View ${activity["Activity Name"]}`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+            >
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -83,145 +189,121 @@ export default function OrganizationActivitiesSection({
   afterschool,
   programs,
 }: Props) {
-  const [showAllAfterschool, setShowAllAfterschool] = useState(false);
-  const [showAllPrograms, setShowAllPrograms] = useState(false);
-
-  if (afterschool.length === 0 && programs.length === 0) {
-    return null;
-  }
-
-  const visibleAfterschool = showAllAfterschool
-    ? afterschool
-    : afterschool.slice(0, INITIAL_VISIBLE_COUNT);
-  const hiddenAfterschoolCount = Math.max(
-    0,
-    afterschool.length - INITIAL_VISIBLE_COUNT
+  const tabs = useMemo(
+    () => buildTabs(afterschool, programs),
+    [afterschool, programs]
   );
+  const [activeTabId, setActiveTabId] = useState<string | null>(null);
 
-  const visiblePrograms = showAllPrograms
-    ? programs
-    : programs.slice(0, INITIAL_VISIBLE_COUNT);
-  const hiddenProgramCount = Math.max(
-    0,
-    programs.length - INITIAL_VISIBLE_COUNT
-  );
+  if (tabs.length === 0) return null;
 
+  const activeTab =
+    tabs.find((tab) => tab.id === (activeTabId ?? tabs[0]?.id)) ?? tabs[0];
+  const totalCount = afterschool.length + programs.length;
   const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
   return (
-    <section className="rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section className="rounded-[1.5rem] border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B86E08]">
-            On Little City Life
-          </p>
-          <h2 className="mt-0.5 font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-            {afterschool.length > 0 && programs.length === 0
-              ? `Afterschool Programs at ${organizationName}`
-              : `Programs & Exhibits at ${organizationName}`}
+          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
+            Programs
           </h2>
+          <p className="mt-1 text-sm text-[#5A5466]">
+            {totalCount} listing{totalCount === 1 ? "" : "s"} on Little City Life
+          </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#5A5466] border border-[#E8E1D5]">
-            <Sparkles className="h-3.5 w-3.5 text-[#F6B346]" aria-hidden />
-            {afterschool.length + programs.length}{" "}
-            {afterschool.length + programs.length === 1 ? "listing" : "listings"}
-          </span>
-          {afterschool.length > 0 && (
+      </div>
+
+      {tabs.length > 1 && (
+        <div
+          role="tablist"
+          aria-label="Program types"
+          className="mt-4 flex flex-wrap gap-2"
+        >
+          {tabs.map((tab) => {
+            const selected = tab.id === activeTab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveTabId(tab.id)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
+                  selected
+                    ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.18)]"
+                    : "border border-[#E8E1D5] bg-[#FAF7F2] text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-white"
+                }`}
+              >
+                <span>{tab.label}</span>
+                {tab.hint && (
+                  <span
+                    className={`font-semibold ${
+                      selected ? "text-white/70" : "text-[#8A8494]"
+                    }`}
+                  >
+                    ({tab.hint})
+                  </span>
+                )}
+                <span
+                  className={`tabular-nums ${
+                    selected ? "text-[#F6B346]" : "text-[#8A8494]"
+                  }`}
+                >
+                  {tab.activities.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="mt-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
+            {activeTab.activities.length === totalCount
+              ? "Featured Programs"
+              : `${activeTab.label}`}
+          </h3>
+          {afterschool.length > 0 && activeTab.id === "afterschool" && (
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 rounded-full border border-[#DDD6CA] bg-white px-3 py-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
             >
-              <span>Browse all on homepage</span>
+              <span>
+                View all {afterschool.length} afterschool program
+                {afterschool.length === 1 ? "" : "s"}
+              </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           )}
         </div>
+
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+          {activeTab.activities.map((activity) => (
+            <FeaturedProgramCard
+              key={activity["Activity ID"]}
+              activity={activity}
+            />
+          ))}
+        </div>
+
+        {afterschool.length > 0 && activeTab.id !== "afterschool" && (
+          <div className="mt-4">
+            <Link
+              href={browseAllHref}
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+            >
+              <span>
+                View all {afterschool.length} afterschool program
+                {afterschool.length === 1 ? "" : "s"}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          </div>
+        )}
       </div>
-
-      {afterschool.length > 0 && (
-        <div className="mt-5">
-          {programs.length > 0 && (
-            <h3 className="mb-3 font-heading text-sm font-bold uppercase tracking-wider text-[#5A5466]">
-              Afterschool Programs ({afterschool.length})
-            </h3>
-          )}
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {visibleAfterschool.map((activity) => (
-              <ActivityItemCard
-                key={activity["Activity ID"]}
-                activity={activity}
-              />
-            ))}
-          </div>
-
-          {hiddenAfterschoolCount > 0 && (
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowAllAfterschool((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-              >
-                <span>
-                  {showAllAfterschool
-                    ? "Show fewer afterschool listings"
-                    : `Show ${hiddenAfterschoolCount} more afterschool ${
-                        hiddenAfterschoolCount === 1 ? "listing" : "listings"
-                      }`}
-                </span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${
-                    showAllAfterschool ? "rotate-180" : ""
-                  }`}
-                  aria-hidden
-                />
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {programs.length > 0 && (
-        <div className={afterschool.length > 0 ? "mt-6" : "mt-5"}>
-          {afterschool.length > 0 && (
-            <h3 className="mb-3 font-heading text-sm font-bold uppercase tracking-wider text-[#5A5466]">
-              Exhibits & Experiences ({programs.length})
-            </h3>
-          )}
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {visiblePrograms.map((activity) => (
-              <ActivityItemCard
-                key={activity["Activity ID"]}
-                activity={activity}
-              />
-            ))}
-          </div>
-
-          {hiddenProgramCount > 0 && (
-            <div className="mt-4 flex justify-center">
-              <button
-                type="button"
-                onClick={() => setShowAllPrograms((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6CA] bg-[#FAF7F2] px-4 py-2 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#F3ECE0]"
-              >
-                <span>
-                  {showAllPrograms
-                    ? "Show fewer listings"
-                    : `Show ${hiddenProgramCount} more ${
-                        hiddenProgramCount === 1 ? "listing" : "listings"
-                      }`}
-                </span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${
-                    showAllPrograms ? "rotate-180" : ""
-                  }`}
-                  aria-hidden
-                />
-              </button>
-            </div>
-          )}
-        </div>
-      )}
     </section>
   );
 }
