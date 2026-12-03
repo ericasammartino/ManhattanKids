@@ -4,10 +4,13 @@ import { safeImageUrl } from "@/lib/url";
 /**
  * Resolve an image/logo src for rendering.
  *
- * In production, local `/public` paths are rewritten to bundled
- * `/_next/static/media/lcl-public/*` URLs (copied at build time) so images
- * still load when the host omits `public/` or breaks `/_next/image` behind
- * the private-app auth gate. In development, keep the normal `/public` paths.
+ * Known `/public` paths map to hashed `/_next/static/media/*` URLs produced by
+ * static imports (same pipeline as fonts/CSS). Those files are part of the
+ * official Next build output and load with the same private-app auth cookies
+ * as JS chunks — unlike post-build copies into `lcl-public/` (#103) which the
+ * Cursor publish host does not ship.
+ *
+ * Unknown local paths fall back to the original `/…` public URL.
  */
 export function resolveBundledImageSrc(
   raw: string | null | undefined
@@ -15,7 +18,6 @@ export function resolveBundledImageSrc(
   const safe = safeImageUrl(raw);
   if (!safe) return null;
   if (safe.startsWith("/")) {
-    if (process.env.NODE_ENV !== "production") return safe;
     return STATIC_ASSET_SRC[safe] ?? safe;
   }
   return safe;

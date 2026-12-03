@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { resolveBundledImageSrc } from "@/lib/static-assets";
 
 /**
  * Logo slot: image when available, otherwise org name in Plus Jakarta Sans.
- * Do not invent placeholder logos.
+ * Do not invent placeholder logos. Uses plain `<img>` + bundled static URLs.
+ * On load failure, falls back to text when provided (visible, not hidden).
  */
 export default function OrgLogoMark({
   src,
@@ -22,8 +24,9 @@ export default function OrgLogoMark({
   textClassName?: string;
 }) {
   const resolved = resolveBundledImageSrc(src);
+  const [failed, setFailed] = useState(false);
 
-  if (textFallback && !resolved) {
+  if (textFallback && (!resolved || failed)) {
     return (
       <span
         className={`flex h-full w-full items-center justify-center px-2 text-center font-[family-name:var(--font-jakarta)] font-bold leading-tight tracking-tight text-[#1D2B4B] ${textClassName}`}
@@ -35,7 +38,7 @@ export default function OrgLogoMark({
     );
   }
 
-  if (!resolved) return null;
+  if (!resolved || failed) return null;
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -43,11 +46,7 @@ export default function OrgLogoMark({
       src={resolved}
       alt={alt}
       className={className}
-      onError={(e) => {
-        // Hide broken image; parent may still show provider name below.
-        const img = e.target as HTMLImageElement;
-        img.style.display = "none";
-      }}
+      onError={() => setFailed(true)}
       data-is-logo={isLogo ? "true" : "false"}
     />
   );

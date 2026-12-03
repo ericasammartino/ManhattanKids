@@ -2,11 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Private Cursor apps sit behind an auth gate. The default Image
-    // Optimization API does not forward auth headers when fetching `src`,
-    // and some hosts omit or mishandle `public/` for `/_next/image`. Serve
-    // images as-is so the browser loads bundled `/_next/static/media/*`
-    // (or same-origin public paths) with the user session.
+    // Local product images use plain <img> + static imports (see
+    // src/lib/static-assets.ts). Keep unoptimized for any remaining
+    // next/image usage so private-app auth is not required by /_next/image.
     unoptimized: true,
     remotePatterns: [
       {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
@@ -56,13 +55,13 @@ export default async function Home({ searchParams }: Props) {
             className="animate-soft-pop relative hidden overflow-hidden rounded-2xl md:col-start-2 md:row-start-1 md:row-span-5 md:block md:aspect-[4/3] md:w-full md:max-w-[360px] md:justify-self-end md:self-center lg:max-w-[380px]"
             style={{ animationDelay: "120ms" }}
           >
-            <Image
-              src={uwsMap}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={uwsMap.src}
               alt="Watercolor map of the Upper West Side"
-              fill
-              priority
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               sizes="(min-width: 1024px) 380px, 360px"
+              decoding="async"
             />
           </div>
         </div>
