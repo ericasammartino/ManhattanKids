@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { resolveActivityImage, safeExternalUrl } from "@/lib/data";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import type { EnrichedActivity } from "@/types";
+import OrgLogoMark from "@/components/OrgLogoMark";
+import SafeFillImage from "@/components/SafeFillImage";
 
 interface Props {
   organizationName: string;
@@ -121,17 +122,23 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)]">
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
         {image.src ? (
-          <Image
-            src={image.src}
-            alt={activity["Activity Name"] ?? "Program"}
-            fill
-            className={
-              image.isLogo
-                ? "object-contain p-5 transition duration-300 group-hover:scale-[1.02]"
-                : "object-cover transition duration-300 group-hover:scale-[1.03]"
-            }
-            sizes="(max-width: 768px) 100vw, 240px"
-          />
+          image.isLogo ? (
+            <div className="flex h-full w-full items-center justify-center p-5">
+              <OrgLogoMark
+                src={image.src}
+                alt={activity["Activity Name"] ?? "Program"}
+                isLogo
+                className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          ) : (
+            <SafeFillImage
+              src={image.src}
+              alt={activity["Activity Name"] ?? "Program"}
+              className="object-cover transition duration-300 group-hover:scale-[1.03]"
+              sizes="(max-width: 768px) 100vw, 240px"
+            />
+          )
         ) : (
           <div className="flex h-full items-center justify-center px-4 text-center">
             <span className="font-heading text-sm font-extrabold text-[#1D2B4B]/70">

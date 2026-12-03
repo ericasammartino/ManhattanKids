@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Building2, ChevronLeft, ChevronRight, Sun } from "lucide-react";
+import SafeFillImage from "@/components/SafeFillImage";
 
 export interface HeroCarouselImage {
   src: string;
@@ -21,11 +21,13 @@ export default function OrganizationHeroCarousel({
   venueType,
 }: Props) {
   const [index, setIndex] = useState(0);
-  const total = images.length;
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, true>>({});
+  const visible = images.filter((img) => !failedSrcs[img.src]);
+  const total = visible.length;
   if (total === 0) return null;
 
   const safeIndex = ((index % total) + total) % total;
-  const current = images[safeIndex];
+  const current = visible[safeIndex];
   const isOutdoor = setting?.toLowerCase() === "outdoor";
   const badgeParts = [setting, venueType].filter(Boolean);
   const canNavigate = total > 1;
@@ -36,13 +38,15 @@ export default function OrganizationHeroCarousel({
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.35rem] bg-[#EFE9DF] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[340px] lg:h-full">
-      <Image
+      <SafeFillImage
         src={current.src}
         alt={current.alt}
-        fill
         priority={safeIndex === 0}
         className="object-cover transition-opacity duration-300"
         sizes="(max-width: 1024px) 100vw, 48vw"
+        onFailed={() =>
+          setFailedSrcs((prev) => ({ ...prev, [current.src]: true }))
+        }
       />
 
       {canNavigate && (
