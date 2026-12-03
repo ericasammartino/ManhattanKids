@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Building2, MessageSquare } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
+import brandLogo from "../../public/little-city-life-logo-dark.png";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -28,7 +29,7 @@ export default function Nav() {
           aria-label="Little City Life home"
         >
           <Image
-            src="/little-city-life-logo-dark.png"
+            src={brandLogo}
             alt="Little City Life"
             width={320}
             height={106}

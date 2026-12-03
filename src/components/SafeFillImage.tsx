@@ -2,10 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { resolveBundledImageSrc } from "@/lib/static-assets";
 
 /**
  * next/image with fill that hides itself on load failure so callers
  * never leave a broken-image icon in the layout.
+ *
+ * Local public paths are rewritten to bundled `/_next/static/media/*`
+ * URLs so they survive hosts that omit `public/` or break `/_next/image`.
  */
 export default function SafeFillImage({
   src,
@@ -23,11 +27,12 @@ export default function SafeFillImage({
   onFailed?: () => void;
 }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return null;
+  const resolved = resolveBundledImageSrc(src);
+  if (failed || !resolved) return null;
 
   return (
     <Image
-      src={src}
+      src={resolved}
       alt={alt}
       fill
       priority={priority}

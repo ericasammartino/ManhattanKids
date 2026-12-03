@@ -1,6 +1,6 @@
 "use client";
 
-import { safeImageUrl } from "@/lib/url";
+import { resolveBundledImageSrc } from "@/lib/static-assets";
 
 /**
  * Logo slot: image when available, otherwise org name in Plus Jakarta Sans.
@@ -21,7 +21,7 @@ export default function OrgLogoMark({
   className?: string;
   textClassName?: string;
 }) {
-  const resolved = safeImageUrl(src);
+  const resolved = resolveBundledImageSrc(src);
 
   if (textFallback && !resolved) {
     return (
