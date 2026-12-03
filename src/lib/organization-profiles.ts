@@ -140,7 +140,108 @@ export function formatDaysOpenSummary(daysOpen: string[]): string | null {
   return formatDayRange(daysOpen);
 }
 
-/** `100 Riverside Blvd (@ 65th St) Upper West Side` — omit missing parts. */
+function normalizeStreetToken(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\bavenue\b/g, "ave")
+    .replace(/\bstreet\b/g, "st")
+    .replace(/\bboulevard\b/g, "blvd")
+    .replace(/\bdrive\b/g, "dr")
+    .replace(/\broad\b/g, "rd")
+    .replace(/\bparkway\b/g, "pkwy")
+    .replace(/\bcentral park west\b/g, "cpw")
+    .replace(/\bwest end\b/g, "westend")
+    .replace(/\b(west|east|north|south)\b/g, (match) => match[0] ?? match)
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Street portion of an address (drops house number / unit / city). */
+function extractAddressStreetName(address: string): string | null {
+  let value = address.trim();
+  if (!value) return null;
+  value = value.replace(
+    /,\s*(?:store|suite|ste|fl|floor|#|apt)\b.*$/i,
+    ""
+  );
+  value = value.replace(/,\s*New York\b.*$/i, "");
+  const numbered = value.match(/^\d+\S*\s+(.+)$/);
+  if (numbered?.[1]) return numbered[1].trim();
+  const at = value.match(/\bat\s+(.+)$/i);
+  if (at?.[1]) return at[1].trim();
+  return value.trim() || null;
+}
+
+function streetTokensMatch(a: string, b: string): boolean {
+  const left = normalizeStreetToken(a);
+  const right = normalizeStreetToken(b);
+  if (!left || !right) return false;
+  if (left === right) return true;
+  if (left.includes(right) || right.includes(left)) return true;
+
+  const leftOrdinal = left.match(/\b(\d+(?:st|nd|rd|th))\b/)?.[1];
+  const rightOrdinal = right.match(/\b(\d+(?:st|nd|rd|th))\b/)?.[1];
+  if (leftOrdinal && rightOrdinal && leftOrdinal === rightOrdinal) {
+    return true;
+  }
+  return false;
+}
+
+/** Split cross-street text into comparable street parts. */
+function splitCrossStreetParts(crossStreets: string): string[] {
+  const ampersandParts = crossStreets
+    .split(/\s*(?:&| and )\s*/i)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (ampersandParts.length > 1) return ampersandParts;
+
+  // Avenue spans like "Columbus–Amsterdam Ave" (not numbered block ranges alone).
+  if (/[–—]/.test(crossStreets) && !/\d+\s*[–—]\s*\d+/.test(crossStreets)) {
+    return crossStreets
+      .split(/\s*[–—]\s*/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+
+  return [crossStreets.trim()].filter(Boolean);
+}
+
+/**
+ * From cross streets, drop the street the venue is on and keep the other
+ * intersecting street(s). Returns null when nothing useful remains.
+ */
+export function formatCrossStreetsForAddress(
+  address: string | null | undefined,
+  crossStreets: string | null | undefined
+): string | null {
+  const cross = crossStreets?.trim() || null;
+  if (!cross) return null;
+
+  // "W 86th St between Columbus & Amsterdam Ave" → keep the flanking streets only.
+  const betweenMatch = cross.match(/^(.+?)\s+between\s+(.+)$/i);
+  if (betweenMatch?.[2]) {
+    const flanking = betweenMatch[2]
+      .split(/\s*(?:&|and|,)\s*/i)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (flanking.length > 0) return flanking.join(" & ");
+  }
+
+  const addressStreet = address ? extractAddressStreetName(address) : null;
+  if (!addressStreet) return cross;
+
+  const parts = splitCrossStreetParts(cross);
+  if (parts.length === 0) return cross;
+
+  const kept = parts.filter((part) => !streetTokensMatch(part, addressStreet));
+  if (kept.length === 0) return null;
+  // Nothing removed — preserve the original phrasing (ranges, etc.).
+  if (kept.length === parts.length) return cross;
+  return kept.join(" & ");
+}
+
+/** `205 W 88th St (@ Amsterdam) Upper West Side` — omit missing parts. */
 export function formatOrganizationAddressLine(
   profile: Pick<
     OrganizationProfile,
@@ -148,7 +249,7 @@ export function formatOrganizationAddressLine(
   >
 ): string | null {
   const street = profile.address?.trim() || null;
-  const cross = profile.crossStreets?.trim() || null;
+  const cross = formatCrossStreetsForAddress(street, profile.crossStreets);
   const neighborhood = profile.neighborhood?.trim() || null;
 
   const parts: string[] = [];
@@ -497,6 +598,35 @@ function sortActivitiesByName(activities: EnrichedActivity[]): EnrichedActivity[
       sensitivity: "base",
     })
   );
+}
+
+/** True for duration / days-per-week segments like "2 Weeks" or "3 days/week". */
+function isCampScheduleSegment(segment: string): boolean {
+  const value = segment.trim();
+  if (!value) return false;
+  return (
+    /^\d+\s*weeks?$/i.test(value) ||
+    /^\d+\s*days?\s*\/\s*week$/i.test(value) ||
+    /^\d+\s*days?$/i.test(value)
+  );
+}
+
+/**
+ * "Blue Whales Camp – 2 Weeks" → "Blue Whales Camp"
+ * "Elephants Camp – 3 days/week – 10 weeks" → "Elephants Camp"
+ */
+export function campTypeNameFromActivityName(name: string): string {
+  const trimmed = name.trim();
+  if (!trimmed) return trimmed;
+  const parts = trimmed.split(/\s*[–—]\s*/);
+  if (parts.length === 1) return trimmed;
+
+  const kept: string[] = [];
+  for (const part of parts) {
+    if (isCampScheduleSegment(part)) break;
+    kept.push(part);
+  }
+  return (kept.length > 0 ? kept : [parts[0] ?? trimmed]).join(" – ").trim();
 }
 
 /**
