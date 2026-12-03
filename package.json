@@ -11,6 +11,7 @@
     "generate-static-assets": "tsx scripts/generate-static-asset-map.ts",
     "import-data": "tsx scripts/import-from-xlsx.ts --input",
     "import-afterschool": "tsx scripts/import-manual-entry-sessions.ts --input",
+    "import-manual-incoming": "tsx scripts/import-manual-entry-sessions.ts --sheet incoming --merge --consolidate-by-name --input",
     "sync-sheets": "tsx scripts/import-from-sheets.ts",
     "enrich-orgs": "tsx scripts/enrich-organizations.ts",
     "export-orgs": "tsx scripts/export-organizations-csv.ts"

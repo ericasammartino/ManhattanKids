@@ -1,12 +1,21 @@
 /**
- * Import Manual Entry Session sheet → site JSON (afterschool-focused).
+ * Import Manual Entry Session / Manual Entry Incoming Data → site JSON.
  *
  * Usage:
  *   npx tsx scripts/import-manual-entry-sessions.ts --input path/to/database.xlsx
+ *   npx tsx scripts/import-manual-entry-sessions.ts --input path/to/database.xlsx \
+ *     --sheet incoming --merge --consolidate-by-name
  *
  * Groups class rows into Activities + Sessions, creates Organizations and
- * Locations from unique names/addresses, and marks every activity as
- * "Afterschool Program".
+ * Locations from unique names/addresses.
+ *
+ * Defaults (Manual Entry Session): every activity is "Afterschool Program"
+ * and activities are keyed by name + category + age band.
+ *
+ * Incoming Data (`--sheet incoming`): preserves the sheet's Activity Type
+ * (Class / Camp / Open Play / …). Prefer `--merge` so existing Manual Entry
+ * afterschool JSON is kept, and `--consolidate-by-name` so same-named classes
+ * become one activity with multiple session times.
  */
 
 import * as fs from "fs";
@@ -147,6 +156,7 @@ const ORG_WEBSITES: Record<string, string> = {
   "The Art Studio NY": "https://www.theartstudiony.com/",
   "Abigail Lumsden Piano Studio": "https://pianolessonsnyc7.com/",
   "Music with Rivka": "https://musicwithrivka.com/classes",
+  Kidville: "https://kidville.com/westside/",
 };
 
 function normalizeName(name: string): string {
@@ -289,7 +299,8 @@ function inferNeighborhood(
     name.includes("children") ||
     name.includes("elliott") ||
     name.includes("tim morehouse") ||
-    name.includes("marlene meyerson")
+    name.includes("marlene meyerson") ||
+    name.includes("kidville")
   ) {
     return "Upper West Side";
   }
@@ -387,19 +398,83 @@ function expandDaysOfWeek(raw: string | null): (string | null)[] {
   return DAYS_OF_WEEK.filter((d) => found.has(d));
 }
 
+function readExistingJson(filePath: string): Row[] {
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? (parsed as Row[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function maxNumericId(rows: Row[], key: string): number {
+  let max = 0;
+  for (const row of rows) {
+    const raw = text(row[key as string]);
+    if (!raw) continue;
+    const n = Number(raw.replace(/\D/g, ""));
+    if (Number.isFinite(n) && n > max) max = n;
+  }
+  return max;
+}
+
+function resolveManualEntrySheet(
+  sheetNames: string[],
+  sheetArg: string | null
+): string {
+  const normalized = (sheetArg ?? "").trim().toLowerCase();
+  if (!normalized || normalized === "session" || normalized === "manual entry session") {
+    return (
+      sheetNames.find((n) => /manual\s*entry\s*session/i.test(n)) ??
+      "Manual Entry Session"
+    );
+  }
+  if (normalized === "incoming" || /incoming/.test(normalized)) {
+    return (
+      sheetNames.find((n) => /manual\s*entry\s*incoming/i.test(n)) ??
+      sheetArg ??
+      "Manual Entry Incoming Data"
+    );
+  }
+  const exact = sheetNames.find(
+    (n) => n.trim().toLowerCase() === normalized
+  );
+  if (exact) return exact;
+  const fuzzy = sheetNames.find((n) =>
+    n.toLowerCase().includes(normalized)
+  );
+  return fuzzy ?? sheetArg!;
+}
+
+function schedulePatternForType(activityType: string | null): string | null {
+  if (!activityType) return "Recurring Weekly";
+  const lower = activityType.toLowerCase();
+  if (lower.includes("birthday")) return null;
+  if (lower.includes("camp")) return "Seasonal";
+  return "Recurring Weekly";
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const inputIdx = args.indexOf("--input");
   const outputIdx = args.indexOf("--output");
+  const sheetIdx = args.indexOf("--sheet");
+  const merge = args.includes("--merge");
+  const consolidateByName =
+    args.includes("--consolidate-by-name") ||
+    (sheetIdx !== -1 &&
+      /incoming/i.test(String(args[sheetIdx + 1] ?? "")));
   if (inputIdx === -1) {
     console.error(
-      "Usage: npx tsx scripts/import-manual-entry-sessions.ts --input path/to/file.xlsx"
+      "Usage: npx tsx scripts/import-manual-entry-sessions.ts --input path/to/file.xlsx [--sheet session|incoming] [--merge] [--consolidate-by-name]"
     );
     process.exit(1);
   }
 
   const inputPath = args[inputIdx + 1];
   const outputDir = outputIdx !== -1 ? args[outputIdx + 1] : "src/data";
+  const sheetArg = sheetIdx !== -1 ? args[sheetIdx + 1] : null;
   if (!fs.existsSync(inputPath)) {
     console.error(`File not found: ${inputPath}`);
     process.exit(1);
@@ -418,13 +493,16 @@ async function main() {
 
   console.log(`📂 Reading: ${inputPath}`);
   const workbook = XLSX.readFile(inputPath);
-  const sheetName =
-    workbook.SheetNames.find((n) => /manual\s*entry\s*session/i.test(n)) ??
-    "Manual Entry Session";
+  const sheetName = resolveManualEntrySheet(workbook.SheetNames, sheetArg);
   if (!workbook.Sheets[sheetName]) {
     console.error(`Sheet "${sheetName}" not found. Available: ${workbook.SheetNames.join(", ")}`);
     process.exit(1);
   }
+
+  const isIncomingSheet = /manual\s*entry\s*incoming/i.test(sheetName);
+  const defaultActivityType = isIncomingSheet
+    ? "Class"
+    : "Afterschool Program";
 
   const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
     defval: null,
@@ -433,7 +511,19 @@ async function main() {
   }) as Row[];
 
   const rows = raw.filter((r) => text(r["Session / Class Name"]) && text(r.Organization));
+  const skippedMissingNameOrOrg = raw.length - rows.length;
   console.log(`Found ${rows.length} session rows on "${sheetName}"`);
+  if (skippedMissingNameOrOrg > 0) {
+    console.log(
+      `⏭️  Skipped ${skippedMissingNameOrOrg} row(s) missing Organization or Session / Class Name`
+    );
+  }
+  if (consolidateByName) {
+    console.log("🔗 Consolidating activities by organization + class name");
+  }
+  if (merge) {
+    console.log("🧩 Merge mode: keep existing JSON, replace orgs present in this sheet");
+  }
 
   // Build website hints: prefer spreadsheet sheets over hardcoded fallbacks.
   const fallbackWebsiteByName = new Map<string, string>();
@@ -547,6 +637,18 @@ async function main() {
   let actSeq = 1;
   let sessSeq = 1;
 
+  if (merge) {
+    // Continue ID sequences past existing site JSON so merges don't collide.
+    const existingOrgs = readExistingJson(path.join(outputDir, "organizations.json"));
+    const existingLocs = readExistingJson(path.join(outputDir, "locations.json"));
+    const existingActs = readExistingJson(path.join(outputDir, "activities.json"));
+    const existingSess = readExistingJson(path.join(outputDir, "sessions.json"));
+    orgSeq = maxNumericId(existingOrgs, "Organization ID") + 1;
+    locSeq = maxNumericId(existingLocs, "Location ID") + 1;
+    actSeq = maxNumericId(existingActs, "Activity ID") + 1;
+    sessSeq = maxNumericId(existingSess, "Session ID") + 1;
+  }
+
   for (const row of rows) {
     const orgName = canonicalOrgName(text(row.Organization)!);
     const className = text(row["Session / Class Name"])!;
@@ -559,6 +661,9 @@ async function main() {
       text(row.Subcategory),
       unknownSubcategories
     );
+    const activityType =
+      text(row["Activity Type"]) ?? defaultActivityType;
+    const schedulePattern = schedulePatternForType(activityType);
     const ageMin = num(row["Minimum Age"]);
     const ageMax = num(row["Maximum Age"]);
     const days = text(row["Day(s)"]);
@@ -568,10 +673,12 @@ async function main() {
     const cost = text(row.Cost);
     const price = parseCost(row.Cost);
     // Column M: Erica labels cost with cadence ("Billing Cycle" / "Frequency").
+    // Incoming Data uses "Cost Structure" for Semester / Monthly / Yearly.
     const frequency =
       text(row["Billing Cycle"]) ??
       text(row.Frequency) ??
-      text(row["Price Frequency"]);
+      text(row["Price Frequency"]) ??
+      (isIncomingSheet ? text(row["Cost Structure"]) : null);
     const address = text(row.Address);
     const crossStreets = text(row["Cross Streets"]);
     // DB25+: dedicated class blurb (distinct from freeform Notes).
@@ -589,7 +696,9 @@ async function main() {
       organizations.push({
         "Organization ID": id,
         "Organization Name": orgName,
-        "Organization Type": "Afterschool Provider",
+        "Organization Type": isIncomingSheet
+          ? "Business"
+          : "Afterschool Provider",
         Description: null,
         Website: orgWebsite,
         "Contact Email": null,
@@ -655,13 +764,17 @@ async function main() {
     }
     const locId = locIds.get(locKey)!;
 
-    const actKey = [
-      orgId,
-      className.toLowerCase(),
-      category,
-      ageMin ?? "",
-      ageMax ?? "",
-    ].join("|");
+    // Same class name → one activity card; times become separate sessions.
+    // Session sheet historically also keyed category + age band.
+    const actKey = consolidateByName
+      ? [orgId, className.toLowerCase()].join("|")
+      : [
+          orgId,
+          className.toLowerCase(),
+          category,
+          ageMin ?? "",
+          ageMax ?? "",
+        ].join("|");
 
     if (!activityIds.has(actKey)) {
       const id = `ACT-${pad(actSeq++)}`;
@@ -678,7 +791,7 @@ async function main() {
         "Primary Category": category,
         Subcategory: subcategory,
         "Secondary Categories": null,
-        "Activity Type": "Afterschool Program",
+        "Activity Type": activityType,
         Setting: null,
         "Age Minimum": ageMin,
         "Age Maximum": ageMax,
@@ -686,7 +799,7 @@ async function main() {
         "Grade Maximum": null,
         "Drop-Off Allowed": null,
         "Adult Required": null,
-        "Schedule Pattern": "Recurring Weekly",
+        "Schedule Pattern": schedulePattern,
         "Price Minimum": price,
         "Price Maximum": price,
         "Registration Requirement": null,
@@ -724,6 +837,25 @@ async function main() {
           list.push(notes);
           existing.Notes = list.join(" · ");
         }
+      }
+      // Widen age band across consolidated same-name rows.
+      if (ageMin !== null) {
+        const prev = num(existing["Age Minimum"]);
+        existing["Age Minimum"] =
+          prev === null ? ageMin : Math.min(prev, ageMin);
+      }
+      if (ageMax !== null) {
+        const prev = num(existing["Age Maximum"]);
+        existing["Age Maximum"] =
+          prev === null ? ageMax : Math.max(prev, ageMax);
+      }
+      if (price !== null) {
+        const prevMin = num(existing["Price Minimum"]);
+        const prevMax = num(existing["Price Maximum"]);
+        existing["Price Minimum"] =
+          prevMin === null ? price : Math.min(prevMin, price);
+        existing["Price Maximum"] =
+          prevMax === null ? price : Math.max(prevMax, price);
       }
     }
     const actId = activityIds.get(actKey)!;
@@ -785,6 +917,29 @@ async function main() {
         continue;
       }
 
+      // Duplicate sheet rows with the same day/time (common in Incoming Data).
+      if (existingSlot) {
+        const existingPrice =
+          typeof existingSlot.session["Price Amount"] === "number"
+            ? (existingSlot.session["Price Amount"] as number)
+            : null;
+        if (
+          price !== null &&
+          (existingPrice === null || price < existingPrice)
+        ) {
+          existingSlot.session["Price Amount"] = price;
+          existingSlot.session["Cost Structure"] = cost;
+          existingSlot.session.Frequency = frequency;
+        }
+        if (!text(existingSlot.session.Notes) && notes) {
+          existingSlot.session.Notes = notes;
+        }
+        if (!text(existingSlot.session.Description) && classDescription) {
+          existingSlot.session.Description = classDescription;
+        }
+        continue;
+      }
+
       const session: Row = {
         "Session ID": `SES-${pad(sessSeq++)}`,
         "Activity ID": actId,
@@ -798,7 +953,7 @@ async function main() {
         "Start Time": startTime,
         "End Time": endTime,
         "Days of the Week": day,
-        "Schedule Pattern": "Recurring Weekly",
+        "Schedule Pattern": schedulePattern,
         "Minimum Age Override": ageMin,
         "Maximum Age Override": ageMax,
         "Price Amount": price,
@@ -823,11 +978,82 @@ async function main() {
   }
 
   fs.mkdirSync(outputDir, { recursive: true });
+
+  let outOrganizations = organizations;
+  let outLocations = locations;
+  let outActivities = activities;
+  let outSessions = sessions;
+
+  if (merge) {
+    const existingOrgs = readExistingJson(
+      path.join(outputDir, "organizations.json")
+    );
+    const existingLocs = readExistingJson(
+      path.join(outputDir, "locations.json")
+    );
+    const existingActs = readExistingJson(
+      path.join(outputDir, "activities.json")
+    );
+    const existingSess = readExistingJson(
+      path.join(outputDir, "sessions.json")
+    );
+
+    const incomingOrgNames = new Set(
+      organizations.map((o) =>
+        normalizeName(String(o["Organization Name"] ?? ""))
+      )
+    );
+    const removedOrgIds = new Set(
+      existingOrgs
+        .filter((o) =>
+          incomingOrgNames.has(
+            normalizeName(String(o["Organization Name"] ?? ""))
+          )
+        )
+        .map((o) => String(o["Organization ID"] ?? "").trim())
+        .filter(Boolean)
+    );
+
+    const keptOrgs = existingOrgs.filter(
+      (o) =>
+        !incomingOrgNames.has(
+          normalizeName(String(o["Organization Name"] ?? ""))
+        )
+    );
+    const keptLocs = existingLocs.filter(
+      (l) => !removedOrgIds.has(String(l["Organization ID"] ?? "").trim())
+    );
+    const keptActs = existingActs.filter(
+      (a) => !removedOrgIds.has(String(a["Organization ID"] ?? "").trim())
+    );
+    const removedActIds = new Set(
+      existingActs
+        .filter((a) =>
+          removedOrgIds.has(String(a["Organization ID"] ?? "").trim())
+        )
+        .map((a) => String(a["Activity ID"] ?? "").trim())
+        .filter(Boolean)
+    );
+    const keptSess = existingSess.filter((s) => {
+      const actId = String(s["Activity ID"] ?? "").trim();
+      return !removedActIds.has(actId);
+    });
+
+    outOrganizations = [...keptOrgs, ...organizations];
+    outLocations = [...keptLocs, ...locations];
+    outActivities = [...keptActs, ...activities];
+    outSessions = [...keptSess, ...sessions];
+
+    console.log(
+      `🧩 Merged: removed ${removedOrgIds.size} prior org(s) matching sheet; kept ${keptActs.length} activities / ${keptSess.length} sessions`
+    );
+  }
+
   const writes: [string, unknown[]][] = [
-    ["organizations.json", organizations],
-    ["locations.json", locations],
-    ["activities.json", activities],
-    ["sessions.json", sessions],
+    ["organizations.json", outOrganizations],
+    ["locations.json", outLocations],
+    ["activities.json", outActivities],
+    ["sessions.json", outSessions],
   ];
 
   for (const [file, data] of writes) {
@@ -849,7 +1075,10 @@ async function main() {
   }
 
   console.log(
-    `\n🎉 Imported ${activities.length} afterschool programs / ${sessions.length} sessions from Manual Entry Session.`
+    `\n🎉 Imported ${activities.length} activities / ${sessions.length} sessions from "${sheetName}"` +
+      (merge
+        ? ` (site totals ${outActivities.length} activities / ${outSessions.length} sessions).`
+        : ".")
   );
 }
 
