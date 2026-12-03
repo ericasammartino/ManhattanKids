@@ -95,10 +95,10 @@ export default function HeroSearch({ resultsPath = "/" }: Props) {
         name="search"
         value={query}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Try soccer, piano, coding…"
+        placeholder="Try gymnastics, museums, or a provider name…"
         className="hero-search w-full rounded-full py-3.5 pl-11 pr-14 text-[15px] placeholder:text-foreground/45 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
         autoComplete="off"
-        aria-label="Search activities by class or organization"
+        aria-label="Search activities, places, or organizations"
       />
       {hasQuery ? (
         <button

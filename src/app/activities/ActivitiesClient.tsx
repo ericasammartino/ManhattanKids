@@ -18,6 +18,7 @@ import {
 } from "@/lib/data";
 import {
   encodeFilterList,
+  emptyExtendedFilters,
   getActiveFilterDays,
   getActiveStartTimes,
   resolveActivityFilters,
@@ -27,6 +28,8 @@ import {
   type ActivityFilters,
   type ActivitySort,
 } from "@/lib/activity-filters";
+import { filterOrganizations } from "@/lib/org-filters";
+import type { OrganizationProfile } from "@/lib/organization-profiles";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   getCategoryPillStyle,
@@ -36,6 +39,7 @@ import {
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
+import PlaceResultCard from "@/components/PlaceResultCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
 import {
   ArrowUpDown,
@@ -75,6 +79,7 @@ const AGE_SELECT_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
 
 interface Props {
   activities: EnrichedActivity[];
+  organizations?: OrganizationProfile[];
   title?: string;
   subtitle?: string;
   defaultType?: string;
@@ -85,6 +90,8 @@ interface Props {
   groupedCards?: boolean;
   /** Show All + category pills above the results grid (homepage mock). */
   showCategoryPills?: boolean;
+  /** Hide the in-results desktop filter row (homepage uses DiscoverySearchPanel). */
+  hideInlineFilters?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
 }
@@ -100,6 +107,9 @@ function buildQuery(filters: ActivityFilters, defaultType: string): string {
     const encoded = encodeFilterList(values);
     if (encoded) params.set(key, encoded);
   };
+  if (filters.lookingFor && filters.lookingFor !== "everything") {
+    params.set("looking", filters.lookingFor);
+  }
   setList("category", filters.categories);
   setList("subcategory", filters.subcategories);
   setList("day", filters.days);
@@ -114,6 +124,31 @@ function buildQuery(filters: ActivityFilters, defaultType: string): string {
         ? [String(filters.age)]
         : []
   );
+  setList("price", filters.prices ?? []);
+  setList("registration", filters.registrations ?? []);
+  setList("commitment", filters.commitments ?? []);
+  setList("caregiver", filters.caregivers ?? []);
+  setList("pickup", filters.schoolPickups ?? []);
+  setList("duration", filters.durations ?? []);
+  setList("accessibility", filters.accessibility ?? []);
+  setList("amenity", filters.amenities ?? []);
+  setList("kidFeature", filters.kidFeatures ?? []);
+  setList("season", filters.seasons ?? []);
+  setList("breaks", filters.schoolBreaks ?? []);
+  setList("skill", filters.skillLevels ?? []);
+  setList("setting", filters.settings ?? []);
+  setList("venue", filters.venueTypes ?? []);
+  if (filters.whenPreset) params.set("when", filters.whenPreset);
+  if (filters.dateFrom) params.set("dateFrom", filters.dateFrom);
+  if (filters.dateTo) params.set("dateTo", filters.dateTo);
+  if (filters.customTimeFrom != null) {
+    params.set("timeFrom", String(filters.customTimeFrom));
+  }
+  if (filters.customTimeTo != null) {
+    params.set("timeTo", String(filters.customTimeTo));
+  }
+  if (filters.openNow) params.set("openNow", "1");
+  if (filters.freeAdmission) params.set("free", "1");
   params.set("neighborhood", "all");
   const types =
     filters.activityTypes.length > 0
@@ -141,6 +176,7 @@ function buildQuery(filters: ActivityFilters, defaultType: string): string {
 function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
   return (
     a.search === b.search &&
+    a.lookingFor === b.lookingFor &&
     listKey(a.categories) === listKey(b.categories) &&
     listKey(a.subcategories) === listKey(b.subcategories) &&
     a.neighborhood === b.neighborhood &&
@@ -151,6 +187,27 @@ function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
     listKey(a.startTimes) === listKey(b.startTimes) &&
     listKey(a.months) === listKey(b.months) &&
     listKey(a.ages.map(String)) === listKey(b.ages.map(String)) &&
+    listKey(a.prices ?? []) === listKey(b.prices ?? []) &&
+    listKey(a.registrations ?? []) === listKey(b.registrations ?? []) &&
+    listKey(a.commitments ?? []) === listKey(b.commitments ?? []) &&
+    listKey(a.caregivers ?? []) === listKey(b.caregivers ?? []) &&
+    listKey(a.schoolPickups ?? []) === listKey(b.schoolPickups ?? []) &&
+    listKey(a.durations ?? []) === listKey(b.durations ?? []) &&
+    listKey(a.accessibility ?? []) === listKey(b.accessibility ?? []) &&
+    listKey(a.amenities ?? []) === listKey(b.amenities ?? []) &&
+    listKey(a.kidFeatures ?? []) === listKey(b.kidFeatures ?? []) &&
+    listKey(a.seasons ?? []) === listKey(b.seasons ?? []) &&
+    listKey(a.schoolBreaks ?? []) === listKey(b.schoolBreaks ?? []) &&
+    listKey(a.skillLevels ?? []) === listKey(b.skillLevels ?? []) &&
+    listKey(a.settings ?? []) === listKey(b.settings ?? []) &&
+    listKey(a.venueTypes ?? []) === listKey(b.venueTypes ?? []) &&
+    a.whenPreset === b.whenPreset &&
+    a.dateFrom === b.dateFrom &&
+    a.dateTo === b.dateTo &&
+    a.customTimeFrom === b.customTimeFrom &&
+    a.customTimeTo === b.customTimeTo &&
+    a.openNow === b.openNow &&
+    a.freeAdmission === b.freeAdmission &&
     a.sort === b.sort &&
     a.age === b.age &&
     a.ageMin === b.ageMin &&
@@ -160,6 +217,7 @@ function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
 
 export default function ActivitiesClient({
   activities,
+  organizations = [],
   title = "Browse Activities",
   subtitle,
   defaultType = "all",
@@ -167,6 +225,7 @@ export default function ActivitiesClient({
   emptyLabel = "activities",
   groupedCards = false,
   showCategoryPills = false,
+  hideInlineFilters = false,
   initialFilters,
 }: Props) {
   const router = useRouter();
@@ -373,6 +432,11 @@ export default function ActivitiesClient({
     () => sortActivities(filtered, filters.sort, filters),
     [filtered, filters]
   );
+  const filteredOrgs = useMemo(
+    () => filterOrganizations(organizations, filters),
+    [organizations, filters]
+  );
+  const totalResultCount = sorted.length + filteredOrgs.length;
   const activeFilterDays = useMemo(
     () => getActiveFilterDays(filters),
     [filters]
@@ -402,6 +466,7 @@ export default function ActivitiesClient({
 
   const clearFilters = () => {
     const cleared: ActivityFilters = {
+      ...emptyExtendedFilters(),
       search: "",
       categories: [],
       subcategories: [],
@@ -433,6 +498,8 @@ export default function ActivitiesClient({
   const clearSheetFilters = () => {
     const cleared: ActivityFilters = {
       ...filters,
+      ...emptyExtendedFilters(),
+      lookingFor: filters.lookingFor,
       categories: [],
       subcategories: [],
       locationBands: [],
@@ -459,6 +526,8 @@ export default function ActivitiesClient({
   };
 
   const isAfterschoolTab = defaultType === "Afterschool Program";
+  const showPlaces = filters.lookingFor !== "activities" && filteredOrgs.length > 0;
+  const showActivities = filters.lookingFor !== "places";
 
   type MobileFilterChip =
     | { key: string; label: string; kind: "day"; value: string }
@@ -634,13 +703,19 @@ export default function ActivitiesClient({
             {title}
           </h1>
           <p className="hidden text-sm text-gray-500 md:block">
-            {filtered.length} {emptyLabel}
+            {totalResultCount} {emptyLabel}
+            {filteredOrgs.length > 0 && sorted.length > 0 && (
+              <span className="text-gray-400">
+                {" "}
+                · {sorted.length} programs · {filteredOrgs.length} places
+              </span>
+            )}
             {search.trim() && (
               <span className="text-gray-400"> matching “{search.trim()}”</span>
             )}
           </p>
           <p className="text-[13px] font-medium text-[#6B6578] md:hidden">
-            {filtered.length} {mobileCountNoun}
+            {totalResultCount} {mobileCountNoun}
             {search.trim() && (
               <span className="text-[#8A8494]"> · matching “{search.trim()}”</span>
             )}
@@ -689,7 +764,7 @@ export default function ActivitiesClient({
       </div>
 
       {/* Mobile search input on /activities where there is no HeroSearch */}
-      {!isAfterschoolTab && (
+      {!isAfterschoolTab && !hideInlineFilters && (
         <form
           method="get"
           action={pathname}
@@ -870,8 +945,8 @@ export default function ActivitiesClient({
         </div>
       )}
 
-      {/* Homepage afterschool browse uses hero search + Filter Programs panel. */}
-      {!isAfterschoolTab && (
+      {/* Inline desktop filters — skipped on homepage (DiscoverySearchPanel). */}
+      {!isAfterschoolTab && !hideInlineFilters && (
       <form
         method="get"
         action={pathname}
@@ -1094,13 +1169,13 @@ export default function ActivitiesClient({
         </p>
       </div>
 
-      {filtered.length === 0 ? (
+      {totalResultCount === 0 ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-3">🔍</div>
           <h3 className="text-lg font-semibold text-gray-700 mb-1">
             {category !== "all" || subcategory !== "all"
               ? "Check back soon…"
-              : "No activities found"}
+              : "No results found"}
           </h3>
           <p className="text-sm text-gray-500 mb-4">
             {category !== "all" || subcategory !== "all"
@@ -1116,32 +1191,58 @@ export default function ActivitiesClient({
           </button>
         </div>
       ) : (
-        <div
-          className={
-            groupedCards
-              ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-              : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          }
-        >
-          {sorted.map((activity) => {
-            const activityId = activity["Activity ID"];
-            return groupedCards ? (
-              <GroupedActivityCard
-                key={activityId}
-                activity={activity}
-                selectedDays={activeFilterDays}
-                selectedStartTimes={activeStartTimes}
-                expanded={expandedActivityId === activityId}
-                onToggle={() =>
-                  setExpandedActivityId((current) =>
-                    current === activityId ? null : activityId
-                  )
+        <div className="space-y-8">
+          {showPlaces && (
+            <section aria-label="Places">
+              {showActivities && (
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                  Places
+                </h2>
+              )}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filteredOrgs.map((org) => (
+                  <PlaceResultCard key={org.slug} org={org} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {showActivities && sorted.length > 0 && (
+            <section aria-label="Programs and activities">
+              {showPlaces && (
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                  Programs &amp; activities
+                </h2>
+              )}
+              <div
+                className={
+                  groupedCards
+                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
                 }
-              />
-            ) : (
-              <ActivityCard key={activityId} activity={activity} />
-            );
-          })}
+              >
+                {sorted.map((activity) => {
+                  const activityId = activity["Activity ID"];
+                  return groupedCards ? (
+                    <GroupedActivityCard
+                      key={activityId}
+                      activity={activity}
+                      selectedDays={activeFilterDays}
+                      selectedStartTimes={activeStartTimes}
+                      expanded={expandedActivityId === activityId}
+                      onToggle={() =>
+                        setExpandedActivityId((current) =>
+                          current === activityId ? null : activityId
+                        )
+                      }
+                    />
+                  ) : (
+                    <ActivityCard key={activityId} activity={activity} />
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -1151,7 +1252,7 @@ export default function ActivitiesClient({
         filters={filters}
         onUpdate={update}
         onClearAll={clearSheetFilters}
-        matchingCount={filtered.length}
+        matchingCount={totalResultCount}
         itemNoun={isAfterschoolTab ? "program" : "activity"}
       />
     </div>

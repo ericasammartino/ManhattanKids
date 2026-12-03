@@ -32,8 +32,19 @@ import {
   sessionMatchesStartTime,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
+import {
+  DURATION_OPTIONS,
+  type DurationBucket,
+  type LookingFor,
+  type PriceBucket,
+  type WhenPreset,
+} from "@/lib/filter-options";
+import { resolveWhenPreset } from "@/lib/when-presets";
+import {
+  formatFrequencyLabel,
+  sessionDurationMinutes,
+} from "@/lib/session-display";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
-
 export { safeExternalUrl, safeImageUrl };
 
 /** Match category filter against single or multi-tag Primary Category values. */
@@ -542,15 +553,37 @@ export type FilterState = {
   neighborhood: string;
   /** UWS cross-street band id (e.g. "70-79") or "all". */
   locationBand: string;
+  lookingFor?: LookingFor;
   categories?: string[];
   subcategories?: string[];
   locationBands?: string[];
   days?: string[];
   startTimes?: StartTimeBucket[];
+  whenPreset?: WhenPreset | "";
+  dateFrom?: string;
+  dateTo?: string;
+  customTimeFrom?: number | null;
+  customTimeTo?: number | null;
   months?: string[];
   ages?: number[];
   activityTypes?: string[];
   schedulePatterns?: string[];
+  prices?: PriceBucket[];
+  registrations?: string[];
+  commitments?: string[];
+  caregivers?: string[];
+  schoolPickups?: string[];
+  durations?: DurationBucket[];
+  accessibility?: string[];
+  amenities?: string[];
+  kidFeatures?: string[];
+  seasons?: string[];
+  schoolBreaks?: string[];
+  skillLevels?: string[];
+  settings?: string[];
+  venueTypes?: string[];
+  openNow?: boolean;
+  freeAdmission?: boolean;
   /** Child's age — program must include this age in [min, max] inclusive. */
   age: number | null;
   ageMin: number | null;
@@ -561,6 +594,240 @@ export type FilterState = {
   startTime?: StartTimeBucket | "all";
   month: string;
 };
+
+function splitTags(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  return String(raw)
+    .split(/[,;/|]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function includesTag(
+  haystack: string | null | undefined,
+  needle: string
+): boolean {
+  const lower = needle.toLowerCase();
+  return splitTags(haystack).some((t) => t.toLowerCase() === lower);
+}
+
+function textBlob(...parts: Array<string | null | undefined>): string {
+  return parts
+    .map((p) => nonempty(p) ?? "")
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function activityMatchesPrice(
+  activity: EnrichedActivity,
+  bucket: PriceBucket
+): boolean {
+  const sessions = activity.sessions ?? [];
+  const amounts = sessions
+    .map((s) => s["Price Amount"])
+    .filter((n): n is number => typeof n === "number" && Number.isFinite(n));
+  const freeByFrequency = sessions.some(
+    (s) => formatFrequencyLabel(s.Frequency) === "free"
+  );
+  const minActRaw = activity["Price Minimum"];
+  const minAct =
+    typeof minActRaw === "number" && Number.isFinite(minActRaw)
+      ? minActRaw
+      : null;
+  const allAmounts = [
+    ...amounts,
+    ...(minAct !== null ? [minAct] : []),
+  ];
+  const isFree =
+    freeByFrequency ||
+    allAmounts.some((n) => n === 0) ||
+    /free/i.test(textBlob(activity["Notes"], activity["Description"]));
+
+  if (bucket === "free") return isFree;
+  if (allAmounts.length === 0) return false;
+  const min = Math.min(...allAmounts);
+  if (bucket === "under-25") return min > 0 && min < 25;
+  if (bucket === "25-75") return min >= 25 && min <= 75;
+  if (bucket === "75-150") return min > 75 && min <= 150;
+  if (bucket === "150-plus") return min > 150;
+  return false;
+}
+
+function activityMatchesCommitment(
+  activity: EnrichedActivity,
+  commitment: string
+): boolean {
+  const type = nonempty(activity["Activity Type"])?.toLowerCase() ?? "";
+  const pattern = nonempty(activity["Schedule Pattern"])?.toLowerCase() ?? "";
+  const sessionPatterns = (activity.sessions ?? [])
+    .map((s) => nonempty(s["Schedule Pattern"])?.toLowerCase() ?? "")
+    .join(" ");
+  const costs = (activity.sessions ?? [])
+    .map((s) => nonempty(s["Cost Structure"])?.toLowerCase() ?? "")
+    .join(" ");
+  const blob = `${type} ${pattern} ${sessionPatterns} ${costs}`;
+
+  if (commitment === "One-time") {
+    return blob.includes("one-time") || blob.includes("one time");
+  }
+  if (commitment === "Drop-in") {
+    return (
+      type.includes("drop-in") ||
+      blob.includes("drop-in") ||
+      blob.includes("drop in") ||
+      blob.includes("open play")
+    );
+  }
+  if (commitment === "Recurring") {
+    return (
+      blob.includes("recurring") ||
+      blob.includes("weekly") ||
+      type === "afterschool program" ||
+      type === "class"
+    );
+  }
+  if (commitment === "Full Semester") {
+    return blob.includes("semester") || blob.includes("yearly");
+  }
+  return false;
+}
+
+function activityMatchesCaregiver(
+  activity: EnrichedActivity,
+  caregiver: string
+): boolean {
+  const dropOff = nonempty(activity["Drop-Off Allowed"])?.toLowerCase() ?? "";
+  const adult = nonempty(activity["Adult Required"])?.toLowerCase() ?? "";
+  const blob = textBlob(
+    activity["Notes"],
+    activity["Description"],
+    activity["Drop-Off Allowed"],
+    activity["Adult Required"]
+  );
+
+  if (caregiver === "Drop-off") {
+    if (dropOff === "yes" || dropOff === "true") return true;
+    if (adult === "no" || adult === "false") return true;
+    return /\bdrop[-\s]?off\b/.test(blob);
+  }
+  if (caregiver === "Caregiver Required") {
+    if (adult === "yes" || adult === "true" || adult === "required") return true;
+    return /caregiver (required|must)|adult required|parent[-\s]?child|baby\s*&\s*me|babies/.test(
+      blob
+    );
+  }
+  if (caregiver === "Caregiver Optional") {
+    if (adult === "optional" || adult === "no") return true;
+    return /caregiver optional|adult optional/.test(blob);
+  }
+  return false;
+}
+
+function activityMatchesSchoolPickup(
+  activity: EnrichedActivity,
+  pickup: string
+): boolean {
+  const blob = textBlob(
+    activity["Notes"],
+    activity["Description"],
+    activity.organization?.["Notes"],
+    activity.organization?.["Description"]
+  );
+  const available =
+    /\bpick[-\s]?up\b/.test(blob) &&
+    !/\bno pick[-\s]?up\b|\bpick[-\s]?up n\/?a\b|\bnot available\b/.test(blob);
+  if (pickup === "Available") return available;
+  if (pickup === "Not Available") {
+    return (
+      /\bno pick[-\s]?up\b|\bpick[-\s]?up:?\s*n\/?a\b|\bpick[-\s]?up not available\b/.test(
+        blob
+      ) || (!available && activity["Activity Type"] === AFTERSCHOOL_ACTIVITY_TYPE)
+    );
+  }
+  return false;
+}
+
+function activityMatchesDuration(
+  activity: EnrichedActivity,
+  bucket: DurationBucket
+): boolean {
+  const opt = DURATION_OPTIONS.find((o) => o.id === bucket);
+  if (!opt) return false;
+  const durations = (activity.sessions ?? [])
+    .map((s) => sessionDurationMinutes(s["Start Time"], s["End Time"]))
+    .filter((n): n is number => n !== null);
+  if (durations.length === 0) {
+    // Full-day heuristic from notes when times are missing
+    if (bucket === "full-day") {
+      return /full[-\s]?day/.test(
+        textBlob(activity["Notes"], activity["Description"])
+      );
+    }
+    return false;
+  }
+  return durations.some((mins) => {
+    const minOk =
+      !("minInclusive" in opt) ||
+      opt.minInclusive === undefined ||
+      mins >= opt.minInclusive;
+    const maxOk =
+      !("maxExclusive" in opt) ||
+      opt.maxExclusive === undefined ||
+      mins < opt.maxExclusive;
+    return minOk && maxOk;
+  });
+}
+
+function activityMatchesSeasonOrBreak(
+  activity: EnrichedActivity,
+  tags: string[]
+): boolean {
+  if (tags.length === 0) return true;
+  const seasonal = splitTags(activity["Seasonal Tags"]).map((t) =>
+    t.toLowerCase()
+  );
+  const blob = textBlob(
+    activity["Seasonal Tags"],
+    activity["Notes"],
+    activity["Description"]
+  );
+  return tags.some((tag) => {
+    const lower = tag.toLowerCase();
+    if (seasonal.includes(lower)) return true;
+    if (tag === "Summer Break") {
+      return (
+        seasonal.includes("summer camp") ||
+        seasonal.includes("school break") ||
+        seasonal.includes("summer") ||
+        blob.includes("summer break") ||
+        blob.includes("summer camp")
+      );
+    }
+    if (tag === "Other School Holidays") {
+      return (
+        seasonal.includes("school break") ||
+        seasonal.includes("holiday season") ||
+        seasonal.includes("thanksgiving") ||
+        seasonal.includes("halloween") ||
+        blob.includes("school holiday")
+      );
+    }
+    return blob.includes(lower);
+  });
+}
+
+function sessionInDateRange(
+  session: Session,
+  from: string,
+  to: string
+): boolean {
+  const start = nonempty(session["Start Date"]);
+  const end = nonempty(session["End Date"]) ?? start;
+  if (!start) return false;
+  // Overlap of [start,end] with [from,to]
+  return start <= to && (end ?? start) >= from;
+}
 
 function asAge(value: unknown): number | null {
   if (value === null || value === undefined || value === "") return null;
@@ -777,6 +1044,167 @@ export function filterActivities(
     if (months.length > 0) {
       if (!months.some((m) => activityRunsInMonth(activity, m))) return false;
     }
+
+    // --- Extended discovery filters (degrade gracefully when data missing) ---
+
+    if (filters.lookingFor === "places") {
+      return false;
+    }
+
+    const when = resolveWhenPreset(filters.whenPreset);
+    const whenDays =
+      when.days.length > 0 && (!filters.days || filters.days.length === 0)
+        ? when.days
+        : [];
+    if (whenDays.length > 0) {
+      if (!whenDays.some((d) => activityRunsOnDay(activity, d))) return false;
+    }
+    const dateFrom = filters.dateFrom || when.range?.from || "";
+    const dateTo = filters.dateTo || when.range?.to || "";
+    if (dateFrom && dateTo) {
+      const sessions = activity.sessions ?? [];
+      const dated = sessions.filter((s) => nonempty(s["Start Date"]));
+      if (dated.length > 0) {
+        if (!dated.some((s) => sessionInDateRange(s, dateFrom, dateTo))) {
+          return false;
+        }
+      }
+      // If no session dates, keep day-of-week match only (already applied).
+    }
+
+    if (
+      filters.customTimeFrom != null &&
+      filters.customTimeTo != null &&
+      filters.customTimeFrom < filters.customTimeTo
+    ) {
+      const sessions = activity.sessions ?? [];
+      const match = sessions.some((s) => {
+        const mins = (() => {
+          const raw = s["Start Time"];
+          if (!raw) return null;
+          const m = String(raw)
+            .trim()
+            .match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
+          if (!m) return null;
+          let hours = Number(m[1]);
+          const minutes = Number(m[2]);
+          const meridiem = m[3]?.toLowerCase();
+          if (meridiem === "pm" && hours < 12) hours += 12;
+          if (meridiem === "am" && hours === 12) hours = 0;
+          return hours * 60 + minutes;
+        })();
+        if (mins === null) return false;
+        return mins >= filters.customTimeFrom! && mins < filters.customTimeTo!;
+      });
+      if (!match) return false;
+    }
+
+    if (filters.prices && filters.prices.length > 0) {
+      if (!filters.prices.some((p) => activityMatchesPrice(activity, p))) {
+        return false;
+      }
+    }
+
+    if (filters.registrations && filters.registrations.length > 0) {
+      const reg = nonempty(activity["Registration Requirement"]);
+      if (!reg || !filters.registrations.includes(reg)) return false;
+    }
+
+    if (filters.commitments && filters.commitments.length > 0) {
+      if (
+        !filters.commitments.some((c) => activityMatchesCommitment(activity, c))
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.caregivers && filters.caregivers.length > 0) {
+      if (
+        !filters.caregivers.some((c) => activityMatchesCaregiver(activity, c))
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.schoolPickups && filters.schoolPickups.length > 0) {
+      if (
+        !filters.schoolPickups.some((p) =>
+          activityMatchesSchoolPickup(activity, p)
+        )
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.durations && filters.durations.length > 0) {
+      if (
+        !filters.durations.some((d) => activityMatchesDuration(activity, d))
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.settings && filters.settings.length > 0) {
+      const setting = nonempty(activity["Setting"]) ?? nonempty(activity.location?.["Setting"]);
+      if (
+        !setting ||
+        !filters.settings.some(
+          (s) => s.toLowerCase() === setting.toLowerCase() || setting.toLowerCase() === "both"
+        )
+      ) {
+        return false;
+      }
+    }
+
+    if (filters.seasons && filters.seasons.length > 0) {
+      if (!activityMatchesSeasonOrBreak(activity, filters.seasons)) return false;
+    }
+    if (filters.schoolBreaks && filters.schoolBreaks.length > 0) {
+      if (!activityMatchesSeasonOrBreak(activity, filters.schoolBreaks)) {
+        return false;
+      }
+    }
+
+    // Accessibility / amenities / kid features primarily live on locations & orgs.
+    const locAmenities = textBlob(
+      activity.location?.["Amenities/Accessibility"],
+      activity.location?.["Kid Friendly Features"],
+      activity.organization?.["Description"],
+      activity.organization?.["Notes"]
+    );
+    if (filters.accessibility && filters.accessibility.length > 0) {
+      const locTags = splitTags(activity.location?.["Amenities/Accessibility"]);
+      const hit = filters.accessibility.some(
+        (a) =>
+          locTags.some((t) => t.toLowerCase() === a.toLowerCase()) ||
+          locAmenities.includes(a.toLowerCase())
+      );
+      if (!hit) return false;
+    }
+    if (filters.amenities && filters.amenities.length > 0) {
+      const locTags = splitTags(activity.location?.["Amenities/Accessibility"]);
+      const hit = filters.amenities.some(
+        (a) =>
+          locTags.some((t) => t.toLowerCase() === a.toLowerCase()) ||
+          locAmenities.includes(a.toLowerCase())
+      );
+      if (!hit) return false;
+    }
+    if (filters.kidFeatures && filters.kidFeatures.length > 0) {
+      const locTags = splitTags(activity.location?.["Kid Friendly Features"]);
+      const hit = filters.kidFeatures.some(
+        (a) =>
+          locTags.some((t) => t.toLowerCase() === a.toLowerCase()) ||
+          locAmenities.includes(a.toLowerCase())
+      );
+      if (!hit) return false;
+    }
+
+    // Skill level: no dedicated column yet — degrade (do not exclude).
+    void filters.skillLevels;
+    void filters.venueTypes;
+    void filters.openNow;
+    void filters.freeAdmission;
 
     return true;
   });
