@@ -1,13 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { resolveActivityImage, safeExternalUrl } from "@/lib/data";
-import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Cake,
+  CalendarDays,
+  ChevronDown,
+  DoorOpen,
+  Layers,
+  Sparkles,
+  Tent,
+  type LucideIcon,
+} from "lucide-react";
+import { safeExternalUrl } from "@/lib/data";
+import {
+  campTypeNameFromActivityName,
+  formatOrganizationAgeRange,
+} from "@/lib/organization-profiles";
+import {
+  formatPriceWithFrequency,
+  minPriceAmount,
+} from "@/lib/session-display";
 import type { EnrichedActivity } from "@/types";
-import OrgLogoMark from "@/components/OrgLogoMark";
-import SafeFillImage from "@/components/SafeFillImage";
 
 interface Props {
   organizationName: string;
@@ -19,7 +35,29 @@ interface ProgramTab {
   id: string;
   label: string;
   hint: string | null;
+  cards: ProgramCardModel[];
+}
+
+type ProgramCardModel =
+  | { kind: "activity"; activity: EnrichedActivity }
+  | { kind: "camp-group"; group: CampTypeGroup };
+
+interface CampVariant {
+  label: string;
+  activity: EnrichedActivity;
+  priceLabel: string;
+  href: string;
+  regUrl: string | null;
+}
+
+interface CampTypeGroup {
+  typeName: string;
   activities: EnrichedActivity[];
+  variants: CampVariant[];
+  ageLabel: string;
+  priceSummary: string;
+  description: string | null;
+  href: string;
 }
 
 function tabLabelForType(activityType: string): { label: string; hint: string | null } {
@@ -42,7 +80,176 @@ function tabLabelForType(activityType: string): { label: string; hint: string | 
   if (lower.includes("event")) {
     return { label: "Events", hint: null };
   }
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return { label: "Open Play", hint: null };
+  }
   return { label: activityType, hint: null };
+}
+
+function isCampActivityType(activityType: string | null | undefined): boolean {
+  return Boolean(activityType && /camp/i.test(activityType));
+}
+
+function campVariantLabel(activityName: string, typeName: string): string {
+  const trimmed = activityName.trim();
+  if (trimmed.toLowerCase().startsWith(typeName.toLowerCase())) {
+    const rest = trimmed.slice(typeName.length).replace(/^\s*[–—-]\s*/, "").trim();
+    if (rest) return rest;
+  }
+  return trimmed;
+}
+
+function formatActivityPrice(activity: EnrichedActivity): string {
+  const sessions = activity.sessions ?? [];
+  if (sessions.length > 0) {
+    const withFreq = formatPriceWithFrequency(sessions);
+    if (withFreq !== "Pricing varies") return withFreq;
+  }
+
+  const min = activity["Price Minimum"];
+  const max = activity["Price Maximum"];
+  if (typeof min === "number" && Number.isFinite(min)) {
+    if (typeof max === "number" && Number.isFinite(max) && max !== min) {
+      return `$${min}–$${max}`;
+    }
+    return `$${min}`;
+  }
+  return "Pricing varies";
+}
+
+function ageBoundsForActivities(activities: EnrichedActivity[]): {
+  min: number | null;
+  max: number | null;
+} {
+  let min: number | null = null;
+  let max: number | null = null;
+  for (const activity of activities) {
+    const aMin = activity["Age Minimum"];
+    const aMax = activity["Age Maximum"];
+    if (typeof aMin === "number" && Number.isFinite(aMin)) {
+      min = min === null ? aMin : Math.min(min, aMin);
+    }
+    if (typeof aMax === "number" && Number.isFinite(aMax)) {
+      max = max === null ? aMax : Math.max(max, aMax);
+    }
+  }
+  return { min, max };
+}
+
+function buildCampTypeGroup(activities: EnrichedActivity[]): CampTypeGroup {
+  const sorted = [...activities].sort((a, b) => {
+    const weeksA = Number(
+      (a["Activity Name"] ?? "").match(/(\d+)\s*weeks?/i)?.[1] ?? NaN
+    );
+    const weeksB = Number(
+      (b["Activity Name"] ?? "").match(/(\d+)\s*weeks?/i)?.[1] ?? NaN
+    );
+    if (Number.isFinite(weeksA) && Number.isFinite(weeksB) && weeksA !== weeksB) {
+      return weeksA - weeksB;
+    }
+    const daysA = Number(
+      (a["Activity Name"] ?? "").match(/(\d+)\s*days?\s*\/\s*week/i)?.[1] ?? NaN
+    );
+    const daysB = Number(
+      (b["Activity Name"] ?? "").match(/(\d+)\s*days?\s*\/\s*week/i)?.[1] ?? NaN
+    );
+    if (Number.isFinite(daysA) && Number.isFinite(daysB) && daysA !== daysB) {
+      return daysA - daysB;
+    }
+    return (a["Activity Name"] ?? "").localeCompare(
+      b["Activity Name"] ?? "",
+      "en",
+      { sensitivity: "base", numeric: true }
+    );
+  });
+
+  const typeName = campTypeNameFromActivityName(
+    sorted[0]?.["Activity Name"] ?? "Camp"
+  );
+  const { min, max } = ageBoundsForActivities(sorted);
+  const prices = sorted
+    .map((activity) => {
+      const sessionMin = minPriceAmount(activity.sessions ?? []);
+      if (sessionMin !== null) return sessionMin;
+      const listed = activity["Price Minimum"];
+      return typeof listed === "number" && Number.isFinite(listed) ? listed : null;
+    })
+    .filter((value): value is number => value !== null);
+  const lowest = prices.length > 0 ? Math.min(...prices) : null;
+  const priceSummary =
+    lowest === null
+      ? "Pricing varies"
+      : `from $${Number.isInteger(lowest) ? lowest : lowest.toFixed(2)}`;
+
+  const description =
+    sorted
+      .map((activity) => activity.Description?.trim())
+      .find((value): value is string => Boolean(value)) ?? null;
+
+  const variants: CampVariant[] = sorted.map((activity) => ({
+    label: campVariantLabel(activity["Activity Name"] ?? typeName, typeName),
+    activity,
+    priceLabel: formatActivityPrice(activity),
+    href: `/activities/${activity["Activity ID"]}`,
+    regUrl: safeExternalUrl(activity["Registration URL"]),
+  }));
+
+  return {
+    typeName,
+    activities: sorted,
+    variants,
+    ageLabel: formatOrganizationAgeRange(min, max),
+    priceSummary,
+    description,
+    href: `/activities/${sorted[0]?.["Activity ID"]}`,
+  };
+}
+
+function consolidateCampCards(activities: EnrichedActivity[]): ProgramCardModel[] {
+  const groups = new Map<string, EnrichedActivity[]>();
+  for (const activity of activities) {
+    const key = campTypeNameFromActivityName(
+      activity["Activity Name"] ?? ""
+    ).toLowerCase();
+    const list = groups.get(key) ?? [];
+    list.push(activity);
+    groups.set(key, list);
+  }
+
+  return [...groups.values()]
+    .map((groupActivities) => {
+      if (groupActivities.length === 1) {
+        return { kind: "activity" as const, activity: groupActivities[0] };
+      }
+      return {
+        kind: "camp-group" as const,
+        group: buildCampTypeGroup(groupActivities),
+      };
+    })
+    .sort((a, b) => {
+      const nameA =
+        a.kind === "activity"
+          ? a.activity["Activity Name"] ?? ""
+          : a.group.typeName;
+      const nameB =
+        b.kind === "activity"
+          ? b.activity["Activity Name"] ?? ""
+          : b.group.typeName;
+      return nameA.localeCompare(nameB, "en", {
+        sensitivity: "base",
+        numeric: true,
+      });
+    });
+}
+
+function cardsForActivities(
+  activities: EnrichedActivity[],
+  activityTypeKey: string
+): ProgramCardModel[] {
+  if (isCampActivityType(activityTypeKey)) {
+    return consolidateCampCards(activities);
+  }
+  return activities.map((activity) => ({ kind: "activity", activity }));
 }
 
 function buildTabs(
@@ -60,13 +267,13 @@ function buildTabs(
     typeBuckets.set(key, list);
   }
 
-  // Prefer Class / Camp / Birthday ordering when present
   const preferredOrder = [
     "Class",
     "Classes",
     "Camp",
     "Birthday Party",
     "Private Lesson",
+    "Open Play",
     "Event",
   ];
   const orderedKeys = [
@@ -82,7 +289,7 @@ function buildTabs(
       id: `type:${key}`,
       label,
       hint,
-      activities,
+      cards: cardsForActivities(activities, key),
     });
   }
 
@@ -91,21 +298,46 @@ function buildTabs(
       id: "afterschool",
       label: "Afterschool",
       hint: "programs",
-      activities: afterschool,
-    });
-  }
-
-  // If only afterschool existed under programs somehow, still show it once
-  if (tabs.length === 0 && afterschool.length > 0) {
-    tabs.push({
-      id: "afterschool",
-      label: "Afterschool",
-      hint: "programs",
-      activities: afterschool,
+      cards: afterschool.map((activity) => ({ kind: "activity", activity })),
     });
   }
 
   return tabs;
+}
+
+function programTypeIcon(activityType: string | null | undefined): LucideIcon {
+  const lower = (activityType ?? "").toLowerCase();
+  if (lower.includes("camp")) return Tent;
+  if (lower.includes("birthday")) return Cake;
+  if (lower.includes("open play") || lower.includes("play")) return DoorOpen;
+  if (lower.includes("event")) return CalendarDays;
+  if (lower.includes("class") || lower.includes("lesson")) return Sparkles;
+  if (lower.includes("afterschool") || lower.includes("program")) return Layers;
+  return Sparkles;
+}
+
+function ProgramTypeIconBadge({
+  activityType,
+}: {
+  activityType: string | null | undefined;
+}) {
+  const Icon = programTypeIcon(activityType);
+  return (
+    <span
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF2D6] text-[#B86E08]"
+      aria-hidden
+    >
+      <Icon className="h-4 w-4" />
+    </span>
+  );
+}
+
+function CardShell({ children }: { children: ReactNode }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)]">
+      {children}
+    </article>
+  );
 }
 
 function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
@@ -114,80 +346,155 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
     activity["Age Maximum"]
   );
   const description = activity.Description?.trim();
-  const image = resolveActivityImage(activity);
   const href = `/activities/${activity["Activity ID"]}`;
   const regUrl = safeExternalUrl(activity["Registration URL"]);
+  const priceLabel = formatActivityPrice(activity);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)]">
-      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
-        {image.src ? (
-          image.isLogo ? (
-            <div className="flex h-full w-full items-center justify-center p-5">
-              <OrgLogoMark
-                src={image.src}
-                alt={activity["Activity Name"] ?? "Program"}
-                isLogo
-                className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-          ) : (
-            <SafeFillImage
-              src={image.src}
-              alt={activity["Activity Name"] ?? "Program"}
-              className="object-cover transition duration-300 group-hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, 240px"
-            />
-          )
-        ) : (
-          <div className="flex h-full items-center justify-center px-4 text-center">
-            <span className="font-heading text-sm font-extrabold text-[#1D2B4B]/70">
-              {image.textFallback ?? activity["Activity Name"]}
-            </span>
-          </div>
-        )}
-      </Link>
+    <CardShell>
+      <div className="flex items-start gap-3">
+        <ProgramTypeIconBadge activityType={activity["Activity Type"]} />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+            <Link href={href} className="transition-colors hover:text-[#B86E08]">
+              {activity["Activity Name"]}
+            </Link>
+          </h3>
+          {description && (
+            <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
+              {description}
+            </p>
+          )}
+        </div>
+      </div>
 
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
-          <Link href={href} className="transition-colors hover:text-[#B86E08]">
-            {activity["Activity Name"]}
-          </Link>
-        </h3>
-
-        {description && (
-          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
-            {description}
-          </p>
-        )}
-
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+      <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
             {ageLabel}
           </span>
-          <div className="flex items-center gap-1.5">
-            {regUrl && (
-              <a
-                href={regUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open provider page"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
-              >
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </a>
-            )}
-            <Link
-              href={href}
-              aria-label={`View ${activity["Activity Name"]}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+          {priceLabel !== "Pricing varies" && (
+            <span className="text-[11px] font-semibold text-[#1D2B4B]">
+              {priceLabel}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          {regUrl && (
+            <a
+              href={regUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open provider page"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
             >
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
-          </div>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          )}
+          <Link
+            href={href}
+            aria-label={`View ${activity["Activity Name"]}`}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+          >
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
         </div>
       </div>
-    </article>
+    </CardShell>
+  );
+}
+
+function CampTypeCard({ group }: { group: CampTypeGroup }) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <CardShell>
+      <div className="flex items-start gap-3">
+        <ProgramTypeIconBadge activityType="Camp" />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+            {group.typeName}
+          </h3>
+          {group.description && (
+            <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
+              {group.description}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
+          {group.ageLabel}
+        </span>
+        <span className="text-[11px] font-semibold text-[#1D2B4B]">
+          {group.priceSummary}
+        </span>
+        <span className="text-[11px] font-semibold text-[#8A8494]">
+          · {group.variants.length} schedule
+          {group.variants.length === 1 ? "" : "s"}
+        </span>
+      </div>
+
+      <div className="mt-3">
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
+          aria-expanded={expanded}
+        >
+          <span>
+            {expanded ? "Hide" : "View"} schedules &amp; costs
+          </span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform ${
+              expanded ? "rotate-180" : ""
+            }`}
+            aria-hidden
+          />
+        </button>
+      </div>
+
+      {expanded && (
+        <ul className="mt-3 space-y-2 border-t border-[#EFE9DF] pt-3">
+          {group.variants.map((variant) => (
+            <li
+              key={variant.activity["Activity ID"]}
+              className="flex items-center gap-3 rounded-xl border border-[#E8E2D8] bg-[#FBF9F6] px-3 py-2.5"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-[#1D2B4B]">
+                  {variant.label}
+                </p>
+                <p className="mt-0.5 text-[12px] font-medium text-[#5A5466]">
+                  {variant.priceLabel}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {variant.regUrl && (
+                  <a
+                    href={variant.regUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Register for ${group.typeName} ${variant.label}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-white"
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                )}
+                <Link
+                  href={variant.href}
+                  aria-label={`View ${group.typeName} ${variant.label}`}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </CardShell>
   );
 }
 
@@ -206,7 +513,7 @@ export default function OrganizationActivitiesSection({
 
   const activeTab =
     tabs.find((tab) => tab.id === (activeTabId ?? tabs[0]?.id)) ?? tabs[0];
-  const totalCount = afterschool.length + programs.length;
+  const listingCount = afterschool.length + programs.length;
   const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
   return (
@@ -217,7 +524,7 @@ export default function OrganizationActivitiesSection({
             Programs
           </h2>
           <p className="mt-1 text-sm text-[#5A5466]">
-            {totalCount} listing{totalCount === 1 ? "" : "s"} on Little City Life
+            {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
           </p>
         </div>
       </div>
@@ -258,7 +565,7 @@ export default function OrganizationActivitiesSection({
                     selected ? "text-[#F6B346]" : "text-[#8A8494]"
                   }`}
                 >
-                  {tab.activities.length}
+                  {tab.cards.length}
                 </span>
               </button>
             );
@@ -269,7 +576,8 @@ export default function OrganizationActivitiesSection({
       <div className="mt-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
-            {activeTab.activities.length === totalCount
+            {activeTab.cards.length ===
+              tabs.reduce((sum, tab) => sum + tab.cards.length, 0)
               ? "Featured Programs"
               : `${activeTab.label}`}
           </h3>
@@ -288,12 +596,19 @@ export default function OrganizationActivitiesSection({
         </div>
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-          {activeTab.activities.map((activity) => (
-            <FeaturedProgramCard
-              key={activity["Activity ID"]}
-              activity={activity}
-            />
-          ))}
+          {activeTab.cards.map((card) =>
+            card.kind === "camp-group" ? (
+              <CampTypeCard
+                key={`camp:${card.group.typeName}`}
+                group={card.group}
+              />
+            ) : (
+              <FeaturedProgramCard
+                key={card.activity["Activity ID"]}
+                activity={card.activity}
+              />
+            )
+          )}
         </div>
 
         {afterschool.length > 0 && activeTab.id !== "afterschool" && (

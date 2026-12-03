@@ -14,21 +14,15 @@ import {
   ChevronRight,
   Clock,
   Coins,
-  Dumbbell,
-  Flower2,
-  Footprints,
   Globe,
   Layers,
   Mail,
   MapPin,
-  Music2,
-  Palette,
   Phone,
   Sparkles,
   Ticket,
   Utensils,
   Wifi,
-  type LucideIcon,
 } from "lucide-react";
 import {
   buildGoogleMapsUrl,
@@ -52,15 +46,6 @@ interface Props {
   linkedActivities: OrganizationLinkedActivities;
   otherOrganizations: OrganizationProfile[];
 }
-
-const ACTIVITY_TILE_PALETTE = [
-  { bg: "#FDE8EF", fg: "#9B3B5A" },
-  { bg: "#FFF3D6", fg: "#9A6A12" },
-  { bg: "#EDE7F8", fg: "#5B4A8A" },
-  { bg: "#FFE4D6", fg: "#A14E2A" },
-  { bg: "#E4F5EE", fg: "#2F6B55" },
-  { bg: "#E7F0FB", fg: "#3B5F8A" },
-];
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -116,32 +101,6 @@ function AmenityIcon({ label }: { label: string }) {
     return <Building2 className="h-4 w-4 shrink-0" aria-hidden />;
   }
   return <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />;
-}
-
-function activityTypeIcon(label: string): LucideIcon {
-  const lower = label.toLowerCase();
-  if (lower.includes("dance") || lower.includes("ballet") || lower.includes("tap") || lower.includes("hip")) {
-    return Footprints;
-  }
-  if (lower.includes("gym") || lower.includes("fitness") || lower.includes("sport") || lower.includes("ninja")) {
-    return Dumbbell;
-  }
-  if (lower.includes("music") || lower.includes("piano") || lower.includes("choir")) {
-    return Music2;
-  }
-  if (lower.includes("martial") || lower.includes("karate")) {
-    return Sparkles;
-  }
-  if (lower.includes("art") || lower.includes("paint") || lower.includes("draw") || lower.includes("visual")) {
-    return Palette;
-  }
-  if (lower.includes("outdoor") || lower.includes("park") || lower.includes("garden")) {
-    return Flower2;
-  }
-  if (lower.includes("class") || lower.includes("camp") || lower.includes("program")) {
-    return Layers;
-  }
-  return Sparkles;
 }
 
 function conciseHoursHeadline(hours: string | null): string {
@@ -246,14 +205,11 @@ export default function OrganizationProfileView({
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
   const goodToKnowTips = buildGoodToKnowTips(profile);
-  const activityTiles =
-    profile.subcategories.length > 0
-      ? profile.subcategories
-      : profile.activityTypes;
   const programTypesLabel =
     profile.activityTypes.length > 0
       ? profile.activityTypes.join(", ")
       : null;
+  const planVisitUrl = profile.hoursUrl ?? profile.website;
   const pricingLabel =
     profile.admission ??
     (profile.costStructure
@@ -275,13 +231,6 @@ export default function OrganizationProfileView({
     profile.venueType ||
     profile.categories[0] ||
     profile.organizationType;
-  const whatYoullFindCopy =
-    profile.description ||
-    (activityTiles.length > 0
-      ? `Programs and experiences spanning ${activityTiles.slice(0, 4).join(", ")}${
-          activityTiles.length > 4 ? ", and more" : ""
-        }.`
-      : null);
 
   const quickInfoItems = [
     {
@@ -519,54 +468,6 @@ export default function OrganizationProfileView({
       {/* Main + sidebar */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.9fr)] lg:items-start lg:gap-7">
         <div className="space-y-6">
-          {/* What You'll Find Here */}
-          {(whatYoullFindCopy || activityTiles.length > 0) && (
-            <SectionCard>
-              <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-                What You&apos;ll Find Here
-              </h2>
-              {whatYoullFindCopy && (
-                <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
-                  {whatYoullFindCopy}
-                </p>
-              )}
-
-              {activityTiles.length > 0 && (
-                <div className="mt-5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                    Activity Types
-                  </h3>
-                  <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
-                    {activityTiles.map((tile, index) => {
-                      const Icon = activityTypeIcon(tile);
-                      const palette =
-                        ACTIVITY_TILE_PALETTE[index % ACTIVITY_TILE_PALETTE.length];
-                      return (
-                        <li
-                          key={tile}
-                          className="flex flex-col items-center gap-2 rounded-2xl border border-[#EFE9DF] bg-[#FDFBF7] px-2.5 py-3 text-center"
-                        >
-                          <span
-                            className="flex h-11 w-11 items-center justify-center rounded-2xl"
-                            style={{
-                              backgroundColor: palette.bg,
-                              color: palette.fg,
-                            }}
-                          >
-                            <Icon className="h-5 w-5" aria-hidden />
-                          </span>
-                          <span className="text-[12px] font-bold leading-snug text-[#1D2B4B]">
-                            {tile}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-            </SectionCard>
-          )}
-
           <OrganizationActivitiesSection
             organizationName={profile.name}
             afterschool={linkedActivities.afterschool}
@@ -759,6 +660,23 @@ export default function OrganizationProfileView({
                 <Calendar className="h-4 w-4 text-[#F6B346]" aria-hidden />
                 <span>Make a Reservation</span>
                 <ArrowRight className="h-4 w-4" aria-hidden />
+              </a>
+            )}
+
+            {planVisitUrl && (
+              <a
+                href={planVisitUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1 text-sm font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline ${
+                  showReservationCta ? "mt-3" : "mt-5"
+                }`}
+              >
+                <Globe className="h-4 w-4 shrink-0" aria-hidden />
+                <span>
+                  {profile.hoursUrl ? "Visit hours & info" : "Visit website"}
+                </span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </a>
             )}
           </SectionCard>
