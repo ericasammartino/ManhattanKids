@@ -1,0 +1,119 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Building2, MapPin, Sun, Ticket, Users } from "lucide-react";
+import {
+  formatOrganizationAgeRange,
+  type OrganizationProfile,
+} from "@/lib/organization-profiles";
+import { getCategoryPillStyle } from "@/lib/taxonomy";
+
+type Props = {
+  org: OrganizationProfile;
+};
+
+export default function PlaceResultCard({ org }: Props) {
+  const ageRange = formatOrganizationAgeRange(org.minimumAge, org.maximumAge);
+  const isOutdoor = org.setting?.toLowerCase() === "outdoor";
+  const hasPhoto = Boolean(org.featuredImage);
+
+  return (
+    <Link
+      href={`/organizations/${org.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E8E1D5] bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#D5C8B3] hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
+    >
+      {hasPhoto ? (
+        <div className="relative h-40 w-full overflow-hidden bg-[#EFE9DF]">
+          <Image
+            src={org.featuredImage!}
+            alt={org.featuredImageAlt ?? org.name}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+          <div className="absolute left-3 top-3">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm">
+              Place
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="relative flex h-28 items-center justify-center border-b border-[#EFE9DF] bg-[#FAF7F2] px-4">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
+            Place
+          </span>
+          {org.logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={org.logoUrl}
+              alt={org.logoAlt ?? `${org.name} logo`}
+              className="mt-4 max-h-14 w-auto max-w-[180px] object-contain"
+            />
+          ) : (
+            <Building2 className="mt-4 h-8 w-8 text-[#B86E08]" aria-hidden />
+          )}
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex flex-wrap gap-1.5">
+          {org.categories.slice(0, 2).map((cat) => {
+            const style = getCategoryPillStyle(cat);
+            return (
+              <span
+                key={cat}
+                className="inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
+                style={{
+                  backgroundColor: style.background,
+                  color: style.color,
+                }}
+              >
+                {cat}
+              </span>
+            );
+          })}
+        </div>
+
+        <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
+          {org.name}
+        </h3>
+
+        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
+          {org.description}
+        </p>
+
+        <div className="mt-3 space-y-1 text-xs text-[#5A5466]">
+          {(org.crossStreets || org.venueType) && (
+            <div className="flex items-center gap-1.5">
+              {isOutdoor ? (
+                <Sun className="h-3.5 w-3.5 shrink-0 text-[#D9820B]" aria-hidden />
+              ) : (
+                <MapPin
+                  className="h-3.5 w-3.5 shrink-0 text-[#B86E08]"
+                  aria-hidden
+                />
+              )}
+              <span className="truncate font-medium text-[#1D2B4B]">
+                {org.crossStreets || org.venueType}
+              </span>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-1">
+              <Users className="h-3.5 w-3.5 shrink-0 text-[#8A8494]" aria-hidden />
+              {ageRange}
+            </span>
+            {org.admission && (
+              <span className="inline-flex items-center gap-1">
+                <Ticket
+                  className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
+                  aria-hidden
+                />
+                <span className="truncate">{org.admission}</span>
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}

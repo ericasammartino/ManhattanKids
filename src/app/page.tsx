@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { Suspense } from "react";
-import { getAfterschoolPrograms } from "@/lib/data";
+import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
+import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import HeroSearch from "@/components/HeroSearch";
-import FilterProgramsPanel from "@/components/FilterProgramsPanel";
+import QuickShortcuts from "@/components/QuickShortcuts";
+import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
 import ActivitiesClient from "./activities/ActivitiesClient";
 
 type Props = {
@@ -12,28 +14,35 @@ type Props = {
 
 export default async function Home({ searchParams }: Props) {
   const params = await searchParams;
-  const programs = getAfterschoolPrograms();
+  const activities = getEnrichedActivities().filter((a) => {
+    const status = (a["Status"] ?? "").toString().trim().toLowerCase();
+    return !status || status === "active";
+  });
+  const organizations = getOrganizationProfiles().filter((o) => {
+    const status = (o.status ?? "").toString().trim().toLowerCase();
+    return !status || status === "active";
+  });
   const initialFilters = resolveActivityFilters(params, {
-    defaultType: "Afterschool Program",
+    defaultType: "all",
     defaultNeighborhood: "all",
   });
 
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-5 pb-5 pt-5 md:px-6 md:pb-10 md:pt-10">
+      <section className="mx-auto max-w-6xl px-5 pb-5 pt-5 md:px-6 md:pb-8 md:pt-10">
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:grid-rows-[1fr_auto_auto_auto_1fr] md:items-center md:gap-x-10 md:gap-y-0">
           <div className="animate-fade-up md:col-start-1 md:row-start-2">
             <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:mb-2.5 md:text-[13px]">
               Upper West Side
             </p>
-            <h1 className="text-[clamp(1.72rem,7.2vw,2.15rem)] font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] md:max-w-[20ch] md:text-[2.7rem] lg:text-[2.95rem]">
-              Find afterschool classes on the Upper West Side.
+            <h1 className="text-[clamp(1.72rem,7.2vw,2.15rem)] font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] md:max-w-[22ch] md:text-[2.7rem] lg:text-[2.95rem]">
+              Find kid-friendly places and activities on the Upper West Side.
             </h1>
           </div>
 
           <p className="animate-fade-up mt-3 text-[15px] leading-[1.5] text-muted md:col-start-1 md:row-start-3 md:mt-3.5 md:max-w-lg md:text-base md:leading-relaxed">
-            Filter by age, day, and location to find programs that fit your
-            family’s schedule.
+            Search museums, playgrounds, classes, camps, and afterschool
+            programs — filter by age, when, and what you need.
           </p>
 
           <div className="animate-fade-up mt-4 md:col-start-1 md:row-start-4 md:mt-6">
@@ -58,9 +67,15 @@ export default async function Home({ searchParams }: Props) {
         </div>
       </section>
 
-      <div className="hidden md:block md:pb-6">
+      <div className="pb-5 md:pb-6">
         <Suspense fallback={null}>
-          <FilterProgramsPanel resultsPath="/" />
+          <QuickShortcuts resultsPath="/" />
+        </Suspense>
+      </div>
+
+      <div className="pb-6">
+        <Suspense fallback={null}>
+          <DiscoverySearchPanel resultsPath="/" defaultType="all" />
         </Suspense>
       </div>
 
@@ -68,19 +83,21 @@ export default async function Home({ searchParams }: Props) {
         <Suspense
           fallback={
             <div className="mx-auto max-w-7xl px-4 py-8 text-muted">
-              Loading afterschool programs…
+              Loading places and activities…
             </div>
           }
         >
           <ActivitiesClient
-            activities={programs}
-            title="Afterschool Programs"
-            defaultType="Afterschool Program"
+            activities={activities}
+            organizations={organizations}
+            title="Explore UWS"
+            defaultType="all"
             defaultNeighborhood="all"
-            emptyLabel="programs on the Upper West Side"
+            emptyLabel="results on the Upper West Side"
             groupedCards
             initialFilters={initialFilters}
             showCategoryPills
+            hideInlineFilters
           />
         </Suspense>
       </div>

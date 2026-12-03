@@ -7,13 +7,49 @@ import {
   type DayOfWeek,
 } from "@/lib/taxonomy";
 import { formatFrequencyLabel, minPriceAmount } from "@/lib/session-display";
+import {
+  LOOKING_FOR_OPTIONS,
+  PRICE_OPTIONS,
+  TIME_OF_DAY_OPTIONS,
+  WHEN_PRESET_OPTIONS,
+  type LookingFor,
+  type PriceBucket,
+  type TimeOfDayBucket,
+  type WhenPreset,
+  type DurationBucket,
+} from "@/lib/filter-options";
 
+/** @deprecated Prefer TIME_OF_DAY_OPTIONS; kept for older URLs / call sites. */
 export const START_TIME_OPTIONS = [
+  { id: "early-morning", label: "Early Morning" },
+  { id: "morning", label: "Morning" },
+  { id: "midday", label: "Midday" },
+  { id: "afterschool", label: "Afterschool" },
+  { id: "evening", label: "Evening" },
+  // Legacy ids still accepted in URLs
   { id: "2-5pm", label: "2–5 pm" },
   { id: "5pm-plus", label: "5 pm or later" },
 ] as const;
 
 export type StartTimeBucket = (typeof START_TIME_OPTIONS)[number]["id"];
+
+const LEGACY_TIME_MAP: Record<string, TimeOfDayBucket> = {
+  "2-5pm": "afterschool",
+  "5pm-plus": "evening",
+};
+
+export function normalizeTimeBucket(
+  raw: string
+): TimeOfDayBucket | StartTimeBucket | null {
+  if (TIME_OF_DAY_OPTIONS.some((o) => o.id === raw)) {
+    return raw as TimeOfDayBucket;
+  }
+  if (raw in LEGACY_TIME_MAP) return LEGACY_TIME_MAP[raw];
+  if (START_TIME_OPTIONS.some((o) => o.id === raw)) {
+    return raw as StartTimeBucket;
+  }
+  return null;
+}
 
 export const SORT_OPTIONS = [
   { id: "default", label: "Recommended" },
@@ -58,21 +94,26 @@ export function parseStartTimeMinutes(
 
 export function sessionMatchesStartTime(
   startTimeRaw: string | null | undefined,
-  bucket: StartTimeBucket
+  bucket: StartTimeBucket | TimeOfDayBucket
 ): boolean {
   const mins = parseStartTimeMinutes(startTimeRaw);
   if (mins === null) return false;
-  if (bucket === "2-5pm") {
+  const normalized = normalizeTimeBucket(bucket) ?? bucket;
+  if (normalized === "2-5pm") {
     return mins >= 14 * 60 && mins < 17 * 60;
   }
-  if (bucket === "5pm-plus") {
+  if (normalized === "5pm-plus") {
     return mins >= 17 * 60;
   }
-  return false;
+  const opt = TIME_OF_DAY_OPTIONS.find((o) => o.id === normalized);
+  if (!opt) return false;
+  return mins >= opt.startMin && mins < opt.endMin;
 }
 
 export type ActivityFilters = {
   search: string;
+  /** Everything / Activities / Places discovery tab. */
+  lookingFor: LookingFor;
   /** Empty array means all categories. */
   categories: string[];
   subcategories: string[];
@@ -86,8 +127,36 @@ export type ActivityFilters = {
   days: string[];
   /** Selected session start-time buckets; empty = any start time. */
   startTimes: StartTimeBucket[];
+  /** When preset (Today / This Weekend / …); empty = any date. */
+  whenPreset: WhenPreset | "";
+  /** Custom date range ISO yyyy-mm-dd (used when whenPreset === "custom"). */
+  dateFrom: string;
+  dateTo: string;
+  /** Custom time-of-day minutes from midnight; null = unset. */
+  customTimeFrom: number | null;
+  customTimeTo: number | null;
   /** Selected calendar months (e.g. "January"); empty = any month. */
   months: string[];
+  /** Price buckets; empty = any price. */
+  prices: PriceBucket[];
+  /** More-filters multi-selects (spreadsheet-aligned labels). */
+  registrations: string[];
+  commitments: string[];
+  caregivers: string[];
+  schoolPickups: string[];
+  durations: DurationBucket[];
+  accessibility: string[];
+  amenities: string[];
+  kidFeatures: string[];
+  seasons: string[];
+  schoolBreaks: string[];
+  skillLevels: string[];
+  settings: string[];
+  venueTypes: string[];
+  /** Places: only orgs marked open-now heuristically. */
+  openNow: boolean;
+  /** Places: free admission only. */
+  freeAdmission: boolean;
   /** Selected results sort order; "default" preserves daily-shuffled order. */
   sort: ActivitySort;
   /** @deprecated Prefer `ages`. */
@@ -104,6 +173,57 @@ export type ActivityFilters = {
   startTime: StartTimeBucket | "all";
   month: string;
 };
+
+export function emptyExtendedFilters(): Pick<
+  ActivityFilters,
+  | "lookingFor"
+  | "whenPreset"
+  | "dateFrom"
+  | "dateTo"
+  | "customTimeFrom"
+  | "customTimeTo"
+  | "prices"
+  | "registrations"
+  | "commitments"
+  | "caregivers"
+  | "schoolPickups"
+  | "durations"
+  | "accessibility"
+  | "amenities"
+  | "kidFeatures"
+  | "seasons"
+  | "schoolBreaks"
+  | "skillLevels"
+  | "settings"
+  | "venueTypes"
+  | "openNow"
+  | "freeAdmission"
+> {
+  return {
+    lookingFor: "everything",
+    whenPreset: "",
+    dateFrom: "",
+    dateTo: "",
+    customTimeFrom: null,
+    customTimeTo: null,
+    prices: [],
+    registrations: [],
+    commitments: [],
+    caregivers: [],
+    schoolPickups: [],
+    durations: [],
+    accessibility: [],
+    amenities: [],
+    kidFeatures: [],
+    seasons: [],
+    schoolBreaks: [],
+    skillLevels: [],
+    settings: [],
+    venueTypes: [],
+    openNow: false,
+    freeAdmission: false,
+  };
+}
 
 function first(
   value: string | string[] | undefined
@@ -138,6 +258,28 @@ function parseAges(raw: string | string[] | undefined): number[] {
     .filter((n) => Number.isFinite(n));
 }
 
+function parseLookingFor(raw: string | undefined): LookingFor {
+  const v = (raw ?? "").trim().toLowerCase();
+  if (LOOKING_FOR_OPTIONS.some((o) => o.id === v)) return v as LookingFor;
+  return "everything";
+}
+
+function parseWhenPreset(raw: string | undefined): WhenPreset | "" {
+  const v = (raw ?? "").trim().toLowerCase();
+  if (WHEN_PRESET_OPTIONS.some((o) => o.id === v)) return v as WhenPreset;
+  return "";
+}
+
+function parseMinutes(raw: string | undefined): number | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (/^\d+$/.test(trimmed)) {
+    const n = Number(trimmed);
+    return Number.isFinite(n) && n >= 0 && n < 24 * 60 ? n : null;
+  }
+  return parseStartTimeMinutes(trimmed);
+}
+
 export function resolveActivityFilters(
   searchParams: Record<string, string | string[] | undefined>,
   options: { defaultType?: string; defaultNeighborhood?: string } = {}
@@ -165,9 +307,11 @@ export function resolveActivityFilters(
   );
   const startTimes = Array.from(
     new Set(
-      parseList(searchParams.time).filter((t): t is StartTimeBucket =>
-        VALID_START_TIME_IDS.has(t)
-      )
+      parseList(searchParams.time)
+        .map((t) => normalizeTimeBucket(t))
+        .filter((t): t is StartTimeBucket =>
+          t !== null && VALID_START_TIME_IDS.has(t)
+        )
     )
   );
   const months = Array.from(
@@ -211,8 +355,21 @@ export function resolveActivityFilters(
       ? (rawSort as ActivitySort)
       : "default";
 
+  const validPriceIds = new Set<string>(PRICE_OPTIONS.map((o) => o.id));
+  const prices = Array.from(
+    new Set(
+      parseList(searchParams.price).filter((p): p is PriceBucket =>
+        validPriceIds.has(p)
+      )
+    )
+  );
+
+  const lookingFor = parseLookingFor(first(searchParams.looking));
+  const whenPreset = parseWhenPreset(first(searchParams.when));
+
   return {
     search,
+    lookingFor,
     categories,
     subcategories,
     neighborhood,
@@ -222,7 +379,34 @@ export function resolveActivityFilters(
     ages,
     days,
     startTimes,
+    whenPreset,
+    dateFrom: first(searchParams.dateFrom)?.trim() ?? "",
+    dateTo: first(searchParams.dateTo)?.trim() ?? "",
+    customTimeFrom: parseMinutes(first(searchParams.timeFrom)),
+    customTimeTo: parseMinutes(first(searchParams.timeTo)),
     months,
+    prices,
+    registrations: parseList(searchParams.registration),
+    commitments: parseList(searchParams.commitment),
+    caregivers: parseList(searchParams.caregiver),
+    schoolPickups: parseList(searchParams.pickup),
+    durations: parseList(searchParams.duration).filter((d): d is DurationBucket =>
+      ["under-30", "30-60", "1-2h", "2h-plus", "full-day"].includes(d)
+    ),
+    accessibility: parseList(searchParams.accessibility),
+    amenities: parseList(searchParams.amenity),
+    kidFeatures: parseList(searchParams.kidFeature),
+    seasons: parseList(searchParams.season),
+    schoolBreaks: parseList(searchParams.breaks),
+    skillLevels: parseList(searchParams.skill),
+    settings: parseList(searchParams.setting),
+    venueTypes: parseList(searchParams.venue),
+    openNow:
+      first(searchParams.openNow) === "1" ||
+      first(searchParams.openNow)?.toLowerCase() === "true",
+    freeAdmission:
+      first(searchParams.free) === "1" ||
+      first(searchParams.free)?.toLowerCase() === "true",
     sort,
     age,
     ageMin,

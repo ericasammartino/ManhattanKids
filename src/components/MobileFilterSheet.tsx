@@ -6,10 +6,20 @@ import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { subcategoriesForCategories } from "@/lib/taxonomy";
 import {
-  START_TIME_OPTIONS,
   type ActivityFilters,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
+import {
+  LOOKING_FOR_OPTIONS,
+  TIME_OF_DAY_OPTIONS,
+  type LookingFor,
+} from "@/lib/filter-options";
+
+const START_TIME_OPTIONS = TIME_OF_DAY_OPTIONS.map((o) => ({
+  id: o.id as StartTimeBucket,
+  label: o.label,
+  hint: o.hint,
+}));
 
 const DAY_SHORT_LABELS: Record<string, string> = {
   Monday: "Mon",
@@ -295,6 +305,33 @@ export default function MobileFilterSheet({
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-5">
+          {/* Looking for */}
+          <section className="pt-4 pb-1" aria-label="Looking for">
+            <h3 className="mb-2.5 text-[15px] font-bold text-[#1D2B4B]">
+              Looking for
+            </h3>
+            <div className="flex gap-2">
+              {LOOKING_FOR_OPTIONS.map((opt) => {
+                const active = filters.lookingFor === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() =>
+                      onUpdate({ lookingFor: opt.id as LookingFor })
+                    }
+                    className={`flex-1 rounded-full px-2 py-2 text-[13px] font-semibold transition-colors ${
+                      active ? pillActive : pillIdle
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Days of the week */}
           <section className="pt-4 pb-1" aria-label="Days of the week">
             <h3 className="mb-2.5 text-[15px] font-bold text-[#1D2B4B]">
