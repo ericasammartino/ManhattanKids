@@ -347,7 +347,6 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
   );
   const description = activity.Description?.trim();
   const href = `/activities/${activity["Activity ID"]}`;
-  const regUrl = safeExternalUrl(activity["Registration URL"]);
   const priceLabel = formatActivityPrice(activity);
 
   return (
@@ -379,26 +378,13 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
             </span>
           )}
         </div>
-        <div className="flex items-center gap-1.5">
-          {regUrl && (
-            <a
-              href={regUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open provider page"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
-            >
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </a>
-          )}
-          <Link
-            href={href}
-            aria-label={`View ${activity["Activity Name"]}`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
-          >
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
-        </div>
+        <Link
+          href={href}
+          aria-label={`View ${activity["Activity Name"]}`}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+        >
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
       </div>
     </CardShell>
   );
