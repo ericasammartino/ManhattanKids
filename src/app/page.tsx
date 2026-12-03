@@ -7,6 +7,7 @@ import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
 import ActivitiesClient from "./activities/ActivitiesClient";
+import uwsMap from "../../public/uws-map.jpg";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -56,7 +57,7 @@ export default async function Home({ searchParams }: Props) {
             style={{ animationDelay: "120ms" }}
           >
             <Image
-              src="/uws-map.jpg"
+              src={uwsMap}
               alt="Watercolor map of the Upper West Side"
               fill
               priority

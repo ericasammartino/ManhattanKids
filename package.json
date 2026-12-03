@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "prebuild": "tsx scripts/generate-static-asset-map.ts",
+    "build": "next build && tsx scripts/copy-public-to-next-static.ts",
     "start": "next start",
     "lint": "eslint",
+    "generate-static-assets": "tsx scripts/generate-static-asset-map.ts",
+    "copy-static-assets": "tsx scripts/copy-public-to-next-static.ts",
     "import-data": "tsx scripts/import-from-xlsx.ts --input",
     "import-afterschool": "tsx scripts/import-manual-entry-sessions.ts --input",
     "sync-sheets": "tsx scripts/import-from-sheets.ts",
