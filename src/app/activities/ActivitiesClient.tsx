@@ -8,10 +8,12 @@ import {
   useTransition,
   type CSSProperties,
 } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { EnrichedActivity } from "@/types";
 import {
   filterActivities,
+  isAfterschoolProgram,
   CATEGORIES,
   DAY_OPTIONS,
   MONTH_OPTIONS,
@@ -42,6 +44,7 @@ import GroupedActivityCard from "@/components/GroupedActivityCard";
 import PlaceResultCard from "@/components/PlaceResultCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
 import {
+  ArrowRight,
   ArrowUpDown,
   ChevronDown,
   Info,
@@ -49,6 +52,9 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
+
+/** Cards shown in each homepage preview row (one desktop row at xl). */
+const HOME_PREVIEW_COUNT = 4;
 
 const DAY_CHIP_LABELS: Record<string, string> = {
   Monday: "Mon",
@@ -92,6 +98,11 @@ interface Props {
   showCategoryPills?: boolean;
   /** Hide the in-results desktop filter row (homepage uses DiscoverySearchPanel). */
   hideInlineFilters?: boolean;
+  /**
+   * Homepage browse mode: when filters are clear, show a shuffled org row
+   * (See all) above a shuffled afterschool row (See more) instead of the full grid.
+   */
+  previewRows?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
 }
@@ -226,6 +237,7 @@ export default function ActivitiesClient({
   groupedCards = false,
   showCategoryPills = false,
   hideInlineFilters = false,
+  previewRows = false,
   initialFilters,
 }: Props) {
   const router = useRouter();
@@ -424,6 +436,10 @@ export default function ActivitiesClient({
     () => shuffleForDay(activities, dayKey),
     [activities, dayKey]
   );
+  const shuffledOrganizations = useMemo(
+    () => shuffleForDay(organizations, dayKey),
+    [organizations, dayKey]
+  );
   const filtered = useMemo(
     () => filterActivities(shuffledActivities, filters),
     [shuffledActivities, filters]
@@ -433,8 +449,8 @@ export default function ActivitiesClient({
     [filtered, filters]
   );
   const filteredOrgs = useMemo(
-    () => filterOrganizations(organizations, filters),
-    [organizations, filters]
+    () => filterOrganizations(shuffledOrganizations, filters),
+    [shuffledOrganizations, filters]
   );
   const totalResultCount = sorted.length + filteredOrgs.length;
   const activeFilterDays = useMemo(
@@ -463,6 +479,47 @@ export default function ActivitiesClient({
     age !== null ||
     ageMin !== null ||
     ageMax !== null;
+
+  const hasDiscoveryFilters =
+    hasActiveFilters ||
+    filters.lookingFor !== "everything" ||
+    (filters.activityTypes?.length ?? 0) > 0 ||
+    (filters.prices?.length ?? 0) > 0 ||
+    (filters.registrations?.length ?? 0) > 0 ||
+    (filters.commitments?.length ?? 0) > 0 ||
+    (filters.caregivers?.length ?? 0) > 0 ||
+    (filters.schoolPickups?.length ?? 0) > 0 ||
+    (filters.durations?.length ?? 0) > 0 ||
+    (filters.accessibility?.length ?? 0) > 0 ||
+    (filters.amenities?.length ?? 0) > 0 ||
+    (filters.kidFeatures?.length ?? 0) > 0 ||
+    (filters.seasons?.length ?? 0) > 0 ||
+    (filters.schoolBreaks?.length ?? 0) > 0 ||
+    (filters.skillLevels?.length ?? 0) > 0 ||
+    (filters.settings?.length ?? 0) > 0 ||
+    (filters.venueTypes?.length ?? 0) > 0 ||
+    Boolean(filters.whenPreset) ||
+    Boolean(filters.dateFrom) ||
+    Boolean(filters.dateTo) ||
+    filters.customTimeFrom != null ||
+    filters.customTimeTo != null ||
+    Boolean(filters.openNow) ||
+    Boolean(filters.freeAdmission) ||
+    (defaultType !== "all" &&
+      (filters.activityType ?? "all") !== "all" &&
+      (filters.activityType ?? "all") !== defaultType);
+
+  const showHomepagePreviewRows =
+    previewRows && !hasDiscoveryFilters && filters.lookingFor === "everything";
+
+  const previewOrgs = useMemo(
+    () => filteredOrgs.slice(0, HOME_PREVIEW_COUNT),
+    [filteredOrgs]
+  );
+  const previewAfterschool = useMemo(() => {
+    const afterschool = shuffledActivities.filter(isAfterschoolProgram);
+    return afterschool.slice(0, HOME_PREVIEW_COUNT);
+  }, [shuffledActivities]);
 
   const clearFilters = () => {
     const cleared: ActivityFilters = {
@@ -1169,7 +1226,71 @@ export default function ActivitiesClient({
         </p>
       </div>
 
-      {totalResultCount === 0 ? (
+      {showHomepagePreviewRows ? (
+        <div className="space-y-10">
+          <section aria-label="Organizations">
+            <div className="mb-3 flex items-end justify-between gap-3">
+              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                Organizations
+              </h2>
+              <Link
+                href="/organizations"
+                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+              >
+                <span>See all</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {previewOrgs.map((org) => (
+                <PlaceResultCard key={org.slug} org={org} />
+              ))}
+            </div>
+          </section>
+
+          <section aria-label="Afterschool activities">
+            <div className="mb-3 flex items-end justify-between gap-3">
+              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                Afterschool activities
+              </h2>
+              <Link
+                href="/afterschool"
+                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+              >
+                <span>See more</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+            </div>
+            <div
+              className={
+                groupedCards
+                  ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                  : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              }
+            >
+              {previewAfterschool.map((activity) => {
+                const activityId = activity["Activity ID"];
+                return groupedCards ? (
+                  <GroupedActivityCard
+                    key={activityId}
+                    activity={activity}
+                    selectedDays={activeFilterDays}
+                    selectedStartTimes={activeStartTimes}
+                    expanded={expandedActivityId === activityId}
+                    onToggle={() =>
+                      setExpandedActivityId((current) =>
+                        current === activityId ? null : activityId
+                      )
+                    }
+                  />
+                ) : (
+                  <ActivityCard key={activityId} activity={activity} />
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      ) : totalResultCount === 0 ? (
         <div className="text-center py-16">
           <div className="text-5xl mb-3">🔍</div>
           <h3 className="text-lg font-semibold text-gray-700 mb-1">

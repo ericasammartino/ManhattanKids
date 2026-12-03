@@ -98,6 +98,7 @@ export default async function Home({ searchParams }: Props) {
             initialFilters={initialFilters}
             showCategoryPills
             hideInlineFilters
+            previewRows
           />
         </Suspense>
       </div>
