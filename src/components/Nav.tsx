@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Building2, MessageSquare } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
@@ -28,13 +27,15 @@ export default function Nav() {
           className="inline-flex flex-shrink-0 items-center"
           aria-label="Little City Life home"
         >
-          <Image
-            src={brandLogo}
+          {/* Plain img + static import: hashed /_next/static/media ships with build */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={brandLogo.src}
             alt="Little City Life"
             width={320}
             height={106}
             className="h-9 w-auto sm:h-12 md:h-14"
-            priority
+            decoding="async"
           />
         </Link>
 
