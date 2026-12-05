@@ -13,8 +13,11 @@
  * Usage:
  *   GOOGLE_SHEETS_ID=xxx GOOGLE_API_KEY=xxx npx tsx scripts/import-from-sheets.ts
  *
- * Afterschool Manual Entry rows (Activity Type = "Afterschool Program") are
- * preserved and merged when Sheets sync would otherwise wipe them.
+ * Manual Entry data wins over Sheets sync:
+ *   - Afterschool Manual Entry rows (Activity Type = "Afterschool Program")
+ *   - Manual Entry Incoming rows that exist only in local JSON (not in the
+ *     Sheets Activities tab), e.g. Kidville Class / Camp / Open Play imports
+ * Both are preserved and merged when Sheets sync would otherwise wipe them.
  */
 
 import * as fs from "fs";
@@ -102,11 +105,12 @@ function collectIds(rows: Row[], key: string): Set<string> {
 }
 
 /**
- * Prefer Manual Entry afterschool over a Sheets wipe: keep existing afterschool
- * activities/sessions and the organizations/locations they reference, then add
- * any non-conflicting Sheets rows on top.
+ * Prefer Manual Entry over a Sheets wipe: keep afterschool rows and any
+ * local-only Incoming activities (Class / Camp / Open Play / …) that are not
+ * present in the Sheets Activities tab, plus their orgs/locations/sessions.
+ * Then layer any non-conflicting Sheets rows on top.
  */
-function mergePreservingAfterschool(args: {
+function mergePreservingManualEntry(args: {
   outputDir: string;
   incoming: Record<string, Row[]>;
 }): Record<string, Row[]> {
@@ -122,7 +126,18 @@ function mergePreservingAfterschool(args: {
   );
   const existingLocs = readExistingJson(path.join(outputDir, "locations.json"));
 
-  const preservedActivities = existingActivities.filter(isAfterschoolActivity);
+  const sheetActivityIdsAll = collectIds(
+    incoming.activities ?? [],
+    "Activity ID"
+  );
+
+  const preservedActivities = existingActivities.filter((row) => {
+    if (isAfterschoolActivity(row)) return true;
+    // Manual Entry Incoming (and other local-only) rows never live in the
+    // Sheets Activities tab — keep them when sync would otherwise drop them.
+    const id = (row["Activity ID"] ?? "").trim();
+    return Boolean(id) && !sheetActivityIdsAll.has(id);
+  });
   if (preservedActivities.length === 0) {
     return incoming;
   }
@@ -149,7 +164,7 @@ function mergePreservingAfterschool(args: {
   );
   const sheetActivityIds = collectIds(sheetActivities, "Activity ID");
   // Only keep Sheets sessions that belong to the non-afterschool activities
-  // we are actually writing (drops wiped afterschool ids and shifted rows).
+  // we are actually writing (drops wiped Manual Entry ids and shifted rows).
   const sheetSessions = (incoming.sessions ?? []).filter((session) => {
     const activityId = (session["Activity ID"] ?? "").trim();
     if (!activityId) return false;
@@ -193,8 +208,12 @@ function mergePreservingAfterschool(args: {
     mergedSessions.push(session);
   }
 
+  const afterschoolCount = preservedActivities.filter(isAfterschoolActivity).length;
+  const incomingOnlyCount = preservedActivities.length - afterschoolCount;
   console.log(
-    `🛡️  Preserved ${preservedActivities.length} afterschool activities / ${preservedSessions.length} sessions from Manual Entry.`
+    `🛡️  Preserved ${preservedActivities.length} Manual Entry activities ` +
+      `(${afterschoolCount} afterschool / ${incomingOnlyCount} incoming-only) / ` +
+      `${preservedSessions.length} sessions.`
   );
 
   return {
@@ -236,7 +255,7 @@ async function main() {
     }
   }
 
-  const merged = mergePreservingAfterschool({ outputDir, incoming });
+  const merged = mergePreservingManualEntry({ outputDir, incoming });
 
   for (const [outputName, records] of Object.entries(merged)) {
     const outputPath = path.join(outputDir, `${outputName}.json`);

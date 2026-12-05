@@ -4142,5 +4142,21 @@
     "Last Verified": "2026-12-02",
     "Notes": "Potential duplicate of Muse Arts (formerly Eastside Westside Music Together). Separate Music Together NYC schedule lists downtown venues; no independent UWS location verified. UWS classes found under Eastside Westside Music Together at Center for Family Music, 102 W 75th St (Garden Level), 212-496-1242 — likely the same provider. Hold public listing pending reconciliation with ORG-0054 Muse Arts.",
     "External ID": null
+  },
+  {
+    "Organization ID": "ORG-0127",
+    "Organization Name": "Kidville",
+    "Organization Type": "Business",
+    "Description": null,
+    "Website": "https://kidville.com/westside/",
+    "Contact Email": null,
+    "Phone": null,
+    "Logo URL": "/logos/kidville.png",
+    "Instagram URL": null,
+    "Status": "Active",
+    "Source URL": "https://kidville.com/westside/",
+    "Last Verified": null,
+    "Notes": null,
+    "External ID": null
   }
 ]
