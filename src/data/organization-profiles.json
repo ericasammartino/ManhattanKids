@@ -324,7 +324,7 @@
   },
   {
     "slug": "kidville",
-    "organizationId": "ORG-0055",
+    "organizationId": "ORG-0127",
     "name": "Kidville",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
@@ -350,10 +350,10 @@
       "Open Play",
       "Event"
     ],
-    "locationId": "LOC-0012",
-    "locationName": "Upper West Side",
+    "locationId": "LOC-0061",
+    "locationName": "Kidville",
     "address": "205 W 88th St",
-    "crossStreets": "88th & Amsterdam",
+    "crossStreets": "88th & Broadway",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
