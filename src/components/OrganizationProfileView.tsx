@@ -28,11 +28,13 @@ import {
   buildGoogleMapsUrl,
   buildWeeklyHoursRows,
   formatDaysOpenSummary,
-  formatOrganizationAddressLine,
+  getOrganizationAddressParts,
   formatOrganizationAgeRange,
+  type OrganizationAddressParts,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
+import { VENUE_TYPE_OPTIONS } from "@/lib/filter-options";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 import { safeImageUrl } from "@/lib/url";
 import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSection";
@@ -40,6 +42,71 @@ import OrganizationHeroCarousel, {
   type HeroCarouselImage,
 } from "@/components/OrganizationHeroCarousel";
 import OrgLogoMark from "@/components/OrgLogoMark";
+
+const MUTED_ADDRESS_CLASS = "font-medium text-[#8A8494]";
+
+function OrganizationAddressText({
+  parts,
+  zipCode,
+}: {
+  parts: OrganizationAddressParts;
+  zipCode?: string | null;
+}) {
+  const { street, cross, neighborhood } = parts;
+  if (!street && !cross && !neighborhood) return null;
+
+  return (
+    <span>
+      {street && <span className="font-semibold text-[#1D2B4B]">{street}</span>}
+      {cross && (
+        <span className={MUTED_ADDRESS_CLASS}>
+          {street ? " " : ""}
+          @ {cross}
+        </span>
+      )}
+      {neighborhood && (
+        <>
+          {(street || cross) && (
+            <span className={MUTED_ADDRESS_CLASS} aria-hidden>
+              {" "}
+              ·{" "}
+            </span>
+          )}
+          <span className={MUTED_ADDRESS_CLASS}>{neighborhood}</span>
+        </>
+      )}
+      {zipCode?.trim() && (
+        <span className="font-semibold text-[#1D2B4B]"> {zipCode.trim()}</span>
+      )}
+    </span>
+  );
+}
+
+function placesDiscoveryHref(params: Record<string, string>): string {
+  const search = new URLSearchParams({ looking: "places", ...params });
+  return `/?${search.toString()}`;
+}
+
+function heroMetaTypeHref(profile: OrganizationProfile): string | null {
+  const venue = profile.venueType?.trim();
+  if (venue) {
+    const matched = VENUE_TYPE_OPTIONS.find(
+      (option) => option.toLowerCase() === venue.toLowerCase()
+    );
+    return placesDiscoveryHref({ venue: matched ?? venue });
+  }
+
+  const category = profile.categories[0]?.trim();
+  if (category) {
+    return placesDiscoveryHref({ category });
+  }
+
+  if (profile.organizationType?.trim()) {
+    return "/organizations";
+  }
+
+  return null;
+}
 
 interface Props {
   profile: OrganizationProfile;
@@ -199,7 +266,16 @@ export default function OrganizationProfileView({
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
   const mapsUrl = buildGoogleMapsUrl(profile);
   const mapsEmbedUrl = buildMapsEmbedUrl(profile);
-  const addressLine = formatOrganizationAddressLine(profile);
+  const addressParts = getOrganizationAddressParts(profile);
+  const hasAddressLine = Boolean(
+    addressParts.street || addressParts.cross || addressParts.neighborhood
+  );
+  const neighborhoodHref = profile.neighborhood
+    ? placesDiscoveryHref({
+        neighborhood: profile.neighborhood,
+      })
+    : null;
+  const typeHref = heroMetaTypeHref(profile);
   const weeklyHoursRows = buildWeeklyHoursRows(profile);
   const hasWeeklyHours =
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
@@ -299,16 +375,35 @@ export default function OrganizationProfileView({
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#5A5466] sm:text-sm"
         >
-          {profile.neighborhood && (
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-              {profile.neighborhood}
-            </span>
-          )}
+          {profile.neighborhood &&
+            (neighborhoodHref ? (
+              <Link
+                href={neighborhoodHref}
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#B86E08]"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+                {profile.neighborhood}
+              </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
+                {profile.neighborhood}
+              </span>
+            ))}
           {profile.neighborhood && breadcrumbCategory && (
             <ChevronRight className="h-3.5 w-3.5 text-[#C9C0B2]" aria-hidden />
           )}
-          {breadcrumbCategory && <span>{breadcrumbCategory}</span>}
+          {breadcrumbCategory &&
+            (typeHref ? (
+              <Link
+                href={typeHref}
+                className="transition-colors hover:text-[#B86E08]"
+              >
+                {breadcrumbCategory}
+              </Link>
+            ) : (
+              <span>{breadcrumbCategory}</span>
+            ))}
         </nav>
       </div>
 
@@ -363,13 +458,13 @@ export default function OrganizationProfileView({
                 {profile.description}
               </p>
 
-              {addressLine && (
-                <p className="mt-3.5 inline-flex items-start gap-1.5 text-sm font-semibold text-[#1D2B4B]">
+              {hasAddressLine && (
+                <p className="mt-3.5 inline-flex items-start gap-1.5 text-sm leading-snug">
                   <MapPin
                     className="mt-0.5 h-4 w-4 shrink-0 text-[#B86E08]"
                     aria-hidden
                   />
-                  <span>{addressLine}</span>
+                  <OrganizationAddressText parts={addressParts} />
                 </p>
               )}
             </div>
@@ -681,15 +776,17 @@ export default function OrganizationProfileView({
             )}
           </SectionCard>
 
-          {(addressLine || mapsEmbedUrl) && (
+          {(hasAddressLine || mapsEmbedUrl) && (
             <SectionCard>
               <h2 className="font-heading text-base font-extrabold tracking-tight text-[#1D2B4B]">
                 Location
               </h2>
-              {addressLine && (
-                <p className="mt-2 text-sm font-semibold leading-snug text-[#1D2B4B]">
-                  {addressLine}
-                  {profile.zipCode ? ` ${profile.zipCode}` : ""}
+              {hasAddressLine && (
+                <p className="mt-2 text-sm leading-snug">
+                  <OrganizationAddressText
+                    parts={addressParts}
+                    zipCode={profile.zipCode}
+                  />
                 </p>
               )}
               {mapsEmbedUrl && (

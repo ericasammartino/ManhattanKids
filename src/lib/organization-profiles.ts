@@ -241,23 +241,39 @@ export function formatCrossStreetsForAddress(
   return kept.join(" & ");
 }
 
-/** `205 W 88th St (@ Amsterdam) Upper West Side` — omit missing parts. */
+export type OrganizationAddressParts = {
+  street: string | null;
+  cross: string | null;
+  neighborhood: string | null;
+};
+
+/** Structured address parts for styled org-page rendering. */
+export function getOrganizationAddressParts(
+  profile: Pick<
+    OrganizationProfile,
+    "address" | "crossStreets" | "neighborhood"
+  >
+): OrganizationAddressParts {
+  const street = profile.address?.trim() || null;
+  const cross = formatCrossStreetsForAddress(street, profile.crossStreets);
+  const neighborhood = profile.neighborhood?.trim() || null;
+  return { street, cross, neighborhood };
+}
+
+/** `205 W 88th St @ Amsterdam · Upper West Side` — omit missing parts. */
 export function formatOrganizationAddressLine(
   profile: Pick<
     OrganizationProfile,
     "address" | "crossStreets" | "neighborhood"
   >
 ): string | null {
-  const street = profile.address?.trim() || null;
-  const cross = formatCrossStreetsForAddress(street, profile.crossStreets);
-  const neighborhood = profile.neighborhood?.trim() || null;
-
-  const parts: string[] = [];
-  if (street) parts.push(street);
-  if (cross) parts.push(`(@ ${cross})`);
-  if (neighborhood) parts.push(neighborhood);
-  if (parts.length === 0) return null;
-  return parts.join(" ");
+  const { street, cross, neighborhood } = getOrganizationAddressParts(profile);
+  const left: string[] = [];
+  if (street) left.push(street);
+  if (cross) left.push(`@ ${cross}`);
+  const leftText = left.join(" ");
+  if (leftText && neighborhood) return `${leftText} · ${neighborhood}`;
+  return leftText || neighborhood || null;
 }
 
 const DAY_TOKEN_TO_FULL: Record<string, (typeof DAYS_OF_WEEK)[number]> = {
