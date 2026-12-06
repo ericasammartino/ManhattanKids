@@ -139,6 +139,7 @@ const ORG_WEBSITES: Record<string, string> = {
   "Upper West Side Brazilian Jiu-Jitsu / Kenshikai":
     "https://www.uwskenshikai.com/index18316m.php",
   "Broadway TaeKwonDo": "https://broadwaytkd.com/",
+  "Dazzling Discoveries": "https://www.dazzlingdiscoveries.com/",
   "Children’s Aid-Frederick Douglass Community Center":
     "https://www.childrensaidnyc.org/programs/location/frederick-douglass-community-center",
   "Strycker’s Bay Neighborhood Council":
@@ -673,12 +674,13 @@ async function main() {
     const cost = text(row.Cost);
     const price = parseCost(row.Cost);
     // Column M: Erica labels cost with cadence ("Billing Cycle" / "Frequency").
-    // Incoming Data uses "Cost Structure" for Semester / Monthly / Yearly.
+    // Both Manual Entry Session and Incoming Data often put Monthly / Semester /
+    // Class in "Cost Structure" when Billing Cycle is empty — prefer that over null.
     const frequency =
       text(row["Billing Cycle"]) ??
       text(row.Frequency) ??
       text(row["Price Frequency"]) ??
-      (isIncomingSheet ? text(row["Cost Structure"]) : null);
+      text(row["Cost Structure"]);
     const address = text(row.Address);
     const crossStreets = text(row["Cross Streets"]);
     // DB25+: dedicated class blurb (distinct from freeform Notes).

@@ -29,7 +29,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "7am–dusk",
+    "hoursOfOperation": "7am\u2013dusk",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -81,7 +81,7 @@
   {
     "slug": "play-street-museum",
     "organizationId": "ORG-0057",
-    "name": "Play Street Museum – Upper West Side",
+    "name": "Play Street Museum \u2013 Upper West Side",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
     "description": "Imaginative town-themed play space with creative crafts, timed play and family events.",
@@ -97,7 +97,7 @@
       "Birthday Party"
     ],
     "locationId": "LOC-0003",
-    "locationName": "Play Street Museum – Upper West Side",
+    "locationName": "Play Street Museum \u2013 Upper West Side",
     "address": "805 Columbus Ave",
     "crossStreets": "100th & Columbus",
     "neighborhood": "Upper West Side",
@@ -107,7 +107,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 8:30am–6pm; Sat–Sun 9–10:30am limited public play",
+    "hoursOfOperation": "Mon\u2013Fri 8:30am\u20136pm; Sat\u2013Sun 9\u201310:30am limited public play",
     "hoursNotes": "In timed sessions",
     "daysOpen": [
       "Monday",
@@ -119,7 +119,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.uws.playstreetmuseum.com/contact",
-    "admission": "$35 child ages 1–8; $10 adult",
+    "admission": "$35 child ages 1\u20138; $10 adult",
     "admissionNotes": null,
     "costStructure": "Visit",
     "minimumAge": 1,
@@ -188,7 +188,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "10am–5:30pm",
+    "hoursOfOperation": "10am\u20135:30pm",
     "hoursNotes": "Closed Thanksgiving and Christmas",
     "daysOpen": [
       "Monday",
@@ -200,7 +200,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.amnh.org/plan-your-visit",
-    "admission": "Standard adult $37, child 3–12 $22",
+    "admission": "Standard adult $37, child 3\u201312 $22",
     "admissionNotes": "NY residents pay what you wish for general admission, under 3 free; Special exhibitions cost extra.",
     "costStructure": "Visit",
     "minimumAge": 0,
@@ -267,7 +267,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "10am–5pm",
+    "hoursOfOperation": "10am\u20135pm",
     "hoursNotes": "Summer and holiday Mondays vary",
     "daysOpen": [
       "Tuesday",
@@ -361,7 +361,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "9am–6pm",
+    "hoursOfOperation": "9am\u20136pm",
     "hoursNotes": "Weekends by party schedule",
     "daysOpen": [
       "Monday",
@@ -446,7 +446,7 @@
     "longitude": null,
     "setting": "Indoor & Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 6am–10pm; Sat–Sun 7am–9pm",
+    "hoursOfOperation": "Mon\u2013Fri 6am\u201310pm; Sat\u2013Sun 7am\u20139pm",
     "hoursNotes": "Building hours differ from individual facilities and programs.",
     "daysOpen": [
       "Monday",
@@ -474,7 +474,7 @@
       "Wheelchair Accessible",
       "Pool",
       "Gym",
-      "Café",
+      "Caf\u00e9",
       "Rooftop Playground"
     ],
     "kidFriendlyFeatures": [
@@ -540,7 +540,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–5pm; Fri 9am–4pm; Sat 10am–5pm; Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Thu 9am\u20135pm; Fri 9am\u20134pm; Sat 10am\u20135pm; Sun 10am\u20136pm",
     "hoursNotes": "Hours vary by program.",
     "daysOpen": [
       "Monday",
@@ -624,7 +624,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon, Tue, Thu 9am–6pm; Wed 9am–5pm; Fri 9am–2pm; Sat 9am–1pm",
+    "hoursOfOperation": "Mon, Tue, Thu 9am\u20136pm; Wed 9am\u20135pm; Fri 9am\u20132pm; Sat 9am\u20131pm",
     "hoursNotes": "Members may arrive up to 15 minutes before class and remain up to 15 minutes afterward.",
     "daysOpen": [
       "Monday",
@@ -692,7 +692,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Sun–Fri 9am–6pm; Sat 9am–5pm",
+    "hoursOfOperation": "Sun\u2013Fri 9am\u20136pm; Sat 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -768,7 +768,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 9am–4pm; Sat 9am–3pm; Sun 9am–5pm",
+    "hoursOfOperation": "Mon\u2013Fri 9am\u20134pm; Sat 9am\u20133pm; Sun 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -852,7 +852,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–8pm; Fri 9am–6pm; Sat 9:30am–1pm",
+    "hoursOfOperation": "Mon\u2013Thu 9am\u20138pm; Fri 9am\u20136pm; Sat 9:30am\u20131pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -909,7 +909,7 @@
     "name": "The New York Historical Society",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
-    "description": "History museum with exhibitions and a dedicated children’s history museum.",
+    "description": "History museum with exhibitions and a dedicated children\u2019s history museum.",
     "categories": [
       "Museums & Culture"
     ],
@@ -933,7 +933,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Tue–Thu and Sat–Sun 11am–5pm; Fri 11am–8pm",
+    "hoursOfOperation": "Tue\u2013Thu and Sat\u2013Sun 11am\u20135pm; Fri 11am\u20138pm",
     "hoursNotes": null,
     "daysOpen": [
       "Tuesday",
@@ -944,8 +944,8 @@
       "Sunday"
     ],
     "hoursUrl": null,
-    "admission": "Adults $24; ages 5–13 $6",
-    "admissionNotes": "under 5 free; Fri 5–8pm pay what you wish",
+    "admission": "Adults $24; ages 5\u201313 $6",
+    "admissionNotes": "under 5 free; Fri 5\u20138pm pay what you wish",
     "costStructure": "Visit",
     "minimumAge": 0,
     "maximumAge": null,
@@ -961,7 +961,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/images/organizations/new-york-historical-society.jpg",
-    "featuredImageAlt": "DiMenna Children’s History Museum banners on the New-York Historical Society facade",
+    "featuredImageAlt": "DiMenna Children\u2019s History Museum banners on the New-York Historical Society facade",
     "logoUrl": "/logos/nyhs.png",
     "logoAlt": "New-York Historical Society Museum & Library logo",
     "logoCaption": null,
@@ -1008,9 +1008,9 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Grown Up & Me (ages 1–4) requires a caregiver; most other programs ages 5+.",
-    "hoursOfOperation": "After-school Mon–Fri 3pm–6pm; camps 9am–5pm",
-    "hoursNotes": "Schedule varies by booking. After-school runs Sept–June; camps on school breaks and July–Aug; weekend party slots.",
+    "locationNotes": "Grown Up & Me (ages 1\u20134) requires a caregiver; most other programs ages 5+.",
+    "hoursOfOperation": "After-school Mon\u2013Fri 3pm\u20136pm; camps 9am\u20135pm",
+    "hoursNotes": "Schedule varies by booking. After-school runs Sept\u2013June; camps on school breaks and July\u2013Aug; weekend party slots.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1082,8 +1082,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Inside Central Park near the W 79th St entrance.",
-    "hoursOfOperation": "Weekend performances (shows run ~40–45 min)",
-    "hoursNotes": "Weekend-only schedule during the 2026 renovation. Ticketing line Wed–Sun 9am–5pm.",
+    "hoursOfOperation": "Weekend performances (shows run ~40\u201345 min)",
+    "hoursNotes": "Weekend-only schedule during the 2026 renovation. Ticketing line Wed\u2013Sun 9am\u20135pm.",
     "daysOpen": [
       "Saturday",
       "Sunday"
@@ -1120,7 +1120,7 @@
       "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Suggested ages 3–7, not admission limits. Renovations affect schedule; verify before visiting."
+    "notes": "Suggested ages 3\u20137, not admission limits. Renovations affect schedule; verify before visiting."
   },
   {
     "slug": "little-shop-of-crafts",
@@ -1152,7 +1152,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Daily 11am–7pm",
+    "hoursOfOperation": "Daily 11am\u20137pm",
     "hoursNotes": "Last seating 90 min before closing; call to confirm hours in case of private events.",
     "daysOpen": [
       "Monday",
@@ -1164,7 +1164,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://littleshopny.com/",
-    "admission": "$25–$45 per project",
+    "admission": "$25\u2013$45 per project",
     "admissionNotes": "No sitting fee or time charge. Reservations needed for groups of 5+.",
     "costStructure": "Visit",
     "minimumAge": null,
@@ -1224,8 +1224,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Daily 10am–9pm",
-    "hoursNotes": "Official site says daily 10am–9pm; a 2025 Lincoln Square BID listing shows Mon–Thu 10am–8pm.",
+    "hoursOfOperation": "Daily 10am\u20139pm",
+    "hoursNotes": "Official site says daily 10am\u20139pm; a 2025 Lincoln Square BID listing shows Mon\u2013Thu 10am\u20138pm.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1237,7 +1237,7 @@
     ],
     "hoursUrl": "https://upperwestside.colormemine.com/",
     "admission": "Studio fee plus cost of piece",
-    "admissionNotes": "Third-party listings report a ~$15–$16 per-painter studio fee; not confirmed on the official site.",
+    "admissionNotes": "Third-party listings report a ~$15\u2013$16 per-painter studio fee; not confirmed on the official site.",
     "costStructure": "Visit, Class",
     "minimumAge": null,
     "maximumAge": null,
@@ -1297,7 +1297,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "See the 2026–2027 class schedule PDF on the website.",
+    "hoursNotes": "See the 2026\u20132027 class schedule PDF on the website.",
     "daysOpen": [],
     "hoursUrl": "https://ny-new-york.childrensartclasses.com/",
     "admission": null,
@@ -1318,7 +1318,7 @@
     "instagramUrl": "https://www.instagram.com/cac.nyc/",
     "facebookUrl": "https://www.facebook.com/people/Childrens-Art-Classes-NYC/100095421815346/",
     "featuredImage": "/images/organizations/childrens-art-classes.jpg",
-    "featuredImageAlt": "Young student drawing at a table in a children’s art classroom",
+    "featuredImageAlt": "Young student drawing at a table in a children\u2019s art classroom",
     "logoUrl": "/logos/childrens-art-classes.png",
     "logoAlt": "Children's Art Classes logo",
     "logoCaption": null,
@@ -1327,7 +1327,7 @@
       "https://ny-new-york.childrensartclasses.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Age tiers: Tiny Hands 3–4, Intro to Art 5–6, Beginning Art 7–8, Art 1 9+, Art 2 by prerequisite; teen portfolio prep."
+    "notes": "Age tiers: Tiny Hands 3\u20134, Intro to Art 5\u20136, Beginning Art 7\u20138, Art 1 9+, Art 2 by prerequisite; teen portfolio prep."
   },
   {
     "slug": "the-art-studio-ny",
@@ -1359,8 +1359,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Kids classes weekday afternoons/evenings (~3:30pm–8:30pm)",
-    "hoursNotes": "Runs in session blocks (Dec–Jan, Jan–Jun); occasional Saturday open studio; winter-break and summer camps.",
+    "hoursOfOperation": "Kids classes weekday afternoons/evenings (~3:30pm\u20138:30pm)",
+    "hoursNotes": "Runs in session blocks (Dec\u2013Jan, Jan\u2013Jun); occasional Saturday open studio; winter-break and summer camps.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1369,8 +1369,8 @@
       "Friday"
     ],
     "hoursUrl": "https://www.theartstudiony.com/kids-painting-classes/",
-    "admission": "$175–$664 per session block",
-    "admissionNotes": "Winter break camp $120/day; Summer Art Safari $499–$950/week; open studio $65.",
+    "admission": "$175\u2013$664 per session block",
+    "admissionNotes": "Winter break camp $120/day; Summer Art Safari $499\u2013$950/week; open studio $65.",
     "costStructure": "Class",
     "minimumAge": 5,
     "maximumAge": null,
@@ -1433,7 +1433,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Tue–Sat 11am–6pm",
+    "hoursOfOperation": "Tue\u2013Sat 11am\u20136pm",
     "hoursNotes": null,
     "daysOpen": [
       "Tuesday",
@@ -1474,7 +1474,7 @@
       "https://artontheblocknyc.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Family workshops ages 3–10 with an adult; other programs serve adults. Some workshops require registration; drop-ins do not."
+    "notes": "Family workshops ages 3\u201310 with an adult; other programs serve adults. Some workshops require registration; drop-ins do not."
   },
   {
     "slug": "juliette-ellas-playdate",
@@ -1538,7 +1538,7 @@
       "https://kindredvillages.com/things-to-do/upper-west-side/music"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0–10."
+    "notes": "Multiple UWS venues reported at 131 W 86th St and 246 Columbus Ave; confirm current session locations before assigning physical location. Party entertainment ages 0\u201310."
   },
   {
     "slug": "symphony-space",
@@ -1573,8 +1573,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Box office Tue–Sat 2pm–6pm (phone); 3pm–6pm at window on performance days",
-    "hoursNotes": "Window open only on performance days and closes 30 min after curtain; remote office Tue–Sat 11am–6pm on non-event days.",
+    "hoursOfOperation": "Box office Tue\u2013Sat 2pm\u20136pm (phone); 3pm\u20136pm at window on performance days",
+    "hoursNotes": "Window open only on performance days and closes 30 min after curtain; remote office Tue\u2013Sat 11am\u20136pm on non-event days.",
     "daysOpen": [
       "Tuesday",
       "Wednesday",
@@ -1643,7 +1643,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Monday–Friday 9am–5pm",
+    "hoursOfOperation": "Monday\u2013Friday 9am\u20135pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -1710,7 +1710,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
-    "locationNotes": "Stream-like water channel with sprinklers, sculptural sandbox, swings; play equipment for ages 5–12. Public restroom on site.",
+    "locationNotes": "Stream-like water channel with sprinklers, sculptural sandbox, swings; play equipment for ages 5\u201312. Public restroom on site.",
     "hoursOfOperation": null,
     "hoursNotes": "Follow hours posted at the playground entrance; spray showers run in warm weather.",
     "daysOpen": [
@@ -1785,8 +1785,8 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Near the W 67th St entrance. Recommended for school-age kids; accessible surface, water feature and sand table.",
-    "hoursOfOperation": "8am–sunset, weather permitting",
-    "hoursNotes": "Central Park Conservancy lists 8am–sunset; NYC Parks lists 7am–6pm (Nov–Mar 1) and 7am–9pm (Mar 2–Oct 31).",
+    "hoursOfOperation": "8am\u2013sunset, weather permitting",
+    "hoursNotes": "Central Park Conservancy lists 8am\u2013sunset; NYC Parks lists 7am\u20136pm (Nov\u2013Mar 1) and 7am\u20139pm (Mar 2\u2013Oct 31).",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -1834,8 +1834,8 @@
     "organizationId": "ORG-0073",
     "name": "Alice's Tea Cup",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café",
-    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children’s menu.",
+    "venueType": "Restaurant / Caf\u00e9",
+    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children\u2019s menu.",
     "categories": [
       "Entertainment"
     ],
@@ -1858,7 +1858,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 11am–6pm; Sat–Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Fri 11am\u20136pm; Sat\u2013Sun 10am\u20136pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -1871,7 +1871,7 @@
     ],
     "hoursUrl": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
     "admission": "Wee Tea (kids) $39",
-    "admissionNotes": "$15 per person minimum on Sat–Sun; last dining-room seating 5:30pm.",
+    "admissionNotes": "$15 per person minimum on Sat\u2013Sun; last dining-room seating 5:30pm.",
     "costStructure": "Visit",
     "minimumAge": null,
     "maximumAge": null,
@@ -1930,7 +1930,7 @@
     "setting": "Indoor",
     "locationNotes": "2nd floor; caregivers can watch classes through a viewing window.",
     "hoursOfOperation": null,
-    "hoursNotes": "Hours not published on the website; a directory lists Mon–Fri 8:30am–5:30pm, Sat 9:30am–5:30pm (unconfirmed).",
+    "hoursNotes": "Hours not published on the website; a directory lists Mon\u2013Fri 8:30am\u20135:30pm, Sat 9:30am\u20135:30pm (unconfirmed).",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -1991,7 +1991,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Near the W 93rd St entrance. Preschool and school-age; accessible surface, water feature, sand table and adaptive swings.",
-    "hoursOfOperation": "8am–sunset, weather permitting",
+    "hoursOfOperation": "8am\u2013sunset, weather permitting",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2116,7 +2116,7 @@
     "organizationId": "ORG-0032",
     "name": "Ellington in the Park",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café, Park",
+    "venueType": "Restaurant / Caf\u00e9, Park",
     "description": "Seasonal outdoor restaurant overlooking the Hudson River in Riverside Park.",
     "categories": [
       "Play & Exploration"
@@ -2140,7 +2140,7 @@
     "setting": "Outdoor",
     "locationNotes": "Enter at W 103rd St; ramp and stairs available.",
     "hoursOfOperation": "Daily in season; published closing times differ (8 PM or 11 PM). Weather dependent.",
-    "hoursNotes": "2026 season opened Apr 23; open daily late April–October and closes in November. FAQ lists 11am–11pm; location page lists 11am–8pm. Check Instagram on rainy days.",
+    "hoursNotes": "2026 season opened Apr 23; open daily late April\u2013October and closes in November. FAQ lists 11am\u201311pm; location page lists 11am\u20138pm. Check Instagram on rainy days.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2283,7 +2283,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "2nd floor.",
-    "hoursOfOperation": "Daily 9am–7pm",
+    "hoursOfOperation": "Daily 9am\u20137pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2295,7 +2295,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.thelittlegym.com/new-york-upper-westside/",
-    "admission": "$205–$450 per month",
+    "admission": "$205\u2013$450 per month",
     "admissionNotes": "Monthly 1 class/week $225; 12-month 1 class/week $205/mo; Premium 2 classes/week $450/mo.",
     "costStructure": "Monthly Membership, Yearly Membership",
     "minimumAge": 0.333333333,
@@ -2353,7 +2353,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "Phone and social links are for Riverside Park Conservancy, which manages the park.",
-    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2390,7 +2390,7 @@
       "https://riversideparknyc.org/park-faqs/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Public pier, not Pier I Café; confirm if café was intended. Park hours apply."
+    "notes": "Public pier, not Pier I Caf\u00e9; confirm if caf\u00e9 was intended. Park hours apply."
   },
   {
     "slug": "central-park",
@@ -2412,8 +2412,8 @@
     ],
     "locationId": "LOC-0033",
     "locationName": null,
-    "address": "Central Park West to Fifth Avenue, W 59th–110th St, New York, NY",
-    "crossStreets": "59th–110th & Central Park West",
+    "address": "Central Park West to Fifth Avenue, W 59th\u2013110th St, New York, NY",
+    "crossStreets": "59th\u2013110th & Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": null,
@@ -2421,8 +2421,8 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "6 AM–1 AM daily",
-    "hoursNotes": "Playgrounds open 8am–sunset, weather permitting.",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
+    "hoursNotes": "Playgrounds open 8am\u2013sunset, weather permitting.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2495,7 +2495,7 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": null,
-    "hoursOfOperation": "6 AM–1 AM daily",
+    "hoursOfOperation": "6 AM\u20131 AM daily",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2568,8 +2568,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "About 10,000 sq ft of climbing plus bouldering, auto belay, tension board and a fitness area.",
-    "hoursOfOperation": "Mon/Fri 8 AM–11 PM; Tue/Thu 10 AM–11 PM; Wed 6 AM–11 PM; Sat/Sun 8 AM–9 PM",
-    "hoursNotes": "Kids 12 and under: Mon/Fri 8am–6pm, Tue/Thu 10am–6pm, Wed 6am–6pm, Sat/Sun 8am–4pm.",
+    "hoursOfOperation": "Mon/Fri 8 AM\u201311 PM; Tue/Thu 10 AM\u201311 PM; Wed 6 AM\u201311 PM; Sat/Sun 8 AM\u20139 PM",
+    "hoursNotes": "Kids 12 and under: Mon/Fri 8am\u20136pm, Tue/Thu 10am\u20136pm, Wed 6am\u20136pm, Sat/Sun 8am\u20134pm.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2655,7 +2655,7 @@
     ],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Pricing not published on homepage. After-school grades PreK–8; camps grades PreK–9.",
+    "admissionNotes": "Pricing not published on homepage. After-school grades PreK\u20138; camps grades PreK\u20139.",
     "costStructure": "Class",
     "minimumAge": null,
     "maximumAge": null,
@@ -2684,7 +2684,7 @@
       "https://www.playonstudios.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Summer camps cover grades K–9; exact organization-wide age limits not established. Existing coordinates and external ID retained."
+    "notes": "Summer camps cover grades K\u20139; exact organization-wide age limits not established. Existing coordinates and external ID retained."
   },
   {
     "slug": "bloomingdale-playground",
@@ -2812,15 +2812,15 @@
       "https://kidsgolfandtennis.com/contact"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Play-based tennis programs ages 2–7; contact provider for schedule and pricing."
+    "notes": "Play-based tennis programs ages 2\u20137; contact provider for schedule and pricing."
   },
   {
     "slug": "chaotic-good",
     "organizationId": "ORG-0041",
     "name": "Chaotic Good",
     "organizationType": "Business",
-    "venueType": "Restaurant / Café",
-    "description": "Neighborhood café with tabletop games, family play opportunities and organized gaming events.",
+    "venueType": "Restaurant / Caf\u00e9",
+    "description": "Neighborhood caf\u00e9 with tabletop games, family play opportunities and organized gaming events.",
     "categories": [
       "Entertainment"
     ],
@@ -2844,7 +2844,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 8am–10pm; Fri 8am–11pm; Sat 9am–11pm; Sun 9am–10pm",
+    "hoursOfOperation": "Mon\u2013Thu 8am\u201310pm; Fri 8am\u201311pm; Sat 9am\u201311pm; Sun 9am\u201310pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2873,7 +2873,7 @@
     "instagramUrl": "https://www.instagram.com/chaoticgoodcafe/",
     "facebookUrl": null,
     "featuredImage": "/images/organizations/chaotic-good.jpg",
-    "featuredImageAlt": "Tabletop games and seating at Chaotic Good café",
+    "featuredImageAlt": "Tabletop games and seating at Chaotic Good caf\u00e9",
     "logoUrl": "/logos/chaotic-good.png",
     "logoAlt": "Chaotic Good logo",
     "logoCaption": null,
@@ -2889,8 +2889,8 @@
     "organizationId": "ORG-0042",
     "name": "Hex & Co",
     "organizationType": "Business",
-    "venueType": "Toy / Game Store, Restaurant / Café",
-    "description": "Board game café and gaming store with tabletop play, youth enrichment and role-playing programs.",
+    "venueType": "Toy / Game Store, Restaurant / Caf\u00e9",
+    "description": "Board game caf\u00e9 and gaming store with tabletop play, youth enrichment and role-playing programs.",
     "categories": [
       "Entertainment"
     ],
@@ -2915,7 +2915,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Near Columbia (Morningside Heights edge); 1,000+ game library. Weekend Kids Clubs plus after-school and day camps.",
-    "hoursOfOperation": "Mon–Thu 8am–11pm; Fri–Sat 9am–midnight; Sun 9am–11pm",
+    "hoursOfOperation": "Mon\u2013Thu 8am\u201311pm; Fri\u2013Sat 9am\u2013midnight; Sun 9am\u201311pm",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -2927,7 +2927,7 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.hexnyc.com/",
-    "admission": "$15 walk-in; $10 child/student Mon–Thu excluding holidays; reservations from $17",
+    "admission": "$15 walk-in; $10 child/student Mon\u2013Thu excluding holidays; reservations from $17",
     "admissionNotes": "Kids clubs and camps register separately through the Hex camp site.",
     "costStructure": "Visit",
     "minimumAge": null,
@@ -2955,11 +2955,11 @@
       "https://www.hexnyc.com/bookings/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "West Side location near Columbia; reservations guarantee seating. Café seating rules differ from gameplay."
+    "notes": "West Side location near Columbia; reservations guarantee seating. Caf\u00e9 seating rules differ from gameplay."
   },
   {
     "slug": "dazzling-discoveries",
-    "organizationId": "ORG-0045",
+    "organizationId": "ORG-0128",
     "name": "Dazzling Discoveries",
     "organizationType": "Business",
     "venueType": "School / Education Center",
@@ -3027,7 +3027,7 @@
       "https://www.dazzlingdiscoveries.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Camp ages 5–17; some camps use Skill Mill at 949 Amsterdam Ave; confirm assigned location."
+    "notes": "Camp ages 5\u201317; some camps use Skill Mill at 949 Amsterdam Ave; confirm assigned location."
   },
   {
     "slug": "cocoon",
@@ -3130,7 +3130,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": "Outdoor practice in Riverside Park in season.",
-    "hoursOfOperation": "Mon–Fri noon–8pm; Sat–Sun 10am–6pm",
+    "hoursOfOperation": "Mon\u2013Fri noon\u20138pm; Sat\u2013Sun 10am\u20136pm",
     "hoursNotes": "Website lists no separate summer schedule; confirm summer hours.",
     "daysOpen": [
       "Monday",
@@ -3248,7 +3248,7 @@
       "https://newyorkpreschool.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": "Provider states ages 2 months–12 years."
+    "notes": "Provider states ages 2 months\u201312 years."
   },
   {
     "slug": "super-soccer-stars",
@@ -3283,7 +3283,7 @@
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Pricing through registration. Parent & Me 1–2 yrs; Super Soccer Stars 2.5–10; Soccer Stars United 5–12.",
+    "admissionNotes": "Pricing through registration. Parent & Me 1\u20132 yrs; Super Soccer Stars 2.5\u201310; Soccer Stars United 5\u201312.",
     "costStructure": "Class",
     "minimumAge": 1,
     "maximumAge": 12,
@@ -3477,11 +3477,11 @@
     "setting": "Indoor",
     "locationNotes": "Six exterior and five interior steps; collapsible strollers recommended.",
     "hoursOfOperation": null,
-    "hoursNotes": "See the 2026–2027 Schedule & Registration page.",
+    "hoursNotes": "See the 2026\u20132027 Schedule & Registration page.",
     "daysOpen": [],
     "hoursUrl": "https://www.museartsnyc.com/",
     "admission": null,
-    "admissionNotes": "Tuition on the Tuition & Rates page. Music Together 0–5, Rhythm Kids 4–8, beginner piano 4–8.",
+    "admissionNotes": "Tuition on the Tuition & Rates page. Music Together 0\u20135, Rhythm Kids 4\u20138, beginner piano 4\u20138.",
     "costStructure": "Monthly Membership",
     "minimumAge": 0,
     "maximumAge": 8,
@@ -3543,7 +3543,7 @@
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Tuition on the 2026–2027 Tuition page. Ready, Set, Play! early childhood class is ages 2–6.",
+    "admissionNotes": "Tuition on the 2026\u20132027 Tuition page. Ready, Set, Play! early childhood class is ages 2\u20136.",
     "costStructure": null,
     "minimumAge": 1.5,
     "maximumAge": null,
@@ -3600,8 +3600,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": "Basement entrance",
-    "hoursOfOperation": "Office: Mon–Fri 10am–8pm; Sat 9am–5pm; Sun 10am–6pm",
-    "hoursNotes": "Summer office hours Mon–Thu 9am–7pm, Fri 9am–3pm, Sat 10am–2pm, Sun closed.",
+    "hoursOfOperation": "Office: Mon\u2013Fri 10am\u20138pm; Sat 9am\u20135pm; Sun 10am\u20136pm",
+    "hoursNotes": "Summer office hours Mon\u2013Thu 9am\u20137pm, Fri 9am\u20133pm, Sat 10am\u20132pm, Sun closed.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -3711,7 +3711,7 @@
     "name": "Katie Dwyer Music",
     "organizationType": "Individual Provider",
     "venueType": "Studio",
-    "description": "Katie’s Corner offers outdoor music classes for babies and young children.",
+    "description": "Katie\u2019s Corner offers outdoor music classes for babies and young children.",
     "categories": [
       "Arts & Creativity"
     ],
@@ -3732,8 +3732,8 @@
     "longitude": null,
     "setting": "Outdoor, Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Wed 10:30am & 11:30am classes; Mon 3:45pm",
-    "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9–Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
+    "hoursOfOperation": "Mon\u2013Wed 10:30am & 11:30am classes; Mon 3:45pm",
+    "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9\u2013Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -3888,7 +3888,7 @@
       "https://monaghansrvc.com/post/best-of-14-tutors-in-upper-west-side-nyc.p3603"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "No official website found. Third-party directories list 'Above and Beyond Tutoring' at 201 W 95th St, NY 10025, phone 401-487-3648, 8 AM–10 PM daily (unverified; do not publish as venue). Same-named nonprofit aboveandbeyondtutoring.org is in Rock Hill, SC, not NYC."
+    "notes": "No official website found. Third-party directories list 'Above and Beyond Tutoring' at 201 W 95th St, NY 10025, phone 401-487-3648, 8 AM\u201310 PM daily (unverified; do not publish as venue). Same-named nonprofit aboveandbeyondtutoring.org is in Rock Hill, SC, not NYC."
   },
   {
     "slug": "aops-academy",
@@ -3913,7 +3913,7 @@
     "locationId": "LOC-0089",
     "locationName": "AoPS Academy Upper West Side",
     "address": "2505 Broadway",
-    "crossStreets": "W 93rd–W 94th St",
+    "crossStreets": "W 93rd\u2013W 94th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -3921,7 +3921,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 12:30–8:30 PM; Sun 9 AM–5 PM; Fri–Sat closed",
+    "hoursOfOperation": "Mon\u2013Thu 12:30\u20138:30 PM; Sun 9 AM\u20135 PM; Fri\u2013Sat closed",
     "hoursNotes": "After-school (from ~4 PM) and weekend classes during the academic year; summer sessions. Courses meet weekly for 1 hr 45 min.",
     "daysOpen": [
       "Monday",
@@ -3956,7 +3956,7 @@
       "https://aopsacademy.org/campus/upper-west-side; https://www.atly.com/location/AoPSAcademyUpperWestSide; https://artofproblemsolving.com/careers/job/7784024003; https://aopsacademy.org/campus/upperwestside?campus=upperwestside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Official campus page confirms address, contact details and hours. Grades 1–12; numeric ages not specified."
+    "notes": "Official campus page confirms address, contact details and hours. Grades 1\u201312; numeric ages not specified."
   },
   {
     "slug": "arts-in-action-visual-program",
@@ -4021,7 +4021,7 @@
       "https://www.timeout.com/new-york-kids/things-to-do/arts-in-action; https://eastsidefeed.com/?p=30413; https://lessons.com/ny/new-york/craft-classes/arts-in-action-vap; https://aiavap.squarespace.com/programs"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Founded/directed by Angela Tripi-Weiss; ~39 years. Sources give ages 2–14 and 3–18. Phone and email not captured. Workshop price from an older page. Special-needs friendly claim retained for review; not an approved feature value."
+    "notes": "Founded/directed by Angela Tripi-Weiss; ~39 years. Sources give ages 2\u201314 and 3\u201318. Phone and email not captured. Workshop price from an older page. Special-needs friendly claim retained for review; not an approved feature value."
   },
   {
     "slug": "baby-fingers",
@@ -4056,13 +4056,13 @@
     "setting": "Indoor",
     "locationNotes": "Hosted at partner venue; home-hosted and online programs also available. Second-floor walk-up; no elevator confirmed.",
     "hoursOfOperation": null,
-    "hoursNotes": "Wednesday 2:15–3:00 PM; scheduled classes only at partner venue.",
+    "hoursNotes": "Wednesday 2:15\u20133:00 PM; scheduled classes only at partner venue.",
     "daysOpen": [
       "Wednesday"
     ],
     "hoursUrl": "https://mybabyfingers.com/class-schedule/",
     "admission": "$40/class",
-    "admissionNotes": "Drop-in $40/class; supplied record lists $210 for Nov 4–Dec 16, 2026 series (not independently reconfirmed). Host page retrieved lists earlier Sep 9–Oct 28 series at $280; confirm current series price.",
+    "admissionNotes": "Drop-in $40/class; supplied record lists $210 for Nov 4\u2013Dec 16, 2026 series (not independently reconfirmed). Host page retrieved lists earlier Sep 9\u2013Oct 28 series at $280; confirm current series price.",
     "costStructure": "Class",
     "minimumAge": 0.25,
     "maximumAge": 1.5,
@@ -4152,7 +4152,7 @@
   {
     "slug": "blooming-bebe",
     "organizationId": "ORG-0062",
-    "name": "Blooming Bébé",
+    "name": "Blooming B\u00e9b\u00e9",
     "organizationType": "Business",
     "venueType": "Studio",
     "description": "Developmental movement, music and dance classes for infants through early childhood.",
@@ -4171,16 +4171,16 @@
     "locationId": "LOC-0062",
     "locationName": "Piano Pianos",
     "address": "37 W 65th St",
-    "crossStreets": "Broadway–Central Park West",
+    "crossStreets": "Broadway\u2013Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Official class page lists Piano Pianos for late fall and Central Park at W 67th for summer. Older listings show Momentum Fitness. Confirm venue for each session. Fall Wednesday crawler class confirms 4th floor Nov 4–Dec 16; winter venue still confirm.",
+    "locationNotes": "Official class page lists Piano Pianos for late fall and Central Park at W 67th for summer. Older listings show Momentum Fitness. Confirm venue for each session. Fall Wednesday crawler class confirms 4th floor Nov 4\u2013Dec 16; winter venue still confirm.",
     "hoursOfOperation": null,
-    "hoursNotes": "Class schedule varies by season. UWS fall/winter: Toddler (1–4) Wed–Fri 10:30 AM; Crawler & Walker (10–24 mo) Wed–Thu 11:30 AM; Infant (2–10 mo) Fri 11:30 AM; Dance (3–6) Wed 3:15 & 4 PM",
+    "hoursNotes": "Class schedule varies by season. UWS fall/winter: Toddler (1\u20134) Wed\u2013Fri 10:30 AM; Crawler & Walker (10\u201324 mo) Wed\u2013Thu 11:30 AM; Infant (2\u201310 mo) Fri 11:30 AM; Dance (3\u20136) Wed 3:15 & 4 PM",
     "daysOpen": [
       "Wednesday",
       "Thursday",
@@ -4206,7 +4206,7 @@
     "featuredImage": null,
     "featuredImageAlt": null,
     "logoUrl": "/logos/blooming-bebe.png",
-    "logoAlt": "Blooming Bébé logo",
+    "logoAlt": "Blooming B\u00e9b\u00e9 logo",
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
@@ -4233,7 +4233,7 @@
     "locationId": "LOC-0080",
     "locationName": "Bloomingdale Family Program",
     "address": "987 Columbus Ave",
-    "crossStreets": "W 108th–W 109th St",
+    "crossStreets": "W 108th\u2013W 109th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -4291,7 +4291,7 @@
     "locationId": "LOC-0097",
     "locationName": "Bloomingdale Library",
     "address": "150 W 100th St",
-    "crossStreets": "Amsterdam–Columbus Ave",
+    "crossStreets": "Amsterdam\u2013Columbus Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -4299,7 +4299,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Tue 10 AM–7 PM; Wed–Thu 11 AM–7 PM; Fri–Sat 10 AM–5 PM; Sun closed",
+    "hoursOfOperation": "Mon\u2013Tue 10 AM\u20137 PM; Wed\u2013Thu 11 AM\u20137 PM; Fri\u2013Sat 10 AM\u20135 PM; Sun closed",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -4374,7 +4374,7 @@
     "setting": "Indoor",
     "locationNotes": "Afterschool entrance at W 93rd St. Summer camp at Beit Rabban School, 270 W 89th St; separate location record recommended.",
     "hoursOfOperation": null,
-    "hoursNotes": "Afterschool PK–grade 5; summer camp 9 AM–4 PM with extended care.",
+    "hoursNotes": "Afterschool PK\u2013grade 5; summer camp 9 AM\u20134 PM with extended care.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -4406,7 +4406,7 @@
       "https://activityhero.com/biz/bonjour-ny; https://newyorkinfrench.net/d/15396-private-and-semi-private-classes-with-bonjour-ny; https://bonjourny.com/after-school/; https://bonjourny.com/french-camp/; https://bonjourny.com/french-dates-and-fees/; https://bonjourny.com/mini-camps/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Official site confirms UWS French and Spanish programs. French camp ages 3.5–11; separate summer venue."
+    "notes": "Official site confirms UWS French and Spanish programs. French camp ages 3.5\u201311; separate summer venue."
   },
   {
     "slug": "born-kickers",
@@ -4428,14 +4428,14 @@
     "locationId": "LOC-0085",
     "locationName": "Crossbar",
     "address": "250 W 86th St",
-    "crossStreets": "Broadway–West End Ave",
+    "crossStreets": "Broadway\u2013West End Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Indoor mini-field in Crossbar's lower level (soccer café/store/event space).",
+    "locationNotes": "Indoor mini-field in Crossbar's lower level (soccer caf\u00e9/store/event space).",
     "hoursOfOperation": null,
     "hoursNotes": "Weekdays: 10 AM, 3 PM, 3:45 PM, 4:30 PM; weekends: 9 AM, 9:45 AM. Classes last 45 minutes; not facility hours.",
     "daysOpen": [
@@ -4481,7 +4481,7 @@
       "https://www.ilovetheupperwestside.com/?p=128657; https://www.mapquest.com/us/new-york/crossbar-456655184; https://bornkickers.com/crossbar-uws/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Official Crossbar page confirms ages 2–6 and year-round programming; typical season 10 weeks. Private pod classes available."
+    "notes": "Official Crossbar page confirms ages 2\u20136 and year-round programming; typical season 10 weeks. Private pod classes available."
   },
   {
     "slug": "brain-grow-tutoring",
@@ -4583,7 +4583,7 @@
     "locationId": "LOC-0107",
     "locationName": "BDC Children & Teens",
     "address": "37 W 65th St, 3rd Floor",
-    "crossStreets": "Broadway–Central Park West",
+    "crossStreets": "Broadway\u2013Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -4592,7 +4592,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "Annual and semester programs; summer camps June 15–Aug 28, 2026 (ages 3–14); 8-week summer session (8–18); audition-based Junior Training Program.",
+    "hoursNotes": "Annual and semester programs; summer camps June 15\u2013Aug 28, 2026 (ages 3\u201314); 8-week summer session (8\u201318); audition-based Junior Training Program.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -4604,7 +4604,7 @@
     ],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Semester trial $35 credited toward enrollment; Dec 28–29, 2026 camp $395. Birthday parties available from age 1.",
+    "admissionNotes": "Semester trial $35 credited toward enrollment; Dec 28\u201329, 2026 camp $395. Birthday parties available from age 1.",
     "costStructure": "Semester, Class, Yearly",
     "minimumAge": 3,
     "maximumAge": 18,
@@ -4634,7 +4634,7 @@
       "https://broadwaydancecenter.com/node/45624; https://broadwaydancecenter.com/node/157366; https://www.care.com/explore/providers/93120-broadway-dance-center-children-and-teens; https://broadwaydancecenter.com/children-teens/about/our-locations; https://broadwaydancecenter.com/children-teens/semester-program/semester-program; https://broadwaydancecenter.com/children-teens/winter-dance-camp; https://broadwaydancecenter.com/children-teens/children-teens-parties"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Same building as Piano Pianos (Blooming Bébé venue). Some listings say ages 2+ for drop-in classes. Main BDC is at 322 W 45th St."
+    "notes": "Same building as Piano Pianos (Blooming B\u00e9b\u00e9 venue). Some listings say ages 2+ for drop-in classes. Main BDC is at 322 W 45th St."
   },
   {
     "slug": "broadway-rise",
@@ -4670,7 +4670,7 @@
     "setting": "Indoor",
     "locationNotes": "Advent Lutheran Church; additional UWS classes at Ripley-Grier, 131 W 72nd St. Midtown classes also offered. Confirm session venue.",
     "hoursOfOperation": null,
-    "hoursNotes": "Spring 2027 season Jan 24–Jun 13; dates vary by program.",
+    "hoursNotes": "Spring 2027 season Jan 24\u2013Jun 13; dates vary by program.",
     "daysOpen": [],
     "hoursUrl": "https://broadwayrise.com/spring-2027-programs",
     "admission": "$75 two-class trial",
@@ -4698,11 +4698,11 @@
       "https://broadwayrise.com/spring-2027-programs; https://broadwayrise.com/spring-2027-pricing"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Spring 2027 serves Pre-K–grade 12; adult programs also offered. Additional UWS location needs separate location ID if imported."
+    "notes": "Spring 2027 serves Pre-K\u2013grade 12; adult programs also offered. Additional UWS location needs separate location ID if imported."
   },
   {
     "slug": "broadway-taekwondo",
-    "organizationId": "ORG-0020",
+    "organizationId": "ORG-0129",
     "name": "Broadway TaeKwonDo",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -4721,8 +4721,8 @@
     ],
     "locationId": "LOC-0106",
     "locationName": "Broadway TaeKwonDo",
-    "address": "2744 Broadway, 2nd Floor",
-    "crossStreets": "W 105th–W 106th St",
+    "address": "2744 Broadway, 2nd Floor, New York, NY 10025",
+    "crossStreets": "105th & Broadway",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -4730,8 +4730,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 3:30–9 PM; Sat 8 AM–1 PM",
-    "hoursNotes": "Classes Mon–Sat (closed Sunday); kids typically attend twice weekly.",
+    "hoursOfOperation": "Mon\u2013Fri 3:30\u20139 PM; Sat 8 AM\u20131 PM",
+    "hoursNotes": "Classes Mon\u2013Sat (closed Sunday); kids typically attend twice weekly.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -4757,8 +4757,8 @@
     "phone": "703-999-9275",
     "instagramUrl": null,
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/images/organizations/broadway-taekwondo.jpg",
+    "featuredImageAlt": "Martial arts class at Broadway TaeKwonDo",
     "logoUrl": "/logos/broadway-taekwondo.png",
     "logoAlt": "Broadway TaeKwonDo logo",
     "logoCaption": null,
@@ -4799,8 +4799,8 @@
     "longitude": null,
     "setting": "Outdoor",
     "locationNotes": "26 public Har-Tru courts plus 4 hard courts for lessons and programs.",
-    "hoursOfOperation": "Daily 6:30 AM–dusk (seasonal)",
-    "hoursNotes": "April–November, weather permitting; other official pages list 6 AM–8 PM.",
+    "hoursOfOperation": "Daily 6:30 AM\u2013dusk (seasonal)",
+    "hoursNotes": "April\u2013November, weather permitting; other official pages list 6 AM\u20138 PM.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -4812,7 +4812,7 @@
     ],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Fall 2026 junior series from $600; private lessons $160–$180/hour; 10% sibling discount on select junior programs. No tennis permit needed for lessons.",
+    "admissionNotes": "Fall 2026 junior series from $600; private lessons $160\u2013$180/hour; 10% sibling discount on select junior programs. No tennis permit needed for lessons.",
     "costStructure": "Class",
     "minimumAge": 3,
     "maximumAge": 16,
@@ -4845,7 +4845,7 @@
       "https://www.centralpark.com/things-to-do/sports/tennis; https://php1-84.nycgovparks.org/opportunities/concessions/listing?id=197; https://www.westsiderag.com/2025/03/29/central-park-tennis-readies-for-a-new-season-what-to-know; https://php1-84.nycgovparks.org/permits/tennis-permits; https://www.centralparktenniscenter.com/pages/about; https://www.centralparktenniscenter.com/pages/rates; https://www.centralparktenniscenter.com/collections/junior-programs"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "NYC Parks concession. Court hotline 212-280-0205. Seasonal (closed late Nov–March). Free CityParks Foundation kids' tennis has also run here. Private lessons also available for all ages. 24-hour cancellation policy. Earlier listings place courts near W 93rd St; prior research uses W 96th St access. Confirm preferred entrance."
+    "notes": "NYC Parks concession. Court hotline 212-280-0205. Seasonal (closed late Nov\u2013March). Free CityParks Foundation kids' tennis has also run here. Private lessons also available for all ages. 24-hour cancellation policy. Earlier listings place courts near W 93rd St; prior research uses W 96th St access. Confirm preferred entrance."
   },
   {
     "slug": "central-park-tutors",
@@ -4906,7 +4906,7 @@
       "https://centralparktutors.com/rates-faq/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Office address is 980 Fifth Ave, NY 10075 (Upper East Side), not a teaching site — tutors come to the student. Serves early childhood through graduate school; Age Min from K-entrance prep (ages 4–6)."
+    "notes": "Office address is 980 Fifth Ave, NY 10075 (Upper East Side), not a teaching site \u2014 tutors come to the student. Serves early childhood through graduate school; Age Min from K-entrance prep (ages 4\u20136)."
   },
   {
     "slug": "chess-max-academy",
@@ -4928,7 +4928,7 @@
     "locationId": "LOC-0111",
     "locationName": "Chess Max Academy UWS",
     "address": "110 W 79th St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -4937,11 +4937,11 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "Fall/Winter semester Sept 8, 2026–Jan 31, 2027; summer semester June–Aug. Weekly rated tournaments. Online classes also offered.",
+    "hoursNotes": "Fall/Winter semester Sept 8, 2026\u2013Jan 31, 2027; summer semester June\u2013Aug. Weekly rated tournaments. Online classes also offered.",
     "daysOpen": [],
     "hoursUrl": "https://chessmaxacademy.com/uws/fall-semester/",
     "admission": null,
-    "admissionNotes": "Fall/winter 2026–27 Chess for Tots $1,360 per semester; in-person trials $60 or $100 depending on duration.",
+    "admissionNotes": "Fall/winter 2026\u201327 Chess for Tots $1,360 per semester; in-person trials $60 or $100 depending on duration.",
     "costStructure": "Semester, Class",
     "minimumAge": 3.5,
     "maximumAge": null,
@@ -4991,7 +4991,7 @@
     "locationId": "LOC-0075",
     "locationName": null,
     "address": "131 W 72nd St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -5027,12 +5027,12 @@
       "https://www.childrensactingacademy.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Private coaching for ages 4–19. Site lists the Sat 11:30 class as both 8–12 and 9–14 — confirm. Alternate phone 914-262-3538."
+    "notes": "Private coaching for ages 4\u201319. Site lists the Sat 11:30 class as both 8\u201312 and 9\u201314 \u2014 confirm. Alternate phone 914-262-3538."
   },
   {
     "slug": "childrens-aid-frederick-douglass-community-center",
     "organizationId": "ORG-0004",
-    "name": "Children’s Aid-Frederick Douglass Community Center",
+    "name": "Children\u2019s Aid-Frederick Douglass Community Center",
     "organizationType": "Nonprofit",
     "venueType": "Community Center",
     "description": "Children's Aid community center (Boys & Girls Club affiliate) with 3-K/Pre-K, after-school, sports, teen programs and summer camp.",
@@ -5054,7 +5054,7 @@
     "locationId": "LOC-0093",
     "locationName": "Frederick Douglass Community Center",
     "address": "885 Columbus Ave",
-    "crossStreets": "W 103rd–W 104th St",
+    "crossStreets": "W 103rd\u2013W 104th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -5063,7 +5063,7 @@
     "setting": "Both",
     "locationNotes": "Gym, outdoor playground and classrooms; serves neighboring Frederick Douglass Houses.",
     "hoursOfOperation": null,
-    "hoursNotes": "After-school (ages 5–14), early childhood 3-K/Pre-K, summer camp.",
+    "hoursNotes": "After-school (ages 5\u201314), early childhood 3-K/Pre-K, summer camp.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -5091,7 +5091,7 @@
       "https://www.childrensaidnyc.org/programs/location/frederick-douglass-center; https://hs.ocfs.ny.gov/dcfs/Profile/Index/73540; https://insideschools.org/school/03MAVK; https://jobs.recruiter.com/jobs/10537707792-program-facilitator"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "State child-care registry shows the school-age program's registration period ending Oct 2, 2026 and an enforcement-action flag — check status before publishing. Camp directory lists 212-866-6300 as an alternate phone. Cross street inferred."
+    "notes": "State child-care registry shows the school-age program's registration period ending Oct 2, 2026 and an enforcement-action flag \u2014 check status before publishing. Camp directory lists 212-866-6300 as an alternate phone. Cross street inferred."
   },
   {
     "slug": "dance-with-miss-rachel",
@@ -5115,7 +5115,7 @@
       "Class"
     ],
     "locationId": "LOC-0110",
-    "locationName": "Dance with Miss Rachel – Upper West Side",
+    "locationName": "Dance with Miss Rachel \u2013 Upper West Side",
     "address": "529 Columbus Ave",
     "crossStreets": "W 86th St",
     "neighborhood": "Upper West Side",
@@ -5138,7 +5138,7 @@
     ],
     "hoursUrl": "https://www.dancewithmissrachel.com/upper-west-side.html",
     "admission": null,
-    "admissionNotes": "Winter/spring 2027 listed dance tuition $1,098–$1,458; shorter programs may differ.",
+    "admissionNotes": "Winter/spring 2027 listed dance tuition $1,098\u2013$1,458; shorter programs may differ.",
     "costStructure": "Semester",
     "minimumAge": 0.916666667,
     "maximumAge": null,
@@ -5164,12 +5164,12 @@
       "https://newyorkloveskids.com/?p=146632; https://www.westsiderag.com/2020/01/02/dance-with-miss-rachel-comes-to-the-uws-special-january-enrollment-offer; https://dance-teacher.com/dance-with-miss-rachel/; https://www.dancewithmissrachel.com/upper-west-side.html; https://www.dancewithmissrachel.com/contact.html"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Baby Bop from 10 weeks; dance from 18 months to about 10 years. One listing gives ZIP 10282 (Tribeca) for this address — 10024 used. Pricing not captured. Maximum age not fixed; some classes 7+."
+    "notes": "Baby Bop from 10 weeks; dance from 18 months to about 10 years. One listing gives ZIP 10282 (Tribeca) for this address \u2014 10024 used. Pricing not captured. Maximum age not fixed; some classes 7+."
   },
   {
     "slug": "elliotts-classes",
     "organizationId": "ORG-0015",
-    "name": "Elliott’s Classes",
+    "name": "Elliott\u2019s Classes",
     "organizationType": "Business",
     "venueType": "Studio",
     "description": "Success-based gymnastics and movement classes for babies through school-age kids, plus creative dance, music, open play and the Kids in Bloom preschool-alternative program.",
@@ -5195,11 +5195,11 @@
     "setting": "Indoor",
     "locationNotes": "Prior listings cite 131 W 86th St and outdoor park classes; earlier research lists 550 W 110th St. Confirm current teaching site.",
     "hoursOfOperation": null,
-    "hoursNotes": "Open play has been offered Tue–Thu 10 AM–2 PM in fall/winter. Kids in Bloom (ages 2–4) Sept–May, 9–11:30 AM. Bilingual summer camp for ages 2–4.",
+    "hoursNotes": "Open play has been offered Tue\u2013Thu 10 AM\u20132 PM in fall/winter. Kids in Bloom (ages 2\u20134) Sept\u2013May, 9\u201311:30 AM. Bilingual summer camp for ages 2\u20134.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
-    "admissionNotes": "Open play $15/child (free for registered students) per older listing; free intro class for newborns–6 months.",
+    "admissionNotes": "Open play $15/child (free for registered students) per older listing; free intro class for newborns\u20136 months.",
     "costStructure": null,
     "minimumAge": null,
     "maximumAge": null,
@@ -5225,7 +5225,7 @@
       "https://kidpass.com/providers/1364/elliotts-classes; https://www.timeout.com/new-york-kids/play-spaces/elliotts-gymnastics-classes; https://new.nymetroparents.com/article/elliotts-classes-now-offers-an-alternative-preschool-program; https://www.elliottsclasses.com/contact"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Founded 1992 by Elliott Cortez, Ph.D. Upper age varies by source (7 vs 14). Prices from older listings — confirm. Contact location confirmed; current class ages, tuition and schedule need verification."
+    "notes": "Founded 1992 by Elliott Cortez, Ph.D. Upper age varies by source (7 vs 14). Prices from older listings \u2014 confirm. Contact location confirmed; current class ages, tuition and schedule need verification."
   },
   {
     "slug": "fusion-academy",
@@ -5233,7 +5233,7 @@
     "name": "Fusion Academy",
     "organizationType": "School/Education",
     "venueType": "School / Education Center",
-    "description": "Accredited private middle and high school with one-to-one classes; also offers classes for credit, tutoring/mentoring, summer programs and Homework Café.",
+    "description": "Accredited private middle and high school with one-to-one classes; also offers classes for credit, tutoring/mentoring, summer programs and Homework Caf\u00e9.",
     "categories": [
       "Learning & Enrichment"
     ],
@@ -5250,7 +5250,7 @@
     "locationId": "LOC-0072",
     "locationName": "Fusion Academy Upper West Side",
     "address": "157 Columbus Ave, 3rd Floor",
-    "crossStreets": "W 66th–W 67th St",
+    "crossStreets": "W 66th\u2013W 67th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -5258,7 +5258,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 7:30 AM–7:30 PM",
+    "hoursOfOperation": "Mon\u2013Fri 7:30 AM\u20137:30 PM",
     "hoursNotes": "Rolling enrollment; students can start mid-semester. Schedules are individualized.",
     "daysOpen": [
       "Monday",
@@ -5269,7 +5269,7 @@
     ],
     "hoursUrl": "https://www.fusionacademy.com/campuses/manhattan-upper-west-side/",
     "admission": "Tutoring $140/session",
-    "admissionNotes": "2026–27: tutoring 10-pack $1,260; 20-pack $2,380; part-time registration $200. Standard courses per term: middle school $6,090; high school $5,525.",
+    "admissionNotes": "2026\u201327: tutoring 10-pack $1,260; 20-pack $2,380; part-time registration $200. Standard courses per term: middle school $6,090; high school $5,525.",
     "costStructure": "Class",
     "minimumAge": null,
     "maximumAge": null,
@@ -5301,7 +5301,7 @@
     "name": "Goddard Riverside - Beacon",
     "organizationType": "Nonprofit",
     "venueType": "School / Education Center",
-    "description": "DYCD-funded Beacon community program at the Joan of Arc school campus: after-school and summer camp for K–8, plus teen, evening, weekend and adult programs.",
+    "description": "DYCD-funded Beacon community program at the Joan of Arc school campus: after-school and summer camp for K\u20138, plus teen, evening, weekend and adult programs.",
     "categories": [
       "Afterschool Care",
       "Learning & Enrichment",
@@ -5321,7 +5321,7 @@
     "locationId": "LOC-0095",
     "locationName": "Joan of Arc Campus",
     "address": "154 W 93rd St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -5330,7 +5330,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "After-school Sept–early June; summer day camp July–August; evening/Saturday sessions (Saturdays end mid-June).",
+    "hoursNotes": "After-school Sept\u2013early June; summer day camp July\u2013August; evening/Saturday sessions (Saturdays end mid-June).",
     "daysOpen": [],
     "hoursUrl": "https://goddard.org/beacon-schedule/",
     "admission": null,
@@ -5358,7 +5358,7 @@
       "https://goddard.org/programs/children-and-youth/beacon/; https://goddard.org/beacon-schedule/; https://hs.ocfs.ny.gov/DCFS/Map/Index/388170"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "State child-care registry flags the Beacon @ MS 118 program as subject to enforcement action — check before publishing. Director Roy Baptiste. Teen/adult programs extend beyond Age Max."
+    "notes": "State child-care registry flags the Beacon @ MS 118 program as subject to enforcement action \u2014 check before publishing. Director Roy Baptiste. Teen/adult programs extend beyond Age Max."
   },
   {
     "slug": "goddard-riverside-lincoln-center",
@@ -5383,7 +5383,7 @@
     "locationId": "LOC-0094",
     "locationName": "Lincoln Square Neighborhood Center",
     "address": "250 W 65th St",
-    "crossStreets": "Amsterdam–West End Ave",
+    "crossStreets": "Amsterdam\u2013West End Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -5392,7 +5392,7 @@
     "setting": "Indoor",
     "locationNotes": "Early childhood center at 243 W 64th St (212-712-9306). Located in Amsterdam Addition.",
     "hoursOfOperation": null,
-    "hoursNotes": "After-school (ages 5–10); summer camp K–7 (ages 4–13); COFA teens 14–26 weekday evenings & Saturdays; RISE teens 13–24.",
+    "hoursNotes": "After-school (ages 5\u201310); summer camp K\u20137 (ages 4\u201313); COFA teens 14\u201326 weekday evenings & Saturdays; RISE teens 13\u201324.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -5420,7 +5420,7 @@
       "https://goddard.org/lsnc/; https://goddard.org/wp-content/uploads/2026/08/LSNC-ASP-26-27-Registration-Form.pdf; https://goddard.org/programs/children-and-youth/summer-camp/; https://insideschools.org/school/03MAVQ"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Programs span early childhood (2–5) through young adults (to 26); Age Max set to 18 for kids' listings. Cross street inferred."
+    "notes": "Programs span early childhood (2\u20135) through young adults (to 26); Age Max set to 18 for kids' listings. Cross street inferred."
   },
   {
     "slug": "harmony-by-karate",
@@ -5441,7 +5441,7 @@
     "locationId": "LOC-0105",
     "locationName": "Harmony By Karate",
     "address": "76 W 85th St, Lower Level",
-    "crossStreets": "Columbus Ave–Central Park West",
+    "crossStreets": "Columbus Ave\u2013Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -5449,7 +5449,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": "Outdoor classes in Riverside Park weather permitting.",
-    "hoursOfOperation": "Tue/Thu 12–6:30 PM; Wed 12–5:15 PM; Sun 10 AM–12 PM",
+    "hoursOfOperation": "Tue/Thu 12\u20136:30 PM; Wed 12\u20135:15 PM; Sun 10 AM\u201312 PM",
     "hoursNotes": null,
     "daysOpen": [
       "Tuesday",
@@ -5485,7 +5485,7 @@
       "https://www.westsiderag.com/2025/04/23/openings-harmony-by-karate-kine-musubi-jewish-voters-unite-aves-pier-i; https://www.westsiderag.com/?p=36811; https://www.atly.com/location/Harmony-By-Karate---Upper-West-Side; https://harmonybykarate.com/contact/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Moved from 251 W 81st St in 2025; one listing shows 76 W 85th St — confirm number. Founder Sensei John P. Mirrione. Website, phone, ages and schedule not captured. Contact page contains conflicting address text (W 8th vs W 85th); confirm before visiting. Prior listing describes special-needs support; verify accommodations."
+    "notes": "Moved from 251 W 81st St in 2025; one listing shows 76 W 85th St \u2014 confirm number. Founder Sensei John P. Mirrione. Website, phone, ages and schedule not captured. Contact page contains conflicting address text (W 8th vs W 85th); confirm before visiting. Prior listing describes special-needs support; verify accommodations."
   },
   {
     "slug": "ibidprep",
@@ -5508,7 +5508,7 @@
     ],
     "locationId": "LOC-0068",
     "locationName": null,
-    "address": "155 W 72nd St, Rooms 403–404",
+    "address": "155 W 72nd St, Rooms 403\u2013404",
     "crossStreets": null,
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -5553,7 +5553,7 @@
     "name": "Imagine Skateboarding",
     "organizationType": "Business",
     "venueType": "Park",
-    "description": "Skateboarding instruction from Imagine Swimming for absolute beginners through advanced skaters — open group sessions and private lessons.",
+    "description": "Skateboarding instruction from Imagine Swimming for absolute beginners through advanced skaters \u2014 open group sessions and private lessons.",
     "categories": [
       "Sports & Movement"
     ],
@@ -5576,7 +5576,7 @@
     "setting": "Outdoor",
     "locationNotes": "Also runs sessions at Pier 25 Skatepark in Tribeca.",
     "hoursOfOperation": null,
-    "hoursNotes": "Outdoor lessons April–December; published spring UWS classes Wednesday and Sunday, 3:20–6 PM starts. Not park operating hours.",
+    "hoursNotes": "Outdoor lessons April\u2013December; published spring UWS classes Wednesday and Sunday, 3:20\u20136 PM starts. Not park operating hours.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": "From $40/class",
@@ -5629,7 +5629,7 @@
     "locationId": "LOC-0081",
     "locationName": "Blessed Sacrament School",
     "address": "147 W 70th St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -5669,7 +5669,7 @@
       "https://www.kidsinthegame.com/; https://winnie.com/place/kids-in-the-game-camps-new-york; https://www.westsiderag.com/?p=66103"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Official site's current camp list doesn't name a UWS location; UWS camp at 147 W 70th comes from directories — confirm it runs in 2027. Ages and pricing not published. Website URL cleaned of tracking parameter."
+    "notes": "Official site's current camp list doesn't name a UWS location; UWS camp at 147 W 70th comes from directories \u2014 confirm it runs in 2027. Ages and pricing not published. Website URL cleaned of tracking parameter."
   },
   {
     "slug": "kids-of-summer-sports-nyc",
@@ -5694,7 +5694,7 @@
     "locationId": "LOC-0083",
     "locationName": "PS 75 gym",
     "address": "735 West End Ave",
-    "crossStreets": "W 95th–W 96th St",
+    "crossStreets": "W 95th\u2013W 96th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -5734,7 +5734,7 @@
       "https://kidvoyage.com/camps/usa/kids-of-summer-sports-nyc; https://enrichment.kids/ny/new-york/kids-of-summer-sports-nyc-school-break-camps; https://mommypoppins.com/index%2Ephp/new-york-city-kids/directory/camps/kids-of-summer-sports-camps"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Website, phone and email not found. Directories give ages 4–15 (camp) and 6–13 (school-break camps). PS 75's own after-school program is run by a separate provider (PS 75 ASP LLC) — confirm KOSS's PS 75 slot. Removed note 'After-school sports' from Website column."
+    "notes": "Website, phone and email not found. Directories give ages 4\u201315 (camp) and 6\u201313 (school-break camps). PS 75's own after-school program is run by a separate provider (PS 75 ASP LLC) \u2014 confirm KOSS's PS 75 slot. Removed note 'After-school sports' from Website column."
   },
   {
     "slug": "kumon",
@@ -5815,7 +5815,7 @@
       "Class"
     ],
     "locationId": "LOC-0120",
-    "locationName": "Launch @ FunFit Kids – 97th Street",
+    "locationName": "Launch @ FunFit Kids \u2013 97th Street",
     "address": null,
     "crossStreets": "W 97th St & West End Ave",
     "neighborhood": "Upper West Side",
@@ -5877,7 +5877,7 @@
     "locationId": "LOC-0063",
     "locationName": "Marlene Meyerson JCC Manhattan",
     "address": "334 Amsterdam Ave",
-    "crossStreets": "W 75th–W 76th St",
+    "crossStreets": "W 75th\u2013W 76th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -5917,7 +5917,7 @@
       "https://www.littlemaestros.com/faq; https://tinyout.com/studios/jcc-manhattan; https://www.littlemaestros.com/contact-us"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Core classes 3 mo–3 yrs; Maestros University for ages 3–5 offered separately. 50% sibling discount."
+    "notes": "Core classes 3 mo\u20133 yrs; Maestros University for ages 3\u20135 offered separately. 50% sibling discount."
   },
   {
     "slug": "mathnasium",
@@ -5925,7 +5925,7 @@
     "name": "Mathnasium",
     "organizationType": "Business",
     "venueType": "School / Education Center",
-    "description": "Personalized K–12 math instruction, homework support and math test preparation.",
+    "description": "Personalized K\u201312 math instruction, homework support and math test preparation.",
     "categories": [
       "STEM",
       "Learning & Enrichment"
@@ -5942,7 +5942,7 @@
     "locationId": "LOC-0064",
     "locationName": "Mathnasium Upper West Side",
     "address": "506 Amsterdam Ave",
-    "crossStreets": "W 84th–W 85th St",
+    "crossStreets": "W 84th\u2013W 85th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -5950,8 +5950,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 2–8 PM; Fri 2–6 PM; Sat 10 AM–3 PM; Sun 10 AM–1 PM",
-    "hoursNotes": "Office hours: Mon–Thu 10 AM–8 PM; Fri 10 AM–6 PM; Sat 10 AM–3 PM; Sun 10 AM–1 PM. Online instruction available.",
+    "hoursOfOperation": "Mon\u2013Thu 2\u20138 PM; Fri 2\u20136 PM; Sat 10 AM\u20133 PM; Sun 10 AM\u20131 PM",
+    "hoursNotes": "Office hours: Mon\u2013Thu 10 AM\u20138 PM; Fri 10 AM\u20136 PM; Sat 10 AM\u20133 PM; Sun 10 AM\u20131 PM. Online instruction available.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -5986,7 +5986,7 @@
       "https://www.mathnasium.com/math-centers/upperwestside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Grades K–12; numeric ages not published."
+    "notes": "Grades K\u201312; numeric ages not published."
   },
   {
     "slug": "modern-martial-arts",
@@ -6009,7 +6009,7 @@
     "locationId": "LOC-0115",
     "locationName": "Modern Martial Arts Upper West Side",
     "address": "103 W 73rd St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -6017,7 +6017,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 12–8 PM; Fri 12–7:30 PM; Sat 8:30 AM–2:15 PM; Sun 8:30 AM–2:30 PM",
+    "hoursOfOperation": "Mon\u2013Thu 12\u20138 PM; Fri 12\u20137:30 PM; Sat 8:30 AM\u20132:15 PM; Sun 8:30 AM\u20132:30 PM",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -6054,7 +6054,7 @@
       "https://www.wellnessliving.com/explore/locations/martial-arts/us-new_york/modern-martial-arts-upper-west-side/; https://sideways.nyc/discover/3LwQffok1Mc8qkkFVW0TwR/modern-martial-arts; https://magicpin.com/usa/New-York/Tribeca/Other/Modern-Martial-Arts-Tribeca/store/2445c37; https://www.mmanewyorkcity.com/locations"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Official location page confirms UWS phone and kids karate ages 3–12. Directory hours not independently verified."
+    "notes": "Official location page confirms UWS phone and kids karate ages 3\u201312. Directory hours not independently verified."
   },
   {
     "slug": "music-together",
@@ -6114,7 +6114,7 @@
       "https://app.mainstreetsites.com/dmn2764/; https://www.musictogethernyc.com/classes.aspx; https://kidpass.com/activities/719/2633/music-together-canta-y-baila-conmigo/eastside-westside-music-together-at-center-for-family-music"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Potential duplicate of Muse Arts (formerly Eastside Westside Music Together). Separate Music Together NYC schedule lists downtown venues; no independent UWS location verified. UWS classes found under Eastside Westside Music Together at Center for Family Music, 102 W 75th St (Garden Level), 212-496-1242 — likely the same provider. Hold public listing pending reconciliation with ORG-0054 Muse Arts."
+    "notes": "Potential duplicate of Muse Arts (formerly Eastside Westside Music Together). Separate Music Together NYC schedule lists downtown venues; no independent UWS location verified. UWS classes found under Eastside Westside Music Together at Center for Family Music, 102 W 75th St (Garden Level), 212-496-1242 \u2014 likely the same provider. Hold public listing pending reconciliation with ORG-0054 Muse Arts."
   },
   {
     "slug": "music-with-rivka",
@@ -6187,7 +6187,7 @@
     "locationId": "LOC-0114",
     "locationName": "The Arena",
     "address": "251 W 60th St",
-    "crossStreets": "Amsterdam–West End Ave",
+    "crossStreets": "Amsterdam\u2013West End Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -6196,7 +6196,7 @@
     "setting": "Indoor",
     "locationNotes": "Two-floor, 5,000 sq ft indoor facility; Club League games Sundays in Central Park and on Randall's Island (moved indoors if rain).",
     "hoursOfOperation": null,
-    "hoursNotes": "Club League: Rookies 4–5, Single-A 6–7, AA 7–9, AAA 9–11, Seniors 11–13. Travel teams ages 7–14.",
+    "hoursNotes": "Club League: Rookies 4\u20135, Single-A 6\u20137, AA 7\u20139, AAA 9\u201311, Seniors 11\u201313. Travel teams ages 7\u201314.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -6249,7 +6249,7 @@
     "locationId": "LOC-0086",
     "locationName": "BASIS Independent Manhattan",
     "address": "795 Columbus Ave",
-    "crossStreets": "W 97th–W 100th St",
+    "crossStreets": "W 97th\u2013W 100th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -6290,7 +6290,7 @@
       "https://www.nory.co/; https://www.westsiderag.com/2024/11/19/winter-soccer-uws-style"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "NORY's site mentions a UWS (76th St) site but not 795 Columbus Ave (which is BASIS Independent Manhattan). Confirm current venue. Site content references 2022–23. Website URL cleaned of tracking parameter."
+    "notes": "NORY's site mentions a UWS (76th St) site but not 795 Columbus Ave (which is BASIS Independent Manhattan). Confirm current venue. Site content references 2022\u201323. Website URL cleaned of tracking parameter."
   },
   {
     "slug": "nyc-elite-gymnastics",
@@ -6314,7 +6314,7 @@
     "locationId": "LOC-0102",
     "locationName": "NYC Elite Gym Upper West Side",
     "address": "200 Riverside Blvd",
-    "crossStreets": "W 69th–W 70th St",
+    "crossStreets": "W 69th\u2013W 70th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10069",
@@ -6493,7 +6493,7 @@
       "https://live-legacy-admin.nypl.org/locations/riverside; https://librarytechnology.org/library/10318; https://web.nypl.org/locations/riverside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Hours conflict across sources (Mon–Thu 10–7 on NYPL legacy page vs. 11–5 on another listing) — confirm on nypl.org. Fully wheelchair accessible."
+    "notes": "Hours conflict across sources (Mon\u2013Thu 10\u20137 on NYPL legacy page vs. 11\u20135 on another listing) \u2014 confirm on nypl.org. Fully wheelchair accessible."
   },
   {
     "slug": "riverside-tennis-association",
@@ -6525,7 +6525,7 @@
     "setting": "Outdoor",
     "locationNotes": "10 public red-clay courts by the Hudson; camp also uses 102nd St courts.",
     "hoursOfOperation": null,
-    "hoursNotes": "Spring and fall junior group lessons; fall 2026 session ran Sep 8–Oct 31. Check weather hotline 212-978-0277.",
+    "hoursNotes": "Spring and fall junior group lessons; fall 2026 session ran Sep 8\u2013Oct 31. Check weather hotline 212-978-0277.",
     "daysOpen": [],
     "hoursUrl": "https://riversidetennis.org/96th-rcta/junior-programs/",
     "admission": null,
@@ -6556,7 +6556,7 @@
       "https://riversideparknyc.org/?p=14; https://riversideparknyc.org/sport-camp/riverside-park-tennis/; https://rcta.info/tennis-lessons-for-juniors.cfm; https://www.rcta.info/rcta-advanced-junior-tennis-clinics.cfm; https://riversidetennis.org/96th-rcta/junior-programs/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Current junior group age range 5–17; older camp and tuition details not reverified. Other courts may require separate location records."
+    "notes": "Current junior group age range 5\u201317; older camp and tuition details not reverified. Other courts may require separate location records."
   },
   {
     "slug": "rocket-club-math",
@@ -6584,9 +6584,9 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Official kindergarten page says 86th–87th; landing page says Amsterdam & 86th. Exact block not independently resolved.",
+    "locationNotes": "Official kindergarten page says 86th\u201387th; landing page says Amsterdam & 86th. Exact block not independently resolved.",
     "hoursOfOperation": null,
-    "hoursNotes": "Scheduled classes; kindergarten readiness offered Fri–Sun.",
+    "hoursNotes": "Scheduled classes; kindergarten readiness offered Fri\u2013Sun.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -6614,7 +6614,7 @@
       "https://www.rocketclub.com/uws-landing; https://www.rocketclub.com/uws-kindergarten-readiness"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "UWS page: ages 3–10, Pre-K through elementary. Cross street corrected to 85th–86th (was 86th–87th). No phone published."
+    "notes": "UWS page: ages 3\u201310, Pre-K through elementary. Cross street corrected to 85th\u201386th (was 86th\u201387th). No phone published."
   },
   {
     "slug": "russian-children-studio",
@@ -6622,7 +6622,7 @@
     "name": "Russian Children Studio",
     "organizationType": "Nonprofit",
     "venueType": "Studio",
-    "description": "Russian-language literacy, arts and culture programs for children — after-school, day programs, camps and cultural events.",
+    "description": "Russian-language literacy, arts and culture programs for children \u2014 after-school, day programs, camps and cultural events.",
     "categories": [
       "Learning & Enrichment",
       "Arts & Creativity"
@@ -6645,16 +6645,16 @@
     "locationId": "LOC-0124",
     "locationName": "Russian Children Studio",
     "address": "225 W 99th St",
-    "crossStreets": "Broadway–Amsterdam Ave",
+    "crossStreets": "Broadway\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Located in the administrative building of St. Michael’s Episcopal Church; program is religiously unaffiliated.",
+    "locationNotes": "Located in the administrative building of St. Michael\u2019s Episcopal Church; program is religiously unaffiliated.",
     "hoursOfOperation": null,
-    "hoursNotes": "Early childhood ages 2–3; afterschool ages 3–19; camps ages 4–8.",
+    "hoursNotes": "Early childhood ages 2\u20133; afterschool ages 3\u201319; camps ages 4\u20138.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -6682,7 +6682,7 @@
       "https://hs.ocfs.ny.gov/dcfs/Search/GetProgramInfo/895454; https://startpage.mapquest.com/us/new-york/russian-children-studio-778361429; https://www.russianchildrenstudio.org/; https://russianchildrenstudio.org/our_space"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "State child-care registry lists its school-age program as open but flags it as subject to enforcement action — check before publishing. Founded 2015 by Maria Bernshteyn. Website and ages not captured. Official website confirms active programming; registry concern not independently rechecked."
+    "notes": "State child-care registry lists its school-age program as open but flags it as subject to enforcement action \u2014 check before publishing. Founded 2015 by Maria Bernshteyn. Website and ages not captured. Official website confirms active programming; registry concern not independently rechecked."
   },
   {
     "slug": "russian-school-of-mathematics",
@@ -6705,7 +6705,7 @@
     "locationId": "LOC-0088",
     "locationName": "RSM Upper West Side",
     "address": "237 W 72nd St",
-    "crossStreets": "Broadway–West End Ave",
+    "crossStreets": "Broadway\u2013West End Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -6714,7 +6714,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "Classes meet 1.5–4 hours per week by grade; see class schedule page.",
+    "hoursNotes": "Classes meet 1.5\u20134 hours per week by grade; see class schedule page.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -6750,7 +6750,7 @@
     "name": "SayNinja",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
-    "description": "Children’s obstacle-course and taekwondo instruction, with camps and birthday parties.",
+    "description": "Children\u2019s obstacle-course and taekwondo instruction, with camps and birthday parties.",
     "categories": [
       "Sports & Movement"
     ],
@@ -6816,7 +6816,7 @@
     "name": "School of Math New York",
     "organizationType": "Business",
     "venueType": "School / Education Center",
-    "description": "Small-group math instruction and exam preparation for grades 1–12.",
+    "description": "Small-group math instruction and exam preparation for grades 1\u201312.",
     "categories": [
       "STEM",
       "Learning & Enrichment"
@@ -6832,7 +6832,7 @@
     "locationId": "LOC-0066",
     "locationName": "SOMATH",
     "address": "226 W 79th St, 1st Floor",
-    "crossStreets": "Broadway–Amsterdam Ave",
+    "crossStreets": "Broadway\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -6840,8 +6840,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 3 PM–10 PM; Sat 9 AM–7 PM; Sun 10 AM–7 PM",
-    "hoursNotes": "Visit page lists Sat 9 AM–7 PM and Sun 10 AM–7 PM; contact page lists Sat 9 AM–6 PM and Sun 10 AM–5 PM. Confirm weekend hours before visiting. Free evaluation by appointment.",
+    "hoursOfOperation": "Mon\u2013Fri 3 PM\u201310 PM; Sat 9 AM\u20137 PM; Sun 10 AM\u20137 PM",
+    "hoursNotes": "Visit page lists Sat 9 AM\u20137 PM and Sun 10 AM\u20137 PM; contact page lists Sat 9 AM\u20136 PM and Sun 10 AM\u20135 PM. Confirm weekend hours before visiting. Free evaluation by appointment.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -6877,7 +6877,7 @@
       "https://www.schoolofmath.us/contact; https://www.schoolofmath.us/visit; https://www.schoolofmath.us/math-tutor-nyc"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Visit page: half a block off Broadway, between Broadway and Amsterdam. Ages inferred from grades 1–12. One entrance step; contact in advance for step-free arrangements."
+    "notes": "Visit page: half a block off Broadway, between Broadway and Amsterdam. Ages inferred from grades 1\u201312. One entrance step; contact in advance for step-free arrangements."
   },
   {
     "slug": "shuffles",
@@ -6905,7 +6905,7 @@
     "locationId": "LOC-0078",
     "locationName": "Studio Maestro",
     "address": "48 W 68th St",
-    "crossStreets": "Columbus Ave–Central Park West",
+    "crossStreets": "Columbus Ave\u2013Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -6944,7 +6944,7 @@
       "https://www.shufflesnyc.com/; https://shufflesnyc.blogspot.com/2025/07/discover-magic-of-musical-theater-kids.html"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Baby Broadway ages 2–3; school blog says 18 months–18 years overall. Pre-professional tracks are audition-only. Founded 1992 by Gail Pennington Crutchfield."
+    "notes": "Baby Broadway ages 2\u20133; school blog says 18 months\u201318 years overall. Pre-professional tracks are audition-only. Founded 1992 by Gail Pennington Crutchfield."
   },
   {
     "slug": "spotlight-kids-ny",
@@ -6952,7 +6952,7 @@
     "name": "Spotlight Kids NY",
     "organizationType": "Business",
     "venueType": "Studio",
-    "description": "After-school children's theater studio — imaginative play, improv, character work and twice-yearly performances on a real stage.",
+    "description": "After-school children's theater studio \u2014 imaginative play, improv, character work and twice-yearly performances on a real stage.",
     "categories": [
       "Arts & Creativity"
     ],
@@ -6982,7 +6982,7 @@
     "daysOpen": [],
     "hoursUrl": "https://spotlightkidsny.com/classes-3/",
     "admission": null,
-    "admissionNotes": "2026–27 tuition $2,500 for ages 3.5–5; $2,845 for ages 5–12; payment plans available. Older group show fee $160; tickets extra.",
+    "admissionNotes": "2026\u201327 tuition $2,500 for ages 3.5\u20135; $2,845 for ages 5\u201312; payment plans available. Older group show fee $160; tickets extra.",
     "costStructure": "Yearly, Semester",
     "minimumAge": 3.5,
     "maximumAge": 12,
@@ -7041,7 +7041,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "Academic year Sept–June. First Steps (2–6), Youth Division (7–18), Pre-Professional (10–18, audition). Summer programs.",
+    "hoursNotes": "Academic year Sept\u2013June. First Steps (2\u20136), Youth Division (7\u201318), Pre-Professional (10\u201318, audition). Summer programs.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -7093,7 +7093,7 @@
     "locationId": "LOC-0096",
     "locationName": "Supermud Pottery",
     "address": "2744 Broadway, 2nd Floor",
-    "crossStreets": "W 105th–W 106th St",
+    "crossStreets": "W 105th\u2013W 106th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -7101,7 +7101,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Tue–Sun 12–6 PM (visiting, by appointment)",
+    "hoursOfOperation": "Tue\u2013Sun 12\u20136 PM (visiting, by appointment)",
     "hoursNotes": "No walk-ins. See children's classes and class schedule pages.",
     "daysOpen": [
       "Tuesday",
@@ -7137,7 +7137,7 @@
       "https://www.supermudpottery.com/; https://www.timeout.com/new-york-kids/education/supermud-pottery-studio; https://www.ceramicsnow.org/?p=13241; https://www.supermudpottery.com/childrensclasses; https://www.supermudpottery.com/in-person-class-registration"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Minimum age applies to independent children’s classes; adult-child minimum age not published. Second floor; accessibility unconfirmed."
+    "notes": "Minimum age applies to independent children\u2019s classes; adult-child minimum age not published. Second floor; accessibility unconfirmed."
   },
   {
     "slug": "tannenbaum-tutors",
@@ -7202,7 +7202,7 @@
   {
     "slug": "teddys-tutoring",
     "organizationId": "ORG-0065",
-    "name": "Teddy’s Tutoring",
+    "name": "Teddy\u2019s Tutoring",
     "organizationType": "Business",
     "venueType": null,
     "description": "Private academic tutoring, test preparation and STEM enrichment across math, science and coding.",
@@ -7251,9 +7251,9 @@
     "instagramUrl": "https://www.instagram.com/teddystutoring",
     "facebookUrl": null,
     "featuredImage": "/images/organizations/teddys-tutoring.jpg",
-    "featuredImageAlt": "Teddy bear tutor illustration for Teddy’s Tutoring",
+    "featuredImageAlt": "Teddy bear tutor illustration for Teddy\u2019s Tutoring",
     "logoUrl": "/logos/teddys-tutoring.png",
-    "logoAlt": "Teddy’s Tutoring logo",
+    "logoAlt": "Teddy\u2019s Tutoring logo",
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
@@ -7282,7 +7282,7 @@
       "Class"
     ],
     "locationId": "LOC-0077",
-    "locationName": "St. Paul & St. Andrew’s UMC",
+    "locationName": "St. Paul & St. Andrew\u2019s UMC",
     "address": "263 W 86th St",
     "crossStreets": null,
     "neighborhood": "Upper West Side",
@@ -7291,8 +7291,8 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Current residency at St. Paul & St. Andrew’s UMC; sanctuary on first floor.",
-    "hoursOfOperation": "Mon–Fri 9 AM–5 PM (office)",
+    "locationNotes": "Current residency at St. Paul & St. Andrew\u2019s UMC; sanctuary on first floor.",
+    "hoursOfOperation": "Mon\u2013Fri 9 AM\u20135 PM (office)",
     "hoursNotes": "Listed hours are office hours; event times vary.",
     "daysOpen": [
       "Monday",
@@ -7354,7 +7354,7 @@
     "locationId": "LOC-0076",
     "locationName": "West Side YMCA",
     "address": "10 W 64th St",
-    "crossStreets": "Central Park West–Broadway",
+    "crossStreets": "Central Park West\u2013Broadway",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -7402,7 +7402,7 @@
     "name": "Tim Morehouse Fencing Club",
     "organizationType": "Business",
     "venueType": "Studio",
-    "description": "Olympian-led saber and épée fencing classes, private lessons and camps for kids, teens and adults.",
+    "description": "Olympian-led saber and \u00e9p\u00e9e fencing classes, private lessons and camps for kids, teens and adults.",
     "categories": [
       "Sports & Movement"
     ],
@@ -7426,7 +7426,7 @@
     "setting": "Indoor",
     "locationNotes": "Current official location list identifies 2710 Broadway as the sole UWS club.",
     "hoursOfOperation": null,
-    "hoursNotes": "Rolling enrollment. Youth 6–12, teens 13–18, adults; Squires 4–6; summer camps ages 6–14.",
+    "hoursNotes": "Rolling enrollment. Youth 6\u201312, teens 13\u201318, adults; Squires 4\u20136; summer camps ages 6\u201314.",
     "daysOpen": [],
     "hoursUrl": "https://www.timmorehousefencing.com/nyc-west-side-104th-broadway",
     "admission": null,
@@ -7476,7 +7476,7 @@
     "locationId": "LOC-0119",
     "locationName": "UWS Kenshikai Karate & BJJ",
     "address": "928 Columbus Ave",
-    "crossStreets": "W 105th–W 106th St",
+    "crossStreets": "W 105th\u2013W 106th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -7534,14 +7534,14 @@
     "locationId": "LOC-0118",
     "locationName": "Upper West Side Piano School",
     "address": "123 W 71st St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Second floor of Grace and St. Paul’s Church; waiting area.",
+    "locationNotes": "Second floor of Grace and St. Paul\u2019s Church; waiting area.",
     "hoursOfOperation": null,
     "hoursNotes": null,
     "daysOpen": [],
@@ -7660,7 +7660,7 @@
     "locationId": "LOC-0109",
     "locationName": null,
     "address": "752 West End Ave",
-    "crossStreets": "W 96th–W 97th St",
+    "crossStreets": "W 96th\u2013W 97th St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10025",
@@ -7791,7 +7791,7 @@
     "locationId": "LOC-0092",
     "locationName": "West Side YMCA",
     "address": "5 W 63rd St",
-    "crossStreets": "Central Park West–Broadway",
+    "crossStreets": "Central Park West\u2013Broadway",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10023",
@@ -7799,8 +7799,8 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 6 AM–9 PM; Sat–Sun 8 AM–5 PM",
-    "hoursNotes": "Teen hours Mon–Fri 3–9 PM, Sat–Sun 8 AM–5 PM. Pool hours on branch schedule page.",
+    "hoursOfOperation": "Mon\u2013Fri 6 AM\u20139 PM; Sat\u2013Sun 8 AM\u20135 PM",
+    "hoursNotes": "Teen hours Mon\u2013Fri 3\u20139 PM, Sat\u2013Sun 8 AM\u20135 PM. Pool hours on branch schedule page.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7838,7 +7838,7 @@
       "https://ymcanyc.org/locations/west-side-ymca; https://www.timeout.com/newyork/things-to-do/west-side-ymca-summer-camp; https://ymcanyc.org/locations/west-side-ymca/membership; https://ymcanyc.org/locations/west-side-ymca/programs-and-classes; https://ymcanyc.org/locations/west-side-ymca/schedules"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Social links are YMCA of Greater NY (not branch-specific). Camps for ages 3–12; ages for other programs vary — left blank. Camp prices from a prior-season listing."
+    "notes": "Social links are YMCA of Greater NY (not branch-specific). Camps for ages 3\u201312; ages for other programs vary \u2014 left blank. Camp prices from a prior-season listing."
   },
   {
     "slug": "wise-wonder-enrichment",
@@ -7861,7 +7861,7 @@
     "locationId": "LOC-0071",
     "locationName": "Wise Wonder Upper West Side",
     "address": "167 W 81st St",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -7870,7 +7870,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
-    "hoursNotes": "Schedule updated monthly; rolling enrollment when space is available. 2026–27 school-year classes run weekdays; Sep 8–Jun 11. No general walk-in hours confirmed.",
+    "hoursNotes": "Schedule updated monthly; rolling enrollment when space is available. 2026\u201327 school-year classes run weekdays; Sep 8\u2013Jun 11. No general walk-in hours confirmed.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7907,7 +7907,7 @@
       "https://wisewonder.com/learning-centers-near-me/upper-west-side/; https://wisewonder.com/wp-content/uploads/2026/03/2026-2027-School-Year-Schedule-UWS.pdf"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Year-round classes for 18 mo–10 yrs; FAQ says 6 mo–10 yrs overall. 2026–27 schedule PDF on site. Pricing not published. Also hello@booknooknyc.com."
+    "notes": "Year-round classes for 18 mo\u201310 yrs; FAQ says 6 mo\u201310 yrs overall. 2026\u201327 schedule PDF on site. Pricing not published. Also hello@booknooknyc.com."
   },
   {
     "slug": "writopia-lab-upper-west-side",
@@ -7915,7 +7915,7 @@
     "name": "Writopia Lab Upper West Side",
     "organizationType": "Nonprofit",
     "venueType": "Studio",
-    "description": "Small creative-writing workshops for kids and teens — fiction, essays, graphic novels, college essays — plus camps and birthday parties.",
+    "description": "Small creative-writing workshops for kids and teens \u2014 fiction, essays, graphic novels, college essays \u2014 plus camps and birthday parties.",
     "categories": [
       "Learning & Enrichment",
       "Arts & Creativity"
@@ -7933,7 +7933,7 @@
     "locationId": "LOC-0100",
     "locationName": "Writopia Lab Upper West Side",
     "address": "155 W 81st St, Suite A",
-    "crossStreets": "Columbus–Amsterdam Ave",
+    "crossStreets": "Columbus\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -7970,7 +7970,7 @@
       "https://www.writopialab.org/regions/nyc-metro/regions-nyc-manhattan; https://www.timeout.com/newyork/education/writopia-lab; https://en.wikipedia.org/wiki/Writopia_Lab"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Most programs ages 8–18; some sources say 4–18 — confirm younger offerings."
+    "notes": "Most programs ages 8\u201318; some sources say 4\u201318 \u2014 confirm younger offerings."
   },
   {
     "slug": "zplayschool",
@@ -7997,7 +7997,7 @@
     "locationId": "LOC-0099",
     "locationName": "ZPlaySchool",
     "address": "211 W 80th St",
-    "crossStreets": "Broadway–Amsterdam Ave",
+    "crossStreets": "Broadway\u2013Amsterdam Ave",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
@@ -8006,7 +8006,7 @@
     "setting": "Indoor",
     "locationNotes": "One flight of stairs, no elevator (bring stroller up).",
     "hoursOfOperation": null,
-    "hoursNotes": "Playgroups ages 1–4; enrichment classes 3+; IMpower Camp 4–12 and summer programs.",
+    "hoursNotes": "Playgroups ages 1\u20134; enrichment classes 3+; IMpower Camp 4\u201312 and summer programs.",
     "daysOpen": [],
     "hoursUrl": null,
     "admission": null,
@@ -8035,6 +8035,6 @@
       "https://lessons.com/nj/west-new-york/other/zplay-school-R8jaVTYn7; https://kidpass.com/activities/535/1951/mini-monet-art-class-russian-immersion/zplayschool; https://www.atly.com/location/ZPlaySchool"
     ],
     "lastVerified": "2026-12-02",
-    "notes": "Address conflict: older listings give 211 W 80th St; newer listings show 131 W 72nd St. Some classes held at a private residence — do not publish that. Website not found. Founder Marina Zurakhinsky."
+    "notes": "Address conflict: older listings give 211 W 80th St; newer listings show 131 W 72nd St. Some classes held at a private residence \u2014 do not publish that. Website not found. Founder Marina Zurakhinsky."
   }
 ]
