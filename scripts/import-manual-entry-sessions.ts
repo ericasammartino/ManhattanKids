@@ -457,8 +457,9 @@ function schedulePatternForType(activityType: string | null): string | null {
 }
 
 /**
- * Align Manual Entry Activity Type labels with site taxonomy / Kidville-style
- * tabs (Camp, Class, …). Spreadsheet often uses "Holiday Camp" / "Summer Camp".
+ * Align Manual Entry Activity Type labels with site taxonomy tabs.
+ * Preserve seasonal camp labels (Holiday Camp / Summer Camp) so Programs
+ * can show them as separate tabs; only collapse bare "Camp(s)".
  */
 function canonicalActivityType(
   raw: string | null,
@@ -466,7 +467,8 @@ function canonicalActivityType(
 ): string {
   const value = (raw ?? "").trim() || fallback;
   const lower = value.toLowerCase();
-  if (/\bcamp\b/.test(lower)) return "Camp";
+  if (lower === "camp" || lower === "camps") return "Camp";
+  if (/\bcamp\b/.test(lower)) return value;
   if (lower === "classes") return "Class";
   if (lower.includes("private")) return "Private Lesson";
   if (lower.includes("birthday")) return "Birthday Party";
@@ -657,6 +659,8 @@ async function main() {
   let locSeq = 1;
   let actSeq = 1;
   let sessSeq = 1;
+  /** When merging, reuse existing Organization IDs so profiles stay linked. */
+  const reusableOrgIdsByName = new Map<string, string>();
 
   if (merge) {
     // Continue ID sequences past existing site JSON so merges don't collide.
@@ -668,6 +672,16 @@ async function main() {
     locSeq = maxNumericId(existingLocs, "Location ID") + 1;
     actSeq = maxNumericId(existingActs, "Activity ID") + 1;
     sessSeq = maxNumericId(existingSess, "Session ID") + 1;
+    for (const org of existingOrgs) {
+      const name = text(org["Organization Name"]);
+      const id = text(org["Organization ID"]);
+      if (!name || !id) continue;
+      const key = normalizeName(canonicalOrgName(name));
+      // Prefer the lowest/first ID if duplicates exist.
+      if (!reusableOrgIdsByName.has(key)) {
+        reusableOrgIdsByName.set(key, id);
+      }
+    }
   }
 
   for (const row of rows) {
@@ -715,7 +729,8 @@ async function main() {
     const zip = parseZip(address);
 
     if (!orgIds.has(orgName)) {
-      const id = `ORG-${pad(orgSeq++)}`;
+      const reuseId = reusableOrgIdsByName.get(normalizeName(orgName));
+      const id = reuseId ?? `ORG-${pad(orgSeq++)}`;
       orgIds.set(orgName, id);
       organizations.push({
         "Organization ID": id,
@@ -788,14 +803,17 @@ async function main() {
     }
     const locId = locIds.get(locKey)!;
 
-    // Same class name → one activity card; times become separate sessions.
+    // Same class name + activity type → one activity card; times become
+    // separate sessions. Include type so Holiday Camp / Summer Camp rows
+    // with the same name stay distinct (Dazzling Discoveries, etc.).
     // Session sheet historically also keyed category + age band.
     const actKey = consolidateByName
-      ? [orgId, className.toLowerCase()].join("|")
+      ? [orgId, className.toLowerCase(), activityType.toLowerCase()].join("|")
       : [
           orgId,
           className.toLowerCase(),
           category,
+          activityType.toLowerCase(),
           ageMin ?? "",
           ageMax ?? "",
         ].join("|");

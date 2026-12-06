@@ -2975,11 +2975,11 @@
       "Technology"
     ],
     "activityTypes": [
-      "Class",
-      "Camp",
+      "Holiday Camp",
+      "Summer Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0045",
+    "locationId": "LOC-0064",
     "locationName": null,
     "address": "971 Columbus Ave, New York, NY 10025",
     "crossStreets": "107th & Columbus",
@@ -4717,9 +4717,9 @@
       "Class",
       "Private Lesson",
       "Birthday Party",
-      "Event"
+      "Summer Camp"
     ],
-    "locationId": "LOC-0106",
+    "locationId": "LOC-0065",
     "locationName": "Broadway TaeKwonDo",
     "address": "2744 Broadway, 2nd Floor, New York, NY 10025",
     "crossStreets": "105th & Broadway",
