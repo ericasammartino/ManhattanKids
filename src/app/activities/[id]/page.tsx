@@ -61,6 +61,23 @@ export default async function ActivityDetailPage({ params }: Props) {
     ? getOrganizationProfileForActivity(activity)
     : undefined;
 
+  // Deduped notes for page bottom (not repeated on each session block).
+  const detailNotes = (() => {
+    const seen = new Set<string>();
+    const notes: string[] = [];
+    const push = (raw: string | null | undefined) => {
+      const note = raw?.trim();
+      if (!note || seen.has(note)) return;
+      seen.add(note);
+      notes.push(note);
+    };
+    push(activity["Notes"]);
+    for (const session of activity.sessions ?? []) {
+      push(session["Notes"]);
+    }
+    return notes;
+  })();
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Back */}
@@ -192,17 +209,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                         </span>
                       )}
                     </div>
-                    {session["Notes"] && (
-                      <div className="mt-2">
-                        <span className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-2.5 py-1 text-[12px] font-medium leading-snug text-[#5A5466]">
-                          <Info
-                            className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094]"
-                            aria-hidden
-                          />
-                          <span className="break-words">{session["Notes"]}</span>
-                        </span>
-                      </div>
-                    )}
                     {(() => {
                       const sessionRegUrl = safeExternalUrl(session["Registration URL"]);
                       return sessionRegUrl ? (
@@ -222,16 +228,21 @@ export default async function ActivityDetailPage({ params }: Props) {
             </div>
           )}
 
-          {/* Notes */}
-          {activity["Notes"] && (
+          {/* Notes — page bottom only (not repeated per session) */}
+          {detailNotes.length > 0 && (
             <div className="flex flex-wrap gap-2" aria-label="Notes">
-              <span className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-3 py-1.5 text-[12.5px] font-medium leading-snug text-[#5A5466]">
-                <Info
-                  className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094]"
-                  aria-hidden
-                />
-                <span className="break-words">{activity["Notes"]}</span>
-              </span>
+              {detailNotes.map((note) => (
+                <span
+                  key={note}
+                  className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-3 py-1.5 text-[12.5px] font-medium leading-snug text-[#5A5466]"
+                >
+                  <Info
+                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094]"
+                    aria-hidden
+                  />
+                  <span className="break-words">{note}</span>
+                </span>
+              ))}
             </div>
           )}
         </div>

@@ -177,7 +177,10 @@ function conciseHoursHeadline(hours: string | null): string {
   return "See schedule below";
 }
 
-function buildGoodToKnowTips(profile: OrganizationProfile): string[] {
+function buildGoodToKnowTips(
+  profile: OrganizationProfile,
+  linkedActivities?: OrganizationLinkedActivities
+): string[] {
   const tips: string[] = [];
   // admissionNotes belong under Plan Your Visit → Admission
   for (const raw of [profile.notes, profile.locationNotes, profile.hoursNotes]) {
@@ -188,6 +191,24 @@ function buildGoodToKnowTips(profile: OrganizationProfile): string[] {
       .filter((part) => part.length > 0);
     tips.push(...parts);
   }
+
+  // Class/program notes (same parent-facing copy as activity detail page bottoms)
+  if (linkedActivities) {
+    const classNotes = new Set<string>();
+    for (const activity of [
+      ...linkedActivities.programs,
+      ...linkedActivities.afterschool,
+    ]) {
+      const activityNote = activity["Notes"]?.trim();
+      if (activityNote) classNotes.add(activityNote);
+      for (const session of activity.sessions ?? []) {
+        const sessionNote = session.Notes?.trim();
+        if (sessionNote) classNotes.add(sessionNote);
+      }
+    }
+    tips.push(...classNotes);
+  }
+
   // De-dupe while preserving order
   return [...new Set(tips)].slice(0, 6);
 }
@@ -280,7 +301,7 @@ export default function OrganizationProfileView({
   const hasWeeklyHours =
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
-  const goodToKnowTips = buildGoodToKnowTips(profile);
+  const goodToKnowTips = buildGoodToKnowTips(profile, linkedActivities);
   const programTypesLabel =
     profile.activityTypes.length > 0
       ? profile.activityTypes.join(", ")
