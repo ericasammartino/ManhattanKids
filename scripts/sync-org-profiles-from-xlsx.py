@@ -92,7 +92,12 @@ LOGO_MAP: dict[str, tuple[str, str]] = {
 }
 
 # Featured photos already in public/ for new orgs (rare — most new orgs have logos only).
-PHOTO_MAP: dict[str, tuple[str, str]] = {}
+PHOTO_MAP: dict[str, tuple[str, str]] = {
+    "broadway-taekwondo": (
+        "/images/organizations/broadway-taekwondo.jpg",
+        "Martial arts class at Broadway TaeKwonDo",
+    ),
+}
 
 # Slugs that are Central Park playgrounds → CPC logo.
 CPC_PLAYGROUND_SLUGS = {

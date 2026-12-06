@@ -15,8 +15,9 @@
  *
  * Manual Entry data wins over Sheets sync:
  *   - Afterschool Manual Entry rows (Activity Type = "Afterschool Program")
- *   - Manual Entry Incoming rows that exist only in local JSON (not in the
- *     Sheets Activities tab), e.g. Kidville Class / Camp / Open Play imports
+ *   - Manual Entry Session / Incoming rows that exist only in local JSON
+ *     (not in the Sheets Activities tab), e.g. Class / Camp / Open Play
+ *     imports for Kidville, Dazzling Discoveries, Broadway TaeKwonDo, …
  * Both are preserved and merged when Sheets sync would otherwise wipe them.
  */
 
@@ -106,9 +107,9 @@ function collectIds(rows: Row[], key: string): Set<string> {
 
 /**
  * Prefer Manual Entry over a Sheets wipe: keep afterschool rows and any
- * local-only Incoming activities (Class / Camp / Open Play / …) that are not
- * present in the Sheets Activities tab, plus their orgs/locations/sessions.
- * Then layer any non-conflicting Sheets rows on top.
+ * local-only Session/Incoming activities (Class / Camp / Open Play / …)
+ * that are not present in the Sheets Activities tab, plus their
+ * orgs/locations/sessions. Then layer any non-conflicting Sheets rows on top.
  */
 function mergePreservingManualEntry(args: {
   outputDir: string;
@@ -133,8 +134,8 @@ function mergePreservingManualEntry(args: {
 
   const preservedActivities = existingActivities.filter((row) => {
     if (isAfterschoolActivity(row)) return true;
-    // Manual Entry Incoming (and other local-only) rows never live in the
-    // Sheets Activities tab — keep them when sync would otherwise drop them.
+    // Manual Entry Session / Incoming (and other local-only) rows never live
+    // in the Sheets Activities tab — keep them when sync would otherwise drop them.
     const id = (row["Activity ID"] ?? "").trim();
     return Boolean(id) && !sheetActivityIdsAll.has(id);
   });

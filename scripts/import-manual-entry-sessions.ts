@@ -139,6 +139,7 @@ const ORG_WEBSITES: Record<string, string> = {
   "Upper West Side Brazilian Jiu-Jitsu / Kenshikai":
     "https://www.uwskenshikai.com/index18316m.php",
   "Broadway TaeKwonDo": "https://broadwaytkd.com/",
+  "Dazzling Discoveries": "https://www.dazzlingdiscoveries.com/",
   "Children’s Aid-Frederick Douglass Community Center":
     "https://www.childrensaidnyc.org/programs/location/frederick-douglass-community-center",
   "Strycker’s Bay Neighborhood Council":
@@ -455,6 +456,26 @@ function schedulePatternForType(activityType: string | null): string | null {
   return "Recurring Weekly";
 }
 
+/**
+ * Align Manual Entry Activity Type labels with site taxonomy / Kidville-style
+ * tabs (Camp, Class, …). Spreadsheet often uses "Holiday Camp" / "Summer Camp".
+ */
+function canonicalActivityType(
+  raw: string | null,
+  fallback: string
+): string {
+  const value = (raw ?? "").trim() || fallback;
+  const lower = value.toLowerCase();
+  if (/\bcamp\b/.test(lower)) return "Camp";
+  if (lower === "classes") return "Class";
+  if (lower.includes("private")) return "Private Lesson";
+  if (lower.includes("birthday")) return "Birthday Party";
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return "Open Play";
+  }
+  return value;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const inputIdx = args.indexOf("--input");
@@ -661,8 +682,10 @@ async function main() {
       text(row.Subcategory),
       unknownSubcategories
     );
-    const activityType =
-      text(row["Activity Type"]) ?? defaultActivityType;
+    const activityType = canonicalActivityType(
+      text(row["Activity Type"]),
+      defaultActivityType
+    );
     const schedulePattern = schedulePatternForType(activityType);
     const ageMin = num(row["Minimum Age"]);
     const ageMax = num(row["Maximum Age"]);
@@ -673,12 +696,13 @@ async function main() {
     const cost = text(row.Cost);
     const price = parseCost(row.Cost);
     // Column M: Erica labels cost with cadence ("Billing Cycle" / "Frequency").
-    // Incoming Data uses "Cost Structure" for Semester / Monthly / Yearly.
+    // Both Manual Entry Session and Incoming Data often put Monthly / Semester /
+    // Class in "Cost Structure" when Billing Cycle is empty — prefer that over null.
     const frequency =
       text(row["Billing Cycle"]) ??
       text(row.Frequency) ??
       text(row["Price Frequency"]) ??
-      (isIncomingSheet ? text(row["Cost Structure"]) : null);
+      text(row["Cost Structure"]);
     const address = text(row.Address);
     const crossStreets = text(row["Cross Streets"]);
     // DB25+: dedicated class blurb (distinct from freeform Notes).
