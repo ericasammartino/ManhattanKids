@@ -456,6 +456,26 @@ function schedulePatternForType(activityType: string | null): string | null {
   return "Recurring Weekly";
 }
 
+/**
+ * Align Manual Entry Activity Type labels with site taxonomy / Kidville-style
+ * tabs (Camp, Class, …). Spreadsheet often uses "Holiday Camp" / "Summer Camp".
+ */
+function canonicalActivityType(
+  raw: string | null,
+  fallback: string
+): string {
+  const value = (raw ?? "").trim() || fallback;
+  const lower = value.toLowerCase();
+  if (/\bcamp\b/.test(lower)) return "Camp";
+  if (lower === "classes") return "Class";
+  if (lower.includes("private")) return "Private Lesson";
+  if (lower.includes("birthday")) return "Birthday Party";
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return "Open Play";
+  }
+  return value;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const inputIdx = args.indexOf("--input");
@@ -662,8 +682,10 @@ async function main() {
       text(row.Subcategory),
       unknownSubcategories
     );
-    const activityType =
-      text(row["Activity Type"]) ?? defaultActivityType;
+    const activityType = canonicalActivityType(
+      text(row["Activity Type"]),
+      defaultActivityType
+    );
     const schedulePattern = schedulePatternForType(activityType);
     const ageMin = num(row["Minimum Age"]);
     const ageMax = num(row["Maximum Age"]);

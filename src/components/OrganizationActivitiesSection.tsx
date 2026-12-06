@@ -60,15 +60,31 @@ interface CampTypeGroup {
   href: string;
 }
 
-function tabLabelForType(activityType: string): { label: string; hint: string | null } {
+/** Collapse spreadsheet variants (Holiday Camp, Classes, …) into one tab key. */
+function canonicalProgramTypeKey(activityType: string): string {
   const lower = activityType.toLowerCase();
+  if (lower.includes("afterschool")) return "Afterschool Program";
+  if (lower === "class" || lower === "classes") return "Class";
+  if (/\bcamp\b/.test(lower)) return "Camp";
+  if (lower.includes("birthday")) return "Birthday Party";
+  if (lower.includes("private")) return "Private Lesson";
+  if (lower.includes("event")) return "Event";
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return "Open Play";
+  }
+  return activityType.trim() || "Class";
+}
+
+function tabLabelForType(activityType: string): { label: string; hint: string | null } {
+  const key = canonicalProgramTypeKey(activityType);
+  const lower = key.toLowerCase();
   if (lower.includes("afterschool")) {
     return { label: "Afterschool", hint: "ongoing" };
   }
-  if (lower === "class" || lower === "classes") {
+  if (lower === "class") {
     return { label: "Classes", hint: "ongoing" };
   }
-  if (lower.includes("camp")) {
+  if (lower === "camp") {
     return { label: "Camps", hint: "seasonal" };
   }
   if (lower.includes("birthday")) {
@@ -80,10 +96,10 @@ function tabLabelForType(activityType: string): { label: string; hint: string | 
   if (lower.includes("event")) {
     return { label: "Events", hint: null };
   }
-  if (lower.includes("open play") || lower.includes("playspace")) {
+  if (lower.includes("open play")) {
     return { label: "Open Play", hint: null };
   }
-  return { label: activityType, hint: null };
+  return { label: key, hint: null };
 }
 
 function isCampActivityType(activityType: string | null | undefined): boolean {
@@ -261,7 +277,7 @@ function buildTabs(
 
   for (const activity of programs) {
     const raw = activity["Activity Type"]?.trim();
-    const key = raw || "Classes";
+    const key = canonicalProgramTypeKey(raw || "Class");
     const list = typeBuckets.get(key) ?? [];
     list.push(activity);
     typeBuckets.set(key, list);
@@ -515,57 +531,52 @@ export default function OrganizationActivitiesSection({
         </div>
       </div>
 
-      {tabs.length > 1 && (
-        <div
-          role="tablist"
-          aria-label="Program types"
-          className="mt-4 flex flex-wrap gap-2"
-        >
-          {tabs.map((tab) => {
-            const selected = tab.id === activeTab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveTabId(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
-                  selected
-                    ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.18)]"
-                    : "border border-[#E8E1D5] bg-[#FAF7F2] text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-white"
-                }`}
-              >
-                <span>{tab.label}</span>
-                {tab.hint && (
-                  <span
-                    className={`font-semibold ${
-                      selected ? "text-white/70" : "text-[#8A8494]"
-                    }`}
-                  >
-                    ({tab.hint})
-                  </span>
-                )}
+      <div
+        role="tablist"
+        aria-label="Program types"
+        className="mt-4 flex flex-wrap gap-2"
+      >
+        {tabs.map((tab) => {
+          const selected = tab.id === activeTab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveTabId(tab.id)}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
+                selected
+                  ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.18)]"
+                  : "border border-[#E8E1D5] bg-[#FAF7F2] text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-white"
+              }`}
+            >
+              <span>{tab.label}</span>
+              {tab.hint && (
                 <span
-                  className={`tabular-nums ${
-                    selected ? "text-[#F6B346]" : "text-[#8A8494]"
+                  className={`font-semibold ${
+                    selected ? "text-white/70" : "text-[#8A8494]"
                   }`}
                 >
-                  {tab.cards.length}
+                  ({tab.hint})
                 </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
+              )}
+              <span
+                className={`tabular-nums ${
+                  selected ? "text-[#F6B346]" : "text-[#8A8494]"
+                }`}
+              >
+                {tab.cards.length}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       <div className="mt-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
-            {activeTab.cards.length ===
-              tabs.reduce((sum, tab) => sum + tab.cards.length, 0)
-              ? "Featured Programs"
-              : `${activeTab.label}`}
+            {activeTab.label}
           </h3>
           {afterschool.length > 0 && activeTab.id === "afterschool" && (
             <Link
