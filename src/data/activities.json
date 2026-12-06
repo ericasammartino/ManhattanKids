@@ -391,7 +391,7 @@
   },
   {
     "Activity ID": "ACT-0014",
-    "Activity Name": "Off the Bimah B\u2019nai Mitzvah: Year 1",
+    "Activity Name": "Off the Bimah B’nai Mitzvah: Year 1",
     "Organization ID": "ORG-0001",
     "Default Location ID": "LOC-0001",
     "Default Location Name": "Marlene Meyerson JCC Manhattan",
@@ -1834,7 +1834,7 @@
     "Activity Name": "COMPASS Afterschool",
     "Organization ID": "ORG-0002",
     "Default Location ID": "LOC-0002",
-    "Default Location Name": "Strycker\u2019s Bay Neighborhood Council",
+    "Default Location Name": "Strycker’s Bay Neighborhood Council",
     "Description": null,
     "Primary Category": "Afterschool Care",
     "Subcategory": "Homework Help, Math, Educational, Tutoring, Arts & Crafts, Science, Technology",
@@ -2074,8 +2074,8 @@
     "Activity Name": "Afterschool Program",
     "Organization ID": "ORG-0004",
     "Default Location ID": "LOC-0004",
-    "Default Location Name": "Children\u2019s Aid-Frederick Douglass Community Center",
-    "Description": "Whether it\u2019s robotics club, a sports team, or homework help, all Children\u2019s Aid community schools and centers provide quality activities that help kids reach their full potential.",
+    "Default Location Name": "Children’s Aid-Frederick Douglass Community Center",
+    "Description": "Whether it’s robotics club, a sports team, or homework help, all Children’s Aid community schools and centers provide quality activities that help kids reach their full potential.",
     "Primary Category": "Afterschool Care",
     "Subcategory": "General Afterschool, Robotics, Sports, Homework Help, Dance",
     "Secondary Categories": null,
@@ -2105,7 +2105,7 @@
     "Organization ID": "ORG-0005",
     "Default Location ID": "LOC-0005",
     "Default Location Name": "Goddard Riverside - Lincoln Center",
-    "Description": "An affordable afterschool program for grades K\u20136 offering homework help, STEM, arts, organized sports, recreational activities, and literacy enrichment in a nurturing environment. School pickup is available from PS 199, PS 452, and the Special Music School.",
+    "Description": "An affordable afterschool program for grades K–6 offering homework help, STEM, arts, organized sports, recreational activities, and literacy enrichment in a nurturing environment. School pickup is available from PS 199, PS 452, and the Special Music School.",
     "Primary Category": "Afterschool Care",
     "Subcategory": "Arts & Crafts, Science, Homework Help, Educational, Sports",
     "Secondary Categories": null,
@@ -2135,7 +2135,7 @@
     "Organization ID": "ORG-0006",
     "Default Location ID": "LOC-0006",
     "Default Location Name": "Goddard Riverside - Beacon",
-    "Description": "An affordable afterschool program for grades K\u20136 offering homework help, STEM, arts, organized sports, recreational activities, and literacy enrichment in a nurturing environment. School pickup is available from PS 199, PS 452, and the Special Music School.",
+    "Description": "An affordable afterschool program for grades K–6 offering homework help, STEM, arts, organized sports, recreational activities, and literacy enrichment in a nurturing environment. School pickup is available from PS 199, PS 452, and the Special Music School.",
     "Primary Category": "Afterschool Care",
     "Subcategory": "Arts & Crafts, Music, Coding, Dance, Sports",
     "Secondary Categories": null,
@@ -2225,7 +2225,7 @@
     "Organization ID": "ORG-0009",
     "Default Location ID": "LOC-0009",
     "Default Location Name": "Riverside Library",
-    "Description": "Free drop-in homework help for kids ages 6\u201312 through NYPL After School, alongside online tutoring and research databases for K\u201312 students.",
+    "Description": "Free drop-in homework help for kids ages 6–12 through NYPL After School, alongside online tutoring and research databases for K–12 students.",
     "Primary Category": "Learning & Enrichment",
     "Subcategory": "Homework Help",
     "Secondary Categories": null,
@@ -2585,7 +2585,7 @@
     "Organization ID": "ORG-0012",
     "Default Location ID": "LOC-0012",
     "Default Location Name": "Writopia Lab Upper West Side",
-    "Description": "This program helps applicants\u2014wherever they are in the college essay writing process, and no matter their prior comfort level with writing\u2014compose a powerful personal essay that transmits who they are in the most important ways.",
+    "Description": "This program helps applicants—wherever they are in the college essay writing process, and no matter their prior comfort level with writing—compose a powerful personal essay that transmits who they are in the most important ways.",
     "Primary Category": "Learning & Enrichment",
     "Subcategory": "Writing",
     "Secondary Categories": null,
@@ -2855,7 +2855,7 @@
     "Organization ID": "ORG-0012",
     "Default Location ID": "LOC-0012",
     "Default Location Name": "Writopia Lab Upper West Side",
-    "Description": "This innovative program\u2014developed in partnership with child development specialists\u2014both leads and follows 2- to 6-year-olds through imaginative adventures that expand vocabulary, improve linear thinking skills, and build confidence in self expression.",
+    "Description": "This innovative program—developed in partnership with child development specialists—both leads and follows 2- to 6-year-olds through imaginative adventures that expand vocabulary, improve linear thinking skills, and build confidence in self expression.",
     "Primary Category": "Learning & Enrichment",
     "Subcategory": "Reading",
     "Secondary Categories": null,
@@ -2885,7 +2885,7 @@
     "Organization ID": "ORG-0012",
     "Default Location ID": "LOC-0012",
     "Default Location Name": "Writopia Lab Upper West Side",
-    "Description": "This program lets every player-adventurer shape a collaborative storyline in a fantasy setting, guided by an experienced Game Leader. We foster creative social engagement and critical thinking skills through campaigns in the world\u2019s most famous tabletop role-playing game.",
+    "Description": "This program lets every player-adventurer shape a collaborative storyline in a fantasy setting, guided by an experienced Game Leader. We foster creative social engagement and critical thinking skills through campaigns in the world’s most famous tabletop role-playing game.",
     "Primary Category": "Play & Exploration",
     "Subcategory": "Gaming",
     "Secondary Categories": null,
@@ -3005,7 +3005,7 @@
     "Organization ID": "ORG-0012",
     "Default Location ID": "LOC-0012",
     "Default Location Name": "Writopia Lab Upper West Side",
-    "Description": "This program lets every player-adventurer shape a collaborative storyline in a fantasy setting, guided by an experienced Game Leader. We foster creative social engagement and critical thinking skills through campaigns in the world\u2019s most famous tabletop role-playing game.",
+    "Description": "This program lets every player-adventurer shape a collaborative storyline in a fantasy setting, guided by an experienced Game Leader. We foster creative social engagement and critical thinking skills through campaigns in the world’s most famous tabletop role-playing game.",
     "Primary Category": "Afterschool Care",
     "Subcategory": "Gaming",
     "Secondary Categories": null,
@@ -3091,7 +3091,7 @@
   },
   {
     "Activity ID": "ACT-0104",
-    "Activity Name": "\u00c9p\u00e9e (Musketeers/Youth)",
+    "Activity Name": "Épée (Musketeers/Youth)",
     "Organization ID": "ORG-0013",
     "Default Location ID": "LOC-0014",
     "Default Location Name": "Tim Morehouse Fencing Club",
@@ -3874,7 +3874,7 @@
     "Activity Name": "Ninja",
     "Organization ID": "ORG-0015",
     "Default Location ID": "LOC-0016",
-    "Default Location Name": "Elliott\u2019s Classes",
+    "Default Location Name": "Elliott’s Classes",
     "Description": "An action-packed ninja class featuring obstacle courses that challenge children to jump, roll, climb, and crawl while developing agility, strength, flexibility, coordination, focus, and confidence.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts, Sports",
@@ -3904,7 +3904,7 @@
     "Activity Name": "Gymnastics - Tumbling (Beginner/Intermediate)",
     "Organization ID": "ORG-0015",
     "Default Location ID": "LOC-0016",
-    "Default Location Name": "Elliott\u2019s Classes",
+    "Default Location Name": "Elliott’s Classes",
     "Description": "An intermediate tumbling class building on foundational gymnastics skills and introducing front and back handsprings, bridge kickovers, and front limbers. Students must be able to perform, or be close to mastering, a cartwheel and forward roll.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Gymnastics, Sports",
@@ -5281,7 +5281,7 @@
   },
   {
     "Activity ID": "ACT-0177",
-    "Activity Name": "Samurai \u2014 Sparring",
+    "Activity Name": "Samurai — Sparring",
     "Organization ID": "ORG-0018",
     "Default Location ID": "LOC-0019",
     "Default Location Name": "Discovery Programs",
@@ -5675,7 +5675,7 @@
     "Organization ID": "ORG-0003",
     "Default Location ID": "LOC-0021",
     "Default Location Name": "West Side YMCA",
-    "Description": "A swim class focused on independent swimming, rhythmic breathing, coordinated arm and leg movements, treading water, and water safety. Children must have mastered Stage 2 skills but are not yet able to swim 10\u201315 yards on their front and back.",
+    "Description": "A swim class focused on independent swimming, rhythmic breathing, coordinated arm and leg movements, treading water, and water safety. Children must have mastered Stage 2 skills but are not yet able to swim 10–15 yards on their front and back.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Swimming, Sports",
     "Secondary Categories": null,
@@ -6721,7 +6721,7 @@
   },
   {
     "Activity ID": "ACT-0231",
-    "Activity Name": "After School \u2013 Single Session",
+    "Activity Name": "After School – Single Session",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
     "Default Location Name": "PLAYDAY UWS",
@@ -6751,7 +6751,7 @@
   },
   {
     "Activity ID": "ACT-0232",
-    "Activity Name": "After School \u2013 10 Pack",
+    "Activity Name": "After School – 10 Pack",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
     "Default Location Name": "PLAYDAY UWS",
@@ -6781,7 +6781,7 @@
   },
   {
     "Activity ID": "ACT-0233",
-    "Activity Name": "After School \u2013 Month-to-Month",
+    "Activity Name": "After School – Month-to-Month",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
     "Default Location Name": "PLAYDAY UWS",
@@ -6811,7 +6811,7 @@
   },
   {
     "Activity ID": "ACT-0234",
-    "Activity Name": "After School \u2013 All-Inclusive Membership",
+    "Activity Name": "After School – All-Inclusive Membership",
     "Organization ID": "ORG-0023",
     "Default Location ID": "LOC-0028",
     "Default Location Name": "PLAYDAY UWS",
@@ -6845,7 +6845,7 @@
     "Organization ID": "ORG-0024",
     "Default Location ID": "LOC-0029",
     "Default Location Name": "Spotlight Kids NY",
-    "Description": "A full musical theater experience combining singing, dancing, acting, and choreography, culminating in a production of Grease on a NYC stage complete with costumes, sets, props, and lighting. Performances take place May 10\u201323, 2027.",
+    "Description": "A full musical theater experience combining singing, dancing, acting, and choreography, culminating in a production of Grease on a NYC stage complete with costumes, sets, props, and lighting. Performances take place May 10–23, 2027.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Performing Arts, Theater",
     "Secondary Categories": null,
@@ -6875,7 +6875,7 @@
     "Organization ID": "ORG-0024",
     "Default Location ID": "LOC-0029",
     "Default Location Name": "Spotlight Kids NY",
-    "Description": "A full musical theater experience combining singing, dancing, and acting, culminating in a production of The Lion King on a NYC stage complete with costumes, sets, props, and lighting. Performances take place May 10\u201323, 2027.",
+    "Description": "A full musical theater experience combining singing, dancing, and acting, culminating in a production of The Lion King on a NYC stage complete with costumes, sets, props, and lighting. Performances take place May 10–23, 2027.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Performing Arts, Theater",
     "Secondary Categories": null,
@@ -6935,7 +6935,7 @@
     "Organization ID": "ORG-0025",
     "Default Location ID": "LOC-0030",
     "Default Location Name": "West Side Dance Studio",
-    "Description": "Hip Hop is an energetic, street-style dance form focused on rhythm, groove, and freestyle expression. Students learn foundational steps, musicality, and high-energy choreography inspired by today\u2019s music and culture.",
+    "Description": "Hip Hop is an energetic, street-style dance form focused on rhythm, groove, and freestyle expression. Students learn foundational steps, musicality, and high-energy choreography inspired by today’s music and culture.",
     "Primary Category": "Arts & Creativity, Sports & Movement",
     "Subcategory": "Dance, Hip-hop, Performing Arts",
     "Secondary Categories": null,
@@ -7291,7 +7291,7 @@
   },
   {
     "Activity ID": "ACT-0250",
-    "Activity Name": "Challengers UWS (500\u20131000 USCF guidance)",
+    "Activity Name": "Challengers UWS (500–1000 USCF guidance)",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
     "Default Location Name": "Chess Max Academy",
@@ -7321,7 +7321,7 @@
   },
   {
     "Activity ID": "ACT-0251",
-    "Activity Name": "STARS UWS (1000\u20131400 USCF guidance)",
+    "Activity Name": "STARS UWS (1000–1400 USCF guidance)",
     "Organization ID": "ORG-0027",
     "Default Location ID": "LOC-0032",
     "Default Location Name": "Chess Max Academy",
@@ -7625,7 +7625,7 @@
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
     "Default Location Name": "Bonjour",
-    "Description": "Fluency Intensive is laser-focused on speaking \u2013 building muscle memory and retention and Language Workshop builds vocabulary, grammar, and speaking skills.",
+    "Description": "Fluency Intensive is laser-focused on speaking – building muscle memory and retention and Language Workshop builds vocabulary, grammar, and speaking skills.",
     "Primary Category": "Learning & Enrichment",
     "Subcategory": "Language, Educational",
     "Secondary Categories": null,
@@ -7655,7 +7655,7 @@
     "Organization ID": "ORG-0030",
     "Default Location ID": "LOC-0035",
     "Default Location Name": "Bonjour",
-    "Description": "Private Tutoring supports your child\u2019s existing program or uses our own proven methods.",
+    "Description": "Private Tutoring supports your child’s existing program or uses our own proven methods.",
     "Primary Category": "Learning & Enrichment",
     "Subcategory": "Language, Educational",
     "Secondary Categories": null,
@@ -7805,7 +7805,7 @@
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
     "Default Location Name": "Super Soccer Stars",
-    "Description": "A soccer class for ages 4\u20135 focused on ball control, dribbling, shooting, and passing through fun, game-like activities that build confidence, teamwork, sportsmanship, and leadership skills.",
+    "Description": "A soccer class for ages 4–5 focused on ball control, dribbling, shooting, and passing through fun, game-like activities that build confidence, teamwork, sportsmanship, and leadership skills.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Soccer, Sports",
     "Secondary Categories": null,
@@ -7835,7 +7835,7 @@
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
     "Default Location Name": "Super Soccer Stars",
-    "Description": "A soccer class for ages 5\u20137 focused on developing more advanced techniques, game strategies, field awareness, and an understanding of soccer rules while building confidence, teamwork, leadership, and sportsmanship.",
+    "Description": "A soccer class for ages 5–7 focused on developing more advanced techniques, game strategies, field awareness, and an understanding of soccer rules while building confidence, teamwork, leadership, and sportsmanship.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Soccer, Sports",
     "Secondary Categories": null,
@@ -7865,7 +7865,7 @@
     "Organization ID": "ORG-0033",
     "Default Location ID": "LOC-0038",
     "Default Location Name": "Super Soccer Stars",
-    "Description": "A soccer class for ages 7\u201310 focused on improving technical skills, tactical understanding, ball control, and decision-making through one-on-one dribbling and defending drills while encouraging teamwork, friendships, and a love of the game.",
+    "Description": "A soccer class for ages 7–10 focused on improving technical skills, tactical understanding, ball control, and decision-making through one-on-one dribbling and defending drills while encouraging teamwork, friendships, and a love of the game.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Soccer, Sports",
     "Secondary Categories": null,
@@ -7985,7 +7985,7 @@
     "Organization ID": "ORG-0034",
     "Default Location ID": "LOC-0039",
     "Default Location Name": "Modern Martial Arts",
-    "Description": "An introductory martial arts class for ages 7\u201312 focused on proper technique, physical fitness, strength, forms, and discipline. Students work toward black belt through consistent practice, effort, and goal-oriented achievement.",
+    "Description": "An introductory martial arts class for ages 7–12 focused on proper technique, physical fitness, strength, forms, and discipline. Students work toward black belt through consistent practice, effort, and goal-oriented achievement.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts, Sports",
     "Secondary Categories": null,
@@ -8731,7 +8731,7 @@
   },
   {
     "Activity ID": "ACT-0298",
-    "Activity Name": "Private Piano Lessons \u2013 In-studio (30 min)",
+    "Activity Name": "Private Piano Lessons – In-studio (30 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
     "Default Location Name": "UWS Piano School",
@@ -8761,7 +8761,7 @@
   },
   {
     "Activity ID": "ACT-0299",
-    "Activity Name": "Private Piano Lessons \u2013 In-studio (45 min)",
+    "Activity Name": "Private Piano Lessons – In-studio (45 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
     "Default Location Name": "UWS Piano School",
@@ -8791,7 +8791,7 @@
   },
   {
     "Activity ID": "ACT-0300",
-    "Activity Name": "Private Piano Lessons \u2013 In-studio (60 min)",
+    "Activity Name": "Private Piano Lessons – In-studio (60 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0042",
     "Default Location Name": "UWS Piano School",
@@ -8821,7 +8821,7 @@
   },
   {
     "Activity ID": "ACT-0301",
-    "Activity Name": "Private Piano Lessons \u2013 In-home (30 min)",
+    "Activity Name": "Private Piano Lessons – In-home (30 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
     "Default Location Name": "UWS Piano School",
@@ -8851,7 +8851,7 @@
   },
   {
     "Activity ID": "ACT-0302",
-    "Activity Name": "Private Piano Lessons \u2013 In-home (45 min)",
+    "Activity Name": "Private Piano Lessons – In-home (45 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
     "Default Location Name": "UWS Piano School",
@@ -8881,7 +8881,7 @@
   },
   {
     "Activity ID": "ACT-0303",
-    "Activity Name": "Private Piano Lessons \u2013 In-home (60 min)",
+    "Activity Name": "Private Piano Lessons – In-home (60 min)",
     "Organization ID": "ORG-0037",
     "Default Location ID": "LOC-0043",
     "Default Location Name": "UWS Piano School",
@@ -8915,7 +8915,7 @@
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
-    "Description": "A karate class for ages 6\u201312 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
+    "Description": "A karate class for ages 6–12 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts",
     "Secondary Categories": null,
@@ -8941,11 +8941,11 @@
   },
   {
     "Activity ID": "ACT-0305",
-    "Activity Name": "Karate \u2013 Sparring Supplement",
+    "Activity Name": "Karate – Sparring Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
-    "Description": "A karate class for ages 6\u201312 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
+    "Description": "A karate class for ages 6–12 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts",
     "Secondary Categories": null,
@@ -8975,7 +8975,7 @@
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
-    "Description": "A karate class for ages 6\u201312 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
+    "Description": "A karate class for ages 6–12 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts",
     "Secondary Categories": null,
@@ -9031,7 +9031,7 @@
   },
   {
     "Activity ID": "ACT-0308",
-    "Activity Name": "Brazilian Jiu-Jitsu \u2013 No Gi",
+    "Activity Name": "Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9061,7 +9061,7 @@
   },
   {
     "Activity ID": "ACT-0309",
-    "Activity Name": "Brazilian Jiu-Jitsu \u2013 Advanced Supplement",
+    "Activity Name": "Brazilian Jiu-Jitsu – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9091,7 +9091,7 @@
   },
   {
     "Activity ID": "ACT-0310",
-    "Activity Name": "Brazilian Jiu-Jitsu for Young Women \u2013 No Gi",
+    "Activity Name": "Brazilian Jiu-Jitsu for Young Women – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9121,7 +9121,7 @@
   },
   {
     "Activity ID": "ACT-0311",
-    "Activity Name": "Brazilian Jiu-Jitsu \u2013 No Gi",
+    "Activity Name": "Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9151,11 +9151,11 @@
   },
   {
     "Activity ID": "ACT-0312",
-    "Activity Name": "Kids Karate \u2013 Advanced Supplement",
+    "Activity Name": "Kids Karate – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
-    "Description": "A karate class for ages 6\u201312 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
+    "Description": "A karate class for ages 6–12 emphasizing physical and mental development through traditional karate techniques, katas, and strengthening exercises. Students build confidence, strength, and discipline while progressing at their own pace.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts",
     "Secondary Categories": null,
@@ -9211,7 +9211,7 @@
   },
   {
     "Activity ID": "ACT-0314",
-    "Activity Name": "Kids Brazilian Jiu-Jitsu \u2013 No Gi",
+    "Activity Name": "Kids Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9241,7 +9241,7 @@
   },
   {
     "Activity ID": "ACT-0315",
-    "Activity Name": "Kids Brazilian Jiu-Jitsu \u2013 Advanced Supplement",
+    "Activity Name": "Kids Brazilian Jiu-Jitsu – Advanced Supplement",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9271,7 +9271,7 @@
   },
   {
     "Activity ID": "ACT-0316",
-    "Activity Name": "Kids Brazilian Jiu-Jitsu \u2013 No Gi",
+    "Activity Name": "Kids Brazilian Jiu-Jitsu – No Gi",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9301,7 +9301,7 @@
   },
   {
     "Activity ID": "ACT-0317",
-    "Activity Name": "Kids Karate \u2013 Private 1:1",
+    "Activity Name": "Kids Karate – Private 1:1",
     "Organization ID": "ORG-0038",
     "Default Location ID": "LOC-0044",
     "Default Location Name": "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
@@ -9451,7 +9451,7 @@
   },
   {
     "Activity ID": "ACT-0322",
-    "Activity Name": "I Wanna Be\u2026 An Astronaut!",
+    "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
     "Default Location Name": "Launch Math + Science Centers",
@@ -9545,7 +9545,7 @@
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
     "Default Location Name": "Launch Math + Science Centers",
-    "Description": "A personalized K\u20138 math enrichment program for all skill levels, combining hands-on learning, technology, and real-world problem-solving. Students receive customized learning plans based on an initial assessment and approximately 30 minutes of one-on-one instruction per visit.",
+    "Description": "A personalized K–8 math enrichment program for all skill levels, combining hands-on learning, technology, and real-world problem-solving. Students receive customized learning plans based on an initial assessment and approximately 30 minutes of one-on-one instruction per visit.",
     "Primary Category": "STEM, Learning & Enrichment",
     "Subcategory": "Math, Tutoring",
     "Secondary Categories": null,
@@ -9571,7 +9571,7 @@
   },
   {
     "Activity ID": "ACT-0326",
-    "Activity Name": "I Wanna Be\u2026 A Zookeeper!",
+    "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
     "Default Location Name": "Launch Math + Science Centers",
@@ -9691,7 +9691,7 @@
   },
   {
     "Activity ID": "ACT-0330",
-    "Activity Name": "I Wanna Be\u2026 An Animator!",
+    "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
     "Default Location Name": "Launch Math + Science Centers",
@@ -9785,7 +9785,7 @@
     "Organization ID": "ORG-0040",
     "Default Location ID": "LOC-0046",
     "Default Location Name": "Launch Math + Science Centers",
-    "Description": "A hands-on STEM class for grades K\u20135 exploring coding, robotics, physics, biology, chemistry, and engineering through varied experiments and creative projects. Activities are tailored to students\u2019 skill levels, with no prior coding experience required.",
+    "Description": "A hands-on STEM class for grades K–5 exploring coding, robotics, physics, biology, chemistry, and engineering through varied experiments and creative projects. Activities are tailored to students’ skill levels, with no prior coding experience required.",
     "Primary Category": "STEM, Learning & Enrichment",
     "Subcategory": null,
     "Secondary Categories": null,
@@ -9901,7 +9901,7 @@
   },
   {
     "Activity ID": "ACT-0337",
-    "Activity Name": "I Wanna Be\u2026 An Astronaut!",
+    "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -9961,7 +9961,7 @@
   },
   {
     "Activity ID": "ACT-0339",
-    "Activity Name": "I Wanna Be\u2026 A Zookeeper!",
+    "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -10051,7 +10051,7 @@
   },
   {
     "Activity ID": "ACT-0342",
-    "Activity Name": "I Wanna Be\u2026 An Animator!",
+    "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -10111,7 +10111,7 @@
   },
   {
     "Activity ID": "ACT-0344",
-    "Activity Name": "I Wanna Be\u2026 An Astronaut!",
+    "Activity Name": "I Wanna Be… An Astronaut!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -10171,7 +10171,7 @@
   },
   {
     "Activity ID": "ACT-0346",
-    "Activity Name": "I Wanna Be\u2026 A Zookeeper!",
+    "Activity Name": "I Wanna Be… A Zookeeper!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -10231,7 +10231,7 @@
   },
   {
     "Activity ID": "ACT-0348",
-    "Activity Name": "I Wanna Be\u2026 An Animator!",
+    "Activity Name": "I Wanna Be… An Animator!",
     "Organization ID": "ORG-0041",
     "Default Location ID": "LOC-0047",
     "Default Location Name": "Launch @ FunFit Kids",
@@ -10264,7 +10264,7 @@
     "Activity Name": "Introduction to Art",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
-    "Default Location Name": "Children's Art Classes \u2013 NYC",
+    "Default Location Name": "Children's Art Classes – NYC",
     "Description": "This introductory art class teaches foundational skills, tools, and techniques through exploration of various art media. Students build confidence, develop creativity, and discover their artistic abilities through experimentation and creative decision-making.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Visual Arts",
@@ -10294,7 +10294,7 @@
     "Activity Name": "Beginning Art",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
-    "Default Location Name": "Children's Art Classes \u2013 NYC",
+    "Default Location Name": "Children's Art Classes – NYC",
     "Description": "This two-year art program develops advanced artistic skills, techniques, and vocabulary through hands-on projects using a variety of materials and tools. Students build confidence, strengthen their understanding of artistic concepts, and explore new forms of creative expression.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Visual Arts",
@@ -10324,7 +10324,7 @@
     "Activity Name": "Art 1",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
-    "Default Location Name": "Children's Art Classes \u2013 NYC",
+    "Default Location Name": "Children's Art Classes – NYC",
     "Description": "This foundational art class explores line, value, texture, and color theory through pencil portraits, charcoal still lifes, ink designs, and scratchboard art. No prior experience is required.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Visual Arts",
@@ -10354,7 +10354,7 @@
     "Activity Name": "Art 2 (Advanced)",
     "Organization ID": "ORG-0042",
     "Default Location ID": "LOC-0048",
-    "Default Location Name": "Children's Art Classes \u2013 NYC",
+    "Default Location Name": "Children's Art Classes – NYC",
     "Description": "This intermediate art class builds upon foundational drawing skills and color theory through figure drawing, watercolor landscapes, architectural design, ink wash, clay, and pastel portraits. Completion of Art 1 is required.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Visual Arts",
@@ -10411,7 +10411,7 @@
   },
   {
     "Activity ID": "ACT-0354",
-    "Activity Name": "Private Music Lessons \u2014 30 minutes",
+    "Activity Name": "Private Music Lessons — 30 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
     "Default Location Name": "Bloomingdale School of Music",
@@ -10441,7 +10441,7 @@
   },
   {
     "Activity ID": "ACT-0355",
-    "Activity Name": "Private Music Lessons \u2014 45 minutes",
+    "Activity Name": "Private Music Lessons — 45 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
     "Default Location Name": "Bloomingdale School of Music",
@@ -10471,7 +10471,7 @@
   },
   {
     "Activity ID": "ACT-0356",
-    "Activity Name": "Private Music Lessons \u2014 60 minutes",
+    "Activity Name": "Private Music Lessons — 60 minutes",
     "Organization ID": "ORG-0044",
     "Default Location ID": "LOC-0050",
     "Default Location Name": "Bloomingdale School of Music",
@@ -11015,7 +11015,7 @@
     "Organization ID": "ORG-0046",
     "Default Location ID": "LOC-0052",
     "Default Location Name": "Imagine Skateboarding",
-    "Description": "A small-group skateboarding class focused on safety, balance, board control, skatepark etiquette, and the fundamentals of skating. With a maximum of four children per instructor, students build confidence and develop new skills at their own pace while exploring NYC\u2019s skateboarding culture.",
+    "Description": "A small-group skateboarding class focused on safety, balance, board control, skatepark etiquette, and the fundamentals of skating. With a maximum of four children per instructor, students build confidence and develop new skills at their own pace while exploring NYC’s skateboarding culture.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Skateboarding",
     "Secondary Categories": null,
@@ -11045,7 +11045,7 @@
     "Organization ID": "ORG-0046",
     "Default Location ID": "LOC-0052",
     "Default Location Name": "Imagine Skateboarding",
-    "Description": "A small-group skateboarding class focused on safety, balance, board control, skatepark etiquette, and the fundamentals of skating. With a maximum of four children per instructor, students build confidence and develop new skills at their own pace while exploring NYC\u2019s skateboarding culture.",
+    "Description": "A small-group skateboarding class focused on safety, balance, board control, skatepark etiquette, and the fundamentals of skating. With a maximum of four children per instructor, students build confidence and develop new skills at their own pace while exploring NYC’s skateboarding culture.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Skateboarding",
     "Secondary Categories": null,
@@ -11431,7 +11431,7 @@
   },
   {
     "Activity ID": "ACT-0388",
-    "Activity Name": "Russian \u2013 Zvezdochety",
+    "Activity Name": "Russian – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11461,7 +11461,7 @@
   },
   {
     "Activity ID": "ACT-0389",
-    "Activity Name": "Theater \u2013 Zvezdochety",
+    "Activity Name": "Theater – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11491,7 +11491,7 @@
   },
   {
     "Activity ID": "ACT-0390",
-    "Activity Name": "Literature \u2013 Zvezdochety",
+    "Activity Name": "Literature – Zvezdochety",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11521,7 +11521,7 @@
   },
   {
     "Activity ID": "ACT-0391",
-    "Activity Name": "Theater \u2013 Mumi-Trolli",
+    "Activity Name": "Theater – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11551,7 +11551,7 @@
   },
   {
     "Activity ID": "ACT-0392",
-    "Activity Name": "Literature \u2013 Mumi-Trolli",
+    "Activity Name": "Literature – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11581,7 +11581,7 @@
   },
   {
     "Activity ID": "ACT-0393",
-    "Activity Name": "The World Around Us \u2013 Mumi-Trolli",
+    "Activity Name": "The World Around Us – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11611,7 +11611,7 @@
   },
   {
     "Activity ID": "ACT-0394",
-    "Activity Name": "Russian \u2013 Mumi-Trolli",
+    "Activity Name": "Russian – Mumi-Trolli",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11641,7 +11641,7 @@
   },
   {
     "Activity ID": "ACT-0395",
-    "Activity Name": "Theater \u2013 Pochemuchki",
+    "Activity Name": "Theater – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11671,7 +11671,7 @@
   },
   {
     "Activity ID": "ACT-0396",
-    "Activity Name": "Literature \u2013 Pochemuchki",
+    "Activity Name": "Literature – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11701,7 +11701,7 @@
   },
   {
     "Activity ID": "ACT-0397",
-    "Activity Name": "Russian \u2013 Pochemuchki",
+    "Activity Name": "Russian – Pochemuchki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11731,7 +11731,7 @@
   },
   {
     "Activity ID": "ACT-0398",
-    "Activity Name": "Theater \u2013 Smeshariki",
+    "Activity Name": "Theater – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11761,7 +11761,7 @@
   },
   {
     "Activity ID": "ACT-0399",
-    "Activity Name": "Literature \u2013 Smeshariki",
+    "Activity Name": "Literature – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11791,7 +11791,7 @@
   },
   {
     "Activity ID": "ACT-0400",
-    "Activity Name": "Russian \u2013 Smeshariki",
+    "Activity Name": "Russian – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11821,7 +11821,7 @@
   },
   {
     "Activity ID": "ACT-0401",
-    "Activity Name": "Art History \u2013 Smeshariki",
+    "Activity Name": "Art History – Smeshariki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11851,7 +11851,7 @@
   },
   {
     "Activity ID": "ACT-0402",
-    "Activity Name": "Literature \u2013 Umniki",
+    "Activity Name": "Literature – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11881,7 +11881,7 @@
   },
   {
     "Activity ID": "ACT-0403",
-    "Activity Name": "Russian \u2013 Umniki",
+    "Activity Name": "Russian – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11911,7 +11911,7 @@
   },
   {
     "Activity ID": "ACT-0404",
-    "Activity Name": "Theater \u2013 Umniki",
+    "Activity Name": "Theater – Umniki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11941,7 +11941,7 @@
   },
   {
     "Activity ID": "ACT-0405",
-    "Activity Name": "Book Club \u2013 Snusmumriki",
+    "Activity Name": "Book Club – Snusmumriki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -11971,7 +11971,7 @@
   },
   {
     "Activity ID": "ACT-0406",
-    "Activity Name": "Activity Class \u2013 Vishenki",
+    "Activity Name": "Activity Class – Vishenki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -12001,7 +12001,7 @@
   },
   {
     "Activity ID": "ACT-0407",
-    "Activity Name": "Language Class \u2013 Vishenki",
+    "Activity Name": "Language Class – Vishenki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -12031,7 +12031,7 @@
   },
   {
     "Activity ID": "ACT-0408",
-    "Activity Name": "Grammar & Writing \u2013 Malinki",
+    "Activity Name": "Grammar & Writing – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -12061,7 +12061,7 @@
   },
   {
     "Activity ID": "ACT-0409",
-    "Activity Name": "Activity Class \u2013 Malinki",
+    "Activity Name": "Activity Class – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -12091,7 +12091,7 @@
   },
   {
     "Activity ID": "ACT-0410",
-    "Activity Name": "Reading & Speaking \u2013 Malinki",
+    "Activity Name": "Reading & Speaking – Malinki",
     "Organization ID": "ORG-0048",
     "Default Location ID": "LOC-0054",
     "Default Location Name": "Russian Children Studio",
@@ -12147,7 +12147,7 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "0\u20131 years training \u00b7 2\u20133 years training"
+    "Notes": "0–1 years training · 2–3 years training"
   },
   {
     "Activity ID": "ACT-0412",
@@ -12237,7 +12237,7 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "0\u20131 years training"
+    "Notes": "0–1 years training"
   },
   {
     "Activity ID": "ACT-0415",
@@ -12267,7 +12267,7 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "1\u20132 years training"
+    "Notes": "1–2 years training"
   },
   {
     "Activity ID": "ACT-0416",
@@ -12627,7 +12627,7 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "0\u20131 years training"
+    "Notes": "0–1 years training"
   },
   {
     "Activity ID": "ACT-0428",
@@ -12657,7 +12657,7 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "2\u20133 years training"
+    "Notes": "2–3 years training"
   },
   {
     "Activity ID": "ACT-0429",
@@ -12721,7 +12721,7 @@
   },
   {
     "Activity ID": "ACT-0431",
-    "Activity Name": "Elementary Musical Production \u2013 Red Cast",
+    "Activity Name": "Elementary Musical Production – Red Cast",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
     "Default Location Name": "Broadway Rise",
@@ -12871,7 +12871,7 @@
   },
   {
     "Activity ID": "ACT-0436",
-    "Activity Name": "Junior Musical Production \u2013 Red Cast",
+    "Activity Name": "Junior Musical Production – Red Cast",
     "Organization ID": "ORG-0050",
     "Default Location ID": "LOC-0056",
     "Default Location Name": "Broadway Rise",
@@ -12935,7 +12935,7 @@
     "Organization ID": "ORG-0051",
     "Default Location ID": "LOC-0058",
     "Default Location Name": "Music with Rivka",
-    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children\u2019s songs to folk, jazz, and rock.",
+    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children’s songs to folk, jazz, and rock.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Music",
     "Secondary Categories": null,
@@ -12965,7 +12965,7 @@
     "Organization ID": "ORG-0051",
     "Default Location ID": "LOC-0059",
     "Default Location Name": "Music with Rivka",
-    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children\u2019s songs to folk, jazz, and rock.",
+    "Description": "Kids play percussion, ukulele, and guitar, and sing and move to everything from classic children’s songs to folk, jazz, and rock.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Music",
     "Secondary Categories": null,
@@ -12995,7 +12995,7 @@
     "Organization ID": "ORG-0051",
     "Default Location ID": "LOC-0058",
     "Default Location Name": "Music with Rivka",
-    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children\u2019s songs, folk, jazz, and rock.",
+    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children’s songs, folk, jazz, and rock.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Music",
     "Secondary Categories": null,
@@ -13025,7 +13025,7 @@
     "Organization ID": "ORG-0051",
     "Default Location ID": "LOC-0059",
     "Default Location Name": "Music with Rivka",
-    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children\u2019s songs, folk, jazz, and rock.",
+    "Description": "In this 45-minute class, up to three children explore percussion, ukulele, and guitar. They sing and move to classic children’s songs, folk, jazz, and rock.",
     "Primary Category": "Arts & Creativity",
     "Subcategory": "Music",
     "Secondary Categories": null,
@@ -13167,7 +13167,7 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0446",
@@ -13197,7 +13197,7 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0447",
@@ -13227,11 +13227,11 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0448",
-    "Activity Name": "Rockin\u2019 Railroad Unplugged",
+    "Activity Name": "Rockin’ Railroad Unplugged",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13257,7 +13257,7 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0449",
@@ -13287,7 +13287,7 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0450",
@@ -13317,7 +13317,7 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0451",
@@ -13347,11 +13347,11 @@
     "Source URL": "https://kidville.com/westside",
     "Status": "Active",
     "Last Verified": null,
-    "Notes": "Winter break Dec 24, 2026\u2013Jan 1, 2027; spring break TBD."
+    "Notes": "Winter break Dec 24, 2026–Jan 1, 2027; spring break TBD."
   },
   {
     "Activity ID": "ACT-0452",
-    "Activity Name": "Blue Whales Camp \u2013 1 Week",
+    "Activity Name": "Blue Whales Camp – 1 Week",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13381,7 +13381,7 @@
   },
   {
     "Activity ID": "ACT-0453",
-    "Activity Name": "Blue Whales Camp \u2013 2 Weeks",
+    "Activity Name": "Blue Whales Camp – 2 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13411,7 +13411,7 @@
   },
   {
     "Activity ID": "ACT-0454",
-    "Activity Name": "Blue Whales Camp \u2013 3 Weeks",
+    "Activity Name": "Blue Whales Camp – 3 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13441,7 +13441,7 @@
   },
   {
     "Activity ID": "ACT-0455",
-    "Activity Name": "Blue Whales Camp \u2013 4 Weeks",
+    "Activity Name": "Blue Whales Camp – 4 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13471,7 +13471,7 @@
   },
   {
     "Activity ID": "ACT-0456",
-    "Activity Name": "Blue Whales Camp \u2013 5 Weeks",
+    "Activity Name": "Blue Whales Camp – 5 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13501,7 +13501,7 @@
   },
   {
     "Activity ID": "ACT-0457",
-    "Activity Name": "Blue Whales Camp \u2013 6 Weeks",
+    "Activity Name": "Blue Whales Camp – 6 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13531,7 +13531,7 @@
   },
   {
     "Activity ID": "ACT-0458",
-    "Activity Name": "Blue Whales Camp \u2013 7 Weeks",
+    "Activity Name": "Blue Whales Camp – 7 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13561,7 +13561,7 @@
   },
   {
     "Activity ID": "ACT-0459",
-    "Activity Name": "Blue Whales Camp \u2013 8 Weeks",
+    "Activity Name": "Blue Whales Camp – 8 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13591,7 +13591,7 @@
   },
   {
     "Activity ID": "ACT-0460",
-    "Activity Name": "Blue Whales Camp \u2013 9 Weeks",
+    "Activity Name": "Blue Whales Camp – 9 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13621,7 +13621,7 @@
   },
   {
     "Activity ID": "ACT-0461",
-    "Activity Name": "Blue Whales Camp \u2013 10 Weeks",
+    "Activity Name": "Blue Whales Camp – 10 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13651,7 +13651,7 @@
   },
   {
     "Activity ID": "ACT-0462",
-    "Activity Name": "Blue Whales Camp \u2013 11 Weeks",
+    "Activity Name": "Blue Whales Camp – 11 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13681,7 +13681,7 @@
   },
   {
     "Activity ID": "ACT-0463",
-    "Activity Name": "Blue Whales Camp \u2013 12 Weeks",
+    "Activity Name": "Blue Whales Camp – 12 Weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13711,7 +13711,7 @@
   },
   {
     "Activity ID": "ACT-0464",
-    "Activity Name": "Lions Camp \u2013 1 week",
+    "Activity Name": "Lions Camp – 1 week",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13741,7 +13741,7 @@
   },
   {
     "Activity ID": "ACT-0465",
-    "Activity Name": "Lions Camp \u2013 2 weeks",
+    "Activity Name": "Lions Camp – 2 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13771,7 +13771,7 @@
   },
   {
     "Activity ID": "ACT-0466",
-    "Activity Name": "Lions Camp \u2013 3 weeks",
+    "Activity Name": "Lions Camp – 3 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13801,7 +13801,7 @@
   },
   {
     "Activity ID": "ACT-0467",
-    "Activity Name": "Lions Camp \u2013 4 weeks",
+    "Activity Name": "Lions Camp – 4 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13831,7 +13831,7 @@
   },
   {
     "Activity ID": "ACT-0468",
-    "Activity Name": "Lions Camp \u2013 5 weeks",
+    "Activity Name": "Lions Camp – 5 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13861,7 +13861,7 @@
   },
   {
     "Activity ID": "ACT-0469",
-    "Activity Name": "Lions Camp \u2013 6 weeks",
+    "Activity Name": "Lions Camp – 6 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13891,7 +13891,7 @@
   },
   {
     "Activity ID": "ACT-0470",
-    "Activity Name": "Lions Camp \u2013 7 weeks",
+    "Activity Name": "Lions Camp – 7 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13921,7 +13921,7 @@
   },
   {
     "Activity ID": "ACT-0471",
-    "Activity Name": "Lions Camp \u2013 8 weeks",
+    "Activity Name": "Lions Camp – 8 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13951,7 +13951,7 @@
   },
   {
     "Activity ID": "ACT-0472",
-    "Activity Name": "Lions Camp \u2013 9 weeks",
+    "Activity Name": "Lions Camp – 9 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -13981,7 +13981,7 @@
   },
   {
     "Activity ID": "ACT-0473",
-    "Activity Name": "Lions Camp \u2013 10 weeks",
+    "Activity Name": "Lions Camp – 10 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14011,7 +14011,7 @@
   },
   {
     "Activity ID": "ACT-0474",
-    "Activity Name": "Lions Camp \u2013 11 weeks",
+    "Activity Name": "Lions Camp – 11 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14041,7 +14041,7 @@
   },
   {
     "Activity ID": "ACT-0475",
-    "Activity Name": "Lions Camp \u2013 12 weeks",
+    "Activity Name": "Lions Camp – 12 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14071,7 +14071,7 @@
   },
   {
     "Activity ID": "ACT-0476",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 2 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 2 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14101,7 +14101,7 @@
   },
   {
     "Activity ID": "ACT-0477",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 3 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 3 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14131,7 +14131,7 @@
   },
   {
     "Activity ID": "ACT-0478",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 4 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 4 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14161,7 +14161,7 @@
   },
   {
     "Activity ID": "ACT-0479",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 6 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 6 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14191,7 +14191,7 @@
   },
   {
     "Activity ID": "ACT-0480",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 8 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 8 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14221,7 +14221,7 @@
   },
   {
     "Activity ID": "ACT-0481",
-    "Activity Name": "Elephants Camp \u2013 3 days/week \u2013 10 weeks",
+    "Activity Name": "Elephants Camp – 3 days/week – 10 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14251,7 +14251,7 @@
   },
   {
     "Activity ID": "ACT-0482",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 2 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 2 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14281,7 +14281,7 @@
   },
   {
     "Activity ID": "ACT-0483",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 3 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 3 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14311,7 +14311,7 @@
   },
   {
     "Activity ID": "ACT-0484",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 4 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 4 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14341,7 +14341,7 @@
   },
   {
     "Activity ID": "ACT-0485",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 6 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 6 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14371,7 +14371,7 @@
   },
   {
     "Activity ID": "ACT-0486",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 8 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 8 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14401,7 +14401,7 @@
   },
   {
     "Activity ID": "ACT-0487",
-    "Activity Name": "Elephants Camp \u2013 5 days/week \u2013 10 weeks",
+    "Activity Name": "Elephants Camp – 5 days/week – 10 weeks",
     "Organization ID": "ORG-0127",
     "Default Location ID": "LOC-0061",
     "Default Location Name": "Kidville",
@@ -14520,16 +14520,16 @@
     "Notes": "20 child guests; 3 party leaders. Private themed party space, party planner, themed craft table, interactive gym time, balloons and paper goods, pizza and beverages for children, personalized birthday cake and candles. Birthday child free. Duration: 90 minutes. Includes Kidville Jumpy Castle."
   },
   {
-    "Activity ID": "ACT-0491",
+    "Activity ID": "ACT-0505",
     "Activity Name": "Science & Engineering Camp",
     "Organization ID": "ORG-0128",
-    "Default Location ID": "LOC-0062",
+    "Default Location ID": "LOC-0064",
     "Default Location Name": "Dazzling Discoveries",
     "Description": "Children investigate science and engineering through experiments, construction projects and 3D printing.",
     "Primary Category": "STEM",
     "Subcategory": "Engineering",
     "Secondary Categories": null,
-    "Activity Type": "Camp",
+    "Activity Type": "Holiday Camp",
     "Setting": null,
     "Age Minimum": 5,
     "Age Maximum": 9,
@@ -14550,16 +14550,46 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0492",
+    "Activity ID": "ACT-0506",
+    "Activity Name": "Science & Engineering Camp",
+    "Organization ID": "ORG-0128",
+    "Default Location ID": "LOC-0064",
+    "Default Location Name": "Dazzling Discoveries",
+    "Description": "Children investigate science and engineering through experiments, construction projects and 3D printing.",
+    "Primary Category": "STEM",
+    "Subcategory": "Engineering",
+    "Secondary Categories": null,
+    "Activity Type": "Summer Camp",
+    "Setting": null,
+    "Age Minimum": 5,
+    "Age Maximum": 9,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Seasonal",
+    "Price Minimum": 175,
+    "Price Maximum": 175,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.dazzlingdiscoveries.com/stemcamps",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.dazzlingdiscoveries.com/stemcamps",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0507",
     "Activity Name": "Digital Design & Creativity Camp",
     "Organization ID": "ORG-0128",
-    "Default Location ID": "LOC-0062",
+    "Default Location ID": "LOC-0064",
     "Default Location Name": "Dazzling Discoveries",
     "Description": "Participants design and build projects using electronics, digital design software, laser cutting, 3D printing and other materials.",
     "Primary Category": "STEM",
     "Subcategory": "Technology",
     "Secondary Categories": null,
-    "Activity Type": "Camp",
+    "Activity Type": "Holiday Camp",
     "Setting": null,
     "Age Minimum": 10,
     "Age Maximum": 14,
@@ -14580,10 +14610,40 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0493",
+    "Activity ID": "ACT-0508",
+    "Activity Name": "Digital Design & Creativity Camp",
+    "Organization ID": "ORG-0128",
+    "Default Location ID": "LOC-0064",
+    "Default Location Name": "Dazzling Discoveries",
+    "Description": "Participants design and build projects using electronics, digital design software, laser cutting, 3D printing and other materials.",
+    "Primary Category": "STEM",
+    "Subcategory": "Technology",
+    "Secondary Categories": null,
+    "Activity Type": "Summer Camp",
+    "Setting": null,
+    "Age Minimum": 10,
+    "Age Maximum": 14,
+    "Grade Minimum": null,
+    "Grade Maximum": null,
+    "Drop-Off Allowed": null,
+    "Adult Required": null,
+    "Schedule Pattern": "Seasonal",
+    "Price Minimum": 175,
+    "Price Maximum": 175,
+    "Registration Requirement": null,
+    "Registration URL": "https://www.dazzlingdiscoveries.com/stemcamps",
+    "Seasonal Tags": null,
+    "Image URL": null,
+    "Source URL": "https://www.dazzlingdiscoveries.com/stemcamps",
+    "Status": "Active",
+    "Last Verified": null,
+    "Notes": null
+  },
+  {
+    "Activity ID": "ACT-0509",
     "Activity Name": "Tiny Dino",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "A playful introduction to Taekwondo that builds coordination, focus, and confidence in a fun and supportive environment.",
     "Primary Category": "Sports & Movement",
@@ -14610,10 +14670,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0494",
+    "Activity ID": "ACT-0510",
     "Activity Name": "Little Dino",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "An introductory Taekwondo class following the Kukkiwon curriculum, designed to develop fundamental techniques, focus, coordination, and body control while encouraging independence, confidence, courtesy, and respect.",
     "Primary Category": "Sports & Movement",
@@ -14640,12 +14700,12 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0495",
+    "Activity ID": "ACT-0511",
     "Activity Name": "Junior Beginner",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
-    "Description": "A Taekwondo program for ages 6\u201312 focused on developing technique, confidence, discipline, and strong character. Students progress through four skill-based levels, from beginner to black belt, with opportunities for leadership development.",
+    "Description": "A Taekwondo program for ages 6–12 focused on developing technique, confidence, discipline, and strong character. Students progress through four skill-based levels, from beginner to black belt, with opportunities for leadership development.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts, Sports",
     "Secondary Categories": null,
@@ -14670,10 +14730,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0496",
+    "Activity ID": "ACT-0512",
     "Activity Name": "Teen & Adult",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "Improve fitness, relieve stress, and master authentic Taekwondo techniques at your own pace.",
     "Primary Category": "Sports & Movement",
@@ -14700,10 +14760,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0497",
+    "Activity ID": "ACT-0513",
     "Activity Name": "Kickboxing",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "Build strength, stamina, and confidence through high-energy striking and conditioning workouts.",
     "Primary Category": "Sports & Movement",
@@ -14730,10 +14790,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0498",
+    "Activity ID": "ACT-0514",
     "Activity Name": "Private Class",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "Personalized Taekwondo instruction in one-to-one or one-to-two sessions, focused on individual improvement.",
     "Primary Category": "Sports & Movement",
@@ -14760,10 +14820,10 @@
     "Notes": "All ages; inquire for scheduling and pricing."
   },
   {
-    "Activity ID": "ACT-0499",
+    "Activity ID": "ACT-0515",
     "Activity Name": "Taekwondo Birthday Party",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "Martial arts celebration with a Taekwondo lesson, board breaking, games, cake cutting, balloons and photos.",
     "Primary Category": "Sports & Movement",
@@ -14790,16 +14850,16 @@
     "Notes": "Options vary by guest count; 20 minutes setup time, tables and chairs provided; member discounts; contact to reserve."
   },
   {
-    "Activity ID": "ACT-0500",
+    "Activity ID": "ACT-0516",
     "Activity Name": "Taekwondo Summer Camp",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0065",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "Indoor intensive training featuring exercise, forms, kicking, breaking and Taekwondo dance.",
     "Primary Category": "Sports & Movement",
     "Subcategory": "Martial Arts",
     "Secondary Categories": null,
-    "Activity Type": "Camp",
+    "Activity Type": "Summer Camp",
     "Setting": null,
     "Age Minimum": 5,
     "Age Maximum": null,
@@ -14820,10 +14880,10 @@
     "Notes": "Call for details"
   },
   {
-    "Activity ID": "ACT-0501",
+    "Activity ID": "ACT-0517",
     "Activity Name": "TaeKwonDo (Intermediate & Advanced / Black Belt Club)",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0066",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "An advanced Taekwondo program for students at green belt and above, featuring Olympic-style sparring and traditional martial arts weapons training while emphasizing leadership, responsibility, and character development.",
     "Primary Category": "Sports & Movement",
@@ -14850,10 +14910,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0502",
+    "Activity ID": "ACT-0518",
     "Activity Name": "TaeKwonDo (High-Advanced & Black Belt / Black Belt Club)",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0066",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": "An advanced Taekwondo program for students at green belt and above, featuring Olympic-style sparring and traditional martial arts weapons training while emphasizing leadership, responsibility, and character development.",
     "Primary Category": "Sports & Movement",
@@ -14880,10 +14940,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0503",
+    "Activity ID": "ACT-0519",
     "Activity Name": "TaeKwonDo - Poomsae Team",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0066",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": null,
     "Primary Category": "Sports & Movement",
@@ -14910,10 +14970,10 @@
     "Notes": null
   },
   {
-    "Activity ID": "ACT-0504",
+    "Activity ID": "ACT-0520",
     "Activity Name": "TaeKwonDo - Sparring Team",
     "Organization ID": "ORG-0129",
-    "Default Location ID": "LOC-0063",
+    "Default Location ID": "LOC-0066",
     "Default Location Name": "Broadway TaeKwonDo",
     "Description": null,
     "Primary Category": "Sports & Movement",

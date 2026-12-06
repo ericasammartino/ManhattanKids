@@ -60,19 +60,22 @@ interface CampTypeGroup {
   href: string;
 }
 
-/** Collapse spreadsheet variants (Holiday Camp, Classes, …) into one tab key. */
+/** Normalize spreadsheet variants into Programs tab keys. */
 function canonicalProgramTypeKey(activityType: string): string {
-  const lower = activityType.toLowerCase();
+  const trimmed = activityType.trim();
+  const lower = trimmed.toLowerCase();
   if (lower.includes("afterschool")) return "Afterschool Program";
   if (lower === "class" || lower === "classes") return "Class";
-  if (/\bcamp\b/.test(lower)) return "Camp";
+  // Keep Holiday Camp / Summer Camp (and other labeled camps) as their own tabs.
+  if (lower === "camp" || lower === "camps") return "Camp";
+  if (/\bcamp\b/.test(lower)) return trimmed;
   if (lower.includes("birthday")) return "Birthday Party";
   if (lower.includes("private")) return "Private Lesson";
   if (lower.includes("event")) return "Event";
   if (lower.includes("open play") || lower.includes("playspace")) {
     return "Open Play";
   }
-  return activityType.trim() || "Class";
+  return trimmed || "Class";
 }
 
 function tabLabelForType(activityType: string): { label: string; hint: string | null } {
@@ -84,8 +87,17 @@ function tabLabelForType(activityType: string): { label: string; hint: string | 
   if (lower === "class") {
     return { label: "Classes", hint: "ongoing" };
   }
+  if (lower === "holiday camp") {
+    return { label: "Holiday Camps", hint: "seasonal" };
+  }
+  if (lower === "summer camp") {
+    return { label: "Summer Camps", hint: "seasonal" };
+  }
   if (lower === "camp") {
     return { label: "Camps", hint: "seasonal" };
+  }
+  if (/\bcamp\b/.test(lower)) {
+    return { label: key.endsWith("s") ? key : `${key}s`, hint: "seasonal" };
   }
   if (lower.includes("birthday")) {
     return { label: "Birthday Parties", hint: null };
@@ -286,6 +298,8 @@ function buildTabs(
   const preferredOrder = [
     "Class",
     "Classes",
+    "Holiday Camp",
+    "Summer Camp",
     "Camp",
     "Birthday Party",
     "Private Lesson",

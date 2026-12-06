@@ -1,5 +1,5 @@
 import type { FilterState } from "@/lib/data";
-import { normalizeSearchText } from "@/lib/data";
+import { activityTypeMatchesFilter, normalizeSearchText } from "@/lib/data";
 import { locationBandIdFromCrossStreets } from "@/lib/location-bands";
 import type { PriceBucket } from "@/lib/filter-options";
 import { resolveWhenPreset } from "@/lib/when-presets";
@@ -172,7 +172,13 @@ export function filterOrganizations(
           ? [filters.activityType]
           : [];
     if (activityTypes.length > 0) {
-      if (!activityTypes.some((t) => org.activityTypes.includes(t))) {
+      if (
+        !activityTypes.some((filterType) =>
+          org.activityTypes.some((orgType) =>
+            activityTypeMatchesFilter(orgType, filterType)
+          )
+        )
+      ) {
         return false;
       }
     }
