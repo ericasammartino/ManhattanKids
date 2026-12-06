@@ -381,7 +381,7 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
         <Link
           href={href}
           aria-label={`View ${activity["Activity Name"]}`}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+          className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
         >
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
@@ -463,7 +463,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Register for ${group.typeName} ${variant.label}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-white"
+                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-white"
                   >
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                   </a>
@@ -471,7 +471,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                 <Link
                   href={variant.href}
                   aria-label={`View ${group.typeName} ${variant.label}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+                  className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
                 >
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
