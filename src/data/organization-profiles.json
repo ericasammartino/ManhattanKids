@@ -1,7 +1,7 @@
 [
   {
     "slug": "hippo-playground",
-    "organizationId": "ORG-0053",
+    "organizationId": "ORG-0130",
     "name": "Hippo Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
@@ -18,7 +18,7 @@
       "Ongoing Attraction",
       "Birthday Party"
     ],
-    "locationId": "LOC-0013",
+    "locationId": "LOC-0069",
     "locationName": "Upper West Side",
     "address": "Riverside Park at W 91st St",
     "crossStreets": "91st St & Riverside",
@@ -241,7 +241,7 @@
   },
   {
     "slug": "childrens-museum-of-manhattan",
-    "organizationId": "ORG-0054",
+    "organizationId": "ORG-0131",
     "name": "Children's Museum of Manhattan",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
@@ -253,10 +253,13 @@
       "Museums"
     ],
     "activityTypes": [
-      "Class",
+      "Event",
+      "Open Play",
+      "Performance",
+      "Workshop",
       "Exhibit"
     ],
-    "locationId": "LOC-0001",
+    "locationId": "LOC-0070",
     "locationName": "Children's Museum of Manhattan",
     "address": "212 W 83rd St",
     "crossStreets": "83rd & Amsterdam",
