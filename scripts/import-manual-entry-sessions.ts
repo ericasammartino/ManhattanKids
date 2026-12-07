@@ -27,6 +27,13 @@ const CANONICAL_SUBCATEGORY_BY_LOWER = new Map<string, string>(
   ACTIVE_SUBCATEGORIES.map((s) => [s.toLowerCase(), s])
 );
 
+/** Spreadsheet aliases → ACTIVE_SUBCATEGORIES labels. */
+const SUBCATEGORY_ALIASES: Record<string, string> = {
+  cooking: "Cooking & Baking",
+  literacy: "Reading",
+  "early literacy": "Reading",
+};
+
 function normalizeSubcategoryList(
   raw: string | null,
   unknownTracker?: Set<string>
@@ -36,9 +43,14 @@ function normalizeSubcategoryList(
   const seen = new Set<string>();
   const out: string[] = [];
   for (const token of tokens) {
+    const lower = token.toLowerCase();
+    const aliased = SUBCATEGORY_ALIASES[lower];
     const canonical =
-      CANONICAL_SUBCATEGORY_BY_LOWER.get(token.toLowerCase()) ?? token;
-    if (!CANONICAL_SUBCATEGORY_BY_LOWER.has(token.toLowerCase())) {
+      CANONICAL_SUBCATEGORY_BY_LOWER.get(lower) ??
+      (aliased
+        ? CANONICAL_SUBCATEGORY_BY_LOWER.get(aliased.toLowerCase()) ?? aliased
+        : token);
+    if (!CANONICAL_SUBCATEGORY_BY_LOWER.has(canonical.toLowerCase())) {
       unknownTracker?.add(token);
     }
     if (!seen.has(canonical)) {
@@ -81,9 +93,11 @@ const CATEGORY_MAP: Record<string, string> = {
   STEM: "STEM",
   // Legacy aliases from earlier imports / UI labels
   "STEM & Discovery": "STEM",
+  "STEM & Enrichment": "STEM",
   "Nature & Outdoors": "Play & Exploration",
   "Events & Experiences": "Entertainment",
   "Food & Cooking": "Arts & Creativity",
+  Cooking: "Arts & Creativity",
 };
 
 /** Canonical organization renames applied during import. */
