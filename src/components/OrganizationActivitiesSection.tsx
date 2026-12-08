@@ -22,6 +22,7 @@ import {
 import {
   formatPriceWithFrequency,
   minPriceAmount,
+  programCardDateLabel,
 } from "@/lib/session-display";
 import type { EnrichedActivity } from "@/types";
 
@@ -56,7 +57,6 @@ interface CampTypeGroup {
   variants: CampVariant[];
   ageLabel: string;
   priceSummary: string;
-  description: string | null;
   href: string;
 }
 
@@ -209,11 +209,6 @@ function buildCampTypeGroup(activities: EnrichedActivity[]): CampTypeGroup {
       ? "Pricing varies"
       : `from $${Number.isInteger(lowest) ? lowest : lowest.toFixed(2)}`;
 
-  const description =
-    sorted
-      .map((activity) => activity.Description?.trim())
-      .find((value): value is string => Boolean(value)) ?? null;
-
   const variants: CampVariant[] = sorted.map((activity) => ({
     label: campVariantLabel(activity["Activity Name"] ?? typeName, typeName),
     activity,
@@ -228,7 +223,6 @@ function buildCampTypeGroup(activities: EnrichedActivity[]): CampTypeGroup {
     variants,
     ageLabel: formatOrganizationAgeRange(min, max),
     priceSummary,
-    description,
     href: `/activities/${sorted[0]?.["Activity ID"]}`,
   };
 }
@@ -375,25 +369,29 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
     activity["Age Minimum"],
     activity["Age Maximum"]
   );
-  const description = activity.Description?.trim();
   const href = `/activities/${activity["Activity ID"]}`;
   const priceLabel = formatActivityPrice(activity);
+  const dateLabel = programCardDateLabel(activity.sessions ?? []);
 
   return (
     <CardShell>
       <div className="flex items-start gap-3">
         <ProgramTypeIconBadge activityType={activity["Activity Type"]} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+          {dateLabel && (
+            <p className="text-[12px] font-bold tracking-wide text-[#B86E08]">
+              {dateLabel}
+            </p>
+          )}
+          <h3
+            className={`font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B] ${
+              dateLabel ? "mt-1" : ""
+            }`}
+          >
             <Link href={href} className="transition-colors hover:text-[#B86E08]">
               {activity["Activity Name"]}
             </Link>
           </h3>
-          {description && (
-            <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
-              {description}
-            </p>
-          )}
         </div>
       </div>
 
@@ -422,20 +420,27 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
 
 function CampTypeCard({ group }: { group: CampTypeGroup }) {
   const [expanded, setExpanded] = useState(false);
+  const dateLabel = programCardDateLabel(
+    group.activities.flatMap((activity) => activity.sessions ?? [])
+  );
 
   return (
     <CardShell>
       <div className="flex items-start gap-3">
         <ProgramTypeIconBadge activityType="Camp" />
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
-            {group.typeName}
-          </h3>
-          {group.description && (
-            <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
-              {group.description}
+          {dateLabel && (
+            <p className="text-[12px] font-bold tracking-wide text-[#B86E08]">
+              {dateLabel}
             </p>
           )}
+          <h3
+            className={`font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B] ${
+              dateLabel ? "mt-1" : ""
+            }`}
+          >
+            {group.typeName}
+          </h3>
         </div>
       </div>
 

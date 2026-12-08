@@ -516,6 +516,111 @@ function parseLooseDate(token: string): DateParts | null {
   };
 }
 
+/** Local calendar date (avoids UTC midnight shifting the day). */
+type CalendarDay = { year: number; month: number; day: number };
+
+function calendarDayKey(d: CalendarDay): string {
+  return `${d.year}-${String(d.month + 1).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
+}
+
+function compareCalendarDays(a: CalendarDay, b: CalendarDay): number {
+  if (a.year !== b.year) return a.year - b.year;
+  if (a.month !== b.month) return a.month - b.month;
+  return a.day - b.day;
+}
+
+function parseCalendarDay(raw: string | null | undefined): CalendarDay | null {
+  if (!raw) return null;
+  const trimmed = String(raw).trim();
+  if (!trimmed) return null;
+
+  const iso = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (iso) {
+    const year = Number(iso[1]);
+    const month = Number(iso[2]) - 1;
+    const day = Number(iso[3]);
+    if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
+      return { year, month, day };
+    }
+  }
+
+  const us = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if (us) {
+    const month = Number(us[1]) - 1;
+    const day = Number(us[2]);
+    const yr = Number(us[3]);
+    const year = yr < 100 ? 2000 + yr : yr;
+    if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
+      return { year, month, day };
+    }
+  }
+
+  const loose = parseLooseDate(trimmed);
+  if (loose?.year != null && loose.day >= 1 && loose.day <= 31) {
+    return { year: loose.year, month: loose.month, day: loose.day };
+  }
+
+  return null;
+}
+
+function extractDateFromUrl(url: string | null | undefined): CalendarDay | null {
+  if (!url) return null;
+  const match = String(url).match(/\/(20\d{2})-(\d{2})-(\d{2})(?:\/|$)/);
+  if (!match) return null;
+  return parseCalendarDay(`${match[1]}-${match[2]}-${match[3]}`);
+}
+
+/** Resolve a calendar date for one session (Start Date → Price Notes → URL). */
+export function sessionCalendarDay(session: Session): CalendarDay | null {
+  const fromStart = parseCalendarDay(session["Start Date"]);
+  if (fromStart) return fromStart;
+
+  const fromPriceNotes = parseCalendarDay(session["Price Notes"]);
+  if (fromPriceNotes) return fromPriceNotes;
+
+  return (
+    extractDateFromUrl(session["Registration URL"]) ??
+    extractDateFromUrl(session["Source URL"])
+  );
+}
+
+function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string {
+  const date = new Date(day.year, day.month, day.day);
+  return date.toLocaleDateString("en-US", {
+    weekday: opts?.weekday ? "short" : undefined,
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/**
+ * Compact, scannable date label for organization program listing cards.
+ * Prefers concrete session calendar dates over day-of-week-only schedules.
+ */
+export function programCardDateLabel(sessions: Session[]): string | null {
+  const unique = new Map<string, CalendarDay>();
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day) continue;
+    unique.set(calendarDayKey(day), day);
+  }
+
+  const days = [...unique.values()].sort(compareCalendarDays);
+  if (days.length === 0) return null;
+
+  if (days.length === 1) {
+    return formatCardDate(days[0], { weekday: true });
+  }
+
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (first.year === last.year && first.month === last.month) {
+    const month = formatCardDate(first).replace(/\s+\d+$/, "");
+    return `${month} ${first.day}–${last.day}`;
+  }
+  return `${formatCardDate(first)} – ${formatCardDate(last)}`;
+}
+
 /** "Jan 4- Feb 28" / "January 4 – February 28, 2027" → display bits. */
 export function sessionSeasonMeta(sessions: Session[]): {
   seasonBadge: string | null;
