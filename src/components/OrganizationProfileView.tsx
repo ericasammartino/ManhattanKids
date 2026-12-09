@@ -13,9 +13,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  Coins,
   Globe,
-  Layers,
   Mail,
   MapPin,
   Phone,
@@ -170,13 +168,6 @@ function AmenityIcon({ label }: { label: string }) {
   return <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />;
 }
 
-function conciseHoursHeadline(hours: string | null): string {
-  if (!hours) return "Check website";
-  const firstSegment = hours.split(";")[0]?.trim() || hours;
-  if (firstSegment.length <= 42) return firstSegment;
-  return "See schedule below";
-}
-
 function buildGoodToKnowTips(
   profile: OrganizationProfile,
   linkedActivities?: OrganizationLinkedActivities
@@ -302,21 +293,27 @@ export default function OrganizationProfileView({
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
   const goodToKnowTips = buildGoodToKnowTips(profile, linkedActivities);
-  const programTypesLabel =
-    profile.activityTypes.length > 0
-      ? profile.activityTypes.join(", ")
-      : null;
   const planVisitUrl = profile.hoursUrl ?? profile.website;
-  const pricingLabel =
-    profile.admission ??
-    (profile.costStructure
-      ? profile.costStructure === "Free"
-        ? "Free"
-        : `Priced per ${profile.costStructure.toLowerCase()}`
-      : null);
   const entryLabel = [profile.reservationRequired, profile.setting]
     .filter(Boolean)
     .join(" · ");
+  const entrySettingValue = entryLabel || profile.venueType || null;
+  const aboutFacts = [
+    {
+      key: "ages",
+      label: "Ages",
+      value: ageRange,
+    },
+    ...(entrySettingValue
+      ? [
+          {
+            key: "entry",
+            label: "Entry & Setting",
+            value: entrySettingValue,
+          },
+        ]
+      : []),
+  ];
   const reservationCtaUrl = profile.hoursUrl ?? profile.website;
   const showReservationCta =
     Boolean(reservationCtaUrl) &&
@@ -328,46 +325,10 @@ export default function OrganizationProfileView({
     profile.venueType ||
     profile.categories[0] ||
     profile.organizationType;
-
-  const quickInfoItems = [
-    {
-      key: "ages",
-      label: "Ages",
-      value: ageRange,
-      icon: Calendar,
-      show: true,
-    },
-    {
-      key: "program-types",
-      label: "Program Types",
-      value: programTypesLabel,
-      icon: Layers,
-      show: Boolean(programTypesLabel),
-    },
-    {
-      key: "hours",
-      label: "Hours",
-      value: profile.hoursOfOperation
-        ? conciseHoursHeadline(profile.hoursOfOperation)
-        : daysOpenSummary,
-      icon: Clock,
-      show: Boolean(profile.hoursOfOperation || daysOpenSummary),
-    },
-    {
-      key: "entry",
-      label: "Entry & Setting",
-      value: entryLabel || profile.venueType,
-      icon: Ticket,
-      show: Boolean(entryLabel || profile.venueType),
-    },
-    {
-      key: "pricing",
-      label: "Pricing",
-      value: pricingLabel,
-      icon: Coins,
-      show: Boolean(pricingLabel),
-    },
-  ].filter((item) => item.show && item.value);
+  const showAboutSection =
+    Boolean(profile.description) ||
+    goodToKnowTips.length > 0 ||
+    aboutFacts.length > 0;
 
   const amenityItems = [
     ...profile.kidFriendlyFeatures.map((label) => ({
@@ -537,50 +498,6 @@ export default function OrganizationProfileView({
         </div>
       </header>
 
-      {/* Quick info bar */}
-      {quickInfoItems.length > 0 && (
-        <section
-          aria-label="Quick info"
-          className="mt-5 overflow-hidden rounded-[1.35rem] border border-[#E8E1D5] bg-white shadow-[0_2px_12px_rgba(29,43,75,0.03)]"
-        >
-          <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${
-              quickInfoItems.length >= 5
-                ? "lg:grid-cols-5"
-                : quickInfoItems.length === 4
-                  ? "lg:grid-cols-4"
-                  : quickInfoItems.length === 3
-                    ? "lg:grid-cols-3"
-                    : "lg:grid-cols-2"
-            }`}
-          >
-            {quickInfoItems.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.key}
-                  className={`flex gap-3 px-4 py-4 sm:px-5 ${
-                    index > 0 ? "border-t border-[#EFE9DF] lg:border-t-0 lg:border-l" : ""
-                  }`}
-                >
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FAF7F2] text-[#1D2B4B]">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8A8494]">
-                      {item.label}
-                    </div>
-                    <p className="mt-1 text-sm font-bold leading-snug text-[#1D2B4B]">
-                      {item.value}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       {/* Main + sidebar */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.9fr)] lg:items-start lg:gap-7">
         <div className="space-y-6">
@@ -613,70 +530,93 @@ export default function OrganizationProfileView({
           )}
 
           {/* About & Good to Know */}
-          {(profile.description || goodToKnowTips.length > 0) && (
+          {showAboutSection && (
             <SectionCard>
               <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
                 About &amp; Good to Know
               </h2>
-              <div
-                className={`mt-4 grid grid-cols-1 gap-4 ${
-                  goodToKnowTips.length > 0 ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]" : ""
-                }`}
-              >
-                {profile.description && (
-                  <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                      About
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
-                      {profile.description}
-                    </p>
-                    {profile.seasonalTags.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {profile.seasonalTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#F3DFB8] bg-[#FFF6E5] px-2.5 py-1 text-[11px] font-bold text-[#7A4B2A]"
-                          >
-                            <Sparkles
-                              className="h-3 w-3 text-[#D9820B]"
-                              aria-hidden
-                            />
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
 
-                {goodToKnowTips.length > 0 && (
-                  <aside className="rounded-2xl border border-[#F0E2C8] bg-[#FFF9EE] p-4">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFE8C2] text-[#7A4B2A]">
-                        <Calendar className="h-4 w-4" aria-hidden />
-                      </span>
-                      <h3 className="font-heading text-sm font-extrabold text-[#7A4B2A]">
-                        Good to Know
-                      </h3>
+              {aboutFacts.length > 0 && (
+                <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {aboutFacts.map((fact) => (
+                    <div
+                      key={fact.key}
+                      className="rounded-2xl border border-[#EFE9DF] bg-[#FDFBF7] px-3.5 py-3"
+                    >
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8A8494]">
+                        {fact.label}
+                      </dt>
+                      <dd className="mt-1 text-sm font-bold leading-snug text-[#1D2B4B]">
+                        {fact.value}
+                      </dd>
                     </div>
-                    <ul className="mt-3 space-y-2">
-                      {goodToKnowTips.map((tip) => (
-                        <li
-                          key={tip}
-                          className="flex gap-2 text-sm leading-relaxed text-[#3F374C]"
-                        >
-                          <span
-                            aria-hidden
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9820B]"
-                          />
-                          <span>{tip}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </aside>
-                )}
-              </div>
+                  ))}
+                </dl>
+              )}
+
+              {(profile.description || goodToKnowTips.length > 0) && (
+                <div
+                  className={`mt-4 grid grid-cols-1 gap-4 ${
+                    goodToKnowTips.length > 0
+                      ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
+                      : ""
+                  }`}
+                >
+                  {profile.description && (
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
+                        About
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
+                        {profile.description}
+                      </p>
+                      {profile.seasonalTags.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {profile.seasonalTags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#F3DFB8] bg-[#FFF6E5] px-2.5 py-1 text-[11px] font-bold text-[#7A4B2A]"
+                            >
+                              <Sparkles
+                                className="h-3 w-3 text-[#D9820B]"
+                                aria-hidden
+                              />
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {goodToKnowTips.length > 0 && (
+                    <aside className="rounded-2xl border border-[#F0E2C8] bg-[#FFF9EE] p-4">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFE8C2] text-[#7A4B2A]">
+                          <Calendar className="h-4 w-4" aria-hidden />
+                        </span>
+                        <h3 className="font-heading text-sm font-extrabold text-[#7A4B2A]">
+                          Good to Know
+                        </h3>
+                      </div>
+                      <ul className="mt-3 space-y-2">
+                        {goodToKnowTips.map((tip) => (
+                          <li
+                            key={tip}
+                            className="flex gap-2 text-sm leading-relaxed text-[#3F374C]"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9820B]"
+                            />
+                            <span>{tip}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </aside>
+                  )}
+                </div>
+              )}
             </SectionCard>
           )}
         </div>
