@@ -100,7 +100,9 @@ interface Props {
   hideInlineFilters?: boolean;
   /**
    * Homepage browse mode: when filters are clear, show a shuffled org row
-   * (See all) above a shuffled afterschool row (See more) instead of the full grid.
+   * (See all) above a shuffled afterschool row (See more). Also keeps the org
+   * strip on the default afterschool landing (`type=Afterschool Program` +
+   * `looking=activities`) above full afterschool results.
    */
   previewRows?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
@@ -480,10 +482,16 @@ export default function ActivitiesClient({
     ageMin !== null ||
     ageMax !== null;
 
-  const hasDiscoveryFilters =
+  const effectiveActivityTypes =
+    filters.activityTypes && filters.activityTypes.length > 0
+      ? filters.activityTypes
+      : filters.activityType && filters.activityType !== "all"
+        ? [filters.activityType]
+        : [];
+
+  /** Search/category/age/when/price/etc. — not looking-for or afterschool-type alone. */
+  const hasRealDiscoveryFilters =
     hasActiveFilters ||
-    filters.lookingFor !== "everything" ||
-    (filters.activityTypes?.length ?? 0) > 0 ||
     (filters.prices?.length ?? 0) > 0 ||
     (filters.registrations?.length ?? 0) > 0 ||
     (filters.commitments?.length ?? 0) > 0 ||
@@ -504,18 +512,49 @@ export default function ActivitiesClient({
     filters.customTimeFrom != null ||
     filters.customTimeTo != null ||
     Boolean(filters.openNow) ||
-    Boolean(filters.freeAdmission) ||
-    (defaultType !== "all" &&
-      (filters.activityType ?? "all") !== "all" &&
-      (filters.activityType ?? "all") !== defaultType);
+    Boolean(filters.freeAdmission);
 
+  const isAfterschoolTypeOnly =
+    effectiveActivityTypes.length === 1 &&
+    effectiveActivityTypes[0] === "Afterschool Program";
+
+  /**
+   * Clear Explore UWS browse: Organizations + Afterschool preview rows.
+   * (PR #99 — no looking/type/discovery filters.)
+   */
   const showHomepagePreviewRows =
-    previewRows && !hasDiscoveryFilters && filters.lookingFor === "everything";
+    previewRows &&
+    !hasRealDiscoveryFilters &&
+    filters.lookingFor === "everything" &&
+    effectiveActivityTypes.length === 0;
 
-  const previewOrgs = useMemo(
-    () => filteredOrgs.slice(0, HOME_PREVIEW_COUNT),
-    [filteredOrgs]
-  );
+  /**
+   * Default afterschool home (`/afterschool` →
+   * `/?type=Afterschool Program&looking=activities`): keep the Organizations
+   * strip above the full afterschool results. Still hide for real filters
+   * and for looking=places / other types.
+   */
+  const showOrganizationsOnAfterschoolHome =
+    previewRows &&
+    !hasRealDiscoveryFilters &&
+    isAfterschoolTypeOnly &&
+    filters.lookingFor === "activities";
+
+  const showOrganizationsStrip =
+    showHomepagePreviewRows || showOrganizationsOnAfterschoolHome;
+
+  const previewOrgs = useMemo(() => {
+    // Afterschool landing uses looking=activities, which zeroes filteredOrgs —
+    // still show the same daily-shuffled org strip as clear home.
+    const source = showOrganizationsOnAfterschoolHome
+      ? shuffledOrganizations
+      : filteredOrgs;
+    return source.slice(0, HOME_PREVIEW_COUNT);
+  }, [
+    showOrganizationsOnAfterschoolHome,
+    shuffledOrganizations,
+    filteredOrgs,
+  ]);
   const previewAfterschool = useMemo(() => {
     const afterschool = shuffledActivities.filter(isAfterschoolProgram);
     return afterschool.slice(0, HOME_PREVIEW_COUNT);
@@ -1290,79 +1329,113 @@ export default function ActivitiesClient({
             </div>
           </section>
         </div>
-      ) : totalResultCount === 0 ? (
-        <div className="text-center py-16">
-          <div className="text-5xl mb-3">🔍</div>
-          <h3 className="text-lg font-semibold text-gray-700 mb-1">
-            {category !== "all" || subcategory !== "all"
-              ? "Check back soon…"
-              : "No results found"}
-          </h3>
-          <p className="text-sm text-gray-500 mb-4">
-            {category !== "all" || subcategory !== "all"
-              ? "We’re still adding programs in this category. Try another interest or clear filters."
-              : "Try a different search term or clear filters"}
-          </p>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="px-4 py-2 rounded-full bg-green-700 text-white text-sm font-semibold hover:bg-green-800 transition-colors"
-          >
-            Clear filters
-          </button>
-        </div>
       ) : (
-        <div className="space-y-8">
-          {showPlaces && (
-            <section aria-label="Places">
-              {showActivities && (
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                  Places
+        <div className="space-y-10">
+          {showOrganizationsStrip && (
+            <section aria-label="Organizations">
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                  Organizations
                 </h2>
-              )}
+                <Link
+                  href="/organizations"
+                  className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+                >
+                  <span>See all</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
+              </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredOrgs.map((org) => (
+                {previewOrgs.map((org) => (
                   <PlaceResultCard key={org.slug} org={org} />
                 ))}
               </div>
             </section>
           )}
 
-          {showActivities && sorted.length > 0 && (
-            <section aria-label="Programs and activities">
-              {showPlaces && (
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                  Programs &amp; activities
-                </h2>
-              )}
-              <div
-                className={
-                  groupedCards
-                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                    : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-                }
+          {totalResultCount === 0 ? (
+            <div className="text-center py-16">
+              <div className="text-5xl mb-3">🔍</div>
+              <h3 className="text-lg font-semibold text-gray-700 mb-1">
+                {category !== "all" || subcategory !== "all"
+                  ? "Check back soon…"
+                  : "No results found"}
+              </h3>
+              <p className="text-sm text-gray-500 mb-4">
+                {category !== "all" || subcategory !== "all"
+                  ? "We’re still adding programs in this category. Try another interest or clear filters."
+                  : "Try a different search term or clear filters"}
+              </p>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="px-4 py-2 rounded-full bg-green-700 text-white text-sm font-semibold hover:bg-green-800 transition-colors"
               >
-                {sorted.map((activity) => {
-                  const activityId = activity["Activity ID"];
-                  return groupedCards ? (
-                    <GroupedActivityCard
-                      key={activityId}
-                      activity={activity}
-                      selectedDays={activeFilterDays}
-                      selectedStartTimes={activeStartTimes}
-                      expanded={expandedActivityId === activityId}
-                      onToggle={() =>
-                        setExpandedActivityId((current) =>
-                          current === activityId ? null : activityId
-                        )
-                      }
-                    />
-                  ) : (
-                    <ActivityCard key={activityId} activity={activity} />
-                  );
-                })}
-              </div>
-            </section>
+                Clear filters
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {showPlaces && (
+                <section aria-label="Places">
+                  {showActivities && (
+                    <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                      Places
+                    </h2>
+                  )}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {filteredOrgs.map((org) => (
+                      <PlaceResultCard key={org.slug} org={org} />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {showActivities && sorted.length > 0 && (
+                <section
+                  aria-label={
+                    showOrganizationsOnAfterschoolHome
+                      ? "Afterschool activities"
+                      : "Programs and activities"
+                  }
+                >
+                  {(showPlaces || showOrganizationsStrip) && (
+                    <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                      {showOrganizationsOnAfterschoolHome
+                        ? "Afterschool activities"
+                        : "Programs & activities"}
+                    </h2>
+                  )}
+                  <div
+                    className={
+                      groupedCards
+                        ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                        : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                    }
+                  >
+                    {sorted.map((activity) => {
+                      const activityId = activity["Activity ID"];
+                      return groupedCards ? (
+                        <GroupedActivityCard
+                          key={activityId}
+                          activity={activity}
+                          selectedDays={activeFilterDays}
+                          selectedStartTimes={activeStartTimes}
+                          expanded={expandedActivityId === activityId}
+                          onToggle={() =>
+                            setExpandedActivityId((current) =>
+                              current === activityId ? null : activityId
+                            )
+                          }
+                        />
+                      ) : (
+                        <ActivityCard key={activityId} activity={activity} />
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+            </div>
           )}
         </div>
       )}
