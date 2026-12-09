@@ -101,8 +101,8 @@ interface Props {
   /**
    * Homepage browse mode: when filters are clear, show a shuffled org row
    * (See all) above a shuffled afterschool row (See more). Also keeps the org
-   * strip on the default afterschool landing (`type=Afterschool Program` +
-   * `looking=activities`) above full afterschool results.
+   * strip on activities / afterschool browse (`looking=activities`, including
+   * `/afterschool`) above the activity results when no real filters are set.
    */
   previewRows?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
@@ -529,29 +529,30 @@ export default function ActivitiesClient({
     effectiveActivityTypes.length === 0;
 
   /**
-   * Default afterschool home (`/afterschool` →
-   * `/?type=Afterschool Program&looking=activities`): keep the Organizations
-   * strip above the full afterschool results. Still hide for real filters
-   * and for looking=places / other types.
+   * Activities / afterschool browse without real discovery filters:
+   * - `/?looking=activities` (Looking for → Activities)
+   * - `/afterschool` → `/?type=Afterschool Program&looking=activities`
+   * Keep the Organizations strip above the activity results. Still hide for
+   * search/category/when/price/looking=places/other types/etc.
    */
-  const showOrganizationsOnAfterschoolHome =
+  const showOrganizationsOnActivitiesBrowse =
     previewRows &&
     !hasRealDiscoveryFilters &&
-    isAfterschoolTypeOnly &&
-    filters.lookingFor === "activities";
+    filters.lookingFor === "activities" &&
+    (effectiveActivityTypes.length === 0 || isAfterschoolTypeOnly);
 
   const showOrganizationsStrip =
-    showHomepagePreviewRows || showOrganizationsOnAfterschoolHome;
+    showHomepagePreviewRows || showOrganizationsOnActivitiesBrowse;
 
   const previewOrgs = useMemo(() => {
-    // Afterschool landing uses looking=activities, which zeroes filteredOrgs —
-    // still show the same daily-shuffled org strip as clear home.
-    const source = showOrganizationsOnAfterschoolHome
+    // looking=activities zeroes filteredOrgs — still show the same
+    // daily-shuffled org strip as clear home.
+    const source = showOrganizationsOnActivitiesBrowse
       ? shuffledOrganizations
       : filteredOrgs;
     return source.slice(0, HOME_PREVIEW_COUNT);
   }, [
-    showOrganizationsOnAfterschoolHome,
+    showOrganizationsOnActivitiesBrowse,
     shuffledOrganizations,
     filteredOrgs,
   ]);
@@ -1394,14 +1395,14 @@ export default function ActivitiesClient({
               {showActivities && sorted.length > 0 && (
                 <section
                   aria-label={
-                    showOrganizationsOnAfterschoolHome
+                    isAfterschoolTypeOnly
                       ? "Afterschool activities"
                       : "Programs and activities"
                   }
                 >
                   {(showPlaces || showOrganizationsStrip) && (
                     <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                      {showOrganizationsOnAfterschoolHome
+                      {isAfterschoolTypeOnly
                         ? "Afterschool activities"
                         : "Programs & activities"}
                     </h2>
