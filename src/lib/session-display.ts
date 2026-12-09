@@ -593,6 +593,13 @@ function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string 
   });
 }
 
+/** Single-session date label for Upcoming Sessions rows (e.g. "Sun, Dec 6"). */
+export function sessionDateLabel(session: Session): string | null {
+  const day = sessionCalendarDay(session);
+  if (!day) return null;
+  return formatCardDate(day, { weekday: true });
+}
+
 /**
  * Compact, scannable date label for organization program listing cards.
  * Prefers concrete session calendar dates over day-of-week-only schedules.

@@ -4,12 +4,12 @@ import {
   getActivityById,
   getEnrichedActivities,
   formatAgeRange,
-  formatDate,
   formatTime,
   CATEGORY_ICONS,
   resolveActivityImage,
   safeExternalUrl,
 } from "@/lib/data";
+import { sessionDateLabel } from "@/lib/session-display";
 import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
@@ -189,41 +189,45 @@ export default async function ActivityDetailPage({ params }: Props) {
                 Upcoming Sessions
               </h2>
               <div className="space-y-3">
-                {activity.sessions!.map((session) => (
-                  <div
-                    key={session["Session ID"]}
-                    className="p-4 rounded-xl border border-gray-200 bg-white"
-                  >
-                    <div className="flex flex-wrap gap-3 text-sm">
-                      {session["Start Date"] && (
-                        <span className="flex items-center gap-1.5 text-gray-700">
-                          <Calendar className="w-4 h-4 text-gray-400" />
-                          {formatDate(session["Start Date"])}
-                        </span>
-                      )}
-                      {session["Start Time"] && (
-                        <span className="flex items-center gap-1.5 text-gray-700">
-                          <Clock className="w-4 h-4 text-gray-400" />
-                          {formatTime(session["Start Time"])}
-                          {session["End Time"] && ` – ${formatTime(session["End Time"])}`}
-                        </span>
-                      )}
-                    </div>
-                    {(() => {
-                      const sessionRegUrl = safeExternalUrl(session["Registration URL"]);
-                      return sessionRegUrl ? (
+                {activity.sessions!.map((session) => {
+                  const dateLabel = sessionDateLabel(session);
+                  const sessionRegUrl = safeExternalUrl(
+                    session["Registration URL"]
+                  );
+                  return (
+                    <div
+                      key={session["Session ID"]}
+                      className="flex items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-white"
+                    >
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                        {dateLabel && (
+                          <span className="flex items-center gap-1.5 text-gray-700">
+                            <Calendar className="w-4 h-4 shrink-0 text-gray-400" />
+                            {dateLabel}
+                          </span>
+                        )}
+                        {session["Start Time"] && (
+                          <span className="flex items-center gap-1.5 text-gray-700">
+                            <Clock className="w-4 h-4 shrink-0 text-gray-400" />
+                            {formatTime(session["Start Time"])}
+                            {session["End Time"] &&
+                              ` – ${formatTime(session["End Time"])}`}
+                          </span>
+                        )}
+                      </div>
+                      {sessionRegUrl ? (
                         <a
                           href={sessionRegUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium"
+                          className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-green-700 hover:text-green-900"
                         >
                           Register <ExternalLink className="w-3 h-3" />
                         </a>
-                      ) : null;
-                    })()}
-                  </div>
-                ))}
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
