@@ -16,7 +16,6 @@ import {
   Clock,
   Layers,
   MapPin,
-  Search,
   SlidersHorizontal,
   Users,
   Wallet,
@@ -375,32 +374,21 @@ export default function DiscoverySearchPanel({
     <section
       ref={rootRef}
       className={`mx-auto max-w-6xl px-4 md:px-6 ${isPending ? "opacity-90" : ""}`}
-      aria-label="Search and filter"
+      aria-label="Filter programs"
     >
-      <div className="rounded-[1.5rem] border border-[#E8E1D5] bg-gradient-to-b from-[#FFFCF7] to-[#F7F2E9] px-4 py-5 shadow-[0_10px_30px_rgba(29,43,75,0.04)] sm:px-6 sm:py-6">
-        {/* Search */}
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8494]" />
-          <input
-            type="search"
-            value={draft.search}
-            onChange={(e) => patchDraft({ search: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                showResults();
-              }
-            }}
-            placeholder="Try gymnastics, museums, or a provider name…"
-            className="w-full rounded-2xl border border-[#E4DCCE] bg-white py-3.5 pl-11 pr-4 text-[15px] text-[#1D2B4B] placeholder:text-[#8A8494] focus:border-[#F6B346] focus:outline-none focus:ring-4 focus:ring-[#F6B346]/15"
-            aria-label="Search activities and places"
-            autoComplete="off"
-          />
+      <div className="rounded-[1.25rem] border border-[#E8E1D5] bg-gradient-to-b from-[#FFFCF7] to-[#F8F3EA] px-4 py-4 shadow-[0_6px_18px_rgba(29,43,75,0.03)] sm:px-5 sm:py-[1.1rem]">
+        <div className="mb-3.5">
+          <h2 className="text-[1.05rem] font-extrabold tracking-tight text-[#1D2B4B]">
+            Filter programs
+          </h2>
+          <p className="mt-0.5 text-[0.8125rem] text-[#6B6578]">
+            Narrow by age, when, place type, and more — search stays above.
+          </p>
         </div>
 
         {/* Looking for tabs */}
         <div
-          className="mt-4 flex gap-5 border-b border-[#E8E1D5]"
+          className="flex gap-5 border-b border-[#E8E1D5]"
           role="tablist"
           aria-label="Looking for"
         >
@@ -431,7 +419,7 @@ export default function DiscoverySearchPanel({
         </div>
 
         {/* Primary filter tiles */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
           {filterTiles.map((tile) => {
             const open = openPanel === tile.key;
             return (
@@ -443,25 +431,25 @@ export default function DiscoverySearchPanel({
                   onClick={() =>
                     setOpenPanel((prev) => (prev === tile.key ? null : tile.key))
                   }
-                  className={`flex w-full items-start gap-3 rounded-2xl border bg-white px-4 py-3.5 text-left shadow-sm transition-shadow hover:shadow-md ${
+                  className={`flex w-full items-center gap-2.5 rounded-[0.9rem] border bg-white px-3 py-2.5 text-left shadow-[0_1px_2px_rgba(29,43,75,0.03)] transition-shadow hover:shadow-md ${
                     open
                       ? "border-[#F6B346] ring-2 ring-[#F6B346]/20"
                       : "border-[#E8E1D5]"
                   }`}
                 >
-                  <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-[#FFF4E0] text-[#D9820B]">
+                  <span className="flex h-[1.85rem] w-[1.85rem] flex-shrink-0 items-center justify-center rounded-[0.55rem] bg-[#FFF4E0] text-[#D9820B]">
                     {tile.icon}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#8A8494]">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.06em] text-[#8A8494]">
                       {tile.label}
                     </span>
-                    <span className="mt-0.5 block truncate text-sm font-semibold text-[#1D2B4B]">
+                    <span className="mt-px block truncate text-[0.8125rem] font-bold text-[#1D2B4B]">
                       {tile.value}
                     </span>
                   </span>
                   <ChevronDown
-                    className={`mt-1 h-4 w-4 flex-shrink-0 text-[#8A8494] transition-transform ${
+                    className={`h-3.5 w-3.5 flex-shrink-0 text-[#8A8494] transition-transform ${
                       open ? "rotate-180" : ""
                     }`}
                     aria-hidden
@@ -936,7 +924,7 @@ export default function DiscoverySearchPanel({
         )}
 
         {/* Footer actions */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -944,15 +932,15 @@ export default function DiscoverySearchPanel({
                 setOpenPanel(null);
                 setMoreOpen((v) => !v);
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#DDD6CA] bg-white px-4 py-2.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DCCE] bg-white px-3.5 py-[0.45rem] text-[0.8125rem] font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
             >
-              <SlidersHorizontal className="h-4 w-4" aria-hidden />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
               More filters
             </button>
             <button
               type="button"
               onClick={clearAll}
-              className="px-2 text-sm font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
+              className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
             >
               Clear all
             </button>
@@ -960,7 +948,7 @@ export default function DiscoverySearchPanel({
           <button
             type="button"
             onClick={showResults}
-            className="inline-flex items-center justify-center rounded-full bg-[#1D2B4B] px-6 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-[#1D2B4B] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-opacity hover:opacity-90"
           >
             Show results
           </button>
