@@ -39,6 +39,7 @@ import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSe
 import OrganizationHeroCarousel, {
   type HeroCarouselImage,
 } from "@/components/OrganizationHeroCarousel";
+import OrganizationReviews from "@/components/OrganizationReviews";
 import OrgLogoMark from "@/components/OrgLogoMark";
 
 const MUTED_ADDRESS_CLASS = "font-medium text-[#8A8494]";
@@ -619,6 +620,11 @@ export default function OrganizationProfileView({
               )}
             </SectionCard>
           )}
+
+          <OrganizationReviews
+            organizationSlug={profile.slug}
+            organizationName={profile.name}
+          />
         </div>
 
         {/* Sidebar */}

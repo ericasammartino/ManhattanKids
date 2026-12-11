@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "tsx scripts/generate-static-asset-map.ts",
-    "build": "next build",
+    "build": "next build && node scripts/migrate.mjs",
+    "migrate": "node scripts/migrate.mjs",
     "start": "next start",
     "lint": "eslint",
     "generate-static-assets": "tsx scripts/generate-static-asset-map.ts",
@@ -17,8 +18,10 @@
     "export-orgs": "tsx scripts/export-organizations-csv.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "lucide-react": "^1.70.0",
     "next": "16.4.5",
+    "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "xlsx": "^0.18.5"
@@ -26,6 +29,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
