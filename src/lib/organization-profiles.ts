@@ -1,4 +1,5 @@
 import rawProfiles from "@/data/organization-profiles.json";
+import { sortActivities } from "@/lib/activity-filters";
 import {
   getEnrichedActivities,
   isAfterschoolProgram,
@@ -608,14 +609,6 @@ export function getOrganizationProfileForActivity(
   });
 }
 
-function sortActivitiesByName(activities: EnrichedActivity[]): EnrichedActivity[] {
-  return [...activities].sort((a, b) =>
-    (a["Activity Name"] ?? "").localeCompare(b["Activity Name"] ?? "", "en", {
-      sensitivity: "base",
-    })
-  );
-}
-
 /** True for duration / days-per-week segments like "2 Weeks" or "3 days/week". */
 function isCampScheduleSegment(segment: string): boolean {
   const value = segment.trim();
@@ -672,11 +665,13 @@ export function getLinkedActivitiesForOrganization(
     return true;
   });
 
-  const afterschool = sortActivitiesByName(
-    matched.filter(isAfterschoolProgram)
+  const afterschool = sortActivities(
+    matched.filter(isAfterschoolProgram),
+    "age-asc"
   );
-  const programs = sortActivitiesByName(
-    matched.filter((a) => !isAfterschoolProgram(a))
+  const programs = sortActivities(
+    matched.filter((a) => !isAfterschoolProgram(a)),
+    "age-asc"
   );
   return { afterschool, programs };
 }

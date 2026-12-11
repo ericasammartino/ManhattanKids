@@ -628,6 +628,23 @@ export function programCardDateLabel(sessions: Session[]): string | null {
   return `${formatCardDate(first)} – ${formatCardDate(last)}`;
 }
 
+/**
+ * Earliest resolvable session/event calendar day as YYYYMMDD for sorting.
+ * Uses the same Start Date → Price Notes → URL resolution as card labels.
+ */
+export function earliestSessionSortKey(sessions: Session[]): number | null {
+  let earliest: CalendarDay | null = null;
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day) continue;
+    if (!earliest || compareCalendarDays(day, earliest) < 0) {
+      earliest = day;
+    }
+  }
+  if (!earliest) return null;
+  return earliest.year * 10000 + (earliest.month + 1) * 100 + earliest.day;
+}
+
 /** "Jan 4- Feb 28" / "January 4 – February 28, 2027" → display bits. */
 export function sessionSeasonMeta(sessions: Session[]): {
   seasonBadge: string | null;
