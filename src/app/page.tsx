@@ -96,7 +96,6 @@ export default async function Home({ searchParams }: Props) {
             emptyLabel="results on the Upper West Side"
             groupedCards
             initialFilters={initialFilters}
-            showCategoryPills
             hideInlineFilters
             previewRows
           />

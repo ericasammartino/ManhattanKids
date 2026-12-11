@@ -1,30 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Baby,
-  Backpack,
-  Cake,
-  Calendar,
-  Clock,
-  CloudRain,
-  MapPinned,
-  Sun,
-  Ticket,
-  TreePine,
-} from "lucide-react";
+import { Backpack, Calendar, MapPinned, Ticket } from "lucide-react";
 import { QUICK_SHORTCUTS, type QuickShortcut } from "@/lib/filter-options";
 
 const ICONS = {
   Calendar,
   Ticket,
-  CloudRain,
   Backpack,
-  Baby,
-  Sun,
-  Clock,
-  Cake,
-  TreePine,
   MapPinned,
 } as const;
 
@@ -57,7 +40,7 @@ export default function QuickShortcuts({ resultsPath = "/" }: Props) {
             <Link
               key={shortcut.id}
               href={hrefFor(shortcut, resultsPath)}
-              className="quick-shortcut group inline-flex items-center gap-2 rounded-full border border-[#E4DCCE] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#1D2B4B] shadow-[0_1px_3px_rgba(29,43,75,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#F6B346]/70 hover:shadow-[0_6px_16px_rgba(29,43,75,0.08)] animate-soft-pop"
+              className="quick-shortcut group inline-flex items-center gap-2 rounded-full border border-[#E4DCCE] bg-white px-3.5 py-2 text-[13px] font-bold text-[#1D2B4B] shadow-[0_1px_3px_rgba(29,43,75,0.04)] transition-all hover:-translate-y-0.5 hover:border-[#F6B346]/70 hover:shadow-[0_6px_16px_rgba(29,43,75,0.08)] animate-soft-pop"
               style={{ animationDelay: `${60 + i * 35}ms` }}
             >
               <Icon

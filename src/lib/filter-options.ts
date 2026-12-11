@@ -231,35 +231,20 @@ export const CONTEXTUAL_FILTERS_BY_FOCUS = {
 
 export type QuickShortcutId =
   | "this-weekend"
-  | "free"
-  | "rainy-day"
-  | "afterschool-pickup"
-  | "baby-and-me"
-  | "school-break-camps"
-  | "drop-in"
-  | "birthday-parties"
-  | "outdoor"
-  | "open-now";
+  | "afterschool"
+  | "places"
+  | "free";
 
 export type QuickShortcut = {
   id: QuickShortcutId;
   label: string;
   /** Lucide icon name used by QuickShortcuts. */
-  icon:
-    | "Calendar"
-    | "Ticket"
-    | "CloudRain"
-    | "Backpack"
-    | "Baby"
-    | "Sun"
-    | "Clock"
-    | "Cake"
-    | "TreePine"
-    | "MapPinned";
+  icon: "Calendar" | "Backpack" | "MapPinned" | "Ticket";
   /** URL query fragment applied on click (relative to results path). */
   params: Record<string, string>;
 };
 
+/** Home quick finds — trimmed to four primary shortcuts. */
 export const QUICK_SHORTCUTS: QuickShortcut[] = [
   {
     id: "this-weekend",
@@ -268,65 +253,24 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     params: { when: "this-weekend", looking: "everything" },
   },
   {
-    id: "free",
-    label: "Free Things to Do",
-    icon: "Ticket",
-    params: { price: "free", looking: "everything" },
-  },
-  {
-    id: "rainy-day",
-    label: "Rainy Day Ideas",
-    icon: "CloudRain",
-    params: { setting: "Indoor", looking: "everything" },
-  },
-  {
-    id: "afterschool-pickup",
-    label: "Afterschool Pickup",
+    id: "afterschool",
+    label: "Afterschool",
     icon: "Backpack",
     params: {
       type: "Afterschool Program",
-      pickup: "Available",
       looking: "activities",
     },
   },
   {
-    id: "baby-and-me",
-    label: "Baby & Me",
-    icon: "Baby",
-    params: { age: "0,1,2", caregiver: "Caregiver Required", looking: "everything" },
-  },
-  {
-    id: "school-break-camps",
-    label: "School Break Camps",
-    icon: "Sun",
-    params: {
-      type: "Camp",
-      breaks: "Summer Break,Winter Break,Midwinter Break,Spring Break",
-      looking: "activities",
-    },
-  },
-  {
-    id: "drop-in",
-    label: "Drop-in Activities",
-    icon: "Clock",
-    params: { commitment: "Drop-in", looking: "activities" },
-  },
-  {
-    id: "birthday-parties",
-    label: "Birthday Parties",
-    icon: "Cake",
-    params: { type: "Birthday Party", looking: "everything" },
-  },
-  {
-    id: "outdoor",
-    label: "Outdoor Fun",
-    icon: "TreePine",
-    params: { setting: "Outdoor", looking: "everything" },
-  },
-  {
-    id: "open-now",
-    label: "Open Now",
+    id: "places",
+    label: "Places",
     icon: "MapPinned",
-    params: { openNow: "1", looking: "places" },
+    params: { looking: "places" },
+  },
+  {
+    id: "free",
+    label: "Free",
+    icon: "Ticket",
+    params: { price: "free", looking: "everything" },
   },
 ];
