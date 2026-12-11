@@ -15,10 +15,10 @@
     ],
     "activityTypes": [
       "Open Play",
-      "Ongoing Attraction",
-      "Birthday Party"
+      "Birthday Party",
+      "Ongoing Attraction"
     ],
-    "locationId": "LOC-0069",
+    "locationId": "LOC-0133",
     "locationName": "Upper West Side",
     "address": "Riverside Park at W 91st St",
     "crossStreets": "91st St & Riverside",
@@ -96,7 +96,7 @@
       "Event",
       "Birthday Party"
     ],
-    "locationId": "LOC-0003",
+    "locationId": null,
     "locationName": "Play Street Museum \u2013 Upper West Side",
     "address": "805 Columbus Ave",
     "crossStreets": "100th & Columbus",
@@ -177,7 +177,7 @@
       "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0002",
+    "locationId": null,
     "locationName": "American Museum of Natural History",
     "address": "200 Central Park West",
     "crossStreets": "79th St & Central Park West",
@@ -253,13 +253,13 @@
       "Museums"
     ],
     "activityTypes": [
-      "Event",
-      "Open Play",
-      "Performance",
       "Workshop",
+      "Open Play",
+      "Event",
+      "Performance",
       "Exhibit"
     ],
-    "locationId": "LOC-0070",
+    "locationId": "LOC-0134",
     "locationName": "Children's Museum of Manhattan",
     "address": "212 W 83rd St",
     "crossStreets": "83rd & Amsterdam",
@@ -349,11 +349,12 @@
     "activityTypes": [
       "Class",
       "Drop-in Class",
-      "Camp",
+      "Summer Camp",
       "Open Play",
-      "Event"
+      "Event",
+      "Birthday Party"
     ],
-    "locationId": "LOC-0061",
+    "locationId": "LOC-0129",
     "locationName": "Kidville",
     "address": "205 W 88th St",
     "crossStreets": "88th & Broadway",
@@ -434,11 +435,10 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
-      "Event",
-      "Afterschool Program"
+      "Afterschool Program",
+      "Event"
     ],
-    "locationId": "LOC-0004",
+    "locationId": "LOC-0071",
     "locationName": "Marlene Meyerson JCC Manhattan",
     "address": "334 Amsterdam Ave",
     "crossStreets": "76th St & Amsterdam",
@@ -526,13 +526,11 @@
       "Sports"
     ],
     "activityTypes": [
-      "Class",
-      "Open Play",
-      "Camp",
       "Afterschool Program",
+      "Open Play",
       "Birthday Party"
     ],
-    "locationId": "LOC-0005",
+    "locationId": "LOC-0087",
     "locationName": "Upper West Side",
     "address": "752 West End Ave",
     "crossStreets": "97th & West End",
@@ -616,7 +614,7 @@
       "Class",
       "Birthday Party"
     ],
-    "locationId": "LOC-0006",
+    "locationId": null,
     "locationName": "My Gym Upper West 79th",
     "address": "209 W 79th St",
     "crossStreets": "79th & Amsterdam",
@@ -681,10 +679,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0007",
+    "locationId": "LOC-0080",
     "locationName": "Robofun",
     "address": "110 West End Ave",
     "crossStreets": "65th & West End",
@@ -760,7 +757,7 @@
       "Private Lesson",
       "Birthday Party"
     ],
-    "locationId": "LOC-0008",
+    "locationId": null,
     "locationName": "Upper West Side",
     "address": "162 W 72nd St, 5th Floor",
     "crossStreets": "72nd & Broadway",
@@ -841,10 +838,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0009",
+    "locationId": "LOC-0089",
     "locationName": "Discovery Programs",
     "address": "251 W 100th St",
     "crossStreets": "100th St & West End Ave",
@@ -925,7 +921,7 @@
       "Exhibit",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0010",
+    "locationId": null,
     "locationName": "The New York Historical Society",
     "address": "170 Central Park West",
     "crossStreets": "77th St & Central Park West",
@@ -979,7 +975,7 @@
   },
   {
     "slug": "playday-uws",
-    "organizationId": "ORG-0061",
+    "organizationId": "ORG-0023",
     "name": "Playday",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -997,11 +993,9 @@
     "activityTypes": [
       "Class",
       "Drop-in Class",
-      "Afterschool Program",
-      "Camp",
       "Event"
     ],
-    "locationId": "LOC-0011",
+    "locationId": "LOC-0096",
     "locationName": "Playday",
     "address": "469 Amsterdam Ave",
     "crossStreets": "82nd & Amsterdam",
@@ -1074,7 +1068,7 @@
     "activityTypes": [
       "Performance"
     ],
-    "locationId": "LOC-0014",
+    "locationId": null,
     "locationName": "Swedish Cottage Marionette Theater",
     "address": "Central Park, W 79th St & West Drive",
     "crossStreets": "79th St & West Drive",
@@ -1144,7 +1138,7 @@
       "Drop-in Class",
       "Workshop"
     ],
-    "locationId": "LOC-0015",
+    "locationId": null,
     "locationName": "Little Shop of Crafts",
     "address": "711 Amsterdam Ave",
     "crossStreets": "94th St & Amsterdam",
@@ -1216,7 +1210,7 @@
       "Class",
       "Event"
     ],
-    "locationId": "LOC-0016",
+    "locationId": null,
     "locationName": "Color Me Mine",
     "address": "177 Amsterdam Ave",
     "crossStreets": "68th St & Amsterdam",
@@ -1270,7 +1264,7 @@
   },
   {
     "slug": "childrens-art-classes-nyc",
-    "organizationId": "ORG-0065",
+    "organizationId": "ORG-0042",
     "name": "Children's Art Classes",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1288,7 +1282,7 @@
       "Class",
       "Workshop"
     ],
-    "locationId": "LOC-0017",
+    "locationId": "LOC-0116",
     "locationName": "Children's Art Classes",
     "address": "752 West End Ave",
     "crossStreets": "97th & West End",
@@ -1334,7 +1328,7 @@
   },
   {
     "slug": "the-art-studio-ny",
-    "organizationId": "ORG-0066",
+    "organizationId": "ORG-0039",
     "name": "The Art Studio",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1351,7 +1345,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0018",
+    "locationId": "LOC-0113",
     "locationName": "The Art Studio",
     "address": "243 W 72nd St, 2nd Floor",
     "crossStreets": "72nd St & Broadway",
@@ -1425,7 +1419,7 @@
       "Exhibit",
       "Event"
     ],
-    "locationId": "LOC-0019",
+    "locationId": null,
     "locationName": "Art on the Block",
     "address": "107 W 86th St, Store 4",
     "crossStreets": "W 86th St between Columbus & Amsterdam Ave",
@@ -1565,7 +1559,7 @@
       "Movie Screening",
       "Event"
     ],
-    "locationId": "LOC-0021",
+    "locationId": null,
     "locationName": "Peter Norton Symphony Space",
     "address": "2537 Broadway",
     "crossStreets": "95th & Broadway",
@@ -1635,7 +1629,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0022",
+    "locationId": null,
     "locationName": null,
     "address": "1 Riverside Drive",
     "crossStreets": "72nd & Riverside",
@@ -1703,7 +1697,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0023",
+    "locationId": null,
     "locationName": null,
     "address": "Riverside Park at W 83rd St",
     "crossStreets": "83rd & Riverside",
@@ -1777,7 +1771,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0024",
+    "locationId": null,
     "locationName": null,
     "address": "Central Park at W 67th St",
     "crossStreets": "67th & Central Park West",
@@ -1850,7 +1844,7 @@
       "Event",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0025",
+    "locationId": null,
     "locationName": "Chapter I",
     "address": "102 W 73rd St",
     "crossStreets": "73rd St & Columbus",
@@ -1921,7 +1915,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0026",
+    "locationId": null,
     "locationName": null,
     "address": "606 Columbus Ave",
     "crossStreets": "89th & Columbus",
@@ -1983,7 +1977,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0027",
+    "locationId": null,
     "locationName": null,
     "address": "Central Park at W 93rd St",
     "crossStreets": "93rd & Central Park West",
@@ -2058,7 +2052,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0030",
+    "locationId": null,
     "locationName": null,
     "address": "Riverside Park at W 97th St",
     "crossStreets": "97th & Riverside",
@@ -2131,7 +2125,7 @@
     "activityTypes": [
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0032",
+    "locationId": null,
     "locationName": null,
     "address": "Riverside Drive & W 105th St, New York, NY 10025",
     "crossStreets": "105th & Riverside",
@@ -2191,7 +2185,7 @@
   },
   {
     "slug": "launch",
-    "organizationId": "ORG-0076",
+    "organizationId": "ORG-0040",
     "name": "Launch",
     "organizationType": "Business",
     "venueType": "School / Education Center",
@@ -2208,10 +2202,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Afterschool Program"
     ],
-    "locationId": "LOC-0028",
+    "locationId": "LOC-0114",
     "locationName": "UWS-81st flagship",
     "address": "173 W 81st St",
     "crossStreets": "81st & Amsterdam",
@@ -2260,7 +2253,7 @@
   },
   {
     "slug": "the-little-gym",
-    "organizationId": "ORG-0077",
+    "organizationId": "ORG-0031",
     "name": "The Little Gym",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -2275,7 +2268,7 @@
       "Class",
       "Birthday Party"
     ],
-    "locationId": "LOC-0029",
+    "locationId": "LOC-0104",
     "locationName": "Upper West Side",
     "address": "2121 Broadway",
     "crossStreets": "74th & Broadway",
@@ -2345,7 +2338,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": "LOC-0031",
+    "locationId": null,
     "locationName": "Pier I",
     "address": "Riverside Park South, W 70th St, New York, NY 10069",
     "crossStreets": "70th & Hudson River",
@@ -2413,7 +2406,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": "LOC-0033",
+    "locationId": null,
     "locationName": null,
     "address": "Central Park West to Fifth Avenue, W 59th\u2013110th St, New York, NY",
     "crossStreets": "59th\u2013110th & Central Park West",
@@ -2487,7 +2480,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": "LOC-0034",
+    "locationId": null,
     "locationName": null,
     "address": "Riverside Drive to Hudson River, W 72nd St northward, New York, NY",
     "crossStreets": "72nd - 110th & Riverside",
@@ -2560,7 +2553,7 @@
       "Class",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0036",
+    "locationId": null,
     "locationName": "Manhattan",
     "address": "21 West End Ave, New York, NY 10069",
     "crossStreets": "60th & West End",
@@ -2617,7 +2610,7 @@
   },
   {
     "slug": "playon-studios",
-    "organizationId": "ORG-0037",
+    "organizationId": "ORG-0022",
     "name": "PlayOn! Studios",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -2632,10 +2625,9 @@
       "Theater"
     ],
     "activityTypes": [
-      "Class",
-      "Camp"
+      "Class"
     ],
-    "locationId": "LOC-0037",
+    "locationId": "LOC-0094",
     "locationName": "Church of St Paul and St Andrew",
     "address": "263 W 86th St, New York, NY 10024, USA",
     "crossStreets": "86th & West End",
@@ -2706,7 +2698,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": "LOC-0038",
+    "locationId": null,
     "locationName": null,
     "address": "Amsterdam Ave between W 104th and W 105th St, New York, NY",
     "crossStreets": "104th & Amsterdam",
@@ -2772,7 +2764,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0039",
+    "locationId": null,
     "locationName": "Church of St Matthew and St Timothy",
     "address": "26 W 84th St, New York, NY 10024",
     "crossStreets": "84th & Central Park West",
@@ -2836,7 +2828,7 @@
       "Class",
       "Camp"
     ],
-    "locationId": "LOC-0041",
+    "locationId": null,
     "locationName": null,
     "address": "200 W 84th St, New York, NY 10024",
     "crossStreets": "84th & Amsterdam",
@@ -2907,7 +2899,7 @@
       "Birthday Party",
       "Open Play"
     ],
-    "locationId": "LOC-0042",
+    "locationId": null,
     "locationName": null,
     "address": "2911 Broadway, New York, NY 10025",
     "crossStreets": "113th & Broadway",
@@ -2982,7 +2974,7 @@
       "Summer Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0064",
+    "locationId": "LOC-0130",
     "locationName": null,
     "address": "971 Columbus Ave, New York, NY 10025",
     "crossStreets": "107th & Columbus",
@@ -3049,7 +3041,7 @@
       "Open Play",
       "Class"
     ],
-    "locationId": "LOC-0046",
+    "locationId": null,
     "locationName": null,
     "address": "408 Columbus Ave, New York, NY",
     "crossStreets": "79th & Columbus",
@@ -3122,7 +3114,7 @@
       "Class",
       "Camp"
     ],
-    "locationId": "LOC-0047",
+    "locationId": null,
     "locationName": null,
     "address": "202 W 74th St, New York, NY 10023",
     "crossStreets": "74th & Broadway",
@@ -3204,7 +3196,7 @@
       "Event",
       "Open Play"
     ],
-    "locationId": "LOC-0048",
+    "locationId": null,
     "locationName": "68th Street",
     "address": "168 Amsterdam Ave, New York, NY 10023",
     "crossStreets": "68th & Amsterdam",
@@ -3270,7 +3262,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0106",
     "locationName": null,
     "address": "606 Columbus Ave, 2nd floor",
     "crossStreets": "89th & Columbus",
@@ -3334,7 +3326,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": "LOC-0052",
+    "locationId": null,
     "locationName": null,
     "address": "123 W 89th St, New York, NY 10024",
     "crossStreets": "89th & Amsterdam",
@@ -3406,7 +3398,7 @@
       "Drop-in Class",
       "Birthday Party"
     ],
-    "locationId": "LOC-0053",
+    "locationId": null,
     "locationName": "The Jewish Center",
     "address": "30 W 68th St, 1M, New York, NY 10023",
     "crossStreets": "68th & Columbus",
@@ -3468,7 +3460,7 @@
       "Class",
       "Birthday Party"
     ],
-    "locationId": "LOC-0054",
+    "locationId": null,
     "locationName": "Center for Family Music",
     "address": "102 W 75th St, Garden Level, New York, NY 10023",
     "crossStreets": "75th & Columbus",
@@ -3527,10 +3519,9 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
-      "Camp"
+      "Class"
     ],
-    "locationId": "LOC-0055",
+    "locationId": "LOC-0119",
     "locationName": null,
     "address": "218 W 72nd St, New York, NY 10023",
     "crossStreets": "72nd & Broadway",
@@ -3592,7 +3583,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0056",
+    "locationId": "LOC-0118",
     "locationName": null,
     "address": "323 W 108th St, New York, NY 10025",
     "crossStreets": "108th & Broadway",
@@ -3663,7 +3654,7 @@
       "Class",
       "Open Play"
     ],
-    "locationId": "LOC-0057",
+    "locationId": null,
     "locationName": null,
     "address": "120 Riverside Blvd, New York, NY 10069",
     "crossStreets": "66th & Riverside",
@@ -3724,7 +3715,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0058",
+    "locationId": null,
     "locationName": "Adventure Lawn",
     "address": "Studio Maestro 48 W 68th Street",
     "crossStreets": "69th & Central Park West",
@@ -3787,9 +3778,10 @@
       "Piano"
     ],
     "activityTypes": [
+      "Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0126",
+    "locationId": "LOC-0128",
     "locationName": "Abigail Lumsden Piano Studio",
     "address": null,
     "crossStreets": null,
@@ -4047,7 +4039,7 @@
       "Private Lesson",
       "Birthday Party"
     ],
-    "locationId": "LOC-0061",
+    "locationId": null,
     "locationName": "Prenatal Yoga Center",
     "address": "141 W 72nd St",
     "crossStreets": null,
@@ -4109,9 +4101,10 @@
       "Piano"
     ],
     "activityTypes": [
+      "Class",
       "Private Lesson"
     ],
-    "locationId": null,
+    "locationId": "LOC-0109",
     "locationName": null,
     "address": null,
     "crossStreets": null,
@@ -4171,7 +4164,7 @@
       "Class",
       "Birthday Party"
     ],
-    "locationId": "LOC-0062",
+    "locationId": null,
     "locationName": "Piano Pianos",
     "address": "37 W 65th St",
     "crossStreets": "Broadway\u2013Central Park West",
@@ -4288,10 +4281,10 @@
       "Reading"
     ],
     "activityTypes": [
-      "Event",
-      "Class"
+      "Afterschool Program",
+      "Event"
     ],
-    "locationId": "LOC-0097",
+    "locationId": "LOC-0078",
     "locationName": "Bloomingdale Library",
     "address": "150 W 100th St",
     "crossStreets": "Amsterdam\u2013Columbus Ave",
@@ -4360,12 +4353,10 @@
       "Language"
     ],
     "activityTypes": [
-      "Afterschool Program",
       "Class",
-      "Camp",
       "Private Lesson"
     ],
-    "locationId": "LOC-0113",
+    "locationId": "LOC-0103",
     "locationName": "Advent Lutheran Church",
     "address": "2504 Broadway",
     "crossStreets": "W 93rd St",
@@ -4506,7 +4497,7 @@
     "activityTypes": [
       "Private Lesson"
     ],
-    "locationId": "LOC-0070",
+    "locationId": null,
     "locationName": "The Avery",
     "address": "100 Riverside Blvd",
     "crossStreets": "W 65th St",
@@ -4577,13 +4568,12 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
-      "Workshop",
       "Drop-in Class",
-      "Birthday Party",
-      "Private Lesson"
+      "Workshop",
+      "Private Lesson",
+      "Birthday Party"
     ],
-    "locationId": "LOC-0107",
+    "locationId": "LOC-0092",
     "locationName": "BDC Children & Teens",
     "address": "37 W 65th St, 3rd Floor",
     "crossStreets": "Broadway\u2013Central Park West",
@@ -4657,11 +4647,10 @@
     ],
     "activityTypes": [
       "Class",
-      "Private Lesson",
-      "Camp",
-      "Event"
+      "Event",
+      "Private Lesson"
     ],
-    "locationId": "LOC-0074",
+    "locationId": "LOC-0124",
     "locationName": "Advent Lutheran Church",
     "address": "2504 Broadway",
     "crossStreets": "W 93rd St",
@@ -4718,11 +4707,11 @@
     ],
     "activityTypes": [
       "Class",
+      "Summer Camp",
       "Private Lesson",
-      "Birthday Party",
-      "Summer Camp"
+      "Birthday Party"
     ],
-    "locationId": "LOC-0065",
+    "locationId": "LOC-0131",
     "locationName": "Broadway TaeKwonDo",
     "address": "2744 Broadway, 2nd Floor, New York, NY 10025",
     "crossStreets": "105th & Broadway",
@@ -4788,10 +4777,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Private Lesson"
     ],
-    "locationId": "LOC-0104",
+    "locationId": "LOC-0088",
     "locationName": "Central Park Tennis Center",
     "address": "Central Park at 96th St and Central Park Drive",
     "crossStreets": null,
@@ -4928,7 +4916,7 @@
       "Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0111",
+    "locationId": "LOC-0100",
     "locationName": "Chess Max Academy UWS",
     "address": "110 W 79th St",
     "crossStreets": "Columbus\u2013Amsterdam Ave",
@@ -5050,11 +5038,9 @@
       "Sports"
     ],
     "activityTypes": [
-      "Afterschool Program",
-      "Class",
-      "Camp"
+      "Afterschool Program"
     ],
-    "locationId": "LOC-0093",
+    "locationId": "LOC-0074",
     "locationName": "Frederick Douglass Community Center",
     "address": "885 Columbus Ave",
     "crossStreets": "W 103rd\u2013W 104th St",
@@ -5117,7 +5103,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0110",
+    "locationId": "LOC-0099",
     "locationName": "Dance with Miss Rachel \u2013 Upper West Side",
     "address": "529 Columbus Ave",
     "crossStreets": "W 86th St",
@@ -5186,7 +5172,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0103",
+    "locationId": "LOC-0086",
     "locationName": "Elliott's Classes",
     "address": "550 W 110th St",
     "crossStreets": null,
@@ -5317,11 +5303,9 @@
     ],
     "activityTypes": [
       "Afterschool Program",
-      "Class",
-      "Camp",
       "Event"
     ],
-    "locationId": "LOC-0095",
+    "locationId": "LOC-0076",
     "locationName": "Joan of Arc Campus",
     "address": "154 W 93rd St",
     "crossStreets": "Columbus\u2013Amsterdam Ave",
@@ -5379,11 +5363,9 @@
       "Homework Help"
     ],
     "activityTypes": [
-      "Afterschool Program",
-      "Class",
-      "Camp"
+      "Afterschool Program"
     ],
-    "locationId": "LOC-0094",
+    "locationId": "LOC-0075",
     "locationName": "Lincoln Square Neighborhood Center",
     "address": "250 W 65th St",
     "crossStreets": "Amsterdam\u2013West End Ave",
@@ -5441,7 +5423,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0105",
+    "locationId": "LOC-0090",
     "locationName": "Harmony By Karate",
     "address": "76 W 85th St, Lower Level",
     "crossStreets": "Columbus Ave\u2013Central Park West",
@@ -5509,7 +5491,7 @@
       "Private Lesson",
       "Class"
     ],
-    "locationId": "LOC-0068",
+    "locationId": null,
     "locationName": null,
     "address": "155 W 72nd St, Rooms 403\u2013404",
     "crossStreets": null,
@@ -5567,7 +5549,7 @@
       "Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0122",
+    "locationId": "LOC-0120",
     "locationName": "Andy Kessler Skatepark (Riverside Park)",
     "address": "Riverside Park at W 108th St",
     "crossStreets": null,
@@ -5817,7 +5799,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0120",
+    "locationId": "LOC-0115",
     "locationName": "Launch @ FunFit Kids \u2013 97th Street",
     "address": null,
     "crossStreets": "W 97th St & West End Ave",
@@ -5877,7 +5859,7 @@
       "Birthday Party",
       "Event"
     ],
-    "locationId": "LOC-0063",
+    "locationId": null,
     "locationName": "Marlene Meyerson JCC Manhattan",
     "address": "334 Amsterdam Ave",
     "crossStreets": "W 75th\u2013W 76th St",
@@ -5942,7 +5924,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0064",
+    "locationId": null,
     "locationName": "Mathnasium Upper West Side",
     "address": "506 Amsterdam Ave",
     "crossStreets": "W 84th\u2013W 85th St",
@@ -6006,10 +5988,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0115",
+    "locationId": "LOC-0107",
     "locationName": "Modern Martial Arts Upper West Side",
     "address": "103 W 73rd St",
     "crossStreets": "Columbus\u2013Amsterdam Ave",
@@ -6128,8 +6109,10 @@
     "description": "",
     "categories": [],
     "subcategories": [],
-    "activityTypes": [],
-    "locationId": null,
+    "activityTypes": [
+      "Class"
+    ],
+    "locationId": "LOC-0126",
     "locationName": null,
     "address": null,
     "crossStreets": null,
@@ -6183,11 +6166,10 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
-      "Private Lesson",
-      "Event"
+      "Event",
+      "Private Lesson"
     ],
-    "locationId": "LOC-0114",
+    "locationId": "LOC-0105",
     "locationName": "The Arena",
     "address": "251 W 60th St",
     "crossStreets": "Amsterdam\u2013West End Ave",
@@ -6310,11 +6292,10 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
-      "Birthday Party",
-      "Private Lesson"
+      "Private Lesson",
+      "Birthday Party"
     ],
-    "locationId": "LOC-0102",
+    "locationId": "LOC-0085",
     "locationName": "NYC Elite Gym Upper West Side",
     "address": "200 Riverside Blvd",
     "crossStreets": "W 69th\u2013W 70th St",
@@ -6446,11 +6427,10 @@
       "Reading"
     ],
     "activityTypes": [
-      "Event",
-      "Class",
-      "Afterschool Program"
+      "Afterschool Program",
+      "Event"
     ],
-    "locationId": "LOC-0098",
+    "locationId": "LOC-0079",
     "locationName": "Riverside Library",
     "address": "127 Amsterdam Ave",
     "crossStreets": "W 65th St",
@@ -6577,7 +6557,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0067",
+    "locationId": null,
     "locationName": "Rocket Club Math Upper West Side",
     "address": "522 Amsterdam Ave",
     "crossStreets": "Near W 86th St",
@@ -6639,13 +6619,11 @@
       "Music"
     ],
     "activityTypes": [
-      "Afterschool Program",
       "Class",
-      "Camp",
-      "Event",
-      "Workshop"
+      "Workshop",
+      "Event"
     ],
-    "locationId": "LOC-0124",
+    "locationId": "LOC-0122",
     "locationName": "Russian Children Studio",
     "address": "225 W 99th St",
     "crossStreets": "Broadway\u2013Amsterdam Ave",
@@ -6763,10 +6741,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0123",
+    "locationId": "LOC-0121",
     "locationName": "SayNinja Amsterdam Ave",
     "address": "486 Amsterdam Ave",
     "crossStreets": null,
@@ -6832,7 +6809,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0066",
+    "locationId": "LOC-0101",
     "locationName": "SOMATH",
     "address": "226 W 79th St, 1st Floor",
     "crossStreets": "Broadway\u2013Amsterdam Ave",
@@ -6969,7 +6946,7 @@
       "Class",
       "Performance"
     ],
-    "locationId": "LOC-0108",
+    "locationId": "LOC-0097",
     "locationName": "Holy Trinity Lutheran Church",
     "address": "3 W 65th St, Basement",
     "crossStreets": null,
@@ -7029,10 +7006,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Event"
     ],
-    "locationId": "LOC-0116",
+    "locationId": "LOC-0108",
     "locationName": "Steps on Broadway",
     "address": "2121 Broadway, 4th Floor",
     "crossStreets": "W 74th St",
@@ -7093,7 +7069,7 @@
     "activityTypes": [
       "Class"
     ],
-    "locationId": "LOC-0096",
+    "locationId": "LOC-0077",
     "locationName": "Supermud Pottery",
     "address": "2744 Broadway, 2nd Floor",
     "crossStreets": "W 105th\u2013W 106th St",
@@ -7414,10 +7390,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Private Lesson",
-      "Camp"
+      "Private Lesson"
     ],
-    "locationId": "LOC-0101",
+    "locationId": "LOC-0083",
     "locationName": "TMFC West Side (104th & Broadway)",
     "address": "2710 Broadway, 3rd Floor",
     "crossStreets": "W 104th St",
@@ -7473,10 +7448,9 @@
       "Martial Arts"
     ],
     "activityTypes": [
-      "Class",
-      "Camp"
+      "Class"
     ],
-    "locationId": "LOC-0119",
+    "locationId": "LOC-0112",
     "locationName": "UWS Kenshikai Karate & BJJ",
     "address": "928 Columbus Ave",
     "crossStreets": "W 105th\u2013W 106th St",
@@ -7532,9 +7506,10 @@
       "Piano"
     ],
     "activityTypes": [
+      "Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0118",
+    "locationId": "LOC-0110",
     "locationName": "Upper West Side Piano School",
     "address": "123 W 71st St",
     "crossStreets": "Columbus\u2013Amsterdam Ave",
@@ -7595,9 +7570,10 @@
       "Brass"
     ],
     "activityTypes": [
+      "Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0121",
+    "locationId": "LOC-0117",
     "locationName": "West Amadeus Music Studio",
     "address": "101 W 79th St",
     "crossStreets": "Columbus Ave",
@@ -7657,10 +7633,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Birthday Party"
     ],
-    "locationId": "LOC-0109",
+    "locationId": "LOC-0098",
     "locationName": null,
     "address": "752 West End Ave",
     "crossStreets": "W 96th\u2013W 97th St",
@@ -7788,10 +7763,9 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
       "Event"
     ],
-    "locationId": "LOC-0092",
+    "locationId": "LOC-0073",
     "locationName": "West Side YMCA",
     "address": "5 W 63rd St",
     "crossStreets": "Central Park West\u2013Broadway",
@@ -7929,11 +7903,10 @@
     ],
     "activityTypes": [
       "Class",
-      "Camp",
-      "Birthday Party",
-      "Private Lesson"
+      "Private Lesson",
+      "Birthday Party"
     ],
-    "locationId": "LOC-0100",
+    "locationId": "LOC-0082",
     "locationName": "Writopia Lab Upper West Side",
     "address": "155 W 81st St, Suite A",
     "crossStreets": "Columbus\u2013Amsterdam Ave",
@@ -7994,10 +7967,9 @@
       "Math"
     ],
     "activityTypes": [
-      "Class",
-      "Camp"
+      "Class"
     ],
-    "locationId": "LOC-0099",
+    "locationId": "LOC-0081",
     "locationName": "ZPlaySchool",
     "address": "211 W 80th St",
     "crossStreets": "Broadway\u2013Amsterdam Ave",
