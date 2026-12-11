@@ -2,9 +2,11 @@ import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
+import { getUpcomingEvents } from "@/lib/upcoming-events";
 import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
+import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
 
@@ -26,6 +28,7 @@ export default async function Home({ searchParams }: Props) {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
+  const upcomingEvents = getUpcomingEvents();
 
   return (
     <div>
@@ -78,6 +81,12 @@ export default async function Home({ searchParams }: Props) {
           <DiscoverySearchPanel resultsPath="/" defaultType="all" />
         </Suspense>
       </div>
+
+      {upcomingEvents.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <UpcomingEventsSection events={upcomingEvents} />
+        </div>
+      )}
 
       <div id="programs" className="scroll-mt-20">
         <Suspense
