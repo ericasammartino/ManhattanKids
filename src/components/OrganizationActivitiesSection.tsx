@@ -122,7 +122,7 @@ function isCampActivityType(activityType: string | null | undefined): boolean {
 
 /**
  * Events and similar one-off / dated listings — Workshops, Performances,
- * Birthday Parties — browse better in calendar order than by age.
+ * Birthday Parties, Open Play — browse better in calendar order than by age.
  */
 function isDateOrderedProgramType(activityTypeKey: string): boolean {
   const lower = activityTypeKey.toLowerCase();
@@ -130,7 +130,9 @@ function isDateOrderedProgramType(activityTypeKey: string): boolean {
     lower.includes("event") ||
     lower.includes("workshop") ||
     lower.includes("performance") ||
-    lower.includes("birthday")
+    lower.includes("birthday") ||
+    lower.includes("open play") ||
+    lower.includes("playspace")
   );
 }
 

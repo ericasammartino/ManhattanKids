@@ -628,6 +628,19 @@ export function programCardDateLabel(sessions: Session[]): string | null {
   return `${formatCardDate(first)} – ${formatCardDate(last)}`;
 }
 
+function calendarDayToSortKey(day: CalendarDay): number {
+  return day.year * 10000 + (day.month + 1) * 100 + day.day;
+}
+
+/** Local "today" as a calendar day (avoids UTC midnight shifting). */
+export function todayCalendarDay(now = new Date()): CalendarDay {
+  return {
+    year: now.getFullYear(),
+    month: now.getMonth(),
+    day: now.getDate(),
+  };
+}
+
 /**
  * Earliest resolvable session/event calendar day as YYYYMMDD for sorting.
  * Uses the same Start Date → Price Notes → URL resolution as card labels.
@@ -642,7 +655,44 @@ export function earliestSessionSortKey(sessions: Session[]): number | null {
     }
   }
   if (!earliest) return null;
-  return earliest.year * 10000 + (earliest.month + 1) * 100 + earliest.day;
+  return calendarDayToSortKey(earliest);
+}
+
+/**
+ * Earliest session/event calendar day on or after `today` as YYYYMMDD.
+ * Same date resolution as {@link earliestSessionSortKey} / card labels.
+ */
+export function earliestUpcomingSessionSortKey(
+  sessions: Session[],
+  today: CalendarDay = todayCalendarDay()
+): number | null {
+  let earliest: CalendarDay | null = null;
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day || compareCalendarDays(day, today) < 0) continue;
+    if (!earliest || compareCalendarDays(day, earliest) < 0) {
+      earliest = day;
+    }
+  }
+  if (!earliest) return null;
+  return calendarDayToSortKey(earliest);
+}
+
+/** Next upcoming session date label (e.g. "Wed, Dec 31"), or null if none. */
+export function nextUpcomingSessionDateLabel(
+  sessions: Session[],
+  today: CalendarDay = todayCalendarDay()
+): string | null {
+  let earliest: CalendarDay | null = null;
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day || compareCalendarDays(day, today) < 0) continue;
+    if (!earliest || compareCalendarDays(day, earliest) < 0) {
+      earliest = day;
+    }
+  }
+  if (!earliest) return null;
+  return formatCardDate(earliest, { weekday: true });
 }
 
 /** "Jan 4- Feb 28" / "January 4 – February 28, 2027" → display bits. */
