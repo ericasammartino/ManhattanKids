@@ -14,12 +14,14 @@ import {
   Tent,
   type LucideIcon,
 } from "lucide-react";
+import { sortActivities } from "@/lib/activity-filters";
 import { safeExternalUrl } from "@/lib/data";
 import {
   campTypeNameFromActivityName,
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
 import {
+  earliestSessionSortKey,
   formatPriceWithFrequency,
   minPriceAmount,
   programCardDateLabel,
@@ -116,6 +118,91 @@ function tabLabelForType(activityType: string): { label: string; hint: string | 
 
 function isCampActivityType(activityType: string | null | undefined): boolean {
   return Boolean(activityType && /camp/i.test(activityType));
+}
+
+/**
+ * Events and similar one-off / dated listings — Workshops, Performances,
+ * Birthday Parties — browse better in calendar order than by age.
+ */
+function isDateOrderedProgramType(activityTypeKey: string): boolean {
+  const lower = activityTypeKey.toLowerCase();
+  return (
+    lower.includes("event") ||
+    lower.includes("workshop") ||
+    lower.includes("performance") ||
+    lower.includes("birthday")
+  );
+}
+
+function compareNullableAsc(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a - b;
+}
+
+function compareActivityNames(a: EnrichedActivity, b: EnrichedActivity): number {
+  return (a["Activity Name"] ?? "").localeCompare(
+    b["Activity Name"] ?? "",
+    "en",
+    { sensitivity: "base", numeric: true }
+  );
+}
+
+/** Chronological by earliest session/event date; undated last; then name. */
+function sortActivitiesBySessionDate(
+  activities: EnrichedActivity[]
+): EnrichedActivity[] {
+  const keyed = activities.map((activity) => ({
+    activity,
+    dateKey: earliestSessionSortKey(activity.sessions ?? []),
+  }));
+  keyed.sort((a, b) => {
+    const cmp = compareNullableAsc(a.dateKey, b.dateKey);
+    return cmp !== 0 ? cmp : compareActivityNames(a.activity, b.activity);
+  });
+  return keyed.map((k) => k.activity);
+}
+
+function sortProgramBucket(
+  activities: EnrichedActivity[],
+  activityTypeKey: string
+): EnrichedActivity[] {
+  if (activities.length <= 1) return activities;
+  if (isDateOrderedProgramType(activityTypeKey)) {
+    return sortActivitiesBySessionDate(activities);
+  }
+  return sortActivities(activities, "age-asc");
+}
+
+function cardAgeBounds(card: ProgramCardModel): {
+  min: number | null;
+  max: number | null;
+} {
+  if (card.kind === "activity") {
+    return ageBoundsForActivities([card.activity]);
+  }
+  return ageBoundsForActivities(card.group.activities);
+}
+
+function compareProgramCardsByAge(
+  a: ProgramCardModel,
+  b: ProgramCardModel
+): number {
+  const boundsA = cardAgeBounds(a);
+  const boundsB = cardAgeBounds(b);
+  const minCmp = compareNullableAsc(boundsA.min, boundsB.min);
+  if (minCmp !== 0) return minCmp;
+  const maxCmp = compareNullableAsc(boundsA.max, boundsB.max);
+  if (maxCmp !== 0) return maxCmp;
+  const nameA =
+    a.kind === "activity" ? a.activity["Activity Name"] ?? "" : a.group.typeName;
+  const nameB =
+    b.kind === "activity" ? b.activity["Activity Name"] ?? "" : b.group.typeName;
+  return nameA.localeCompare(nameB, "en", {
+    sensitivity: "base",
+    numeric: true,
+  });
 }
 
 function campVariantLabel(activityName: string, typeName: string): string {
@@ -248,20 +335,7 @@ function consolidateCampCards(activities: EnrichedActivity[]): ProgramCardModel[
         group: buildCampTypeGroup(groupActivities),
       };
     })
-    .sort((a, b) => {
-      const nameA =
-        a.kind === "activity"
-          ? a.activity["Activity Name"] ?? ""
-          : a.group.typeName;
-      const nameB =
-        b.kind === "activity"
-          ? b.activity["Activity Name"] ?? ""
-          : b.group.typeName;
-      return nameA.localeCompare(nameB, "en", {
-        sensitivity: "base",
-        numeric: true,
-      });
-    });
+    .sort(compareProgramCardsByAge);
 }
 
 function cardsForActivities(
@@ -306,7 +380,7 @@ function buildTabs(
   ];
 
   for (const key of orderedKeys) {
-    const activities = typeBuckets.get(key) ?? [];
+    const activities = sortProgramBucket(typeBuckets.get(key) ?? [], key);
     if (activities.length === 0) continue;
     const { label, hint } = tabLabelForType(key);
     tabs.push({
@@ -318,11 +392,15 @@ function buildTabs(
   }
 
   if (afterschool.length > 0) {
+    const sortedAfterschool = sortActivities(afterschool, "age-asc");
     tabs.push({
       id: "afterschool",
       label: "Afterschool",
       hint: "programs",
-      cards: afterschool.map((activity) => ({ kind: "activity", activity })),
+      cards: sortedAfterschool.map((activity) => ({
+        kind: "activity" as const,
+        activity,
+      })),
     });
   }
 
