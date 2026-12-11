@@ -16,8 +16,10 @@ import {
   formatOrganizationAgeRange,
   getOrganizationProfiles,
 } from "@/lib/organization-profiles";
+import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
 
 export function generateMetadata(): Metadata {
@@ -37,12 +39,20 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function OrganizationsDirectoryPage() {
+export default async function OrganizationsDirectoryPage() {
   if (!ORGANIZATION_PAGES_ENABLED) {
     notFound();
   }
 
   const organizations = getOrganizationProfiles();
+  let reviewSummaries: Awaited<
+    ReturnType<typeof getOrganizationReviewSummaries>
+  > = {};
+  try {
+    reviewSummaries = await getOrganizationReviewSummaries();
+  } catch (error) {
+    console.error("Failed to load organization review summaries", error);
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10">
@@ -86,6 +96,9 @@ export default function OrganizationsDirectoryPage() {
           const daysSummary = formatDaysOpenSummary(org.daysOpen);
           const isOutdoor = org.setting?.toLowerCase() === "outdoor";
           const hasPhoto = Boolean(org.featuredImage);
+          const reviewSummary = reviewSummaries[org.slug];
+          const showRating =
+            reviewSummary != null && reviewSummary.reviewCount > 0;
 
           return (
             <Link
@@ -199,6 +212,19 @@ export default function OrganizationsDirectoryPage() {
                 <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
                   {org.name}
                 </h2>
+
+                {showRating && (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <RatingStars value={reviewSummary.averageRating} size="xs" />
+                    <span className="text-[11px] font-bold text-[#1D2B4B]">
+                      {reviewSummary.averageRating.toFixed(1)}
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#8A8494]">
+                      ({reviewSummary.reviewCount} review
+                      {reviewSummary.reviewCount === 1 ? "" : "s"})
+                    </span>
+                  </div>
+                )}
 
                 <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#5A5466]">
                   {org.description}

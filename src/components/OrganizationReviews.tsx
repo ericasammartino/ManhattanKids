@@ -1,11 +1,13 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { MessageSquareText, Star } from "lucide-react";
+import { KeyRound, MessageSquareText, Star, Trash2 } from "lucide-react";
+import RatingStars from "@/components/RatingStars";
 import {
   REVIEW_AUTHOR_MAX,
   REVIEW_BODY_MAX,
   REVIEW_BODY_MIN,
+  REVIEWS_ADMIN_SESSION_KEY,
   type OrganizationReview,
 } from "@/lib/reviews-shared";
 
@@ -24,39 +26,17 @@ function formatReviewDate(iso: string): string {
   });
 }
 
-function StarRating({
+function InteractiveStarRating({
   value,
   onChange,
-  interactive = false,
-  size = "md",
 }: {
   value: number;
-  onChange?: (rating: number) => void;
-  interactive?: boolean;
-  size?: "sm" | "md";
+  onChange: (rating: number) => void;
 }) {
-  const iconClass = size === "sm" ? "h-3.5 w-3.5" : "h-5 w-5";
-
   return (
-    <div
-      className="inline-flex items-center gap-0.5"
-      role={interactive ? "radiogroup" : "img"}
-      aria-label={interactive ? "Rating" : `${value} out of 5 stars`}
-    >
+    <div className="inline-flex items-center gap-0.5" role="radiogroup" aria-label="Rating">
       {[1, 2, 3, 4, 5].map((star) => {
         const filled = star <= value;
-        if (!interactive) {
-          return (
-            <Star
-              key={star}
-              className={`${iconClass} ${
-                filled ? "fill-[#F6B346] text-[#F6B346]" : "text-[#E0D7C8]"
-              }`}
-              aria-hidden
-            />
-          );
-        }
-
         return (
           <button
             key={star}
@@ -64,11 +44,11 @@ function StarRating({
             role="radio"
             aria-checked={value === star}
             aria-label={`${star} star${star === 1 ? "" : "s"}`}
-            onClick={() => onChange?.(star)}
+            onClick={() => onChange(star)}
             className="rounded-md p-0.5 transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6B346]/focus-visible:ring-offset-1"
           >
             <Star
-              className={`${iconClass} ${
+              className={`h-5 w-5 ${
                 filled ? "fill-[#F6B346] text-[#F6B346]" : "text-[#D5C8B3]"
               }`}
               aria-hidden
@@ -78,6 +58,31 @@ function StarRating({
       })}
     </div>
   );
+}
+
+function readStoredAdminKey(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return sessionStorage.getItem(REVIEWS_ADMIN_SESSION_KEY)?.trim() ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function storeAdminKey(key: string) {
+  try {
+    sessionStorage.setItem(REVIEWS_ADMIN_SESSION_KEY, key);
+  } catch {
+    // Ignore private-mode / blocked storage.
+  }
+}
+
+function clearStoredAdminKey() {
+  try {
+    sessionStorage.removeItem(REVIEWS_ADMIN_SESSION_KEY);
+  } catch {
+    // Ignore private-mode / blocked storage.
+  }
 }
 
 export default function OrganizationReviews({
@@ -93,6 +98,20 @@ export default function OrganizationReviews({
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
+  const [adminKey, setAdminKey] = useState("");
+  const [adminDraft, setAdminDraft] = useState("");
+  const [showAdminUnlock, setShowAdminUnlock] = useState(false);
+  const [adminError, setAdminError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const stored = readStoredAdminKey();
+    if (stored) {
+      setAdminKey(stored);
+      setAdminUnlocked(true);
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -181,6 +200,73 @@ export default function OrganizationReviews({
     }
   }
 
+  function handleUnlock(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = adminDraft.trim();
+    if (!trimmed) {
+      setAdminError("Enter the reviews admin key.");
+      return;
+    }
+    storeAdminKey(trimmed);
+    setAdminKey(trimmed);
+    setAdminUnlocked(true);
+    setShowAdminUnlock(false);
+    setAdminDraft("");
+    setAdminError(null);
+  }
+
+  function handleLock() {
+    clearStoredAdminKey();
+    setAdminKey("");
+    setAdminUnlocked(false);
+    setShowAdminUnlock(false);
+    setAdminDraft("");
+    setAdminError(null);
+  }
+
+  async function handleDelete(review: OrganizationReview) {
+    if (!adminKey) return;
+    const confirmed = window.confirm(
+      `Remove this review${review.authorName ? ` from ${review.authorName}` : ""}?`,
+    );
+    if (!confirmed) return;
+
+    setDeletingId(review.id);
+    setAdminError(null);
+    try {
+      const response = await fetch(
+        `/api/organizations/${encodeURIComponent(organizationSlug)}/reviews/${encodeURIComponent(review.id)}`,
+        {
+          method: "DELETE",
+          headers: {
+            "x-reviews-admin-key": adminKey,
+          },
+        },
+      );
+      const data = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+      if (response.status === 401) {
+        handleLock();
+        setShowAdminUnlock(true);
+        setAdminError("Admin key was rejected. Unlock again.");
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(data.error || "Could not delete that review.");
+      }
+      setReviews((current) => current.filter((item) => item.id !== review.id));
+    } catch (error) {
+      setAdminError(
+        error instanceof Error
+          ? error.message
+          : "Could not delete that review.",
+      );
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   const average =
     reviews.length > 0
       ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
@@ -218,7 +304,7 @@ export default function OrganizationReviews({
           Your rating
         </label>
         <div className="mt-2">
-          <StarRating value={rating} onChange={setRating} interactive />
+          <InteractiveStarRating value={rating} onChange={setRating} />
         </div>
 
         <label
@@ -279,6 +365,74 @@ export default function OrganizationReviews({
       </form>
 
       <div className="mt-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8A8494]">
+            Reviews
+          </p>
+          {adminUnlocked ? (
+            <button
+              type="button"
+              onClick={handleLock}
+              className="text-[11px] font-semibold text-[#8A8494] underline-offset-2 hover:text-[#1D2B4B] hover:underline"
+            >
+              Lock admin
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setShowAdminUnlock((open) => !open);
+                setAdminError(null);
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#5A5466] transition hover:border-[#D5C8B3] hover:text-[#1D2B4B]"
+            >
+              <KeyRound className="h-3 w-3" aria-hidden />
+              Manage reviews
+            </button>
+          )}
+        </div>
+
+        {showAdminUnlock && !adminUnlocked && (
+          <form
+            onSubmit={handleUnlock}
+            className="mb-4 rounded-2xl border border-dashed border-[#E0D7C8] bg-[#FDFBF7] p-3"
+          >
+            <label
+              htmlFor={`reviews-admin-key-${organizationSlug}`}
+              className="block text-[11px] font-bold uppercase tracking-wider text-[#6B6578]"
+            >
+              Reviews admin key
+            </label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <input
+                id={`reviews-admin-key-${organizationSlug}`}
+                type="password"
+                value={adminDraft}
+                onChange={(event) => setAdminDraft(event.target.value)}
+                autoComplete="off"
+                placeholder="Enter admin key"
+                className="min-w-[12rem] flex-1 rounded-xl border border-[#E8E1D5] bg-white px-3 py-2 text-sm text-[#1D2B4B] outline-none focus:border-[#F6B346] focus:ring-2 focus:ring-[#F6B346]/40"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#1D2B4B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#273A63]"
+              >
+                Unlock
+              </button>
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-[#8A8494]">
+              Unlocks delete controls for this browser tab. Uses the
+              REVIEWS_ADMIN_KEY app secret.
+            </p>
+          </form>
+        )}
+
+        {adminError && (
+          <p className="mb-3 text-sm font-semibold text-[#B42318]" role="alert">
+            {adminError}
+          </p>
+        )}
+
         {loading && (
           <p className="text-sm font-semibold text-[#8A8494]">Loading reviews…</p>
         )}
@@ -298,10 +452,23 @@ export default function OrganizationReviews({
                 className="rounded-2xl border border-[#EFE9DF] bg-white px-3.5 py-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <StarRating value={review.rating} size="sm" />
-                  <span className="text-[11px] font-semibold text-[#8A8494]">
-                    {formatReviewDate(review.createdAt)}
-                  </span>
+                  <RatingStars value={review.rating} size="sm" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold text-[#8A8494]">
+                      {formatReviewDate(review.createdAt)}
+                    </span>
+                    {adminUnlocked && (
+                      <button
+                        type="button"
+                        onClick={() => void handleDelete(review)}
+                        disabled={deletingId === review.id}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#F0D9D6] bg-[#FFF8F7] px-2.5 py-1 text-[11px] font-bold text-[#B42318] transition hover:bg-[#FFECEA] disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        <Trash2 className="h-3 w-3" aria-hidden />
+                        {deletingId === review.id ? "Removing…" : "Remove"}
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[#3F374C]">
                   {review.body}

@@ -10,3 +10,12 @@ export type OrganizationReview = {
   authorName: string | null;
   createdAt: string;
 };
+
+export type OrganizationReviewSummary = {
+  organizationSlug: string;
+  averageRating: number;
+  reviewCount: number;
+};
+
+/** sessionStorage key for the unlocked reviews admin key (client only). */
+export const REVIEWS_ADMIN_SESSION_KEY = "manhattanKids.reviewsAdminKey";
