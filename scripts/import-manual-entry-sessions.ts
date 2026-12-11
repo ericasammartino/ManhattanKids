@@ -675,6 +675,8 @@ async function main() {
   let sessSeq = 1;
   /** When merging, reuse existing Organization IDs so profiles stay linked. */
   const reusableOrgIdsByName = new Map<string, string>();
+  /** Prefer existing Location IDs for the same org + address (stable profile links). */
+  const reusableLocIdsByOrgAddress = new Map<string, string>();
 
   if (merge) {
     // Continue ID sequences past existing site JSON so merges don't collide.
@@ -694,6 +696,16 @@ async function main() {
       // Prefer the lowest/first ID if duplicates exist.
       if (!reusableOrgIdsByName.has(key)) {
         reusableOrgIdsByName.set(key, id);
+      }
+    }
+    for (const loc of existingLocs) {
+      const orgId = text(loc["Organization ID"]);
+      const address = text(loc["Street Address"]) ?? text(loc["Location Name"]);
+      const id = text(loc["Location ID"]);
+      if (!orgId || !address || !id) continue;
+      const key = `${orgId}|${address}`;
+      if (!reusableLocIdsByOrgAddress.has(key)) {
+        reusableLocIdsByOrgAddress.set(key, id);
       }
     }
   }
@@ -769,7 +781,8 @@ async function main() {
 
     const locKey = `${orgId}|${address ?? orgName}`;
     if (!locIds.has(locKey)) {
-      const id = `LOC-${pad(locSeq++)}`;
+      const id =
+        reusableLocIdsByOrgAddress.get(locKey) ?? `LOC-${pad(locSeq++)}`;
       locIds.set(locKey, id);
       const loc: Row = {
         "Location ID": id,
