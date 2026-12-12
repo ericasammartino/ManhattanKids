@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
+import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import { getUpcomingEvents } from "@/lib/upcoming-events";
 import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
@@ -29,6 +30,14 @@ export default async function Home({ searchParams }: Props) {
     defaultNeighborhood: "all",
   });
   const upcomingEvents = getUpcomingEvents();
+  let reviewSummaries: Awaited<
+    ReturnType<typeof getOrganizationReviewSummaries>
+  > = {};
+  try {
+    reviewSummaries = await getOrganizationReviewSummaries();
+  } catch (error) {
+    console.error("Failed to load organization review summaries", error);
+  }
 
   return (
     <div>
@@ -99,6 +108,7 @@ export default async function Home({ searchParams }: Props) {
           <ActivitiesClient
             activities={activities}
             organizations={organizations}
+            reviewSummaries={reviewSummaries}
             title="Explore UWS"
             defaultType="all"
             defaultNeighborhood="all"

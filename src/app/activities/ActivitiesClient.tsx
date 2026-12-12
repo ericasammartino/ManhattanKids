@@ -32,6 +32,7 @@ import {
 } from "@/lib/activity-filters";
 import { filterOrganizations } from "@/lib/org-filters";
 import type { OrganizationProfile } from "@/lib/organization-profiles";
+import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   getCategoryPillStyle,
@@ -86,6 +87,8 @@ const AGE_SELECT_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
 interface Props {
   activities: EnrichedActivity[];
   organizations?: OrganizationProfile[];
+  /** Average rating + count keyed by organization slug. */
+  reviewSummaries?: Record<string, OrganizationReviewSummary>;
   title?: string;
   subtitle?: string;
   defaultType?: string;
@@ -231,6 +234,7 @@ function sameFilters(a: ActivityFilters, b: ActivityFilters): boolean {
 export default function ActivitiesClient({
   activities,
   organizations = [],
+  reviewSummaries = {},
   title = "Browse Activities",
   subtitle,
   defaultType = "all",
@@ -1283,7 +1287,11 @@ export default function ActivitiesClient({
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {previewOrgs.map((org) => (
-                <PlaceResultCard key={org.slug} org={org} />
+                <PlaceResultCard
+                  key={org.slug}
+                  org={org}
+                  reviewSummary={reviewSummaries[org.slug]}
+                />
               ))}
             </div>
           </section>
@@ -1348,7 +1356,11 @@ export default function ActivitiesClient({
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {previewOrgs.map((org) => (
-                  <PlaceResultCard key={org.slug} org={org} />
+                  <PlaceResultCard
+                  key={org.slug}
+                  org={org}
+                  reviewSummary={reviewSummaries[org.slug]}
+                />
                 ))}
               </div>
             </section>
@@ -1386,7 +1398,11 @@ export default function ActivitiesClient({
                   )}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {filteredOrgs.map((org) => (
-                      <PlaceResultCard key={org.slug} org={org} />
+                      <PlaceResultCard
+                  key={org.slug}
+                  org={org}
+                  reviewSummary={reviewSummaries[org.slug]}
+                />
                     ))}
                   </div>
                 </section>

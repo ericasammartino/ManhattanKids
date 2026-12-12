@@ -7,19 +7,24 @@ import {
   formatOrganizationAgeRange,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
+import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
 
 type Props = {
   org: OrganizationProfile;
+  reviewSummary?: OrganizationReviewSummary | null;
 };
 
-export default function PlaceResultCard({ org }: Props) {
+export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
   const ageRange = formatOrganizationAgeRange(org.minimumAge, org.maximumAge);
   const isOutdoor = org.setting?.toLowerCase() === "outdoor";
   const [photoFailed, setPhotoFailed] = useState(false);
   const hasPhoto = Boolean(org.featuredImage) && !photoFailed;
+  const showRating =
+    reviewSummary != null && reviewSummary.reviewCount > 0;
 
   return (
     <Link
@@ -83,6 +88,18 @@ export default function PlaceResultCard({ org }: Props) {
         <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
           {org.name}
         </h3>
+
+        {showRating && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <RatingStars value={reviewSummary.averageRating} size="xs" />
+            <span className="text-[11px] font-bold text-[#1D2B4B]">
+              {reviewSummary.averageRating.toFixed(1)}
+            </span>
+            <span className="text-[11px] font-semibold text-[#8A8494]">
+              ({reviewSummary.reviewCount})
+            </span>
+          </div>
+        )}
 
         <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
           {org.description}

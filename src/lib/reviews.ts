@@ -1,9 +1,11 @@
+import { timingSafeEqual } from "node:crypto";
 import { sql } from "@/lib/db";
 import {
   REVIEW_AUTHOR_MAX,
   REVIEW_BODY_MAX,
   REVIEW_BODY_MIN,
   type OrganizationReview,
+  type OrganizationReviewSummary,
 } from "@/lib/reviews-shared";
 
 export {
@@ -11,6 +13,7 @@ export {
   REVIEW_BODY_MAX,
   REVIEW_BODY_MIN,
   type OrganizationReview,
+  type OrganizationReviewSummary,
 } from "@/lib/reviews-shared";
 
 type ReviewRow = {
@@ -134,4 +137,87 @@ export async function createOrganizationReview(
   }
 
   return { ok: true, review: mapReview(row) };
+}
+
+type SummaryRow = {
+  organization_slug: string;
+  average_rating: number | string;
+  review_count: number | string;
+};
+
+export async function getOrganizationReviewSummaries(): Promise<
+  Record<string, OrganizationReviewSummary>
+> {
+  const rows = await sql<SummaryRow>(
+    `select organization_slug,
+            avg(rating)::float8 as average_rating,
+            count(*)::int as review_count
+     from organization_reviews
+     group by organization_slug`,
+  );
+
+  const summaries: Record<string, OrganizationReviewSummary> = {};
+  for (const row of rows) {
+    const count = Number(row.review_count);
+    if (!Number.isFinite(count) || count <= 0) continue;
+    summaries[row.organization_slug] = {
+      organizationSlug: row.organization_slug,
+      averageRating: Math.round(Number(row.average_rating) * 10) / 10,
+      reviewCount: count,
+    };
+  }
+  return summaries;
+}
+
+export type DeleteReviewResult =
+  | { ok: true }
+  | { ok: false; error: string; status: 404 | 500 };
+
+export async function deleteOrganizationReview(
+  organizationSlug: string,
+  reviewId: string,
+): Promise<DeleteReviewResult> {
+  try {
+    const rows = await sql<{ id: string }>(
+      `delete from organization_reviews
+       where id = $1 and organization_slug = $2
+       returning id`,
+      [reviewId, organizationSlug],
+    );
+    if (!rows[0]) {
+      return { ok: false, error: "Review not found.", status: 404 };
+    }
+    return { ok: true };
+  } catch (error) {
+    console.error("Failed to delete organization review", error);
+    return {
+      ok: false,
+      error: "Could not delete that review right now.",
+      status: 500,
+    };
+  }
+}
+
+/**
+ * Admin key for removing reviews. Published apps need `REVIEWS_ADMIN_KEY`
+ * bound as an app secret. Local/dev falls back to a fixed key when unset.
+ */
+export function getConfiguredReviewsAdminKey(): string | null {
+  const fromEnv = process.env.REVIEWS_ADMIN_KEY?.trim() ?? "";
+  if (fromEnv) return fromEnv;
+  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
+  if (!published) {
+    return "local-reviews-admin";
+  }
+  return null;
+}
+
+export function isValidReviewsAdminKey(candidate: unknown): boolean {
+  if (typeof candidate !== "string" || candidate.length === 0) return false;
+  const expected = getConfiguredReviewsAdminKey();
+  if (!expected) return false;
+  const left = Buffer.from(candidate);
+  const right = Buffer.from(expected);
+  if (left.length !== right.length) return false;
+  return timingSafeEqual(left, right);
 }
