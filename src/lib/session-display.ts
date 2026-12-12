@@ -343,6 +343,14 @@ export function minPriceAmount(sessions: Session[]): number | null {
   return Math.min(...amounts);
 }
 
+/** True when Frequency/notes mean the activity is covered by general admission. */
+export function isIncludedWithAdmissionLabel(
+  raw: string | null | undefined
+): boolean {
+  if (!raw) return false;
+  return /included\s+with\s+admission/i.test(String(raw).trim());
+}
+
 /** Normalize sheet Billing Cycle / Frequency for card display ("Semester" → "semester"). */
 export function formatFrequencyLabel(
   raw: string | null | undefined
@@ -351,6 +359,7 @@ export function formatFrequencyLabel(
   const trimmed = String(raw).trim();
   if (!trimmed) return null;
   if (/^free$/i.test(trimmed)) return "free";
+  if (isIncludedWithAdmissionLabel(trimmed)) return "included with admission";
   if (/^bi[-\s]?monthly$/i.test(trimmed)) return "bi-monthly";
   if (/^month(ly)?$/i.test(trimmed)) return "month";
   if (/^year(ly)?$/i.test(trimmed)) return "year";
@@ -384,12 +393,20 @@ export function frequencyForMinPrice(
   return null;
 }
 
-/** Card price line: "from $925/semester" (or "Free" / "Pricing varies"). */
+/** Card price line: "from $925/semester" (or "Free" / "Included with admission"). */
 export function formatPriceWithFrequency(
   sessions: Session[]
 ): string {
   const amount = minPriceAmount(sessions);
   const frequency = frequencyForMinPrice(sessions);
+  const includedWithAdmission =
+    isIncludedWithAdmissionLabel(frequency) ||
+    sessions.some((s) => isIncludedWithAdmissionLabel(s.Frequency));
+
+  // $0 (or missing amount) + included-with-admission → plain copy, not "from $0/…"
+  if (includedWithAdmission && (amount == null || amount === 0)) {
+    return "Included with admission";
+  }
 
   if (frequency === "free" && (amount == null || amount === 0)) {
     return "Free";

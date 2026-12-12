@@ -4,6 +4,7 @@ import {
   nextUpcomingSessionDateLabel,
   todayCalendarDay,
 } from "@/lib/session-display";
+import { resolveWhenPreset } from "@/lib/when-presets";
 import type { EnrichedActivity } from "@/types";
 
 /**
@@ -22,6 +23,18 @@ const UPCOMING_ACTIVITY_TYPES = new Set([
   "tour",
   "workshop",
 ]);
+
+/** Quick date-range chips on the home Upcoming Events section. */
+export const UPCOMING_EVENTS_RANGE_OPTIONS = [
+  { id: "all", label: "All Events" },
+  { id: "this-week", label: "This Week" },
+  { id: "this-weekend", label: "This Weekend" },
+  { id: "next-2-weeks", label: "Next 2 Weeks" },
+  { id: "this-month", label: "This Month" },
+] as const;
+
+export type UpcomingEventsRangeId =
+  (typeof UPCOMING_EVENTS_RANGE_OPTIONS)[number]["id"];
 
 /** True when Activity Type belongs in the home Upcoming section. */
 export function isUpcomingActivityType(
@@ -45,6 +58,105 @@ export type UpcomingEventItem = {
   sortKey: number;
   dateLabel: string;
 };
+
+export type UpcomingEventDateGroup = {
+  sortKey: number;
+  dateLabel: string;
+  events: UpcomingEventItem[];
+};
+
+function isoToSortKey(iso: string): number {
+  return Number(iso.replace(/-/g, ""));
+}
+
+function endOfMonthIso(now: Date): string {
+  const last = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+  const y = last.getFullYear();
+  const m = String(last.getMonth() + 1).padStart(2, "0");
+  const d = String(last.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function addDaysIso(now: Date, days: number): string {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function todayIso(now: Date): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Inclusive YYYYMMDD bounds for a home Upcoming Events quick filter.
+ * `null` means no date constraint (All Events).
+ */
+export function resolveUpcomingEventsRange(
+  rangeId: UpcomingEventsRangeId,
+  now = new Date()
+): { from: number; to: number } | null {
+  if (rangeId === "all") return null;
+
+  if (rangeId === "this-week" || rangeId === "this-weekend") {
+    const { range } = resolveWhenPreset(rangeId, now);
+    if (!range) return null;
+    return { from: isoToSortKey(range.from), to: isoToSortKey(range.to) };
+  }
+
+  if (rangeId === "next-2-weeks") {
+    return {
+      from: isoToSortKey(todayIso(now)),
+      to: isoToSortKey(addDaysIso(now, 13)),
+    };
+  }
+
+  if (rangeId === "this-month") {
+    return {
+      from: isoToSortKey(todayIso(now)),
+      to: isoToSortKey(endOfMonthIso(now)),
+    };
+  }
+
+  return null;
+}
+
+/** Keep events whose next session falls inside an inclusive YYYYMMDD window. */
+export function filterUpcomingEventsByRange(
+  events: UpcomingEventItem[],
+  rangeId: UpcomingEventsRangeId,
+  now = new Date()
+): UpcomingEventItem[] {
+  const bounds = resolveUpcomingEventsRange(rangeId, now);
+  if (!bounds) return events;
+  return events.filter(
+    (item) => item.sortKey >= bounds.from && item.sortKey <= bounds.to
+  );
+}
+
+/** Group chronologically sorted events under shared date headers. */
+export function groupUpcomingEventsByDate(
+  events: UpcomingEventItem[]
+): UpcomingEventDateGroup[] {
+  const groups: UpcomingEventDateGroup[] = [];
+  for (const item of events) {
+    const last = groups[groups.length - 1];
+    if (last && last.sortKey === item.sortKey) {
+      last.events.push(item);
+      continue;
+    }
+    groups.push({
+      sortKey: item.sortKey,
+      dateLabel: item.dateLabel,
+      events: [item],
+    });
+  }
+  return groups;
+}
 
 /**
  * Active upcoming listings (events, workshops, open play, holiday camps, …)
