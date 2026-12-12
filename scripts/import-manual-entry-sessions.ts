@@ -212,6 +212,39 @@ function text(value: unknown): string | null {
   return s.length ? s : null;
 }
 
+/**
+ * Session Dates cells sometimes arrive as Excel serials (e.g. 46369) when a
+ * CSV was round-tripped through xlsx with date coercion. Prefer a readable
+ * "Mon D, YYYY" string so upcoming/session parsers still resolve the day.
+ */
+function sessionDatesText(value: unknown): string | null {
+  if (value === null || value === undefined || value === "") return null;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  if (typeof value === "number" && Number.isFinite(value) && value > 20000) {
+    // Excel serial day → UTC date (SheetJS epoch 1899-12-30).
+    const utc = new Date(Date.UTC(1899, 11, 30) + value * 86400000);
+    return utc.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  }
+  const s = text(value);
+  if (!s) return null;
+  if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+    const n = Number(s);
+    if (Number.isFinite(n) && n > 20000) return sessionDatesText(n);
+  }
+  return s;
+}
+
 function num(value: unknown): number | null {
   const s = text(value);
   if (!s) return null;
@@ -722,8 +755,14 @@ async function main() {
       text(row.Subcategory),
       unknownSubcategories
     );
+    // CMOM Puppet Play rows often omit Activity Type; treat as Workshop
+    // (not the Session-sheet Afterschool Program default).
+    const rawActivityType = text(row["Activity Type"]);
     const activityType = canonicalActivityType(
-      text(row["Activity Type"]),
+      rawActivityType ??
+        (className.toLowerCase().includes("puppet play")
+          ? "Workshop"
+          : null),
       defaultActivityType
     );
     const schedulePattern = schedulePatternForType(activityType);
@@ -732,7 +771,7 @@ async function main() {
     const days = text(row["Day(s)"]);
     const startTime = to24h(row["Start Time"]);
     const endTime = to24h(row["End Time"]);
-    const sessionDates = text(row["Session Dates (as shown)"]);
+    const sessionDates = sessionDatesText(row["Session Dates (as shown)"]);
     const cost = text(row.Cost);
     const price = parseCost(row.Cost);
     // Column M: Erica labels cost with cadence ("Billing Cycle" / "Frequency").

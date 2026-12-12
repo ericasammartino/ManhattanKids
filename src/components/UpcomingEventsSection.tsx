@@ -45,15 +45,15 @@ export default function UpcomingEventsSection({ events }: Props) {
             Upcoming Events
           </h2>
           <p className="mt-1 text-sm text-[#5A5466]">
-            {events.length} upcoming event{events.length === 1 ? "" : "s"} in
+            {events.length} upcoming listing{events.length === 1 ? "" : "s"} in
             chronological order
           </p>
         </div>
         <Link
-          href="/?type=Event&looking=activities#programs"
+          href="/?looking=activities#programs"
           className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
         >
-          <span>Browse events</span>
+          <span>Browse activities</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
