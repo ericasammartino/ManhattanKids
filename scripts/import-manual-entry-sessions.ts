@@ -103,6 +103,9 @@ const CATEGORY_MAP: Record<string, string> = {
 /** Canonical organization renames applied during import. */
 const ORG_NAME_ALIASES: Record<string, string> = {
   "west side ymca y afterschool": "West Side YMCA",
+  "play street museum – uws": "Play Street Museum – Upper West Side",
+  "play street museum - uws": "Play Street Museum – Upper West Side",
+  "play street museum uws": "Play Street Museum – Upper West Side",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */
@@ -172,6 +175,9 @@ const ORG_WEBSITES: Record<string, string> = {
   "Abigail Lumsden Piano Studio": "https://pianolessonsnyc7.com/",
   "Music with Rivka": "https://musicwithrivka.com/classes",
   Kidville: "https://kidville.com/westside/",
+  "Play Street Museum – Upper West Side":
+    "https://www.uws.playstreetmuseum.com/",
+  "Play Street Museum – UWS": "https://www.uws.playstreetmuseum.com/",
 };
 
 function normalizeName(name: string): string {
