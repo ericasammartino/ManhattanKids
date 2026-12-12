@@ -110,6 +110,8 @@ export const ORG_LOGOS: Record<string, string> = {
   "Riverside Park Conservancy": "/logos/riverside-park-conservancy.png",
   "Play Street Museum – Upper West Side": "/logos/play-street-museum.png",
   "Play Street Museum - Upper West Side": "/logos/play-street-museum.png",
+  "Play Street Museum – UWS": "/logos/play-street-museum.png",
+  "Play Street Museum - UWS": "/logos/play-street-museum.png",
   "Play Street Museum": "/logos/play-street-museum.png",
   "American Museum of Natural History": "/logos/amnh.png",
   "Children's Museum of Manhattan": "/logos/cmom.png",

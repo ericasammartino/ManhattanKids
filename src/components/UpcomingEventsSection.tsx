@@ -14,6 +14,7 @@ import {
   UPCOMING_EVENTS_RANGE_OPTIONS,
   filterUpcomingEventsByRange,
   groupUpcomingEventsByDate,
+  upcomingEventDateParts,
   type UpcomingEventItem,
   type UpcomingEventsRangeId,
 } from "@/lib/upcoming-events";
@@ -138,100 +139,133 @@ export default function UpcomingEventsSection({ events }: Props) {
           all activities.
         </p>
       ) : (
-        <div className="mt-5 space-y-3">
-          {groups.map((group, groupIndex) => (
-            <div key={group.sortKey} className="space-y-2">
+        <div className="mt-5 space-y-4">
+          {groups.map((group, groupIndex) => {
+            const parts = upcomingEventDateParts(group.sortKey);
+            const dayLabel = parts
+              ? `${parts.weekday}, ${parts.month} ${parts.day}`
+              : group.dateLabel;
+
+            return (
               <div
-                className="animate-fade-up rounded-xl bg-[#F3EDE3] px-3.5 py-2"
+                key={group.sortKey}
+                className="animate-fade-up grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4"
                 style={{
                   animationDelay: `${30 + Math.min(groupIndex, 6) * 40}ms`,
                 }}
               >
-                <p className="text-[12px] font-extrabold tracking-wide text-[#1D2B4B]">
-                  {group.dateLabel}
-                </p>
-              </div>
+                <div
+                  className="flex min-h-[11.5rem] flex-col items-center justify-center self-stretch rounded-2xl bg-[#1D2B4B] px-2 py-3 text-center text-white shadow-[0_6px_18px_rgba(29,43,75,0.12)] sm:min-h-[12.5rem] sm:px-2.5"
+                  aria-label={dayLabel}
+                >
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#F6B346] sm:text-[11px]">
+                    {parts?.weekday ?? dayLabel.split(",")[0] ?? ""}
+                  </span>
+                  <span className="font-heading mt-1.5 text-[1.75rem] font-extrabold leading-none tracking-tight sm:text-[2rem]">
+                    {parts?.day ?? ""}
+                  </span>
+                  <span className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white/75 sm:text-[12px]">
+                    {parts?.month ?? ""}
+                  </span>
+                </div>
 
-              <ul className="space-y-2">
-                {group.events.map((item, index) => {
-                  const activity = item.activity;
-                  const href = `/activities/${activity["Activity ID"]}`;
-                  const orgLabel = eventOrgLabel(item);
-                  const { src: logoSrc, textFallback } = eventOrgLogo(item);
-                  const ageLabel = formatOrganizationAgeRange(
-                    activity["Age Minimum"],
-                    activity["Age Maximum"]
-                  );
-                  const priceLabel = eventPriceLabel(item);
-                  const typeLabel = (activity["Activity Type"] ?? "Event").trim();
+                <div className="min-w-0">
+                  <ul
+                    className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1.5 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D6CBB8]"
+                    aria-label={`Events on ${dayLabel}`}
+                  >
+                    {group.events.map((item, index) => {
+                      const activity = item.activity;
+                      const href = `/activities/${activity["Activity ID"]}`;
+                      const orgLabel = eventOrgLabel(item);
+                      const { src: logoSrc, textFallback } = eventOrgLogo(item);
+                      const ageLabel = formatOrganizationAgeRange(
+                        activity["Age Minimum"],
+                        activity["Age Maximum"]
+                      );
+                      const priceLabel = eventPriceLabel(item);
+                      const typeLabel = (
+                        activity["Activity Type"] ?? "Event"
+                      ).trim();
+                      const metaBits = [
+                        typeLabel,
+                        ageLabel !== "All ages" ? ageLabel : null,
+                      ].filter(Boolean) as string[];
 
-                  return (
-                    <li
-                      key={activity["Activity ID"]}
-                      className="animate-fade-up"
-                      style={{
-                        animationDelay: `${50 + Math.min(groupIndex * 3 + index, 10) * 30}ms`,
-                      }}
-                    >
-                      <article className="group flex items-center gap-3 rounded-2xl border border-[#E8E1D5] bg-white px-3 py-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:gap-4 sm:px-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2] sm:h-14 sm:w-14">
-                          <OrgLogoMark
-                            src={logoSrc}
-                            alt={
-                              orgLabel ? `${orgLabel} logo` : "Organization logo"
-                            }
-                            textFallback={textFallback}
-                            isLogo={Boolean(logoSrc)}
-                            className="max-h-10 max-w-[2.75rem] object-contain sm:max-h-11 sm:max-w-[3.25rem]"
-                            textClassName="text-[9px] sm:text-[10px]"
-                          />
-                        </div>
-
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-heading text-[14.5px] font-extrabold leading-snug text-[#1D2B4B] sm:text-[15.5px]">
-                            <Link
-                              href={href}
-                              className="transition-colors hover:text-[#B86E08]"
-                            >
-                              {activity["Activity Name"]}
-                            </Link>
-                          </h3>
-                          {orgLabel && (
-                            <p className="mt-0.5 truncate text-[12px] font-medium text-[#5A5466]">
-                              {orgLabel}
-                            </p>
-                          )}
-                          <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5">
-                            <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
-                              {typeLabel}
-                            </span>
-                            {ageLabel !== "All ages" && (
-                              <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
-                                {ageLabel}
-                              </span>
-                            )}
-                            {priceLabel && (
-                              <span className="text-[11px] font-semibold text-[#1D2B4B]">
-                                {priceLabel}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <Link
-                          href={href}
-                          aria-label={`View ${activity["Activity Name"]}`}
-                          className="inline-flex h-9 w-9 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63] sm:h-10 sm:w-10"
+                      return (
+                        <li
+                          key={activity["Activity ID"]}
+                          className="w-[10.75rem] shrink-0 snap-start sm:w-[11.5rem]"
+                          style={{
+                            animationDelay: `${50 + Math.min(groupIndex * 3 + index, 10) * 30}ms`,
+                          }}
                         >
-                          <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden />
-                        </Link>
-                      </article>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+                          <article className="group flex aspect-[6/7] flex-col rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#EFE9DF] bg-[#FAF7F2]">
+                                <OrgLogoMark
+                                  src={logoSrc}
+                                  alt={
+                                    orgLabel
+                                      ? `${orgLabel} logo`
+                                      : "Organization logo"
+                                  }
+                                  textFallback={textFallback}
+                                  isLogo={Boolean(logoSrc)}
+                                  className="max-h-7 max-w-[2rem] object-contain"
+                                  textClassName="text-[8px]"
+                                />
+                              </div>
+                              <Link
+                                href={href}
+                                aria-label={`View ${activity["Activity Name"]}`}
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+                              >
+                                <ArrowRight
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden
+                                />
+                              </Link>
+                            </div>
+
+                            <div className="mt-2 flex min-h-0 flex-1 flex-col">
+                              <h3 className="font-heading line-clamp-3 text-[12.5px] font-extrabold leading-snug text-[#1D2B4B] sm:text-[13px]">
+                                <Link
+                                  href={href}
+                                  className="transition-colors hover:text-[#B86E08]"
+                                  title={activity["Activity Name"] ?? undefined}
+                                >
+                                  {activity["Activity Name"]}
+                                </Link>
+                              </h3>
+                              {orgLabel && (
+                                <p
+                                  className="mt-1 line-clamp-1 text-[10.5px] font-medium text-[#5A5466]"
+                                  title={orgLabel}
+                                >
+                                  {orgLabel}
+                                </p>
+                              )}
+                              <div className="mt-auto flex min-w-0 flex-col gap-1 pt-2">
+                                <p className="truncate text-[10px] font-bold uppercase tracking-[0.04em] text-[#8A8494]">
+                                  {metaBits.join(" · ")}
+                                </p>
+                                {priceLabel && (
+                                  <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-[#1D2B4B]">
+                                    {priceLabel}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
 
           {truncated && (
             <div className="pt-1">

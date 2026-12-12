@@ -79,25 +79,27 @@
   },
   {
     "slug": "play-street-museum",
-    "organizationId": "ORG-0057",
+    "organizationId": "ORG-0133",
     "name": "Play Street Museum – Upper West Side",
     "organizationType": "Business",
     "venueType": "Indoor Play Center",
     "description": "Imaginative town-themed play space with creative crafts, timed play and family events.",
     "categories": [
-      "Play & Exploration"
+      "Play & Exploration",
+      "Arts & Creativity"
     ],
     "subcategories": [
-      "Indoor Play"
+      "Indoor Play",
+      "Visual Arts"
     ],
     "activityTypes": [
       "Open Play",
-      "Event",
+      "Workshop",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0136",
     "locationName": "Play Street Museum – Upper West Side",
-    "address": "805 Columbus Ave",
+    "address": "805 Columbus Avenue, New York, NY 10025",
     "crossStreets": "100th & Columbus",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",

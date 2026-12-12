@@ -65,6 +65,46 @@ export type UpcomingEventDateGroup = {
   events: UpcomingEventItem[];
 };
 
+/** Parts for the left-rail day block (from YYYYMMDD sortKey). */
+export type UpcomingEventDateParts = {
+  weekday: string;
+  month: string;
+  day: number;
+};
+
+/** Split a YYYYMMDD sort key into short weekday / month / day numerals. */
+export function upcomingEventDateParts(
+  sortKey: number
+): UpcomingEventDateParts | null {
+  const raw = String(sortKey);
+  if (!/^\d{8}$/.test(raw)) return null;
+  const year = Number(raw.slice(0, 4));
+  const monthIndex = Number(raw.slice(4, 6)) - 1;
+  const day = Number(raw.slice(6, 8));
+  if (
+    !Number.isFinite(year) ||
+    monthIndex < 0 ||
+    monthIndex > 11 ||
+    day < 1 ||
+    day > 31
+  ) {
+    return null;
+  }
+  const date = new Date(year, monthIndex, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== monthIndex ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+  return {
+    weekday: date.toLocaleDateString("en-US", { weekday: "short" }),
+    month: date.toLocaleDateString("en-US", { month: "short" }),
+    day,
+  };
+}
+
 function isoToSortKey(iso: string): number {
   return Number(iso.replace(/-/g, ""));
 }
