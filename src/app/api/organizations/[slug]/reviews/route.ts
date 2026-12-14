@@ -4,6 +4,10 @@ import {
   createOrganizationReview,
   listOrganizationReviews,
 } from "@/lib/reviews";
+import {
+  consumeReviewPostSlot,
+  reviewClientKey,
+} from "@/lib/reviews-rate-limit";
 
 type RouteContext = {
   params: Promise<{ slug: string }>;
@@ -33,6 +37,20 @@ export async function POST(request: Request, context: RouteContext) {
   const profile = getOrganizationProfileBySlug(slug);
   if (!profile) {
     return NextResponse.json({ error: "Organization not found." }, { status: 404 });
+  }
+
+  const rate = consumeReviewPostSlot(reviewClientKey(request));
+  if (!rate.ok) {
+    return NextResponse.json(
+      {
+        error:
+          "Too many reviews from this network. Try again later.",
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+      },
+    );
   }
 
   let payload: unknown;

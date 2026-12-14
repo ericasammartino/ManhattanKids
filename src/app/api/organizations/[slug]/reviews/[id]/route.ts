@@ -10,12 +10,10 @@ type RouteContext = {
   params: Promise<{ slug: string; id: string }>;
 };
 
+/** Admin key only via header — never query params (avoid leaking in logs/URLs). */
 function readAdminKey(request: Request): string | null {
   const header = request.headers.get("x-reviews-admin-key");
   if (header && header.trim()) return header.trim();
-  const url = new URL(request.url);
-  const queryKey = url.searchParams.get("adminKey");
-  if (queryKey && queryKey.trim()) return queryKey.trim();
   return null;
 }
 

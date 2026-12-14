@@ -199,17 +199,13 @@ export async function deleteOrganizationReview(
 }
 
 /**
- * Admin key for removing reviews. Published apps need `REVIEWS_ADMIN_KEY`
- * bound as an app secret. Local/dev falls back to a fixed key when unset.
+ * Admin key for removing reviews. Requires `REVIEWS_ADMIN_KEY` (app secret
+ * when published; set locally in the environment for admin delete).
+ * Never ships a hardcoded fallback key.
  */
 export function getConfiguredReviewsAdminKey(): string | null {
   const fromEnv = process.env.REVIEWS_ADMIN_KEY?.trim() ?? "";
-  if (fromEnv) return fromEnv;
-  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
-  if (!published) {
-    return "local-reviews-admin";
-  }
-  return null;
+  return fromEnv || null;
 }
 
 export function isValidReviewsAdminKey(candidate: unknown): boolean {
