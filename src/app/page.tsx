@@ -3,10 +3,15 @@ import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
+import {
+  getHomeAfterschoolActivities,
+  getHomeHolidayHappenings,
+} from "@/lib/home-activity-sections";
 import { getUpcomingEvents } from "@/lib/upcoming-events";
 import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
+import HomeActivityStripSection from "@/components/HomeActivityStripSection";
 import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
@@ -30,6 +35,8 @@ export default async function Home({ searchParams }: Props) {
     defaultNeighborhood: "all",
   });
   const upcomingEvents = getUpcomingEvents();
+  const afterschoolActivities = getHomeAfterschoolActivities();
+  const holidayHappenings = getHomeHolidayHappenings();
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
@@ -94,6 +101,34 @@ export default async function Home({ searchParams }: Props) {
       {upcomingEvents.length > 0 && (
         <div className="pb-8 md:pb-10">
           <UpcomingEventsSection events={upcomingEvents} />
+        </div>
+      )}
+
+      {afterschoolActivities.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <HomeActivityStripSection
+            eyebrow="Weekday care"
+            title="Afterschool"
+            headingId="home-afterschool-heading"
+            seeAllHref="/afterschool"
+            seeAllLabel={`See all · ${afterschoolActivities.length}`}
+            activities={afterschoolActivities}
+            emptyLabel="No afterschool programs listed yet."
+          />
+        </div>
+      )}
+
+      {holidayHappenings.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <HomeActivityStripSection
+            eyebrow="Seasonal picks"
+            title="Holiday Happenings"
+            headingId="home-holiday-happenings-heading"
+            seeAllHref="/?q=holiday#programs"
+            seeAllLabel={`See all · ${holidayHappenings.length}`}
+            activities={holidayHappenings}
+            emptyLabel="No holiday happenings listed yet."
+          />
         </div>
       )}
 
