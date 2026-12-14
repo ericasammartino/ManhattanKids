@@ -24,7 +24,7 @@ const UPCOMING_ACTIVITY_TYPES = new Set([
   "workshop",
 ]);
 
-/** Quick date-range chips on the home Upcoming Events section. */
+/** Quick date-range chips (legacy; home section now uses type filters + 7-day strip). */
 export const UPCOMING_EVENTS_RANGE_OPTIONS = [
   { id: "all", label: "All Events" },
   { id: "this-week", label: "This Week" },
@@ -35,6 +35,26 @@ export const UPCOMING_EVENTS_RANGE_OPTIONS = [
 
 export type UpcomingEventsRangeId =
   (typeof UPCOMING_EVENTS_RANGE_OPTIONS)[number]["id"];
+
+/** Activity-type chips on the home Upcoming Events section. */
+export const UPCOMING_EVENTS_TYPE_OPTIONS = [
+  { id: "all", label: "All" },
+  { id: "workshops", label: "Workshops" },
+  { id: "performances", label: "Performances" },
+  { id: "exhibits-play", label: "Exhibits & play" },
+] as const;
+
+export type UpcomingEventsTypeId =
+  (typeof UPCOMING_EVENTS_TYPE_OPTIONS)[number]["id"];
+
+/** One day in the home Upcoming Events 7-day strip. */
+export type UpcomingEventDayChip = {
+  sortKey: number;
+  iso: string;
+  weekday: string;
+  day: number;
+  eventCount: number;
+};
 
 /** True when Activity Type belongs in the home Upcoming section. */
 export function isUpcomingActivityType(
@@ -176,6 +196,77 @@ export function filterUpcomingEventsByRange(
   return events.filter(
     (item) => item.sortKey >= bounds.from && item.sortKey <= bounds.to
   );
+}
+
+/** Map an activity type into one of the home Upcoming type chips. */
+export function upcomingEventTypeBucket(
+  activityType: string | null | undefined
+): Exclude<UpcomingEventsTypeId, "all"> | null {
+  const lower = (activityType ?? "").trim().toLowerCase();
+  if (!lower) return null;
+  if (lower.includes("workshop")) return "workshops";
+  if (lower.includes("performance")) return "performances";
+  if (
+    lower.includes("exhibit") ||
+    lower.includes("open play") ||
+    lower.includes("playspace") ||
+    lower.includes("tour")
+  ) {
+    return "exhibits-play";
+  }
+  return null;
+}
+
+/** Keep events that match a home Upcoming type chip (`all` = no filter). */
+export function filterUpcomingEventsByType(
+  events: UpcomingEventItem[],
+  typeId: UpcomingEventsTypeId
+): UpcomingEventItem[] {
+  if (typeId === "all") return events;
+  return events.filter(
+    (item) => upcomingEventTypeBucket(item.activity["Activity Type"]) === typeId
+  );
+}
+
+/** Build the next 7 consecutive calendar days with per-day event counts. */
+export function buildUpcomingEventDayChips(
+  events: UpcomingEventItem[],
+  now = new Date(),
+  dayCount = 7
+): UpcomingEventDayChip[] {
+  const counts = new Map<number, number>();
+  for (const item of events) {
+    counts.set(item.sortKey, (counts.get(item.sortKey) ?? 0) + 1);
+  }
+
+  const chips: UpcomingEventDayChip[] = [];
+  for (let offset = 0; offset < dayCount; offset += 1) {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + offset
+    );
+    const iso = todayIso(date);
+    const sortKey = isoToSortKey(iso);
+    chips.push({
+      sortKey,
+      iso,
+      weekday: date
+        .toLocaleDateString("en-US", { weekday: "short" })
+        .toUpperCase(),
+      day: date.getDate(),
+      eventCount: counts.get(sortKey) ?? 0,
+    });
+  }
+  return chips;
+}
+
+/** Events whose next session falls on a specific YYYYMMDD day. */
+export function filterUpcomingEventsByDay(
+  events: UpcomingEventItem[],
+  sortKey: number
+): UpcomingEventItem[] {
+  return events.filter((item) => item.sortKey === sortKey);
 }
 
 /** Group chronologically sorted events under shared date headers. */
