@@ -13,7 +13,7 @@ import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
-import UpcomingEventsSection from "@/components/UpcomingEventsSection";
+import HomeWeekSections from "@/components/HomeWeekSections";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
 
@@ -101,19 +101,11 @@ export default async function Home({ searchParams }: Props) {
         </Suspense>
       </div>
 
-      {upcomingEvents.length > 0 && (
+      {(upcomingEvents.length > 0 || thingsToDo.length > 0) && (
         <div className="pb-8 md:pb-10">
-          <UpcomingEventsSection events={upcomingEvents} />
-        </div>
-      )}
-
-      {thingsToDo.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <UpcomingEventsSection
-            events={thingsToDo}
-            variant="things-to-do"
-            calendarLinkHref="/activities?type=Drop-in%20Class,Open%20Play&looking=activities"
-            calendarLinkLabel="See all"
+          <HomeWeekSections
+            upcomingEvents={upcomingEvents}
+            thingsToDo={thingsToDo}
           />
         </div>
       )}
