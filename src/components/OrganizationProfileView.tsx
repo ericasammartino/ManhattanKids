@@ -17,7 +17,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Sparkles,
   Ticket,
   Utensils,
   Wifi,
@@ -27,7 +26,6 @@ import {
   buildWeeklyHoursRows,
   formatDaysOpenSummary,
   getOrganizationAddressParts,
-  formatOrganizationAgeRange,
   type OrganizationAddressParts,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
@@ -169,42 +167,6 @@ function AmenityIcon({ label }: { label: string }) {
   return <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />;
 }
 
-function buildGoodToKnowTips(
-  profile: OrganizationProfile,
-  linkedActivities?: OrganizationLinkedActivities
-): string[] {
-  const tips: string[] = [];
-  // admissionNotes belong under Plan Your Visit → Admission
-  for (const raw of [profile.notes, profile.locationNotes, profile.hoursNotes]) {
-    if (!raw?.trim()) continue;
-    const parts = raw
-      .split(/(?<=[.!;])\s+|\s*[•·]\s*/)
-      .map((part) => part.trim())
-      .filter((part) => part.length > 0);
-    tips.push(...parts);
-  }
-
-  // Class/program notes (same parent-facing copy as activity detail page bottoms)
-  if (linkedActivities) {
-    const classNotes = new Set<string>();
-    for (const activity of [
-      ...linkedActivities.programs,
-      ...linkedActivities.afterschool,
-    ]) {
-      const activityNote = activity["Notes"]?.trim();
-      if (activityNote) classNotes.add(activityNote);
-      for (const session of activity.sessions ?? []) {
-        const sessionNote = session.Notes?.trim();
-        if (sessionNote) classNotes.add(sessionNote);
-      }
-    }
-    tips.push(...classNotes);
-  }
-
-  // De-dupe while preserving order
-  return [...new Set(tips)].slice(0, 6);
-}
-
 function buildMapsEmbedUrl(profile: OrganizationProfile): string | null {
   const parts = [
     profile.address,
@@ -272,10 +234,6 @@ export default function OrganizationProfileView({
   linkedActivities,
   otherOrganizations,
 }: Props) {
-  const ageRange = formatOrganizationAgeRange(
-    profile.minimumAge,
-    profile.maximumAge
-  );
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
   const mapsUrl = buildGoogleMapsUrl(profile);
   const mapsEmbedUrl = buildMapsEmbedUrl(profile);
@@ -293,29 +251,8 @@ export default function OrganizationProfileView({
   const hasWeeklyHours =
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
-  const goodToKnowTips = buildGoodToKnowTips(profile, linkedActivities);
   // Plan Your Visit links to hours/info only — website lives in Contact / hero CTA
   const planVisitUrl = profile.hoursUrl;
-  const entryLabel = [profile.reservationRequired, profile.setting]
-    .filter(Boolean)
-    .join(" · ");
-  const entrySettingValue = entryLabel || profile.venueType || null;
-  const aboutFacts = [
-    {
-      key: "ages",
-      label: "Ages",
-      value: ageRange,
-    },
-    ...(entrySettingValue
-      ? [
-          {
-            key: "entry",
-            label: "Entry & Setting",
-            value: entrySettingValue,
-          },
-        ]
-      : []),
-  ];
   const reservationCtaUrl = profile.hoursUrl ?? profile.website;
   const showReservationCta =
     Boolean(reservationCtaUrl) &&
@@ -327,10 +264,6 @@ export default function OrganizationProfileView({
     profile.venueType ||
     profile.categories[0] ||
     profile.organizationType;
-  const showAboutSection =
-    Boolean(profile.description) ||
-    goodToKnowTips.length > 0 ||
-    aboutFacts.length > 0;
 
   const amenityItems = [
     ...profile.kidFriendlyFeatures.map((label) => ({
@@ -472,7 +405,7 @@ export default function OrganizationProfileView({
             {heroImages.length > 0 ? (
               <OrganizationHeroCarousel
                 images={heroImages}
-                setting={profile.setting}
+                setting={null}
                 venueType={profile.venueType}
               />
             ) : (
@@ -487,11 +420,9 @@ export default function OrganizationProfileView({
                 ) : (
                   <Building2 className="h-10 w-10 text-[#C9C0B2]" aria-hidden />
                 )}
-                {(profile.setting || profile.venueType) && (
+                {profile.venueType && (
                   <p className="mt-4 text-xs font-bold text-[#5A5466]">
-                    {[profile.setting, profile.venueType]
-                      .filter(Boolean)
-                      .join(" · ")}
+                    {profile.venueType}
                   </p>
                 )}
               </div>
@@ -528,97 +459,6 @@ export default function OrganizationProfileView({
                   </li>
                 ))}
               </ul>
-            </SectionCard>
-          )}
-
-          {/* About & Good to Know */}
-          {showAboutSection && (
-            <SectionCard>
-              <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-                About &amp; Good to Know
-              </h2>
-
-              {aboutFacts.length > 0 && (
-                <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {aboutFacts.map((fact) => (
-                    <div
-                      key={fact.key}
-                      className="rounded-2xl border border-[#EFE9DF] bg-[#FDFBF7] px-3.5 py-3"
-                    >
-                      <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8A8494]">
-                        {fact.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-bold leading-snug text-[#1D2B4B]">
-                        {fact.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              {(profile.description || goodToKnowTips.length > 0) && (
-                <div
-                  className={`mt-4 grid grid-cols-1 gap-4 ${
-                    goodToKnowTips.length > 0
-                      ? "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]"
-                      : ""
-                  }`}
-                >
-                  {profile.description && (
-                    <div>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6578]">
-                        About
-                      </h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-[#5A5466]">
-                        {profile.description}
-                      </p>
-                      {profile.seasonalTags.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {profile.seasonalTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#F3DFB8] bg-[#FFF6E5] px-2.5 py-1 text-[11px] font-bold text-[#7A4B2A]"
-                            >
-                              <Sparkles
-                                className="h-3 w-3 text-[#D9820B]"
-                                aria-hidden
-                              />
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {goodToKnowTips.length > 0 && (
-                    <aside className="rounded-2xl border border-[#F0E2C8] bg-[#FFF9EE] p-4">
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFE8C2] text-[#7A4B2A]">
-                          <Calendar className="h-4 w-4" aria-hidden />
-                        </span>
-                        <h3 className="font-heading text-sm font-extrabold text-[#7A4B2A]">
-                          Good to Know
-                        </h3>
-                      </div>
-                      <ul className="mt-3 space-y-2">
-                        {goodToKnowTips.map((tip) => (
-                          <li
-                            key={tip}
-                            className="flex gap-2 text-sm leading-relaxed text-[#3F374C]"
-                          >
-                            <span
-                              aria-hidden
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D9820B]"
-                            />
-                            <span>{tip}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </aside>
-                  )}
-                </div>
-              )}
             </SectionCard>
           )}
 
