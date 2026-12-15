@@ -1,27 +1,33 @@
+import { parseStartTimeMinutes } from "@/lib/activity-filters";
 import { getEnrichedActivities } from "@/lib/data";
 import {
-  earliestUpcomingSessionSortKey,
-  nextUpcomingSessionDateLabel,
+  formatCompactStartTime,
+  sessionCalendarDay,
   todayCalendarDay,
+  type CalendarDay,
 } from "@/lib/session-display";
 import { resolveWhenPreset } from "@/lib/when-presets";
-import type { EnrichedActivity } from "@/types";
+import type { EnrichedActivity, Session } from "@/types";
 
 /**
- * Activity Types shown in Upcoming Events / Activities on the home page.
- * Includes Holiday Camp but not Summer Camp (seasonal split stays elsewhere).
+ * Activity Types for the home / activities "Upcoming events" section.
+ * Event, Performance, and Workshop only (filters/chips match).
  */
-const UPCOMING_ACTIVITY_TYPES = new Set([
-  "drop-in class",
+const UPCOMING_EVENTS_ACTIVITY_TYPES = new Set([
   "event",
   "events",
-  "exhibit",
-  "holiday camp",
-  "movie screening",
-  "open play",
   "performance",
-  "tour",
   "workshop",
+]);
+
+/**
+ * Activity Types for the home "Things to do" section.
+ * Drop-in Class (incl. "Drop in class") and Open Play.
+ */
+const THINGS_TO_DO_ACTIVITY_TYPES = new Set([
+  "drop-in class",
+  "drop in class",
+  "open play",
 ]);
 
 /** Quick date-range chips (legacy; home section now uses type filters + 7-day strip). */
@@ -39,15 +45,25 @@ export type UpcomingEventsRangeId =
 /** Activity-type chips on the home Upcoming Events section. */
 export const UPCOMING_EVENTS_TYPE_OPTIONS = [
   { id: "all", label: "All" },
-  { id: "workshops", label: "Workshops" },
-  { id: "performances", label: "Performances" },
-  { id: "exhibits-play", label: "Exhibits & play" },
+  { id: "event", label: "Event" },
+  { id: "performance", label: "Performance" },
+  { id: "workshop", label: "Workshop" },
 ] as const;
 
 export type UpcomingEventsTypeId =
   (typeof UPCOMING_EVENTS_TYPE_OPTIONS)[number]["id"];
 
-/** One day in the home Upcoming Events 7-day strip. */
+/** Activity-type chips on the home Things to do section. */
+export const THINGS_TO_DO_TYPE_OPTIONS = [
+  { id: "all", label: "All" },
+  { id: "drop-in", label: "Drop-in Class" },
+  { id: "open-play", label: "Open Play" },
+] as const;
+
+export type ThingsToDoTypeId =
+  (typeof THINGS_TO_DO_TYPE_OPTIONS)[number]["id"];
+
+/** One day in the home Upcoming Events / Things to do 7-day strip. */
 export type UpcomingEventDayChip = {
   sortKey: number;
   iso: string;
@@ -56,20 +72,42 @@ export type UpcomingEventDayChip = {
   eventCount: number;
 };
 
-/** True when Activity Type belongs in the home Upcoming section. */
+function normalizeActivityType(
+  activityType: string | null | undefined
+): string {
+  return (activityType ?? "").trim().toLowerCase();
+}
+
+/** True when Activity Type belongs in Upcoming events. */
+export function isUpcomingEventsActivityType(
+  activityType: string | null | undefined
+): boolean {
+  const lower = normalizeActivityType(activityType);
+  if (!lower) return false;
+  if (UPCOMING_EVENTS_ACTIVITY_TYPES.has(lower)) return true;
+  if (lower.includes("workshop")) return true;
+  if (lower.includes("performance")) return true;
+  // Require "event" as its own token (avoid matching unrelated labels).
+  if (/(^|[\s/&-])events?($|[\s/&-])/.test(lower)) return true;
+  return false;
+}
+
+/** @deprecated Prefer {@link isUpcomingEventsActivityType}. */
 export function isUpcomingActivityType(
   activityType: string | null | undefined
 ): boolean {
-  const lower = (activityType ?? "").trim().toLowerCase();
+  return isUpcomingEventsActivityType(activityType);
+}
+
+/** True when Activity Type belongs in Things to do. */
+export function isThingsToDoActivityType(
+  activityType: string | null | undefined
+): boolean {
+  const lower = normalizeActivityType(activityType);
   if (!lower) return false;
-  if (UPCOMING_ACTIVITY_TYPES.has(lower)) return true;
-  // Spreadsheet variants: "Open Play / Playspace", "Family Workshop", etc.
+  if (THINGS_TO_DO_ACTIVITY_TYPES.has(lower)) return true;
+  if (lower.includes("drop-in") || lower.includes("drop in")) return true;
   if (lower.includes("open play") || lower.includes("playspace")) return true;
-  if (lower.includes("movie screening")) return true;
-  if (lower.includes("drop-in")) return true;
-  if (lower.includes("holiday camp")) return true;
-  // Require "event" as its own token (avoid matching unrelated labels).
-  if (/(^|[\s/&-])events?($|[\s/&-])/.test(lower)) return true;
   return false;
 }
 
@@ -77,6 +115,10 @@ export type UpcomingEventItem = {
   activity: EnrichedActivity;
   sortKey: number;
   dateLabel: string;
+  /** Compact start time for the next upcoming session (closed card). */
+  timeLabel: string | null;
+  /** Minutes from midnight for chronological ordering within a day. */
+  timeMinutes: number | null;
 };
 
 export type UpcomingEventDateGroup = {
@@ -152,6 +194,66 @@ function todayIso(now: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+function calendarDayToSortKey(day: CalendarDay): number {
+  return day.year * 10000 + (day.month + 1) * 100 + day.day;
+}
+
+function compareCalendarDays(a: CalendarDay, b: CalendarDay): number {
+  if (a.year !== b.year) return a.year - b.year;
+  if (a.month !== b.month) return a.month - b.month;
+  return a.day - b.day;
+}
+
+function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string {
+  const date = new Date(day.year, day.month, day.day);
+  return date.toLocaleDateString("en-US", {
+    weekday: opts?.weekday ? "short" : undefined,
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/**
+ * Next upcoming session on or after `today`, earliest by date then start time.
+ */
+export function nextUpcomingSession(
+  sessions: Session[],
+  today: CalendarDay = todayCalendarDay()
+): Session | null {
+  let best: Session | null = null;
+  let bestDay: CalendarDay | null = null;
+  let bestMinutes: number | null = null;
+
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day || compareCalendarDays(day, today) < 0) continue;
+    const minutes = parseStartTimeMinutes(session["Start Time"]);
+    if (!best || !bestDay) {
+      best = session;
+      bestDay = day;
+      bestMinutes = minutes;
+      continue;
+    }
+    const dayCmp = compareCalendarDays(day, bestDay);
+    if (dayCmp < 0) {
+      best = session;
+      bestDay = day;
+      bestMinutes = minutes;
+      continue;
+    }
+    if (dayCmp > 0) continue;
+    const a = minutes ?? Number.POSITIVE_INFINITY;
+    const b = bestMinutes ?? Number.POSITIVE_INFINITY;
+    if (a < b) {
+      best = session;
+      bestDay = day;
+      bestMinutes = minutes;
+    }
+  }
+
+  return best;
+}
+
 /**
  * Inclusive YYYYMMDD bounds for a home Upcoming Events quick filter.
  * `null` means no date constraint (All Events).
@@ -202,17 +304,27 @@ export function filterUpcomingEventsByRange(
 export function upcomingEventTypeBucket(
   activityType: string | null | undefined
 ): Exclude<UpcomingEventsTypeId, "all"> | null {
-  const lower = (activityType ?? "").trim().toLowerCase();
+  const lower = normalizeActivityType(activityType);
   if (!lower) return null;
-  if (lower.includes("workshop")) return "workshops";
-  if (lower.includes("performance")) return "performances";
-  if (
-    lower.includes("exhibit") ||
-    lower.includes("open play") ||
-    lower.includes("playspace") ||
-    lower.includes("tour")
-  ) {
-    return "exhibits-play";
+  if (lower.includes("workshop")) return "workshop";
+  if (lower.includes("performance")) return "performance";
+  if (/(^|[\s/&-])events?($|[\s/&-])/.test(lower) || lower === "event") {
+    return "event";
+  }
+  return null;
+}
+
+/** Map an activity type into one of the Things to do type chips. */
+export function thingsToDoTypeBucket(
+  activityType: string | null | undefined
+): Exclude<ThingsToDoTypeId, "all"> | null {
+  const lower = normalizeActivityType(activityType);
+  if (!lower) return null;
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return "open-play";
+  }
+  if (lower.includes("drop-in") || lower.includes("drop in")) {
+    return "drop-in";
   }
   return null;
 }
@@ -225,6 +337,17 @@ export function filterUpcomingEventsByType(
   if (typeId === "all") return events;
   return events.filter(
     (item) => upcomingEventTypeBucket(item.activity["Activity Type"]) === typeId
+  );
+}
+
+/** Keep Things to do items that match a type chip (`all` = no filter). */
+export function filterThingsToDoByType(
+  events: UpcomingEventItem[],
+  typeId: ThingsToDoTypeId
+): UpcomingEventItem[] {
+  if (typeId === "all") return events;
+  return events.filter(
+    (item) => thingsToDoTypeBucket(item.activity["Activity Type"]) === typeId
   );
 }
 
@@ -289,36 +412,60 @@ export function groupUpcomingEventsByDate(
   return groups;
 }
 
-/**
- * Active upcoming listings (events, workshops, open play, holiday camps, …)
- * with a resolvable upcoming session date, sorted chronologically (soonest first).
- */
-export function getUpcomingEvents(now = new Date()): UpcomingEventItem[] {
+function compareUpcomingItems(a: UpcomingEventItem, b: UpcomingEventItem): number {
+  if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
+  const aMin = a.timeMinutes ?? Number.POSITIVE_INFINITY;
+  const bMin = b.timeMinutes ?? Number.POSITIVE_INFINITY;
+  if (aMin !== bMin) return aMin - bMin;
+  return (a.activity["Activity Name"] ?? "").localeCompare(
+    b.activity["Activity Name"] ?? "",
+    "en",
+    { sensitivity: "base", numeric: true }
+  );
+}
+
+function collectTypedUpcoming(
+  predicate: (activityType: string | null | undefined) => boolean,
+  now = new Date()
+): UpcomingEventItem[] {
   const today = todayCalendarDay(now);
   const items: UpcomingEventItem[] = [];
 
   for (const activity of getEnrichedActivities()) {
     const status = (activity.Status ?? "").toString().trim().toLowerCase();
     if (status && status !== "active") continue;
-    if (!isUpcomingActivityType(activity["Activity Type"])) continue;
+    if (!predicate(activity["Activity Type"])) continue;
 
     const sessions = activity.sessions ?? [];
-    const sortKey = earliestUpcomingSessionSortKey(sessions, today);
-    if (sortKey === null) continue;
-    const dateLabel = nextUpcomingSessionDateLabel(sessions, today);
-    if (!dateLabel) continue;
+    const next = nextUpcomingSession(sessions, today);
+    if (!next) continue;
+    const day = sessionCalendarDay(next);
+    if (!day) continue;
 
-    items.push({ activity, sortKey, dateLabel });
+    const sortKey = calendarDayToSortKey(day);
+    const dateLabel = formatCardDate(day, { weekday: true });
+    const timeMinutes = parseStartTimeMinutes(next["Start Time"]);
+    const timeLabel = formatCompactStartTime(next["Start Time"]);
+
+    items.push({ activity, sortKey, dateLabel, timeLabel, timeMinutes });
   }
 
-  items.sort((a, b) => {
-    if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
-    return (a.activity["Activity Name"] ?? "").localeCompare(
-      b.activity["Activity Name"] ?? "",
-      "en",
-      { sensitivity: "base", numeric: true }
-    );
-  });
-
+  items.sort(compareUpcomingItems);
   return items;
+}
+
+/**
+ * Active Upcoming events (Event / Performance / Workshop) with a resolvable
+ * upcoming session date, sorted chronologically (soonest date, then time).
+ */
+export function getUpcomingEvents(now = new Date()): UpcomingEventItem[] {
+  return collectTypedUpcoming(isUpcomingEventsActivityType, now);
+}
+
+/**
+ * Active Things to do (Drop-in Class / Open Play) with a resolvable upcoming
+ * session date, sorted chronologically (soonest date, then time).
+ */
+export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
+  return collectTypedUpcoming(isThingsToDoActivityType, now);
 }

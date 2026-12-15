@@ -103,10 +103,14 @@ interface Props {
   /**
    * Homepage browse mode: when filters are clear, show a shuffled org row
    * (See all). Also keeps the org strip on activities browse
-   * (`looking=activities`) above the activity results when no real filters
-   * are set.
+   * (`looking=activities`) when no real filters are set.
    */
   previewRows?: boolean;
+  /**
+   * When true with previewRows, render Organizations after Explore results
+   * (bottom of the home page) instead of above the activity grid.
+   */
+  organizationsAtBottom?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
 }
@@ -243,6 +247,7 @@ export default function ActivitiesClient({
   showCategoryPills = false,
   hideInlineFilters = false,
   previewRows = false,
+  organizationsAtBottom = false,
   initialFilters,
 }: Props) {
   const router = useRouter();
@@ -535,8 +540,8 @@ export default function ActivitiesClient({
    * Activities / afterschool browse without real discovery filters:
    * - `/?looking=activities` (Looking for → Activities)
    * - `/afterschool` → `/?type=Afterschool Program&looking=activities`
-   * Keep the Organizations strip above the activity results. Still hide for
-   * search/category/when/price/looking=places/other types/etc.
+   * Keep the Organizations strip (placement: bottom when organizationsAtBottom).
+   * Still hide for search/category/when/price/looking=places/other types/etc.
    */
   const showOrganizationsOnActivitiesBrowse =
     previewRows &&
@@ -1264,8 +1269,8 @@ export default function ActivitiesClient({
         </p>
       </div>
 
-      {showHomepagePreviewRows ? (
-        <div className="space-y-10">
+      {(() => {
+        const organizationsSection = showOrganizationsStrip ? (
           <section aria-label="Organizations">
             <div className="mb-3 flex items-end justify-between gap-3">
               <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
@@ -1289,125 +1294,116 @@ export default function ActivitiesClient({
               ))}
             </div>
           </section>
-        </div>
-      ) : (
-        <div className="space-y-10">
-          {showOrganizationsStrip && (
-            <section aria-label="Organizations">
-              <div className="mb-3 flex items-end justify-between gap-3">
-                <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                  Organizations
-                </h2>
-                <Link
-                  href="/organizations"
-                  className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-                >
-                  <span>See all</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                </Link>
-              </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {previewOrgs.map((org) => (
-                  <PlaceResultCard
-                  key={org.slug}
-                  org={org}
-                  reviewSummary={reviewSummaries[org.slug]}
-                />
-                ))}
-              </div>
-            </section>
-          )}
+        ) : null;
 
-          {totalResultCount === 0 ? (
-            <div className="text-center py-16">
-              <div className="text-5xl mb-3">🔍</div>
-              <h3 className="text-lg font-semibold text-gray-700 mb-1">
-                {category !== "all" || subcategory !== "all"
-                  ? "Check back soon…"
-                  : "No results found"}
-              </h3>
-              <p className="text-sm text-gray-500 mb-4">
-                {category !== "all" || subcategory !== "all"
-                  ? "We’re still adding programs in this category. Try another interest or clear filters."
-                  : "Try a different search term or clear filters"}
-              </p>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="px-4 py-2 rounded-full bg-green-700 text-white text-sm font-semibold hover:bg-green-800 transition-colors"
-              >
-                Clear filters
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-8">
-              {showPlaces && (
-                <section aria-label="Places">
-                  {showActivities && (
-                    <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                      Places
-                    </h2>
-                  )}
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {filteredOrgs.map((org) => (
-                      <PlaceResultCard
-                  key={org.slug}
-                  org={org}
-                  reviewSummary={reviewSummaries[org.slug]}
-                />
-                    ))}
-                  </div>
-                </section>
-              )}
+        if (showHomepagePreviewRows) {
+          return (
+            <div className="space-y-10">{organizationsSection}</div>
+          );
+        }
 
-              {showActivities && sorted.length > 0 && (
-                <section
-                  aria-label={
-                    isAfterschoolTypeOnly
-                      ? "Afterschool activities"
-                      : "Programs and activities"
-                  }
+        const orgsBeforeResults =
+          showOrganizationsStrip && !organizationsAtBottom;
+        const orgsAfterResults =
+          showOrganizationsStrip && organizationsAtBottom;
+
+        return (
+          <div className="space-y-10">
+            {orgsBeforeResults && organizationsSection}
+
+            {totalResultCount === 0 ? (
+              <div className="text-center py-16">
+                <div className="text-5xl mb-3">🔍</div>
+                <h3 className="text-lg font-semibold text-gray-700 mb-1">
+                  {category !== "all" || subcategory !== "all"
+                    ? "Check back soon…"
+                    : "No results found"}
+                </h3>
+                <p className="text-sm text-gray-500 mb-4">
+                  {category !== "all" || subcategory !== "all"
+                    ? "We’re still adding programs in this category. Try another interest or clear filters."
+                    : "Try a different search term or clear filters"}
+                </p>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="px-4 py-2 rounded-full bg-green-700 text-white text-sm font-semibold hover:bg-green-800 transition-colors"
                 >
-                  {(showPlaces || showOrganizationsStrip) && (
-                    <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                      {isAfterschoolTypeOnly
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-8">
+                {showPlaces && (
+                  <section aria-label="Places">
+                    {showActivities && (
+                      <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                        Places
+                      </h2>
+                    )}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                      {filteredOrgs.map((org) => (
+                        <PlaceResultCard
+                          key={org.slug}
+                          org={org}
+                          reviewSummary={reviewSummaries[org.slug]}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {showActivities && sorted.length > 0 && (
+                  <section
+                    aria-label={
+                      isAfterschoolTypeOnly
                         ? "Afterschool activities"
-                        : "Programs & activities"}
-                    </h2>
-                  )}
-                  <div
-                    className={
-                      groupedCards
-                        ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                        : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                        : "Programs and activities"
                     }
                   >
-                    {sorted.map((activity) => {
-                      const activityId = activity["Activity ID"];
-                      return groupedCards ? (
-                        <GroupedActivityCard
-                          key={activityId}
-                          activity={activity}
-                          selectedDays={activeFilterDays}
-                          selectedStartTimes={activeStartTimes}
-                          expanded={expandedActivityId === activityId}
-                          onToggle={() =>
-                            setExpandedActivityId((current) =>
-                              current === activityId ? null : activityId
-                            )
-                          }
-                        />
-                      ) : (
-                        <ActivityCard key={activityId} activity={activity} />
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-            </div>
-          )}
-        </div>
-      )}
+                    {(showPlaces || showOrganizationsStrip) && (
+                      <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                        {isAfterschoolTypeOnly
+                          ? "Afterschool activities"
+                          : "Programs & activities"}
+                      </h2>
+                    )}
+                    <div
+                      className={
+                        groupedCards
+                          ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                          : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                      }
+                    >
+                      {sorted.map((activity) => {
+                        const activityId = activity["Activity ID"];
+                        return groupedCards ? (
+                          <GroupedActivityCard
+                            key={activityId}
+                            activity={activity}
+                            selectedDays={activeFilterDays}
+                            selectedStartTimes={activeStartTimes}
+                            expanded={expandedActivityId === activityId}
+                            onToggle={() =>
+                              setExpandedActivityId((current) =>
+                                current === activityId ? null : activityId
+                              )
+                            }
+                          />
+                        ) : (
+                          <ActivityCard key={activityId} activity={activity} />
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+              </div>
+            )}
+
+            {orgsAfterResults && organizationsSection}
+          </div>
+        );
+      })()}
 
       <MobileFilterSheet
         open={mobileSheetOpen}

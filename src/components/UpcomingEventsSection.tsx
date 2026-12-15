@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import {
@@ -11,19 +11,34 @@ import {
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import {
+  THINGS_TO_DO_TYPE_OPTIONS,
   UPCOMING_EVENTS_TYPE_OPTIONS,
   buildUpcomingEventDayChips,
+  filterThingsToDoByType,
   filterUpcomingEventsByDay,
   filterUpcomingEventsByType,
   upcomingEventDateParts,
+  type ThingsToDoTypeId,
   type UpcomingEventItem,
   type UpcomingEventsTypeId,
 } from "@/lib/upcoming-events";
+
+type TypeOption = { id: string; label: string };
 
 type Props = {
   events: UpcomingEventItem[];
   /** Hide the full-calendar CTA when already on the activities calendar page. */
   hideCalendarLink?: boolean;
+  /** Which type-chip catalog + filter to use. */
+  variant?: "upcoming-events" | "things-to-do";
+  title?: string;
+  eyebrow?: string;
+  headingId?: string;
+  typeOptions?: readonly TypeOption[];
+  typeFilterAriaLabel?: string;
+  emptyNoun?: string;
+  calendarLinkHref?: string;
+  calendarLinkLabel?: string;
 };
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
@@ -52,21 +67,45 @@ function eventPriceLabel(item: UpcomingEventItem): string | null {
   return label === "Pricing varies" ? null : label;
 }
 
-function eventCountLabel(count: number): string {
-  return count === 1 ? "1 event" : `${count} events`;
+function eventCountLabel(count: number, noun: string): string {
+  return count === 1 ? `1 ${noun}` : `${count} ${noun}s`;
 }
 
 export default function UpcomingEventsSection({
   events,
   hideCalendarLink = false,
+  variant = "upcoming-events",
+  title = variant === "things-to-do" ? "Things to do" : "Upcoming events",
+  eyebrow =
+    variant === "things-to-do" ? "Drop in anytime" : "On the calendar",
+  headingId =
+    variant === "things-to-do"
+      ? "things-to-do-heading"
+      : "upcoming-events-heading",
+  typeOptions =
+    variant === "things-to-do"
+      ? THINGS_TO_DO_TYPE_OPTIONS
+      : UPCOMING_EVENTS_TYPE_OPTIONS,
+  typeFilterAriaLabel =
+    variant === "things-to-do"
+      ? "Things to do type filters"
+      : "Upcoming events type filters",
+  emptyNoun = variant === "things-to-do" ? "listing" : "event",
+  calendarLinkHref = "/activities",
+  calendarLinkLabel,
 }: Props) {
-  const [typeId, setTypeId] = useState<UpcomingEventsTypeId>("all");
+  const [typeId, setTypeId] = useState<string>("all");
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
 
-  const typed = useMemo(
-    () => filterUpcomingEventsByType(events, typeId),
-    [events, typeId]
-  );
+  const typed = useMemo(() => {
+    if (variant === "things-to-do") {
+      return filterThingsToDoByType(events, typeId as ThingsToDoTypeId);
+    }
+    return filterUpcomingEventsByType(
+      events,
+      typeId as UpcomingEventsTypeId
+    );
+  }, [events, typeId, variant]);
 
   const dayChips = useMemo(
     () => buildUpcomingEventDayChips(typed),
@@ -90,30 +129,35 @@ export default function UpcomingEventsSection({
 
   if (events.length === 0) return null;
 
+  const linkLabel =
+    calendarLinkLabel ?? `View full calendar · ${events.length} listings`;
+
   return (
     <section
       className="mx-auto max-w-6xl px-5 md:px-6"
-      aria-labelledby="upcoming-events-heading"
+      aria-labelledby={headingId}
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B85B2D]">
-            On the calendar
-          </p>
+          {eyebrow && (
+            <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B85B2D]">
+              {eyebrow}
+            </p>
+          )}
           <h2
-            id="upcoming-events-heading"
+            id={headingId}
             className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
           >
-            Upcoming events
+            {title}
           </h2>
         </div>
         {!hideCalendarLink && (
           <Link
-            href="/activities"
+            href={calendarLinkHref}
             className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
           >
             <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-            <span>View full calendar · {events.length} listings</span>
+            <span>{linkLabel}</span>
           </Link>
         )}
       </div>
@@ -121,9 +165,9 @@ export default function UpcomingEventsSection({
       <div
         className="mt-4 flex flex-wrap items-center gap-2"
         role="toolbar"
-        aria-label="Upcoming events type filters"
+        aria-label={typeFilterAriaLabel}
       >
-        {UPCOMING_EVENTS_TYPE_OPTIONS.map((option) => {
+        {typeOptions.map((option) => {
           const active = typeId === option.id;
           return (
             <button
@@ -181,7 +225,7 @@ export default function UpcomingEventsSection({
                   active ? "text-white/85" : "text-[#1D2B4B]/75"
                 }`}
               >
-                {eventCountLabel(chip.eventCount)}
+                {eventCountLabel(chip.eventCount, emptyNoun)}
               </span>
             </button>
           );
@@ -197,7 +241,7 @@ export default function UpcomingEventsSection({
       ) : (
         <ul
           className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1.5 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D6CBB8]"
-          aria-label={`Events on ${activeDayAria}`}
+          aria-label={`Listings on ${activeDayAria}`}
         >
           {dayEvents.map((item, index) => {
             const activity = item.activity;
@@ -267,6 +311,15 @@ export default function UpcomingEventsSection({
                       </p>
                     )}
                     <div className="mt-auto flex min-w-0 flex-col gap-1 pt-2">
+                      {item.timeLabel && (
+                        <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1D2B4B]">
+                          <Clock
+                            className="h-3 w-3 shrink-0 text-[#B85B2D]"
+                            aria-hidden
+                          />
+                          <span className="truncate">{item.timeLabel}</span>
+                        </p>
+                      )}
                       <p className="truncate text-[10px] font-bold uppercase tracking-[0.04em] text-[#8A8494]">
                         {metaBits.join(" · ")}
                       </p>

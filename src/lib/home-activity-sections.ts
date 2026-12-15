@@ -35,17 +35,24 @@ export function getHomeAfterschoolActivities(): EnrichedActivity[] {
   );
 }
 
-/**
- * Holiday camps + seasonal holiday workshops/events/performances for the
- * home Holiday Happenings strip (excludes bare Summer Camp).
- */
-export function isHolidayHappening(activity: EnrichedActivity): boolean {
+/** True when Activity Type is a Holiday Camp (not Summer Camp). */
+export function isHolidayCamp(activity: EnrichedActivity): boolean {
   const type = (activity["Activity Type"] ?? "").trim().toLowerCase();
   if (type === "holiday camp") return true;
   if (type === "summer camp") return false;
+  return /\bholiday\s+camp\b/i.test(textBlob(activity));
+}
+
+/**
+ * Seasonal holiday workshops/events/performances for the home Holiday
+ * Happenings strip. Excludes Holiday Camp (own strip) and Summer Camp.
+ */
+export function isHolidayHappening(activity: EnrichedActivity): boolean {
+  if (isHolidayCamp(activity)) return false;
+  const type = (activity["Activity Type"] ?? "").trim().toLowerCase();
+  if (type === "summer camp") return false;
 
   const blob = textBlob(activity);
-  if (/\bholiday\s+camp\b/i.test(blob)) return true;
   if (HOLIDAY_NAME_RE.test(blob)) return true;
 
   const seasonal = (activity["Seasonal Tags"] ?? "")
@@ -61,6 +68,16 @@ export function isHolidayHappening(activity: EnrichedActivity): boolean {
   }
 
   return false;
+}
+
+/** Active holiday camp listings for the home Holiday Camps strip. */
+export function getHomeHolidayCamps(): EnrichedActivity[] {
+  return sortActivities(
+    getEnrichedActivities().filter(
+      (activity) => isActive(activity) && isHolidayCamp(activity)
+    ),
+    "name-asc"
+  );
 }
 
 /** Active holiday listings for the home Holiday Happenings strip. */

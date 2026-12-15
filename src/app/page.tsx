@@ -5,9 +5,10 @@ import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import {
   getHomeAfterschoolActivities,
+  getHomeHolidayCamps,
   getHomeHolidayHappenings,
 } from "@/lib/home-activity-sections";
-import { getUpcomingEvents } from "@/lib/upcoming-events";
+import { getThingsToDo, getUpcomingEvents } from "@/lib/upcoming-events";
 import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
@@ -35,8 +36,10 @@ export default async function Home({ searchParams }: Props) {
     defaultNeighborhood: "all",
   });
   const upcomingEvents = getUpcomingEvents();
+  const thingsToDo = getThingsToDo();
   const afterschoolActivities = getHomeAfterschoolActivities();
   const holidayHappenings = getHomeHolidayHappenings();
+  const holidayCamps = getHomeHolidayCamps();
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
@@ -104,6 +107,17 @@ export default async function Home({ searchParams }: Props) {
         </div>
       )}
 
+      {thingsToDo.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <UpcomingEventsSection
+            events={thingsToDo}
+            variant="things-to-do"
+            calendarLinkHref="/activities?type=Drop-in%20Class,Open%20Play&looking=activities"
+            calendarLinkLabel={`See all · ${thingsToDo.length} listings`}
+          />
+        </div>
+      )}
+
       {afterschoolActivities.length > 0 && (
         <div className="pb-8 md:pb-10">
           <HomeActivityStripSection
@@ -121,9 +135,21 @@ export default async function Home({ searchParams }: Props) {
           <HomeActivityStripSection
             title="Holiday Happenings"
             headingId="home-holiday-happenings-heading"
-            seeAllHref="/activities?search=holiday&looking=activities"
+            seeAllHref="/activities?type=Event,Workshop,Performance&search=holiday&looking=activities"
             activities={holidayHappenings}
             emptyLabel="No holiday happenings listed yet."
+          />
+        </div>
+      )}
+
+      {holidayCamps.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <HomeActivityStripSection
+            title="Holiday Camps"
+            headingId="home-holiday-camps-heading"
+            seeAllHref="/activities?type=Holiday%20Camp&looking=activities"
+            activities={holidayCamps}
+            emptyLabel="No holiday camps listed yet."
           />
         </div>
       )}
@@ -148,6 +174,7 @@ export default async function Home({ searchParams }: Props) {
             initialFilters={initialFilters}
             hideInlineFilters
             previewRows
+            organizationsAtBottom
           />
         </Suspense>
       </div>
