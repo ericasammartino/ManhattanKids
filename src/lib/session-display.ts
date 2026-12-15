@@ -534,7 +534,7 @@ function parseLooseDate(token: string): DateParts | null {
 }
 
 /** Local calendar date (avoids UTC midnight shifting the day). */
-type CalendarDay = { year: number; month: number; day: number };
+export type CalendarDay = { year: number; month: number; day: number };
 
 function calendarDayKey(d: CalendarDay): string {
   return `${d.year}-${String(d.month + 1).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;

@@ -44,7 +44,12 @@ export default async function OrganizationsDirectoryPage() {
     notFound();
   }
 
-  const organizations = getOrganizationProfiles();
+  const organizations = [...getOrganizationProfiles()].sort((a, b) =>
+    a.name.localeCompare(b.name, "en", {
+      sensitivity: "base",
+      numeric: true,
+    })
+  );
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
