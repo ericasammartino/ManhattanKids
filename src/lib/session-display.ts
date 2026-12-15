@@ -760,32 +760,75 @@ export function sessionDateLabel(session: Session): string | null {
   return formatCardDate(day, { weekday: true });
 }
 
+/** Minutes from midnight for session start time; null when missing/placeholder. */
+export function sessionStartTimeMinutes(
+  time: string | null | undefined
+): number | null {
+  if (isPlaceholderTime(time)) return null;
+  const trimmed = String(time).trim();
+  const match = trimmed.match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
+  if (!match) return null;
+  let h = Number(match[1]);
+  const m = Number(match[2]);
+  const meridiem = match[3]?.toLowerCase() ?? null;
+  if (!Number.isFinite(h) || !Number.isFinite(m) || m < 0 || m > 59) return null;
+  if (meridiem) {
+    if (h < 1 || h > 12) return null;
+    if (meridiem === "am") {
+      if (h === 12) h = 0;
+    } else if (h !== 12) {
+      h += 12;
+    }
+  } else if (h < 0 || h > 23) {
+    return null;
+  }
+  return h * 60 + m;
+}
+
 /**
- * Compact, scannable date label for organization program listing cards.
+ * Compact, scannable date (+ start time) label for organization program cards.
  * Prefers concrete session calendar dates over day-of-week-only schedules.
  */
 export function programCardDateLabel(sessions: Session[]): string | null {
-  const unique = new Map<string, CalendarDay>();
+  type Dated = { day: CalendarDay; session: Session; timeMin: number | null };
+  const byDay = new Map<string, Dated>();
   for (const session of sessions) {
     const day = sessionCalendarDay(session);
     if (!day) continue;
-    unique.set(calendarDayKey(day), day);
+    const key = calendarDayKey(day);
+    const timeMin = sessionStartTimeMinutes(session["Start Time"]);
+    const existing = byDay.get(key);
+    if (
+      !existing ||
+      (timeMin !== null &&
+        (existing.timeMin === null || timeMin < existing.timeMin))
+    ) {
+      byDay.set(key, { day, session, timeMin });
+    }
   }
 
-  const days = [...unique.values()].sort(compareCalendarDays);
-  if (days.length === 0) return null;
+  const dated = [...byDay.values()].sort((a, b) =>
+    compareCalendarDays(a.day, b.day)
+  );
+  if (dated.length === 0) return null;
 
-  if (days.length === 1) {
-    return formatCardDate(days[0], { weekday: true });
+  const earliestTime = formatCompactStartTime(dated[0].session["Start Time"]);
+
+  if (dated.length === 1) {
+    const datePart = formatCardDate(dated[0].day, { weekday: true });
+    return earliestTime ? `${datePart} · ${earliestTime}` : datePart;
   }
 
-  const first = days[0];
-  const last = days[days.length - 1];
+  const first = dated[0].day;
+  const last = dated[dated.length - 1].day;
+  let datePart: string;
   if (first.year === last.year && first.month === last.month) {
     const month = formatCardDate(first).replace(/\s+\d+$/, "");
-    return `${month} ${first.day}–${last.day}`;
+    datePart = `${month} ${first.day}–${last.day}`;
+  } else {
+    datePart = `${formatCardDate(first)} – ${formatCardDate(last)}`;
   }
-  return `${formatCardDate(first)} – ${formatCardDate(last)}`;
+  return earliestTime ? `${datePart} · ${earliestTime}` : datePart;
 }
 
 function calendarDayToSortKey(day: CalendarDay): number {
@@ -802,20 +845,29 @@ export function todayCalendarDay(now = new Date()): CalendarDay {
 }
 
 /**
- * Earliest resolvable session/event calendar day as YYYYMMDD for sorting.
+ * Earliest resolvable session/event as YYYYMMDD * 10000 + minutes for sorting.
  * Uses the same Start Date → Price Notes → URL resolution as card labels.
+ * Time-of-day is included so same-day events order chronologically.
  */
 export function earliestSessionSortKey(sessions: Session[]): number | null {
-  let earliest: CalendarDay | null = null;
+  let bestDay: CalendarDay | null = null;
+  let bestTime = Number.POSITIVE_INFINITY;
   for (const session of sessions) {
     const day = sessionCalendarDay(session);
     if (!day) continue;
-    if (!earliest || compareCalendarDays(day, earliest) < 0) {
-      earliest = day;
+    const timeMin = sessionStartTimeMinutes(session["Start Time"]);
+    const minutes = timeMin ?? 24 * 60;
+    if (
+      !bestDay ||
+      compareCalendarDays(day, bestDay) < 0 ||
+      (compareCalendarDays(day, bestDay) === 0 && minutes < bestTime)
+    ) {
+      bestDay = day;
+      bestTime = minutes;
     }
   }
-  if (!earliest) return null;
-  return calendarDayToSortKey(earliest);
+  if (!bestDay) return null;
+  return calendarDayToSortKey(bestDay) * 10000 + (Number.isFinite(bestTime) ? bestTime : 0);
 }
 
 /**

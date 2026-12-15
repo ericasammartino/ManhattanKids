@@ -28,8 +28,9 @@ export default function OrganizationHeroCarousel({
 
   const safeIndex = ((index % total) + total) % total;
   const current = visible[safeIndex];
+  // Setting (Indoor/Outdoor) is intentionally omitted on org pages.
   const isOutdoor = setting?.toLowerCase() === "outdoor";
-  const badgeParts = [setting, venueType].filter(Boolean);
+  const badgeParts = [venueType].filter(Boolean);
   const canNavigate = total > 1;
 
   function go(delta: number) {

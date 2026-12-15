@@ -132,7 +132,9 @@ function isDateOrderedProgramType(activityTypeKey: string): boolean {
     lower.includes("performance") ||
     lower.includes("birthday") ||
     lower.includes("open play") ||
-    lower.includes("playspace")
+    lower.includes("playspace") ||
+    lower.includes("drop-in") ||
+    lower.includes("exhibit")
   );
 }
 
