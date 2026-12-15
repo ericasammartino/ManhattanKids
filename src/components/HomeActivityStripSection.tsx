@@ -34,6 +34,8 @@ type Props = {
   headingId: string;
   /** Max cards shown on the home strip before See all. */
   previewCount?: number;
+  /** Photo cards (mockup) vs compact logo cards. */
+  variant?: "default" | "photo";
 };
 
 const DAY_SHORT: Record<string, string> = {
@@ -112,10 +114,12 @@ export default function HomeActivityStripSection({
   emptyLabel,
   headingId,
   previewCount = 4,
+  variant = "default",
 }: Props) {
   if (activities.length === 0) return null;
 
   const visible = activities.slice(0, previewCount);
+  const isPhoto = variant === "photo";
 
   return (
     <section
@@ -131,14 +135,9 @@ export default function HomeActivityStripSection({
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
         >
-          <span>
-            {seeAllLabel}
-            {activities.length > previewCount
-              ? ` · ${activities.length}`
-              : ""}
-          </span>
+          <span>{seeAllLabel}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
@@ -149,7 +148,9 @@ export default function HomeActivityStripSection({
         </p>
       ) : (
         <ul
-          className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+          className={`mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+            isPhoto ? "lg:grid-cols-3" : "lg:grid-cols-4"
+          }`}
           aria-label={title}
         >
           {visible.map((activity, index) => {
@@ -161,6 +162,7 @@ export default function HomeActivityStripSection({
               resolvedSrc ||
               safeImageUrl(activity.organization?.["Logo URL"]) ||
               safeImageUrl(logoForOrganization(org));
+            const photoSrc = resolvedSrc && !isLogo ? resolvedSrc : null;
             const category = displayPrimaryCategory(
               activity["Primary Category"]
             );
@@ -172,6 +174,70 @@ export default function HomeActivityStripSection({
             const schedule = scheduleLabel(activity);
             const location = locationLabel(activity);
             const price = priceLabel(activity) ?? "Pricing varies";
+
+            if (isPhoto) {
+              return (
+                <li
+                  key={activity["Activity ID"]}
+                  className="animate-fade-up"
+                  style={{
+                    animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
+                  }}
+                >
+                  <article className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]">
+                    <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
+                      {photoSrc ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={photoSrc}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center">
+                          <OrgLogoMark
+                            src={logoSrc}
+                            alt={org ? `${org} logo` : "Organization logo"}
+                            textFallback={textFallback || org}
+                            isLogo={Boolean(logoSrc) || isLogo}
+                            className="max-h-16 max-w-[5rem] object-contain"
+                            textClassName="text-[12px]"
+                          />
+                        </div>
+                      )}
+                    </Link>
+                    <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
+                      {category && (
+                        <span
+                          className="mb-2 inline-flex w-fit max-w-full truncate rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none"
+                          style={{
+                            backgroundColor: categoryPillStyle.background,
+                            color: categoryPillStyle.color,
+                          }}
+                        >
+                          {category}
+                        </span>
+                      )}
+                      <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+                        <Link
+                          href={href}
+                          className="transition-colors hover:text-[#B85B2D]"
+                        >
+                          {activity["Activity Name"]}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-[#6B6578]">
+                        {ageLabel && <span>{ageLabel}</span>}
+                        {ageLabel && schedule && <span aria-hidden>|</span>}
+                        {schedule && <span>{schedule}</span>}
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              );
+            }
 
             return (
               <li
