@@ -22,6 +22,8 @@ import {
 
 type Props = {
   events: UpcomingEventItem[];
+  /** Hide the full-calendar CTA when already on the activities calendar page. */
+  hideCalendarLink?: boolean;
 };
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
@@ -54,7 +56,10 @@ function eventCountLabel(count: number): string {
   return count === 1 ? "1 event" : `${count} events`;
 }
 
-export default function UpcomingEventsSection({ events }: Props) {
+export default function UpcomingEventsSection({
+  events,
+  hideCalendarLink = false,
+}: Props) {
   const [typeId, setTypeId] = useState<UpcomingEventsTypeId>("all");
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
 
@@ -102,13 +107,15 @@ export default function UpcomingEventsSection({ events }: Props) {
             Upcoming events
           </h2>
         </div>
-        <Link
-          href="/?looking=activities#programs"
-          className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
-        >
-          <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-          <span>Full calendar · {events.length} listings</span>
-        </Link>
+        {!hideCalendarLink && (
+          <Link
+            href="/activities"
+            className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
+          >
+            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
+            <span>View full calendar · {events.length} listings</span>
+          </Link>
+        )}
       </div>
 
       <div

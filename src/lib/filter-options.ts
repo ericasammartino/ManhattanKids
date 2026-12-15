@@ -232,6 +232,8 @@ export const CONTEXTUAL_FILTERS_BY_FOCUS = {
 export type QuickShortcutId =
   | "this-weekend"
   | "afterschool"
+  | "holiday-events"
+  | "holiday-camps"
   | "places"
   | "free";
 
@@ -239,12 +241,12 @@ export type QuickShortcut = {
   id: QuickShortcutId;
   label: string;
   /** Lucide icon name used by QuickShortcuts. */
-  icon: "Calendar" | "Backpack" | "MapPinned" | "Ticket";
+  icon: "Calendar" | "Backpack" | "Gift" | "Tent" | "MapPinned" | "Ticket";
   /** URL query fragment applied on click (relative to results path). */
   params: Record<string, string>;
 };
 
-/** Home quick finds — trimmed to four primary shortcuts. */
+/** Home quick finds — primary discovery shortcuts. */
 export const QUICK_SHORTCUTS: QuickShortcut[] = [
   {
     id: "this-weekend",
@@ -258,6 +260,25 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     icon: "Backpack",
     params: {
       type: "Afterschool Program",
+      looking: "activities",
+    },
+  },
+  {
+    id: "holiday-events",
+    label: "Holiday Events",
+    icon: "Gift",
+    params: {
+      type: "Event,Workshop,Performance",
+      search: "holiday",
+      looking: "activities",
+    },
+  },
+  {
+    id: "holiday-camps",
+    label: "Holiday Camps",
+    icon: "Tent",
+    params: {
+      type: "Holiday Camp",
       looking: "activities",
     },
   },

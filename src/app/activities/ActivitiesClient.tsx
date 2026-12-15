@@ -13,7 +13,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { EnrichedActivity } from "@/types";
 import {
   filterActivities,
-  isAfterschoolProgram,
   CATEGORIES,
   DAY_OPTIONS,
   MONTH_OPTIONS,
@@ -103,9 +102,9 @@ interface Props {
   hideInlineFilters?: boolean;
   /**
    * Homepage browse mode: when filters are clear, show a shuffled org row
-   * (See all) above a shuffled afterschool row (See more). Also keeps the org
-   * strip on activities / afterschool browse (`looking=activities`, including
-   * `/afterschool`) above the activity results when no real filters are set.
+   * (See all). Also keeps the org strip on activities browse
+   * (`looking=activities`) above the activity results when no real filters
+   * are set.
    */
   previewRows?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
@@ -523,8 +522,8 @@ export default function ActivitiesClient({
     effectiveActivityTypes[0] === "Afterschool Program";
 
   /**
-   * Clear Explore UWS browse: Organizations + Afterschool preview rows.
-   * (PR #99 — no looking/type/discovery filters.)
+   * Clear Explore UWS browse: Organizations preview row.
+   * Afterschool lives in the dedicated home strips above Explore UWS.
    */
   const showHomepagePreviewRows =
     previewRows &&
@@ -560,11 +559,6 @@ export default function ActivitiesClient({
     shuffledOrganizations,
     filteredOrgs,
   ]);
-  const previewAfterschool = useMemo(() => {
-    const afterschool = shuffledActivities.filter(isAfterschoolProgram);
-    return afterschool.slice(0, HOME_PREVIEW_COUNT);
-  }, [shuffledActivities]);
-
   const clearFilters = () => {
     const cleared: ActivityFilters = {
       ...emptyExtendedFilters(),
@@ -1293,48 +1287,6 @@ export default function ActivitiesClient({
                   reviewSummary={reviewSummaries[org.slug]}
                 />
               ))}
-            </div>
-          </section>
-
-          <section aria-label="Afterschool activities">
-            <div className="mb-3 flex items-end justify-between gap-3">
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                Afterschool activities
-              </h2>
-              <Link
-                href="/afterschool"
-                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-              >
-                <span>See more</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-              </Link>
-            </div>
-            <div
-              className={
-                groupedCards
-                  ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                  : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              }
-            >
-              {previewAfterschool.map((activity) => {
-                const activityId = activity["Activity ID"];
-                return groupedCards ? (
-                  <GroupedActivityCard
-                    key={activityId}
-                    activity={activity}
-                    selectedDays={activeFilterDays}
-                    selectedStartTimes={activeStartTimes}
-                    expanded={expandedActivityId === activityId}
-                    onToggle={() =>
-                      setExpandedActivityId((current) =>
-                        current === activityId ? null : activityId
-                      )
-                    }
-                  />
-                ) : (
-                  <ActivityCard key={activityId} activity={activity} />
-                );
-              })}
             </div>
           </section>
         </div>
