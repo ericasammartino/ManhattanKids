@@ -30,8 +30,12 @@ export default async function ActivitiesPage({ searchParams }: Props) {
   return (
     <div className="pb-10">
       {!hasDiscoveryQuery && upcomingEvents.length > 0 && (
-        <div className="pb-8 pt-6 md:pb-10 md:pt-8">
-          <UpcomingEventsSection events={upcomingEvents} hideCalendarLink />
+        <div className="mx-auto max-w-6xl px-5 pb-8 pt-6 md:px-6 md:pb-10 md:pt-8">
+          <UpcomingEventsSection
+            events={upcomingEvents}
+            hideCalendarLink
+            previewCount={8}
+          />
         </div>
       )}
 

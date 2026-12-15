@@ -39,6 +39,14 @@ type Props = {
   emptyNoun?: string;
   calendarLinkHref?: string;
   calendarLinkLabel?: string;
+  /** Controlled day selection (YYYYMMDD). When set, day chips are driven by parent. */
+  selectedSortKey?: number | null;
+  /** Hide the per-section day strip (used when a shared week strip sits above). */
+  hideDayChips?: boolean;
+  /** Hide type filter pills (e.g. Things to do under a shared week strip). */
+  hideTypeFilters?: boolean;
+  /** Max cards shown in the preview grid; rest via See all. */
+  previewCount?: number;
 };
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
@@ -96,9 +104,13 @@ export default function UpcomingEventsSection({
   emptyNoun = variant === "things-to-do" ? "listing" : "event",
   calendarLinkHref = "/activities",
   calendarLinkLabel,
+  selectedSortKey: controlledSortKey,
+  hideDayChips = false,
+  hideTypeFilters = false,
+  previewCount = 4,
 }: Props) {
   const [typeId, setTypeId] = useState<string>("all");
-  const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
+  const [internalSortKey, setInternalSortKey] = useState<number | null>(null);
 
   const typed = useMemo(() => {
     if (variant === "things-to-do") {
@@ -115,17 +127,24 @@ export default function UpcomingEventsSection({
     [typed]
   );
 
-  const activeSortKey = selectedSortKey ?? dayChips[0]?.sortKey ?? null;
+  const isControlled = controlledSortKey !== undefined;
+  const activeSortKey = isControlled
+    ? (controlledSortKey ?? dayChips[0]?.sortKey ?? null)
+    : (internalSortKey ?? dayChips[0]?.sortKey ?? null);
 
   const dayEvents = useMemo(() => {
     if (activeSortKey === null) return [];
     return filterUpcomingEventsByDay(typed, activeSortKey);
   }, [typed, activeSortKey]);
 
+  const visibleEvents = dayEvents.slice(0, Math.max(previewCount, 0));
+
   const activeDay = dayChips.find((chip) => chip.sortKey === activeSortKey);
   const activeDayLabel = activeDay
     ? upcomingEventDateParts(activeDay.sortKey)
-    : null;
+    : activeSortKey != null
+      ? upcomingEventDateParts(activeSortKey)
+      : null;
   const activeDayAria = activeDayLabel
     ? `${activeDayLabel.weekday}, ${activeDayLabel.month} ${activeDayLabel.day}`
     : "selected day";
@@ -135,10 +154,7 @@ export default function UpcomingEventsSection({
   const linkLabel = calendarLinkLabel ?? "See all";
 
   return (
-    <section
-      className="mx-auto max-w-6xl px-5 md:px-6"
-      aria-labelledby={headingId}
-    >
+    <section aria-labelledby={headingId}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {eyebrow && (
@@ -164,75 +180,80 @@ export default function UpcomingEventsSection({
         )}
       </div>
 
-      <div
-        className="mt-4 flex flex-wrap items-center gap-2"
-        role="toolbar"
-        aria-label={typeFilterAriaLabel}
-      >
-        {typeOptions.map((option) => {
-          const active = typeId === option.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => {
-                setTypeId(option.id);
-                setSelectedSortKey(null);
-              }}
-              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
-                active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8] hover:bg-[#FAF7F2]"
-              }`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
+      {!hideTypeFilters && typeOptions.length > 0 && (
+        <div
+          className="mt-4 flex flex-wrap items-center gap-2"
+          role="toolbar"
+          aria-label={typeFilterAriaLabel}
+        >
+          {typeOptions.map((option) => {
+            const active = typeId === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setTypeId(option.id)}
+                className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+                  active
+                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8] hover:bg-[#FAF7F2]"
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      <div
-        className="mt-5 flex gap-2.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        role="tablist"
-        aria-label="Next 7 days"
-      >
-        {dayChips.map((chip) => {
-          const active = chip.sortKey === activeSortKey;
-          return (
-            <button
-              key={chip.sortKey}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelectedSortKey(chip.sortKey)}
-              className={`flex min-w-[4.6rem] shrink-0 flex-col items-center rounded-[1.15rem] border px-3 py-3 text-center transition-colors sm:min-w-[5rem] sm:px-3.5 sm:py-3.5 ${
-                active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
-              }`}
-            >
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#B85B2D]">
-                {chip.weekday}
-              </span>
-              <span
-                className={`font-heading mt-1 text-[1.55rem] font-extrabold leading-none tracking-tight sm:text-[1.7rem] ${
-                  active ? "text-white" : "text-[#1D2B4B]"
+      {!hideDayChips && (
+        <div
+          className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2.5"
+          role="tablist"
+          aria-label="Next 7 days"
+        >
+          {dayChips.map((chip) => {
+            const active = chip.sortKey === activeSortKey;
+            return (
+              <button
+                key={chip.sortKey}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setInternalSortKey(chip.sortKey)}
+                className={`flex min-w-0 flex-col items-center rounded-[1.15rem] border px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
+                  active
+                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
                 }`}
               >
-                {chip.day}
-              </span>
-              <span
-                className={`mt-1.5 text-[10.5px] font-semibold leading-none ${
-                  active ? "text-white/85" : "text-[#1D2B4B]/75"
-                }`}
-              >
-                {eventCountLabel(chip.eventCount, emptyNoun)}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span
+                  className={`text-[9px] font-bold uppercase tracking-[0.1em] sm:text-[10px] ${
+                    active ? "text-[#F3C9A8]" : "text-[#B85B2D]"
+                  }`}
+                >
+                  {chip.weekday}
+                </span>
+                <span
+                  className={`font-heading mt-1 text-[1.25rem] font-extrabold leading-none tracking-tight sm:text-[1.7rem] ${
+                    active ? "text-white" : "text-[#1D2B4B]"
+                  }`}
+                >
+                  {chip.day}
+                </span>
+                <span
+                  className={`mt-1.5 text-[9.5px] font-semibold leading-none sm:text-[10.5px] ${
+                    active ? "text-white/85" : "text-[#1D2B4B]/75"
+                  }`}
+                >
+                  {eventCountLabel(chip.eventCount, emptyNoun)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {dayEvents.length === 0 ? (
         <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
@@ -242,10 +263,10 @@ export default function UpcomingEventsSection({
         </p>
       ) : (
         <ul
-          className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1.5 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D6CBB8]"
+          className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
           aria-label={`Listings on ${activeDayAria}`}
         >
-          {dayEvents.map((item, index) => {
+          {visibleEvents.map((item, index) => {
             const activity = item.activity;
             const href = `/activities/${activity["Activity ID"]}`;
             const orgLabel = eventOrgLabel(item);
@@ -264,12 +285,12 @@ export default function UpcomingEventsSection({
             return (
               <li
                 key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
-                className="animate-fade-up w-[10.75rem] shrink-0 snap-start sm:w-[11.5rem]"
+                className="animate-fade-up"
                 style={{
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
               >
-                <article className="group flex aspect-[6/7] flex-col rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
+                <article className="group flex h-full min-h-[12.5rem] flex-col rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#EFE9DF] bg-[#FAF7F2]">
                       <OrgLogoMark
