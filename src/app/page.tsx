@@ -8,12 +8,16 @@ import {
   getHomeHolidayCamps,
   getHomeHolidayHappenings,
 } from "@/lib/home-activity-sections";
-import { getThingsToDo, getUpcomingEvents } from "@/lib/upcoming-events";
+import {
+  getThingsToDo,
+  getUpcomingEvents,
+  mergeHomeCalendarItems,
+} from "@/lib/upcoming-events";
 import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
-import HomeWeekSections from "@/components/HomeWeekSections";
+import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
 
@@ -35,8 +39,10 @@ export default async function Home({ searchParams }: Props) {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
-  const upcomingEvents = getUpcomingEvents();
-  const thingsToDo = getThingsToDo();
+  const homeCalendarEvents = mergeHomeCalendarItems(
+    getUpcomingEvents(),
+    getThingsToDo()
+  );
   const afterschoolActivities = getHomeAfterschoolActivities();
   const holidayHappenings = getHomeHolidayHappenings();
   const holidayCamps = getHomeHolidayCamps();
@@ -101,11 +107,14 @@ export default async function Home({ searchParams }: Props) {
         </Suspense>
       </div>
 
-      {(upcomingEvents.length > 0 || thingsToDo.length > 0) && (
-        <div className="pb-8 md:pb-10">
-          <HomeWeekSections
-            upcomingEvents={upcomingEvents}
-            thingsToDo={thingsToDo}
+      {homeCalendarEvents.length > 0 && (
+        <div className="mx-auto max-w-6xl px-5 pb-8 md:px-6 md:pb-10">
+          <UpcomingEventsSection
+            events={homeCalendarEvents}
+            variant="home-calendar"
+            previewCount={4}
+            calendarLinkHref="/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities"
+            calendarLinkLabel="See all"
           />
         </div>
       )}

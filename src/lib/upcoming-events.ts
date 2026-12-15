@@ -63,6 +63,21 @@ export const THINGS_TO_DO_TYPE_OPTIONS = [
 export type ThingsToDoTypeId =
   (typeof THINGS_TO_DO_TYPE_OPTIONS)[number]["id"];
 
+/**
+ * Combined home calendar chips: Upcoming events + Things to do types.
+ */
+export const HOME_CALENDAR_TYPE_OPTIONS = [
+  { id: "all", label: "All" },
+  { id: "event", label: "Event" },
+  { id: "performance", label: "Performance" },
+  { id: "workshop", label: "Workshop" },
+  { id: "drop-in", label: "Drop-in Class" },
+  { id: "open-play", label: "Open Play" },
+] as const;
+
+export type HomeCalendarTypeId =
+  (typeof HOME_CALENDAR_TYPE_OPTIONS)[number]["id"];
+
 /** One day in the home Upcoming Events / Things to do 7-day strip. */
 export type UpcomingEventDayChip = {
   sortKey: number;
@@ -353,6 +368,47 @@ export function filterThingsToDoByType(
   return events.filter(
     (item) => thingsToDoTypeBucket(item.activity["Activity Type"]) === typeId
   );
+}
+
+/** Map an activity type into a combined home calendar chip. */
+export function homeCalendarTypeBucket(
+  activityType: string | null | undefined
+): Exclude<HomeCalendarTypeId, "all"> | null {
+  return (
+    upcomingEventTypeBucket(activityType) ??
+    thingsToDoTypeBucket(activityType)
+  );
+}
+
+/** Keep listings that match a combined home calendar type chip. */
+export function filterHomeCalendarByType(
+  events: UpcomingEventItem[],
+  typeId: HomeCalendarTypeId
+): UpcomingEventItem[] {
+  if (typeId === "all") return events;
+  return events.filter(
+    (item) => homeCalendarTypeBucket(item.activity["Activity Type"]) === typeId
+  );
+}
+
+/** Merge Upcoming + Things to do and sort chronologically. */
+export function mergeHomeCalendarItems(
+  upcoming: UpcomingEventItem[],
+  thingsToDo: UpcomingEventItem[]
+): UpcomingEventItem[] {
+  return [...upcoming, ...thingsToDo].sort((a, b) => {
+    if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
+    const aMin = a.timeMinutes ?? Number.POSITIVE_INFINITY;
+    const bMin = b.timeMinutes ?? Number.POSITIVE_INFINITY;
+    if (aMin !== bMin) return aMin - bMin;
+    const nameCmp = (a.activity["Activity Name"] ?? "").localeCompare(
+      b.activity["Activity Name"] ?? "",
+      "en",
+      { sensitivity: "base", numeric: true }
+    );
+    if (nameCmp !== 0) return nameCmp;
+    return a.sessionId.localeCompare(b.sessionId);
+  });
 }
 
 /** Build the next 7 consecutive calendar days with per-day event counts. */
