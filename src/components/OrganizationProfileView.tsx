@@ -294,7 +294,8 @@ export default function OrganizationProfileView({
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
   const goodToKnowTips = buildGoodToKnowTips(profile, linkedActivities);
-  const planVisitUrl = profile.hoursUrl ?? profile.website;
+  // Plan Your Visit links to hours/info only — website lives in Contact / hero CTA
+  const planVisitUrl = profile.hoursUrl;
   const entryLabel = [profile.reservationRequired, profile.setting]
     .filter(Boolean)
     .join(" · ");
@@ -735,9 +736,7 @@ export default function OrganizationProfileView({
                 }`}
               >
                 <Globe className="h-4 w-4 shrink-0" aria-hidden />
-                <span>
-                  {profile.hoursUrl ? "Visit hours & info" : "Visit website"}
-                </span>
+                <span>Visit hours & info</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </a>
             )}
