@@ -18,7 +18,6 @@ import {
   MapPin,
   SlidersHorizontal,
   Users,
-  Wallet,
   X,
 } from "lucide-react";
 import { CATEGORIES } from "@/lib/data";
@@ -66,7 +65,7 @@ type PanelKey =
   | "time"
   | "location"
   | "category"
-  | "price"
+  | "more"
   | null;
 
 type Props = {
@@ -318,6 +317,24 @@ export default function DiscoverySearchPanel({
     return null;
   }, [draft.activityTypes, draft.categories, draft.lookingFor]);
 
+  const moreFilterCount =
+    draft.prices.length +
+    draft.registrations.length +
+    draft.commitments.length +
+    draft.caregivers.length +
+    draft.schoolPickups.length +
+    draft.durations.length +
+    draft.accessibility.length +
+    draft.amenities.length +
+    draft.kidFeatures.length +
+    draft.seasons.length +
+    draft.schoolBreaks.length +
+    draft.skillLevels.length +
+    draft.settings.length +
+    draft.venueTypes.length +
+    (draft.openNow ? 1 : 0) +
+    (draft.freeAdmission ? 1 : 0);
+
   const filterTiles: {
     key: Exclude<PanelKey, null>;
     label: string;
@@ -332,7 +349,7 @@ export default function DiscoverySearchPanel({
     },
     {
       key: "when",
-      label: "When",
+      label: "Date",
       value: whenLabel,
       icon: <Calendar className="h-3.5 w-3.5" aria-hidden />,
     },
@@ -344,10 +361,10 @@ export default function DiscoverySearchPanel({
     },
     {
       key: "location",
-      label: "Location",
+      label: "Street",
       value: summaryLabel(
         draft.locationBands,
-        "Upper West Side",
+        "All streets",
         (id) => LOCATION_BANDS.find((b) => b.id === id)?.label ?? id
       ),
       icon: <MapPin className="h-3.5 w-3.5" aria-hidden />,
@@ -359,33 +376,20 @@ export default function DiscoverySearchPanel({
       icon: <Layers className="h-3.5 w-3.5" aria-hidden />,
     },
     {
-      key: "price",
-      label: "Price",
-      value: summaryLabel(
-        draft.prices,
-        "Any price",
-        (id) => PRICE_OPTIONS.find((o) => o.id === id)?.label ?? id
-      ),
-      icon: <Wallet className="h-3.5 w-3.5" aria-hidden />,
+      key: "more",
+      label: "More",
+      value: moreFilterCount > 0 ? `${moreFilterCount} selected` : "Filters",
+      icon: <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />,
     },
   ];
 
   return (
     <section
       ref={rootRef}
-      className={`mx-auto max-w-6xl px-4 md:px-6 ${isPending ? "opacity-90" : ""}`}
+      className={`mx-auto max-w-6xl px-5 md:px-6 ${isPending ? "opacity-90" : ""}`}
       aria-label="Filter programs"
     >
-      <div className="rounded-[1.25rem] border border-[#E8E1D5] bg-gradient-to-b from-[#FFFCF7] to-[#F8F3EA] px-4 py-4 shadow-[0_6px_18px_rgba(29,43,75,0.03)] sm:px-5 sm:py-[1.1rem]">
-        <div className="mb-3.5">
-          <h2 className="text-[1.05rem] font-extrabold tracking-tight text-[#1D2B4B]">
-            Filter programs
-          </h2>
-          <p className="mt-0.5 text-[0.8125rem] text-[#6B6578]">
-            Narrow by age, when, place type, and more — search stays above.
-          </p>
-        </div>
-
+      <div className="rounded-[1.35rem] border border-[#E8E1D5] bg-[#FFFCF7] px-4 py-4 shadow-[0_6px_18px_rgba(29,43,75,0.03)] sm:px-5 sm:py-[1.1rem]">
         {/* Looking for tabs */}
         <div
           className="flex gap-5 border-b border-[#E8E1D5]"
@@ -418,26 +422,34 @@ export default function DiscoverySearchPanel({
           })}
         </div>
 
-        {/* Primary filter tiles */}
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+        {/* Primary filter bar: Age / Date / Time / Street / Category / More */}
+        <div className="relative mt-3.5 overflow-visible rounded-[1.1rem] border border-[#E8E1D5] bg-white">
+          <div className="grid grid-cols-2 divide-y divide-[#EFE9DF] sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
           {filterTiles.map((tile) => {
-            const open = openPanel === tile.key;
+            const open =
+              tile.key === "more" ? moreOpen : openPanel === tile.key;
             return (
-              <div key={tile.key} className="relative">
+              <div key={tile.key} className="relative min-w-0">
                 <button
                   type="button"
                   aria-expanded={open}
                   aria-controls={`${baseId}-${tile.key}`}
-                  onClick={() =>
-                    setOpenPanel((prev) => (prev === tile.key ? null : tile.key))
-                  }
-                  className={`flex w-full items-center gap-2.5 rounded-[0.9rem] border bg-white px-3 py-2.5 text-left shadow-[0_1px_2px_rgba(29,43,75,0.03)] transition-shadow hover:shadow-md ${
-                    open
-                      ? "border-[#F6B346] ring-2 ring-[#F6B346]/20"
-                      : "border-[#E8E1D5]"
+                  onClick={() => {
+                    if (tile.key === "more") {
+                      setOpenPanel(null);
+                      setMoreOpen((v) => !v);
+                      return;
+                    }
+                    setMoreOpen(false);
+                    setOpenPanel((prev) =>
+                      prev === tile.key ? null : tile.key
+                    );
+                  }}
+                  className={`flex w-full items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-[#FAF7F2] ${
+                    open ? "bg-[#FAF7F2]" : "bg-white"
                   }`}
                 >
-                  <span className="flex h-[1.85rem] w-[1.85rem] flex-shrink-0 items-center justify-center rounded-[0.55rem] bg-[#FFF4E0] text-[#D9820B]">
+                  <span className="flex h-[1.75rem] w-[1.75rem] flex-shrink-0 items-center justify-center rounded-[0.5rem] bg-[#FFF4E0] text-[#D9820B]">
                     {tile.icon}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -456,10 +468,10 @@ export default function DiscoverySearchPanel({
                   />
                 </button>
 
-                {open && (
+                {open && tile.key !== "more" && (
                   <div
                     id={`${baseId}-${tile.key}`}
-                    className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-auto rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-xl"
+                    className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-auto rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-xl lg:min-w-[16rem]"
                   >
                     {tile.key === "age" && (
                       <div className="flex flex-wrap gap-2">
@@ -737,46 +749,20 @@ export default function DiscoverySearchPanel({
                       </div>
                     )}
 
-                    {tile.key === "price" && (
-                      <div className="space-y-1.5">
-                        {PRICE_OPTIONS.map((opt) => {
-                          const active = draft.prices.includes(
-                            opt.id as PriceBucket
-                          );
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={() =>
-                                patchDraft({
-                                  prices: toggleValue(
-                                    draft.prices,
-                                    opt.id
-                                  ) as PriceBucket[],
-                                })
-                              }
-                              className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-                                active
-                                  ? "bg-[#1D2B4B] text-white"
-                                  : "text-[#1D2B4B] hover:bg-[#FAF7F2]"
-                              }`}
-                            >
-                              {opt.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
             );
           })}
+          </div>
         </div>
 
-        {/* More filters */}
+        {/* More filters (Price + extras) */}
         {moreOpen && (
-          <div className="mt-4 rounded-2xl border border-[#E8E1D5] bg-white p-4">
+          <div
+            id={`${baseId}-more`}
+            className="mt-3 rounded-2xl border border-[#E8E1D5] bg-white p-4"
+          >
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-sm font-bold text-[#1D2B4B]">More filters</h3>
               <button
@@ -807,6 +793,23 @@ export default function DiscoverySearchPanel({
               </div>
             )}
 
+            <MoreFilterGroup
+              label="Price"
+              options={PRICE_OPTIONS.map((o) => o.label)}
+              selected={draft.prices.map(
+                (id) => PRICE_OPTIONS.find((o) => o.id === id)?.label ?? id
+              )}
+              onChange={(labels) =>
+                patchDraft({
+                  prices: labels
+                    .map(
+                      (label) =>
+                        PRICE_OPTIONS.find((o) => o.label === label)?.id
+                    )
+                    .filter(Boolean) as PriceBucket[],
+                })
+              }
+            />
             <MoreFilterGroup
               label="Registration"
               options={[...REGISTRATION_OPTIONS]}
@@ -924,27 +927,14 @@ export default function DiscoverySearchPanel({
         )}
 
         {/* Footer actions */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setOpenPanel(null);
-                setMoreOpen((v) => !v);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DCCE] bg-white px-3.5 py-[0.45rem] text-[0.8125rem] font-bold text-[#1D2B4B] transition-colors hover:border-[#C5BBA8] hover:bg-[#FAF7F2]"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#6B6578]" aria-hidden />
-              More filters
-            </button>
-            <button
-              type="button"
-              onClick={clearAll}
-              className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
-            >
-              Clear all
-            </button>
-          </div>
+        <div className="mt-3.5 flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={clearAll}
+            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
+          >
+            Clear all
+          </button>
           <button
             type="button"
             onClick={showResults}

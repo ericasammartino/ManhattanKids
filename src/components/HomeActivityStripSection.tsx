@@ -32,6 +32,8 @@ type Props = {
   activities: EnrichedActivity[];
   emptyLabel: string;
   headingId: string;
+  /** Max cards shown on the home strip before See all. */
+  previewCount?: number;
 };
 
 const DAY_SHORT: Record<string, string> = {
@@ -105,32 +107,38 @@ function locationLabel(activity: EnrichedActivity): string | null {
 export default function HomeActivityStripSection({
   title,
   seeAllHref,
-  seeAllLabel = "See more",
+  seeAllLabel = "See all",
   activities,
   emptyLabel,
   headingId,
+  previewCount = 4,
 }: Props) {
   if (activities.length === 0) return null;
 
-  const visible = activities.slice(0, 12);
+  const visible = activities.slice(0, previewCount);
 
   return (
     <section
       className="mx-auto max-w-6xl px-5 md:px-6"
       aria-labelledby={headingId}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#B86E08] sm:text-[13px]"
+          className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
         >
           {title}
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
         >
-          <span>{seeAllLabel}</span>
+          <span>
+            {seeAllLabel}
+            {activities.length > previewCount
+              ? ` · ${activities.length}`
+              : ""}
+          </span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
@@ -141,7 +149,7 @@ export default function HomeActivityStripSection({
         </p>
       ) : (
         <ul
-          className="mt-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D6CBB8]"
+          className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
           aria-label={title}
         >
           {visible.map((activity, index) => {
@@ -168,7 +176,7 @@ export default function HomeActivityStripSection({
             return (
               <li
                 key={activity["Activity ID"]}
-                className="animate-fade-up w-[18.5rem] shrink-0 snap-start sm:w-[20rem]"
+                className="animate-fade-up"
                 style={{
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
@@ -210,7 +218,7 @@ export default function HomeActivityStripSection({
                     </h3>
                     {org && (
                       <p
-                        className="mt-0.5 line-clamp-1 text-[13px] text-[#8A8494]"
+                        className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#8A8494]"
                         title={org}
                       >
                         {org}
