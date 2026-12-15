@@ -2,7 +2,7 @@ import { parseStartTimeMinutes } from "@/lib/activity-filters";
 import { getEnrichedActivities } from "@/lib/data";
 import {
   formatCompactStartTime,
-  sessionCalendarDay,
+  resolveSessionOccurrenceDay,
   todayCalendarDay,
   type CalendarDay,
 } from "@/lib/session-display";
@@ -113,6 +113,8 @@ export function isThingsToDoActivityType(
 
 export type UpcomingEventItem = {
   activity: EnrichedActivity;
+  /** Session this listing represents (one card per upcoming session). */
+  sessionId: string;
   sortKey: number;
   dateLabel: string;
   /** Compact start time for the next upcoming session (closed card). */
@@ -215,6 +217,8 @@ function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string 
 
 /**
  * Next upcoming session on or after `today`, earliest by date then start time.
+ * Uses concrete dates when present; otherwise projects weekdays for recurring /
+ * year-round / still-active date-range schedules.
  */
 export function nextUpcomingSession(
   sessions: Session[],
@@ -225,7 +229,7 @@ export function nextUpcomingSession(
   let bestMinutes: number | null = null;
 
   for (const session of sessions) {
-    const day = sessionCalendarDay(session);
+    const day = resolveSessionOccurrenceDay(session, today);
     if (!day || compareCalendarDays(day, today) < 0) continue;
     const minutes = parseStartTimeMinutes(session["Start Time"]);
     if (!best || !bestDay) {
@@ -417,13 +421,19 @@ function compareUpcomingItems(a: UpcomingEventItem, b: UpcomingEventItem): numbe
   const aMin = a.timeMinutes ?? Number.POSITIVE_INFINITY;
   const bMin = b.timeMinutes ?? Number.POSITIVE_INFINITY;
   if (aMin !== bMin) return aMin - bMin;
-  return (a.activity["Activity Name"] ?? "").localeCompare(
+  const nameCmp = (a.activity["Activity Name"] ?? "").localeCompare(
     b.activity["Activity Name"] ?? "",
     "en",
     { sensitivity: "base", numeric: true }
   );
+  if (nameCmp !== 0) return nameCmp;
+  return a.sessionId.localeCompare(b.sessionId);
 }
 
+/**
+ * One listing per upcoming session occurrence (not one per activity), so
+ * multi-slot Open Play / multi-date workshops each appear on the day strip.
+ */
 function collectTypedUpcoming(
   predicate: (activityType: string | null | undefined) => boolean,
   now = new Date()
@@ -436,18 +446,24 @@ function collectTypedUpcoming(
     if (status && status !== "active") continue;
     if (!predicate(activity["Activity Type"])) continue;
 
-    const sessions = activity.sessions ?? [];
-    const next = nextUpcomingSession(sessions, today);
-    if (!next) continue;
-    const day = sessionCalendarDay(next);
-    if (!day) continue;
+    for (const session of activity.sessions ?? []) {
+      const day = resolveSessionOccurrenceDay(session, today);
+      if (!day || compareCalendarDays(day, today) < 0) continue;
 
-    const sortKey = calendarDayToSortKey(day);
-    const dateLabel = formatCardDate(day, { weekday: true });
-    const timeMinutes = parseStartTimeMinutes(next["Start Time"]);
-    const timeLabel = formatCompactStartTime(next["Start Time"]);
+      const sortKey = calendarDayToSortKey(day);
+      const dateLabel = formatCardDate(day, { weekday: true });
+      const timeMinutes = parseStartTimeMinutes(session["Start Time"]);
+      const timeLabel = formatCompactStartTime(session["Start Time"]);
 
-    items.push({ activity, sortKey, dateLabel, timeLabel, timeMinutes });
+      items.push({
+        activity,
+        sessionId: session["Session ID"],
+        sortKey,
+        dateLabel,
+        timeLabel,
+        timeMinutes,
+      });
+    }
   }
 
   items.sort(compareUpcomingItems);

@@ -601,6 +601,149 @@ export function sessionCalendarDay(session: Session): CalendarDay | null {
   );
 }
 
+const WEEKDAY_JS_INDEX: Record<string, number> = {
+  Sunday: 0,
+  Monday: 1,
+  Tuesday: 2,
+  Wednesday: 3,
+  Thursday: 4,
+  Friday: 5,
+  Saturday: 6,
+};
+
+function addCalendarDays(day: CalendarDay, delta: number): CalendarDay {
+  const date = new Date(day.year, day.month, day.day + delta);
+  return {
+    year: date.getFullYear(),
+    month: date.getMonth(),
+    day: date.getDate(),
+  };
+}
+
+function calendarWeekdayIndex(day: CalendarDay): number {
+  return new Date(day.year, day.month, day.day).getDay();
+}
+
+function isYearRoundNotes(raw: string | null | undefined): boolean {
+  if (!raw) return false;
+  return /year[\s-]*round|ongoing|continuous/i.test(String(raw).trim());
+}
+
+/**
+ * Inclusive schedule bounds from Start/End Date fields or a Price Notes range
+ * like "Sep 15, 2026 - Jan 12, 2027".
+ */
+function sessionScheduleBounds(
+  session: Session
+): { start: CalendarDay; end: CalendarDay } | null {
+  const startField = parseCalendarDay(session["Start Date"]);
+  const endField = parseCalendarDay(session["End Date"]);
+  if (startField && endField) {
+    return { start: startField, end: endField };
+  }
+
+  const notes = String(session["Price Notes"] ?? "").trim();
+  if (!notes) return null;
+
+  const rangeMatch = notes.match(
+    /([A-Za-z]+\s+\d{1,2}(?:,?\s*\d{4})?)\s*[–—-]\s*([A-Za-z]+\s+\d{1,2}(?:,?\s*\d{4})?)/
+  );
+  if (!rangeMatch) return null;
+
+  const startParts = parseLooseDate(rangeMatch[1]);
+  const endParts = parseLooseDate(rangeMatch[2]);
+  if (!startParts || !endParts) return null;
+
+  let startYear = startParts.year;
+  let endYear = endParts.year;
+  if (startYear == null && endYear != null) {
+    // End year known; if end month/day is before start, start is prior year.
+    startYear =
+      endParts.month < startParts.month ||
+      (endParts.month === startParts.month && endParts.day < startParts.day)
+        ? endYear - 1
+        : endYear;
+  }
+  if (endYear == null && startYear != null) {
+    endYear =
+      endParts.month < startParts.month ||
+      (endParts.month === startParts.month && endParts.day < startParts.day)
+        ? startYear + 1
+        : startYear;
+  }
+  if (startYear == null || endYear == null) return null;
+
+  return {
+    start: {
+      year: startYear,
+      month: startParts.month,
+      day: startParts.day,
+    },
+    end: { year: endYear, month: endParts.month, day: endParts.day },
+  };
+}
+
+/** Next calendar day on or after `from` matching any of the given weekdays. */
+function projectNextWeekday(
+  weekdays: string[],
+  from: CalendarDay
+): CalendarDay | null {
+  const targets = new Set<number>();
+  for (const day of weekdays) {
+    const idx = WEEKDAY_JS_INDEX[day];
+    if (idx != null) targets.add(idx);
+  }
+  if (targets.size === 0) return null;
+
+  for (let offset = 0; offset < 14; offset += 1) {
+    const candidate = addCalendarDays(from, offset);
+    if (targets.has(calendarWeekdayIndex(candidate))) return candidate;
+  }
+  return null;
+}
+
+/**
+ * Next occurrence day for home Upcoming / Things to do listings.
+ * Prefers a concrete future date; otherwise projects the next weekday for
+ * year-round, open-ended, or still-active date-range schedules.
+ */
+export function resolveSessionOccurrenceDay(
+  session: Session,
+  today: CalendarDay = todayCalendarDay()
+): CalendarDay | null {
+  const concrete = sessionCalendarDay(session);
+  const weekdays = parseDaysOfWeek(session["Days of the Week"]);
+  const bounds = sessionScheduleBounds(session);
+
+  if (bounds && compareCalendarDays(today, bounds.end) > 0) {
+    return null;
+  }
+
+  if (concrete && compareCalendarDays(concrete, today) >= 0) {
+    return concrete;
+  }
+
+  if (weekdays.length === 0) return null;
+
+  // Past one-off dated sessions stay off the board unless they look recurring.
+  if (concrete && compareCalendarDays(concrete, today) < 0) {
+    if (!isYearRoundNotes(session["Price Notes"]) && !bounds) {
+      return null;
+    }
+  }
+
+  const from =
+    bounds && compareCalendarDays(today, bounds.start) < 0
+      ? bounds.start
+      : today;
+  const projected = projectNextWeekday(weekdays, from);
+  if (!projected) return null;
+  if (bounds && compareCalendarDays(projected, bounds.end) > 0) {
+    return null;
+  }
+  return projected;
+}
+
 function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string {
   const date = new Date(day.year, day.month, day.day);
   return date.toLocaleDateString("en-US", {
