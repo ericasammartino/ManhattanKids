@@ -1,0 +1,253 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight, Users } from "lucide-react";
+import OrgLogoMark from "@/components/OrgLogoMark";
+import { logoForOrganization } from "@/data/org-logos";
+import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
+import { formatPriceWithFrequency } from "@/lib/session-display";
+import { safeImageUrl } from "@/lib/url";
+import {
+  HOME_CALENDAR_TYPE_OPTIONS,
+  buildUpcomingEventDayChips,
+  filterHomeCalendarByType,
+  filterUpcomingEventsByDay,
+  upcomingEventDateParts,
+  type HomeCalendarTypeId,
+  type UpcomingEventItem,
+} from "@/lib/upcoming-events";
+
+type Props = {
+  events: UpcomingEventItem[];
+  previewCount?: number;
+  calendarLinkHref?: string;
+};
+
+function eventOrgLabel(item: UpcomingEventItem): string | null {
+  return (
+    item.activity.organization?.["Organization Name"]?.trim() ||
+    item.activity["Default Location Name"]?.trim() ||
+    null
+  );
+}
+
+function eventPriceLabel(item: UpcomingEventItem): string | null {
+  const sessions = item.activity.sessions ?? [];
+  if (sessions.length === 0) return null;
+  const matched = sessions.filter((s) => s["Session ID"] === item.sessionId);
+  const label = formatPriceWithFrequency(
+    matched.length > 0 ? matched : sessions
+  );
+  return label === "Pricing varies" ? null : label;
+}
+
+function dayPillLabel(sortKey: number, isToday: boolean): string {
+  const parts = upcomingEventDateParts(sortKey);
+  if (!parts) return String(sortKey);
+  if (isToday) return `Today ${parts.month} ${parts.day}`;
+  return `${parts.month} ${parts.day}`;
+}
+
+export default function HomeWeekList({
+  events,
+  previewCount = 6,
+  calendarLinkHref = "/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities",
+}: Props) {
+  const [typeId, setTypeId] = useState<HomeCalendarTypeId>("all");
+  const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
+
+  const typed = useMemo(
+    () => filterHomeCalendarByType(events, typeId),
+    [events, typeId]
+  );
+  const dayChips = useMemo(
+    () => buildUpcomingEventDayChips(typed),
+    [typed]
+  );
+  const activeSortKey = selectedSortKey ?? dayChips[0]?.sortKey ?? null;
+  const dayEvents = useMemo(() => {
+    if (activeSortKey === null) return [];
+    return filterUpcomingEventsByDay(typed, activeSortKey);
+  }, [typed, activeSortKey]);
+
+  const visible = dayEvents.slice(0, previewCount);
+  const todayKey = dayChips[0]?.sortKey ?? null;
+  const activeParts =
+    activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
+  const activeDayAria = activeParts
+    ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
+    : "selected day";
+
+  if (events.length === 0) return null;
+
+  return (
+    <section
+      className="mx-auto max-w-6xl px-5 md:px-6"
+      aria-labelledby="home-week-heading"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2
+          id="home-week-heading"
+          className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+        >
+          This week on the UWS
+        </h2>
+        <Link
+          href={calendarLinkHref}
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+        >
+          View full calendar
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+      </div>
+
+      <div
+        className="mt-4 flex flex-wrap items-center gap-2"
+        role="toolbar"
+        aria-label="Calendar type filters"
+      >
+        {HOME_CALENDAR_TYPE_OPTIONS.map((option) => {
+          const active = typeId === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => {
+                setTypeId(option.id);
+                setSelectedSortKey(null);
+              }}
+              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+                active
+                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8] hover:bg-[#FAF7F2]"
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label="This week"
+      >
+        {dayChips.map((chip) => {
+          const active = chip.sortKey === activeSortKey;
+          const isToday = chip.sortKey === todayKey;
+          return (
+            <button
+              key={chip.sortKey}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedSortKey(chip.sortKey)}
+              className={`shrink-0 rounded-full border px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
+                active
+                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+              }`}
+            >
+              {dayPillLabel(chip.sortKey, isToday)}
+            </button>
+          );
+        })}
+      </div>
+
+      {dayEvents.length === 0 ? (
+        <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+          No upcoming listings on {activeDayAria}
+          {typeId === "all" ? "" : " for this filter"}. Try another day or
+          browse all activities.
+        </p>
+      ) : (
+        <ul
+          className="mt-4 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
+          aria-label={`Listings on ${activeDayAria}`}
+        >
+          {visible.map((item, index) => {
+            const activity = item.activity;
+            const href = `/activities/${activity["Activity ID"]}`;
+            const orgLabel = eventOrgLabel(item);
+            const src =
+              safeImageUrl(activity.organization?.["Logo URL"]) ??
+              safeImageUrl(logoForOrganization(orgLabel));
+            const ageLabel = formatOrganizationAgeRange(
+              activity["Age Minimum"],
+              activity["Age Maximum"]
+            );
+            const priceLabel = eventPriceLabel(item);
+
+            return (
+              <li
+                key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
+                className="animate-fade-up"
+                style={{
+                  animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
+                }}
+              >
+                <Link
+                  href={href}
+                  className="flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
+                >
+                  <p className="w-[4.25rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5rem] sm:text-[13px]">
+                    {item.timeLabel ?? "—"}
+                  </p>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
+                    <OrgLogoMark
+                      src={src}
+                      alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}
+                      textFallback={orgLabel}
+                      isLogo={Boolean(src)}
+                      className="max-h-8 max-w-[2.25rem] object-contain"
+                      textClassName="text-[8px]"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
+                      {activity["Activity Name"]}
+                    </p>
+                    {orgLabel && (
+                      <p className="truncate text-[12px] font-medium text-[#8A8494]">
+                        {orgLabel}
+                      </p>
+                    )}
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
+                      {ageLabel !== "All ages" && (
+                        <span className="inline-flex items-center gap-1">
+                          <Users className="h-3 w-3" aria-hidden />
+                          {ageLabel}
+                        </span>
+                      )}
+                      {priceLabel && <span>{priceLabel}</span>}
+                    </div>
+                  </div>
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                    aria-hidden
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {dayEvents.length > 0 && (
+        <div className="mt-4 flex justify-center">
+          <Link
+            href={calendarLinkHref}
+            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          >
+            See all {dayEvents.length}{" "}
+            {dayEvents.length === 1 ? "activity" : "activities"} for today
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -3,21 +3,17 @@ import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
-import {
-  getHomeAfterschoolActivities,
-  getHomeHolidayCamps,
-  getHomeHolidayHappenings,
-} from "@/lib/home-activity-sections";
+import { getHomeAfterschoolActivities } from "@/lib/home-activity-sections";
 import {
   getThingsToDo,
   getUpcomingEvents,
   mergeHomeCalendarItems,
 } from "@/lib/upcoming-events";
-import HeroSearch from "@/components/HeroSearch";
 import QuickShortcuts from "@/components/QuickShortcuts";
-import DiscoverySearchPanel from "@/components/DiscoverySearchPanel";
+import HomeCompactSearch from "@/components/HomeCompactSearch";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
-import UpcomingEventsSection from "@/components/UpcomingEventsSection";
+import HomeWeekList from "@/components/HomeWeekList";
+import WinterPromoBanner from "@/components/WinterPromoBanner";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
 
@@ -44,8 +40,6 @@ export default async function Home({ searchParams }: Props) {
     getThingsToDo()
   );
   const afterschoolActivities = getHomeAfterschoolActivities();
-  const holidayHappenings = getHomeHolidayHappenings();
-  const holidayCamps = getHomeHolidayCamps();
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
@@ -57,30 +51,23 @@ export default async function Home({ searchParams }: Props) {
 
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-5 pb-5 pt-5 md:px-6 md:pb-8 md:pt-10">
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:grid-rows-[1fr_auto_auto_auto_1fr] md:items-center md:gap-x-10 md:gap-y-0">
-          <div className="animate-fade-up md:col-start-1 md:row-start-2">
-            <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:mb-2.5 md:text-[13px]">
+      <section className="mx-auto max-w-6xl px-5 pb-4 pt-5 md:px-6 md:pb-6 md:pt-10">
+        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-10">
+          <div className="animate-fade-up min-w-0">
+            <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:text-[13px]">
               Upper West Side
             </p>
-            <h1 className="font-heading text-[clamp(1.72rem,7.2vw,2.15rem)] font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] md:max-w-[18ch] md:text-[2.7rem] lg:text-[2.95rem]">
-              The Best Kids&apos; Activities on the UWS
+            <h1 className="font-heading text-[clamp(1.85rem,6.5vw,2.75rem)] font-extrabold leading-[1.08] tracking-tight text-[#1D2B4B] md:max-w-[16ch]">
+              Kids&apos; activities on the Upper West Side
             </h1>
-          </div>
-
-          <p className="animate-fade-up mt-3 text-[15px] leading-[1.5] text-muted md:col-start-1 md:row-start-3 md:mt-3.5 md:max-w-lg md:text-base md:leading-relaxed">
-            Classes, camps, museums, events and more. All in one place for NYC
-            families.
-          </p>
-
-          <div className="animate-fade-up mt-4 md:col-start-1 md:row-start-4 md:mt-6">
-            <Suspense fallback={null}>
-              <HeroSearch resultsPath="/" />
-            </Suspense>
+            <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-muted md:mt-4 md:text-base md:leading-relaxed">
+              Your neighborhood guide to classes, camps, museums, and drop-in
+              fun — all in one place for UWS families.
+            </p>
           </div>
 
           <div
-            className="animate-soft-pop relative hidden overflow-hidden rounded-2xl md:col-start-2 md:row-start-1 md:row-span-5 md:block md:aspect-[4/3] md:w-full md:max-w-[360px] md:justify-self-end md:self-center lg:max-w-[380px]"
+            className="animate-soft-pop relative hidden overflow-hidden rounded-[1.5rem] md:block md:aspect-[5/4] md:w-full md:justify-self-end"
             style={{ animationDelay: "120ms" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -88,34 +75,28 @@ export default async function Home({ searchParams }: Props) {
               src={uwsMap.src}
               alt="Watercolor map of the Upper West Side"
               className="absolute inset-0 h-full w-full object-cover"
-              sizes="(min-width: 1024px) 380px, 360px"
+              sizes="(min-width: 1024px) 420px, 380px"
               decoding="async"
             />
           </div>
         </div>
       </section>
 
-      <div className="pb-5 md:pb-6">
+      <div className="pb-6 md:pb-7">
+        <Suspense fallback={null}>
+          <HomeCompactSearch resultsPath="/" defaultType="all" />
+        </Suspense>
+      </div>
+
+      <div className="pb-8 md:pb-10">
         <Suspense fallback={null}>
           <QuickShortcuts resultsPath="/" />
         </Suspense>
       </div>
 
-      <div className="pb-6">
-        <Suspense fallback={null}>
-          <DiscoverySearchPanel resultsPath="/" defaultType="all" />
-        </Suspense>
-      </div>
-
       {homeCalendarEvents.length > 0 && (
-        <div className="mx-auto max-w-6xl px-5 pb-8 md:px-6 md:pb-10">
-          <UpcomingEventsSection
-            events={homeCalendarEvents}
-            variant="home-calendar"
-            previewCount={4}
-            calendarLinkHref="/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities"
-            calendarLinkLabel="See all"
-          />
+        <div className="pb-8 md:pb-10">
+          <HomeWeekList events={homeCalendarEvents} previewCount={6} />
         </div>
       )}
 
@@ -128,35 +109,15 @@ export default async function Home({ searchParams }: Props) {
             seeAllLabel="See all"
             activities={afterschoolActivities}
             emptyLabel="No afterschool programs listed yet."
+            previewCount={3}
+            variant="photo"
           />
         </div>
       )}
 
-      {holidayHappenings.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeActivityStripSection
-            title="Holiday Happenings"
-            headingId="home-holiday-happenings-heading"
-            seeAllHref="/activities?type=Event,Workshop,Performance&search=holiday&looking=activities"
-            seeAllLabel="See all"
-            activities={holidayHappenings}
-            emptyLabel="No holiday happenings listed yet."
-          />
-        </div>
-      )}
-
-      {holidayCamps.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeActivityStripSection
-            title="Holiday Camps"
-            headingId="home-holiday-camps-heading"
-            seeAllHref="/activities?type=Holiday%20Camp&looking=activities"
-            seeAllLabel="See all"
-            activities={holidayCamps}
-            emptyLabel="No holiday camps listed yet."
-          />
-        </div>
-      )}
+      <div className="pb-8 md:pb-10">
+        <WinterPromoBanner />
+      </div>
 
       <div id="programs" className="scroll-mt-20">
         <Suspense
