@@ -57,14 +57,14 @@ export default async function Home({ searchParams }: Props) {
             <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:mb-2.5 md:text-[13px]">
               Upper West Side
             </p>
-            <h1 className="text-[clamp(1.72rem,7.2vw,2.15rem)] font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] md:max-w-[22ch] md:text-[2.7rem] lg:text-[2.95rem]">
-              Find kid-friendly places and activities on the Upper West Side.
+            <h1 className="font-heading text-[clamp(1.72rem,7.2vw,2.15rem)] font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] md:max-w-[18ch] md:text-[2.7rem] lg:text-[2.95rem]">
+              The Best Kids&apos; Activities on the UWS
             </h1>
           </div>
 
           <p className="animate-fade-up mt-3 text-[15px] leading-[1.5] text-muted md:col-start-1 md:row-start-3 md:mt-3.5 md:max-w-lg md:text-base md:leading-relaxed">
-            Search museums, playgrounds, classes, camps, and afterschool
-            programs — filter by age, when, and what you need.
+            Classes, camps, museums, events and more. All in one place for NYC
+            families.
           </p>
 
           <div className="animate-fade-up mt-4 md:col-start-1 md:row-start-4 md:mt-6">
@@ -113,7 +113,7 @@ export default async function Home({ searchParams }: Props) {
             events={thingsToDo}
             variant="things-to-do"
             calendarLinkHref="/activities?type=Drop-in%20Class,Open%20Play&looking=activities"
-            calendarLinkLabel={`See all · ${thingsToDo.length} listings`}
+            calendarLinkLabel="See all"
           />
         </div>
       )}
@@ -124,6 +124,7 @@ export default async function Home({ searchParams }: Props) {
             title="Afterschool Activities"
             headingId="home-afterschool-heading"
             seeAllHref="/activities?type=Afterschool%20Program&looking=activities"
+            seeAllLabel="See all"
             activities={afterschoolActivities}
             emptyLabel="No afterschool programs listed yet."
           />
@@ -136,6 +137,7 @@ export default async function Home({ searchParams }: Props) {
             title="Holiday Happenings"
             headingId="home-holiday-happenings-heading"
             seeAllHref="/activities?type=Event,Workshop,Performance&search=holiday&looking=activities"
+            seeAllLabel="See all"
             activities={holidayHappenings}
             emptyLabel="No holiday happenings listed yet."
           />
@@ -148,6 +150,7 @@ export default async function Home({ searchParams }: Props) {
             title="Holiday Camps"
             headingId="home-holiday-camps-heading"
             seeAllHref="/activities?type=Holiday%20Camp&looking=activities"
+            seeAllLabel="See all"
             activities={holidayCamps}
             emptyLabel="No holiday camps listed yet."
           />

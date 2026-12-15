@@ -132,8 +132,7 @@ export default function UpcomingEventsSection({
 
   if (events.length === 0) return null;
 
-  const linkLabel =
-    calendarLinkLabel ?? `View full calendar · ${events.length} listings`;
+  const linkLabel = calendarLinkLabel ?? "See all";
 
   return (
     <section
@@ -307,7 +306,7 @@ export default function UpcomingEventsSection({
                     </h3>
                     {orgLabel && (
                       <p
-                        className="mt-1 line-clamp-1 text-[10.5px] font-medium text-[#5A5466]"
+                        className="mt-1 line-clamp-2 text-[10.5px] font-medium leading-snug text-[#5A5466]"
                         title={orgLabel}
                       >
                         {orgLabel}
