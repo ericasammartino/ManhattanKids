@@ -63,7 +63,10 @@ function eventOrgLogo(item: UpcomingEventItem): {
 function eventPriceLabel(item: UpcomingEventItem): string | null {
   const sessions = item.activity.sessions ?? [];
   if (sessions.length === 0) return null;
-  const label = formatPriceWithFrequency(sessions);
+  const matched = sessions.filter((s) => s["Session ID"] === item.sessionId);
+  const label = formatPriceWithFrequency(
+    matched.length > 0 ? matched : sessions
+  );
   return label === "Pricing varies" ? null : label;
 }
 
@@ -261,7 +264,7 @@ export default function UpcomingEventsSection({
 
             return (
               <li
-                key={activity["Activity ID"]}
+                key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
                 className="animate-fade-up w-[10.75rem] shrink-0 snap-start sm:w-[11.5rem]"
                 style={{
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
