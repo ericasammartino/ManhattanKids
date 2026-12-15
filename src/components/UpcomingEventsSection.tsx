@@ -11,13 +11,16 @@ import {
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import {
+  HOME_CALENDAR_TYPE_OPTIONS,
   THINGS_TO_DO_TYPE_OPTIONS,
   UPCOMING_EVENTS_TYPE_OPTIONS,
   buildUpcomingEventDayChips,
+  filterHomeCalendarByType,
   filterThingsToDoByType,
   filterUpcomingEventsByDay,
   filterUpcomingEventsByType,
   upcomingEventDateParts,
+  type HomeCalendarTypeId,
   type ThingsToDoTypeId,
   type UpcomingEventItem,
   type UpcomingEventsTypeId,
@@ -30,7 +33,7 @@ type Props = {
   /** Hide the full-calendar CTA when already on the activities calendar page. */
   hideCalendarLink?: boolean;
   /** Which type-chip catalog + filter to use. */
-  variant?: "upcoming-events" | "things-to-do";
+  variant?: "upcoming-events" | "things-to-do" | "home-calendar";
   title?: string;
   eyebrow?: string;
   headingId?: string;
@@ -39,12 +42,6 @@ type Props = {
   emptyNoun?: string;
   calendarLinkHref?: string;
   calendarLinkLabel?: string;
-  /** Controlled day selection (YYYYMMDD). When set, day chips are driven by parent. */
-  selectedSortKey?: number | null;
-  /** Hide the per-section day strip (used when a shared week strip sits above). */
-  hideDayChips?: boolean;
-  /** Hide type filter pills (e.g. Things to do under a shared week strip). */
-  hideTypeFilters?: boolean;
   /** Max cards shown in the preview grid; rest via See all. */
   previewCount?: number;
 };
@@ -82,39 +79,67 @@ function eventCountLabel(count: number, noun: string): string {
   return count === 1 ? `1 ${noun}` : `${count} ${noun}s`;
 }
 
+function defaultTitle(
+  variant: NonNullable<Props["variant"]>
+): string {
+  if (variant === "things-to-do") return "Things to do";
+  return "Upcoming events";
+}
+
+function defaultEyebrow(
+  variant: NonNullable<Props["variant"]>
+): string {
+  if (variant === "things-to-do") return "Drop in anytime";
+  return "On the calendar";
+}
+
+function defaultHeadingId(
+  variant: NonNullable<Props["variant"]>
+): string {
+  if (variant === "things-to-do") return "things-to-do-heading";
+  if (variant === "home-calendar") return "home-calendar-heading";
+  return "upcoming-events-heading";
+}
+
+function defaultTypeOptions(
+  variant: NonNullable<Props["variant"]>
+): readonly TypeOption[] {
+  if (variant === "things-to-do") return THINGS_TO_DO_TYPE_OPTIONS;
+  if (variant === "home-calendar") return HOME_CALENDAR_TYPE_OPTIONS;
+  return UPCOMING_EVENTS_TYPE_OPTIONS;
+}
+
 export default function UpcomingEventsSection({
   events,
   hideCalendarLink = false,
   variant = "upcoming-events",
-  title = variant === "things-to-do" ? "Things to do" : "Upcoming events",
-  eyebrow =
-    variant === "things-to-do" ? "Drop in anytime" : "On the calendar",
-  headingId =
-    variant === "things-to-do"
-      ? "things-to-do-heading"
-      : "upcoming-events-heading",
-  typeOptions =
-    variant === "things-to-do"
-      ? THINGS_TO_DO_TYPE_OPTIONS
-      : UPCOMING_EVENTS_TYPE_OPTIONS,
+  title = defaultTitle(variant),
+  eyebrow = defaultEyebrow(variant),
+  headingId = defaultHeadingId(variant),
+  typeOptions = defaultTypeOptions(variant),
   typeFilterAriaLabel =
     variant === "things-to-do"
       ? "Things to do type filters"
-      : "Upcoming events type filters",
-  emptyNoun = variant === "things-to-do" ? "listing" : "event",
+      : variant === "home-calendar"
+        ? "Calendar type filters"
+        : "Upcoming events type filters",
+  emptyNoun =
+    variant === "things-to-do" || variant === "home-calendar"
+      ? "listing"
+      : "event",
   calendarLinkHref = "/activities",
   calendarLinkLabel,
-  selectedSortKey: controlledSortKey,
-  hideDayChips = false,
-  hideTypeFilters = false,
   previewCount = 4,
 }: Props) {
   const [typeId, setTypeId] = useState<string>("all");
-  const [internalSortKey, setInternalSortKey] = useState<number | null>(null);
+  const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
 
   const typed = useMemo(() => {
     if (variant === "things-to-do") {
       return filterThingsToDoByType(events, typeId as ThingsToDoTypeId);
+    }
+    if (variant === "home-calendar") {
+      return filterHomeCalendarByType(events, typeId as HomeCalendarTypeId);
     }
     return filterUpcomingEventsByType(
       events,
@@ -127,10 +152,7 @@ export default function UpcomingEventsSection({
     [typed]
   );
 
-  const isControlled = controlledSortKey !== undefined;
-  const activeSortKey = isControlled
-    ? (controlledSortKey ?? dayChips[0]?.sortKey ?? null)
-    : (internalSortKey ?? dayChips[0]?.sortKey ?? null);
+  const activeSortKey = selectedSortKey ?? dayChips[0]?.sortKey ?? null;
 
   const dayEvents = useMemo(() => {
     if (activeSortKey === null) return [];
@@ -180,7 +202,7 @@ export default function UpcomingEventsSection({
         )}
       </div>
 
-      {!hideTypeFilters && typeOptions.length > 0 && (
+      {typeOptions.length > 0 && (
         <div
           className="mt-4 flex flex-wrap items-center gap-2"
           role="toolbar"
@@ -193,7 +215,10 @@ export default function UpcomingEventsSection({
                 key={option.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setTypeId(option.id)}
+                onClick={() => {
+                  setTypeId(option.id);
+                  setSelectedSortKey(null);
+                }}
                 className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                   active
                     ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
@@ -207,27 +232,26 @@ export default function UpcomingEventsSection({
         </div>
       )}
 
-      {!hideDayChips && (
-        <div
-          className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2.5"
-          role="tablist"
-          aria-label="Next 7 days"
-        >
-          {dayChips.map((chip) => {
-            const active = chip.sortKey === activeSortKey;
-            return (
-              <button
-                key={chip.sortKey}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setInternalSortKey(chip.sortKey)}
-                className={`flex min-w-0 flex-col items-center rounded-[1.15rem] border px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
-                  active
-                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
-                }`}
-              >
+      <div
+        className="mt-5 grid grid-cols-7 gap-1.5 sm:gap-2.5"
+        role="tablist"
+        aria-label="Next 7 days"
+      >
+        {dayChips.map((chip) => {
+          const active = chip.sortKey === activeSortKey;
+          return (
+            <button
+              key={chip.sortKey}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedSortKey(chip.sortKey)}
+              className={`flex min-w-0 flex-col items-center rounded-[1.15rem] border px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
+                active
+                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+              }`}
+            >
                 <span
                   className={`text-[9px] font-bold uppercase tracking-[0.1em] sm:text-[10px] ${
                     active ? "text-[#F3C9A8]" : "text-[#B85B2D]"
@@ -252,8 +276,7 @@ export default function UpcomingEventsSection({
               </button>
             );
           })}
-        </div>
-      )}
+      </div>
 
       {dayEvents.length === 0 ? (
         <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
