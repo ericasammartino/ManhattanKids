@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
+import { getUpcomingEvents } from "@/lib/upcoming-events";
+import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./ActivitiesClient";
 
 type Props = {
@@ -9,24 +11,45 @@ type Props = {
 
 export default async function ActivitiesPage({ searchParams }: Props) {
   const params = await searchParams;
-  const activities = getEnrichedActivities();
+  const activities = getEnrichedActivities().filter((a) => {
+    const status = (a["Status"] ?? "").toString().trim().toLowerCase();
+    return !status || status === "active";
+  });
   const initialFilters = resolveActivityFilters(params, {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
+  const upcomingEvents = getUpcomingEvents();
+  const hasDiscoveryQuery = Object.keys(params).some((key) => {
+    const value = params[key];
+    if (value == null) return false;
+    if (Array.isArray(value)) return value.some((v) => Boolean(v?.trim()));
+    return Boolean(value.trim());
+  });
 
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-6xl px-4 py-8 text-muted">
-          Loading activities…
+    <div className="pb-10">
+      {!hasDiscoveryQuery && upcomingEvents.length > 0 && (
+        <div className="pb-8 pt-6 md:pb-10 md:pt-8">
+          <UpcomingEventsSection events={upcomingEvents} hideCalendarLink />
         </div>
-      }
-    >
-      <ActivitiesClient
-        activities={activities}
-        initialFilters={initialFilters}
-      />
-    </Suspense>
+      )}
+
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-6xl px-4 py-8 text-muted">
+            Loading activities…
+          </div>
+        }
+      >
+        <ActivitiesClient
+          activities={activities}
+          initialFilters={initialFilters}
+          title="Activities calendar"
+          emptyLabel="activities"
+          groupedCards
+        />
+      </Suspense>
+    </div>
   );
 }

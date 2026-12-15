@@ -107,11 +107,9 @@ export default async function Home({ searchParams }: Props) {
       {afterschoolActivities.length > 0 && (
         <div className="pb-8 md:pb-10">
           <HomeActivityStripSection
-            eyebrow="Weekday care"
-            title="Afterschool"
+            title="Afterschool Activities"
             headingId="home-afterschool-heading"
-            seeAllHref="/afterschool"
-            seeAllLabel={`See all · ${afterschoolActivities.length}`}
+            seeAllHref="/activities?type=Afterschool%20Program&looking=activities"
             activities={afterschoolActivities}
             emptyLabel="No afterschool programs listed yet."
           />
@@ -121,11 +119,9 @@ export default async function Home({ searchParams }: Props) {
       {holidayHappenings.length > 0 && (
         <div className="pb-8 md:pb-10">
           <HomeActivityStripSection
-            eyebrow="Seasonal picks"
             title="Holiday Happenings"
             headingId="home-holiday-happenings-heading"
-            seeAllHref="/?q=holiday#programs"
-            seeAllLabel={`See all · ${holidayHappenings.length}`}
+            seeAllHref="/activities?search=holiday&looking=activities"
             activities={holidayHappenings}
             emptyLabel="No holiday happenings listed yet."
           />

@@ -76,7 +76,7 @@ export default function Nav() {
           </a>
 
           <Link
-            href="/#programs"
+            href="/activities"
             className={`${
               ORGANIZATION_PAGES_ENABLED ? "hidden md:inline-flex" : "inline-flex"
             } items-center whitespace-nowrap rounded-full border border-transparent bg-[#1D2B4B] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:px-4 sm:py-2 sm:text-sm`}
@@ -90,7 +90,7 @@ export default function Nav() {
         <div className="border-t border-[#E8E1D5]/80 bg-[#FAF7F2]/90 md:hidden">
           <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-5">
             <Link
-              href="/#programs"
+              href="/activities"
               aria-current={isProgramsActive ? "page" : undefined}
               className={`inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 isProgramsActive

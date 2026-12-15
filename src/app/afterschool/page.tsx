@@ -4,7 +4,7 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** Afterschool browse redirects to homepage with afterschool type filter. */
+/** Afterschool browse redirects to the activities calendar with type filter. */
 export default async function AfterschoolPage({ searchParams }: Props) {
   const params = await searchParams;
   const qs = new URLSearchParams();
@@ -21,5 +21,9 @@ export default async function AfterschoolPage({ searchParams }: Props) {
   }
   qs.set("looking", qs.get("looking") ?? "activities");
   const query = qs.toString();
-  redirect(query ? `/?${query}` : "/?type=Afterschool%20Program&looking=activities");
+  redirect(
+    query
+      ? `/activities?${query}`
+      : "/activities?type=Afterschool%20Program&looking=activities"
+  );
 }

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Backpack, Calendar, MapPinned, Ticket } from "lucide-react";
+import { Backpack, Calendar, Gift, MapPinned, Tent, Ticket } from "lucide-react";
 import { QUICK_SHORTCUTS, type QuickShortcut } from "@/lib/filter-options";
 
 const ICONS = {
   Calendar,
   Ticket,
   Backpack,
+  Gift,
+  Tent,
   MapPinned,
 } as const;
 
@@ -21,7 +23,15 @@ function hrefFor(shortcut: QuickShortcut, resultsPath: string): string {
     params.set(key, value);
   }
   params.set("neighborhood", "all");
-  return `${resultsPath}?${params.toString()}#programs`;
+  const looking = shortcut.params.looking;
+  // Activity-focused finds open the dedicated calendar page so they don't
+  // land on the home Organizations strip via #programs.
+  const path =
+    looking === "activities" && resultsPath === "/"
+      ? "/activities"
+      : resultsPath;
+  const hash = path === "/activities" ? "" : "#programs";
+  return `${path}?${params.toString()}${hash}`;
 }
 
 export default function QuickShortcuts({ resultsPath = "/" }: Props) {
