@@ -273,6 +273,10 @@ export default async function ActivityDetailPage({ params }: Props) {
                 <div className="text-sm font-medium text-gray-900">
                   {activity["Price Minimum"] === 0 && activity["Price Maximum"] === 0
                     ? "Free"
+                    : activity["Price Minimum"] !== null &&
+                        activity["Price Maximum"] !== null &&
+                        activity["Price Minimum"] === activity["Price Maximum"]
+                    ? `$${activity["Price Minimum"]}`
                     : activity["Price Minimum"] !== null && activity["Price Maximum"] !== null
                     ? `$${activity["Price Minimum"]}–$${activity["Price Maximum"]}`
                     : activity["Price Minimum"] !== null
