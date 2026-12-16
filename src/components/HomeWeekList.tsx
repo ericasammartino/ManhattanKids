@@ -180,6 +180,8 @@ export default function HomeWeekList({
               activity["Age Maximum"]
             );
             const priceLabel = eventPriceLabel(item);
+            const crossStreets =
+              activity.location?.["Cross Streets"]?.trim() || null;
 
             return (
               <li
@@ -210,9 +212,9 @@ export default function HomeWeekList({
                     <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
                       {activity["Activity Name"]}
                     </p>
-                    {orgLabel && (
+                    {(orgLabel || crossStreets) && (
                       <p className="truncate text-[12px] font-medium text-[#8A8494]">
-                        {orgLabel}
+                        {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
                       </p>
                     )}
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">

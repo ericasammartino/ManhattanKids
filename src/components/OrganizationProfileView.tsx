@@ -251,8 +251,6 @@ export default function OrganizationProfileView({
   const hasWeeklyHours =
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
-  // Plan Your Visit links to hours/info only — website lives in Contact / hero CTA
-  const planVisitUrl = profile.hoursUrl;
   const reservationCtaUrl = profile.hoursUrl ?? profile.website;
   const showReservationCta =
     Boolean(reservationCtaUrl) &&
@@ -566,20 +564,6 @@ export default function OrganizationProfileView({
               </a>
             )}
 
-            {planVisitUrl && (
-              <a
-                href={planVisitUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1 text-sm font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline ${
-                  showReservationCta ? "mt-3" : "mt-5"
-                }`}
-              >
-                <Globe className="h-4 w-4 shrink-0" aria-hidden />
-                <span>Visit hours & info</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-              </a>
-            )}
           </SectionCard>
 
           {(hasAddressLine || mapsEmbedUrl) && (

@@ -1242,6 +1242,7 @@ export function formatAgeRange(min: number | null, max: number | null): string {
   if (ageMin === null) return `Up to ${ageMax}`;
   if (ageMax === null) return `${ageMin}+`;
   if (ageMin === 0) return `Up to age ${ageMax}`;
+  if (ageMin === ageMax) return `Age ${ageMin}`;
   return `Ages ${ageMin}–${ageMax}`;
 }
 
