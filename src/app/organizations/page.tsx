@@ -231,9 +231,11 @@ export default async function OrganizationsDirectoryPage() {
                   </div>
                 )}
 
-                <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#5A5466]">
-                  {org.description}
-                </p>
+                {org.description && (
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5A5466]">
+                    {org.description}
+                  </p>
+                )}
 
                 {/* Compact Meta List */}
                 <div className="mt-4 space-y-1.5 text-xs text-[#5A5466]">
@@ -245,11 +247,10 @@ export default async function OrganizationsDirectoryPage() {
                       />
                       <span className="truncate font-medium text-[#1D2B4B]">
                         {org.crossStreets}
-                        {org.neighborhood ? ` · ${org.neighborhood}` : ""}
                       </span>
                     </div>
                   )}
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="inline-flex items-center gap-1">
                       <Users
                         className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
@@ -267,13 +268,17 @@ export default async function OrganizationsDirectoryPage() {
                       </span>
                     )}
                   </div>
-                  {org.admission && (
+                  {(org.admission || org.costStructure) && (
                     <div className="flex items-center gap-1.5">
                       <Ticket
                         className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
                         aria-hidden
                       />
-                      <span className="truncate">{org.admission}</span>
+                      <span className="truncate">
+                        {[org.admission, org.costStructure]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
                     </div>
                   )}
                 </div>

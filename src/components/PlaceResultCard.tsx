@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Building2, MapPin, Sun, Ticket, Users } from "lucide-react";
+import { Building2, Clock, MapPin, Sun, Ticket, Users } from "lucide-react";
 import {
+  formatDaysOpenSummary,
   formatOrganizationAgeRange,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
@@ -20,11 +21,15 @@ type Props = {
 
 export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
   const ageRange = formatOrganizationAgeRange(org.minimumAge, org.maximumAge);
+  const daysSummary = formatDaysOpenSummary(org.daysOpen);
   const isOutdoor = org.setting?.toLowerCase() === "outdoor";
   const [photoFailed, setPhotoFailed] = useState(false);
   const hasPhoto = Boolean(org.featuredImage) && !photoFailed;
   const showRating =
     reviewSummary != null && reviewSummary.reviewCount > 0;
+  const costLabel = [org.admission, org.costStructure]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <Link
@@ -101,9 +106,11 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           </div>
         )}
 
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#5A5466]">
-          {org.description}
-        </p>
+        {org.description && (
+          <p className="mt-1.5 text-[13px] leading-relaxed text-[#5A5466]">
+            {org.description}
+          </p>
+        )}
 
         <div className="mt-3 space-y-1 text-xs text-[#5A5466]">
           {(org.crossStreets || org.venueType) && (
@@ -126,16 +133,25 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
               <Users className="h-3.5 w-3.5 shrink-0 text-[#8A8494]" aria-hidden />
               {ageRange}
             </span>
-            {org.admission && (
+            {daysSummary && (
               <span className="inline-flex items-center gap-1">
-                <Ticket
+                <Clock
                   className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
                   aria-hidden
                 />
-                <span className="truncate">{org.admission}</span>
+                <span>{daysSummary}</span>
               </span>
             )}
           </div>
+          {costLabel && (
+            <div className="flex items-center gap-1.5">
+              <Ticket
+                className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
+                aria-hidden
+              />
+              <span className="truncate">{costLabel}</span>
+            </div>
+          )}
         </div>
       </div>
     </Link>
