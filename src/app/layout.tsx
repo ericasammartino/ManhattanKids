@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ScrollRestore from "@/components/ScrollRestore";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,6 +32,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakarta.variable} ${nunito.variable}`}>
       <body className="min-h-screen font-sans antialiased">
+        <Suspense fallback={null}>
+          <ScrollRestore />
+        </Suspense>
         <Nav />
         <main>{children}</main>
         <Footer />

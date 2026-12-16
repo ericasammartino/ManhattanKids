@@ -7,6 +7,7 @@ import {
   getOrganizationProfileBySlug,
   getOrganizationProfiles,
   getOrganizationSlugs,
+  getRelatedPlacesForPark,
 } from "@/lib/organization-profiles";
 
 type Props = {
@@ -58,6 +59,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
   }
 
   const linkedActivities = getLinkedActivitiesForOrganization(profile);
+  const parkPlaces = getRelatedPlacesForPark(profile);
   const otherOrganizations = getOrganizationProfiles().filter(
     (org) => org.slug !== profile.slug
   );
@@ -66,6 +68,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
     <OrganizationProfileView
       profile={profile}
       linkedActivities={linkedActivities}
+      parkPlaces={parkPlaces}
       otherOrganizations={otherOrganizations}
     />
   );
