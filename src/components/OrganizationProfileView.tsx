@@ -33,12 +33,14 @@ import {
 import { VENUE_TYPE_OPTIONS } from "@/lib/filter-options";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 import { safeImageUrl } from "@/lib/url";
+import BackNavLink from "@/components/BackNavLink";
 import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSection";
 import OrganizationHeroCarousel, {
   type HeroCarouselImage,
 } from "@/components/OrganizationHeroCarousel";
 import OrganizationReviews from "@/components/OrganizationReviews";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import ParkPlacesSection from "@/components/ParkPlacesSection";
 
 const MUTED_ADDRESS_CLASS = "font-medium text-[#8A8494]";
 
@@ -108,6 +110,7 @@ function heroMetaTypeHref(profile: OrganizationProfile): string | null {
 interface Props {
   profile: OrganizationProfile;
   linkedActivities: OrganizationLinkedActivities;
+  parkPlaces?: OrganizationProfile[];
   otherOrganizations: OrganizationProfile[];
 }
 
@@ -232,6 +235,7 @@ function SectionCard({
 export default function OrganizationProfileView({
   profile,
   linkedActivities,
+  parkPlaces = [],
   otherOrganizations,
 }: Props) {
   const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
@@ -278,13 +282,13 @@ export default function OrganizationProfileView({
     <div className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-7">
       {/* Top bar: back link + breadcrumbs */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <Link
+        <BackNavLink
           href="/organizations"
           className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
-          <span>All Organizations</span>
-        </Link>
+          <span>Back</span>
+        </BackNavLink>
 
         <nav
           aria-label="Breadcrumb"
@@ -432,11 +436,15 @@ export default function OrganizationProfileView({
       {/* Main + sidebar */}
       <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.9fr)] lg:items-start lg:gap-7">
         <div className="space-y-6">
-          <OrganizationActivitiesSection
-            organizationName={profile.name}
-            afterschool={linkedActivities.afterschool}
-            programs={linkedActivities.programs}
-          />
+          {parkPlaces.length > 0 ? (
+            <ParkPlacesSection parkName={profile.name} places={parkPlaces} />
+          ) : (
+            <OrganizationActivitiesSection
+              organizationName={profile.name}
+              afterschool={linkedActivities.afterschool}
+              programs={linkedActivities.programs}
+            />
+          )}
 
           {/* Kid-Friendly Features & Amenities */}
           {amenityItems.length > 0 && (

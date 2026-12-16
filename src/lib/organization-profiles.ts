@@ -642,10 +642,17 @@ export function campTypeNameFromActivityName(name: string): string {
  * Find verified activities in src/data/activities.json belonging to this org.
  * Matches by organization name (including light prefix aliases) or a
  * non-conflicting organization id — no artificial result cap.
+ *
+ * Park venue pages do not list other orgs' classes here — use
+ * {@link getRelatedPlacesForPark} for playgrounds / Swedish Cottage.
  */
 export function getLinkedActivitiesForOrganization(
   profile: OrganizationProfile
 ): OrganizationLinkedActivities {
+  if ((profile.venueType ?? "").trim().toLowerCase() === "park") {
+    return { afterschool: [], programs: [] };
+  }
+
   const all = getEnrichedActivities();
   const seen = new Set<string>();
 
@@ -674,4 +681,39 @@ export function getLinkedActivitiesForOrganization(
     "age-asc"
   );
   return { afterschool, programs };
+}
+
+/**
+ * Places that belong under a park's Programs section:
+ * playgrounds that share the park address, plus Swedish Cottage
+ * Marionette Theater for Central Park only.
+ */
+export function getRelatedPlacesForPark(
+  profile: OrganizationProfile
+): OrganizationProfile[] {
+  if ((profile.venueType ?? "").trim().toLowerCase() !== "park") {
+    return [];
+  }
+  const parkAddress = (profile.address ?? "").trim().toLowerCase();
+  if (!parkAddress) return [];
+
+  return getOrganizationProfiles()
+    .filter((org) => {
+      if (org.slug === profile.slug) return false;
+      if ((org.address ?? "").trim().toLowerCase() !== parkAddress) {
+        return false;
+      }
+
+      const venue = (org.venueType ?? "").toLowerCase();
+      if (venue.includes("playground")) return true;
+
+      if (
+        parkAddress === "central park" &&
+        org.slug === "swedish-cottage-marionette-theater"
+      ) {
+        return true;
+      }
+      return false;
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
