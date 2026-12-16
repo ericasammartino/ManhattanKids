@@ -3,6 +3,7 @@ import {
   isAfterschoolProgram,
 } from "@/lib/data";
 import { sortActivities } from "@/lib/activity-filters";
+import { omitPastDatedEvents } from "@/lib/upcoming-events";
 import type { EnrichedActivity } from "@/types";
 
 const HOLIDAY_NAME_RE =
@@ -83,8 +84,10 @@ export function getHomeHolidayCamps(): EnrichedActivity[] {
 /** Active holiday listings for the home Holiday Happenings strip. */
 export function getHomeHolidayHappenings(): EnrichedActivity[] {
   return sortActivities(
-    getEnrichedActivities().filter(
-      (activity) => isActive(activity) && isHolidayHappening(activity)
+    omitPastDatedEvents(
+      getEnrichedActivities().filter(
+        (activity) => isActive(activity) && isHolidayHappening(activity)
+      )
     ),
     "name-asc"
   );

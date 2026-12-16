@@ -20,10 +20,11 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
             Programs
           </h2>
           <p className="mt-1 text-sm text-[#5A5466]">
-            Playgrounds
             {parkName.toLowerCase() === "central park"
-              ? " and Swedish Cottage"
-              : ""}{" "}
+              ? "Playgrounds and Swedish Cottage"
+              : parkName.toLowerCase() === "riverside park"
+                ? "Playgrounds, Pier I, and Ellington in the Park"
+                : "Playgrounds"}{" "}
             in {parkName}
           </p>
         </div>

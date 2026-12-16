@@ -8,6 +8,7 @@ import {
   getThingsToDo,
   getUpcomingEvents,
   mergeHomeCalendarItems,
+  omitPastDatedEvents,
 } from "@/lib/upcoming-events";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import HomeCompactSearch from "@/components/HomeCompactSearch";
@@ -23,10 +24,12 @@ type Props = {
 
 export default async function Home({ searchParams }: Props) {
   const params = await searchParams;
-  const activities = getEnrichedActivities().filter((a) => {
-    const status = (a["Status"] ?? "").toString().trim().toLowerCase();
-    return !status || status === "active";
-  });
+  const activities = omitPastDatedEvents(
+    getEnrichedActivities().filter((a) => {
+      const status = (a["Status"] ?? "").toString().trim().toLowerCase();
+      return !status || status === "active";
+    })
+  );
   const organizations = getOrganizationProfiles().filter((o) => {
     const status = (o.status ?? "").toString().trim().toLowerCase();
     return !status || status === "active";
