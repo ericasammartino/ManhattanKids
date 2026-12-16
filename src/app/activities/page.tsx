@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
-import { getUpcomingEvents } from "@/lib/upcoming-events";
+import {
+  getUpcomingEvents,
+  omitPastDatedEvents,
+} from "@/lib/upcoming-events";
 import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./ActivitiesClient";
 
@@ -11,10 +14,12 @@ type Props = {
 
 export default async function ActivitiesPage({ searchParams }: Props) {
   const params = await searchParams;
-  const activities = getEnrichedActivities().filter((a) => {
-    const status = (a["Status"] ?? "").toString().trim().toLowerCase();
-    return !status || status === "active";
-  });
+  const activities = omitPastDatedEvents(
+    getEnrichedActivities().filter((a) => {
+      const status = (a["Status"] ?? "").toString().trim().toLowerCase();
+      return !status || status === "active";
+    })
+  );
   const initialFilters = resolveActivityFilters(params, {
     defaultType: "all",
     defaultNeighborhood: "all",

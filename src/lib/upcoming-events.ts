@@ -527,6 +527,40 @@ function collectTypedUpcoming(
 }
 
 /**
+ * Drop Event / Performance / Workshop activities whose sessions are all
+ * in the past. Non-event types are unchanged. Used so past one-offs leave
+ * public listings automatically.
+ */
+export function withoutPastDatedEvents(
+  activity: EnrichedActivity,
+  now = new Date()
+): EnrichedActivity | null {
+  if (!isUpcomingEventsActivityType(activity["Activity Type"])) {
+    return activity;
+  }
+  const today = todayCalendarDay(now);
+  const sessions = (activity.sessions ?? []).filter(
+    (session) => resolveSessionOccurrenceDay(session, today) != null
+  );
+  if (sessions.length === 0) return null;
+  if (sessions.length === (activity.sessions ?? []).length) return activity;
+  return { ...activity, sessions };
+}
+
+/** Filter a list with {@link withoutPastDatedEvents}. */
+export function omitPastDatedEvents(
+  activities: EnrichedActivity[],
+  now = new Date()
+): EnrichedActivity[] {
+  const out: EnrichedActivity[] = [];
+  for (const activity of activities) {
+    const next = withoutPastDatedEvents(activity, now);
+    if (next) out.push(next);
+  }
+  return out;
+}
+
+/**
  * Active Upcoming events (Event / Performance / Workshop) with a resolvable
  * upcoming session date, sorted chronologically (soonest date, then time).
  */

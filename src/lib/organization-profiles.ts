@@ -6,6 +6,7 @@ import {
   normalizeSearchText,
 } from "@/lib/data";
 import { DAYS_OF_WEEK, formatDayRange } from "@/lib/taxonomy";
+import { omitPastDatedEvents } from "@/lib/upcoming-events";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
 import type { EnrichedActivity } from "@/types";
 
@@ -656,21 +657,23 @@ export function getLinkedActivitiesForOrganization(
   const all = getEnrichedActivities();
   const seen = new Set<string>();
 
-  const matched = all.filter((activity) => {
-    const status = (activity.Status ?? "").trim().toLowerCase();
-    if (status === "needs review") return false;
+  const matched = omitPastDatedEvents(
+    all.filter((activity) => {
+      const status = (activity.Status ?? "").trim().toLowerCase();
+      if (status === "needs review") return false;
 
-    const activityId = activity["Activity ID"];
-    if (activityId && seen.has(activityId)) return false;
+      const activityId = activity["Activity ID"];
+      if (activityId && seen.has(activityId)) return false;
 
-    const isMatch = matchesOrganizationProfile(profile, {
-      organizationId: activity["Organization ID"],
-      organizationName: activity.organization?.["Organization Name"],
-    });
-    if (!isMatch) return false;
-    if (activityId) seen.add(activityId);
-    return true;
-  });
+      const isMatch = matchesOrganizationProfile(profile, {
+        organizationId: activity["Organization ID"],
+        organizationName: activity.organization?.["Organization Name"],
+      });
+      if (!isMatch) return false;
+      if (activityId) seen.add(activityId);
+      return true;
+    })
+  );
 
   const afterschool = sortActivities(
     matched.filter(isAfterschoolProgram),
@@ -683,10 +686,20 @@ export function getLinkedActivitiesForOrganization(
   return { afterschool, programs };
 }
 
+const CENTRAL_PARK_EXTRA_PLACE_SLUGS = new Set([
+  "swedish-cottage-marionette-theater",
+]);
+
+const RIVERSIDE_PARK_EXTRA_PLACE_SLUGS = new Set([
+  "pier-i",
+  "ellington-in-the-park",
+]);
+
 /**
  * Places that belong under a park's Programs section:
- * playgrounds that share the park address, plus Swedish Cottage
- * Marionette Theater for Central Park only.
+ * playgrounds that share the park address, plus curated park venues
+ * (Swedish Cottage on Central Park; Pier I & Ellington on Riverside).
+ * Does not include other orgs' classes held in the park.
  */
 export function getRelatedPlacesForPark(
   profile: OrganizationProfile
@@ -697,6 +710,13 @@ export function getRelatedPlacesForPark(
   const parkAddress = (profile.address ?? "").trim().toLowerCase();
   if (!parkAddress) return [];
 
+  const extraSlugs =
+    parkAddress === "central park"
+      ? CENTRAL_PARK_EXTRA_PLACE_SLUGS
+      : parkAddress === "riverside park"
+        ? RIVERSIDE_PARK_EXTRA_PLACE_SLUGS
+        : null;
+
   return getOrganizationProfiles()
     .filter((org) => {
       if (org.slug === profile.slug) return false;
@@ -706,13 +726,7 @@ export function getRelatedPlacesForPark(
 
       const venue = (org.venueType ?? "").toLowerCase();
       if (venue.includes("playground")) return true;
-
-      if (
-        parkAddress === "central park" &&
-        org.slug === "swedish-cottage-marionette-theater"
-      ) {
-        return true;
-      }
+      if (extraSlugs?.has(org.slug)) return true;
       return false;
     })
     .sort((a, b) => a.name.localeCompare(b.name));
