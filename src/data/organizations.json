@@ -13,7 +13,9 @@
     "Source URL": "https://www.uws.playstreetmuseum.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "805 Columbus Ave",
+    "Cross Streets": "100th & Columbus"
   },
   {
     "Organization ID": "ORG-0134",
@@ -45,7 +47,9 @@
     "Source URL": "https://www.littlemaestros.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "334 Amsterdam Ave",
+    "Cross Streets": "76th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0136",
@@ -61,7 +65,8 @@
     "Source URL": "https://julietteandellasplaydate.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "UWS sessions listed at Pure Yoga West (204 W 77th St), Momentum Fitness (246 Columbus Ave), Yeoryia Studios (2067 Broadway) and Central Park lawns at W 67th, W 81st and W 93rd St."
   },
   {
     "Organization ID": "ORG-0137",
@@ -77,7 +82,9 @@
     "Source URL": "https://www.nory.co/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "795 Columbus Ave",
+    "Cross Streets": "98th & Columbus"
   },
   {
     "Organization ID": "ORG-0138",
@@ -93,7 +100,9 @@
     "Source URL": "https://www.jamwithjamie.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "215 W 91st St",
+    "Cross Streets": "91st & Amsterdam"
   },
   {
     "Organization ID": "ORG-0139",
@@ -125,7 +134,9 @@
     "Source URL": "https://www.ramblindanmusic.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "131 W 86th St",
+    "Cross Streets": "86th & Columbus"
   },
   {
     "Organization ID": "ORG-0141",
@@ -141,7 +152,9 @@
     "Source URL": "https://columbusgymnyc.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "606 Columbus Ave",
+    "Cross Streets": "89th & Columbus"
   },
   {
     "Organization ID": "ORG-0142",
@@ -157,7 +170,9 @@
     "Source URL": "https://www.playonstudios.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "263 W 86th St",
+    "Cross Streets": "86th & West End"
   },
   {
     "Organization ID": "ORG-0143",
@@ -202,8 +217,8 @@
     "Activity Types": "Class, Drop-in Class, Birthday Party",
     "Location ID": "LOC-0053",
     "Location Name": "The Jewish Center",
-    "Address": "30 W 68th St, 1M, New York, NY 10023",
-    "Cross Streets": "68th & Columbus",
+    "Address": "131 W 86th St",
+    "Cross Streets": "86th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -248,7 +263,7 @@
     "Activity Types": "Class, Birthday Party",
     "Location ID": "LOC-0054",
     "Location Name": "Center for Family Music",
-    "Address": "102 W 75th St, Garden Level, New York, NY 10023",
+    "Address": "102 W 75th St",
     "Cross Streets": "75th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -294,7 +309,7 @@
     "Activity Types": "Class, Open Play",
     "Location ID": "LOC-0057",
     "Location Name": "",
-    "Address": "120 Riverside Blvd, New York, NY 10069",
+    "Address": "120 Riverside Blvd",
     "Cross Streets": "66th & Riverside",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -340,8 +355,8 @@
     "Activity Types": "Class",
     "Location ID": "LOC-0058",
     "Location Name": "Adventure Lawn",
-    "Address": "Studio Maestro 48 W 68th Street",
-    "Cross Streets": "69th & Central Park West",
+    "Address": "48 W 68th St",
+    "Cross Streets": "68th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -387,7 +402,7 @@
     "Location ID": "LOC-0063",
     "Location Name": "Marlene Meyerson JCC Manhattan",
     "Address": "334 Amsterdam Ave",
-    "Cross Streets": "75th & Amsterdam",
+    "Cross Streets": "76th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -478,7 +493,7 @@
     "Activity Types": "Private Lesson, Class",
     "Location ID": "LOC-0259",
     "Location Name": "",
-    "Address": "471 Central Prk W, New York, NY 10025",
+    "Address": "471 Central Park West",
     "Cross Streets": "107th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -524,8 +539,8 @@
     "Activity Types": "Class",
     "Location ID": "LOC-0066",
     "Location Name": "SOMATH",
-    "Address": "226 W 79th St, 1st Floor",
-    "Cross Streets": "Broadway–Amsterdam Ave",
+    "Address": "226 W 79th St",
+    "Cross Streets": "79th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -571,7 +586,7 @@
     "Location ID": "LOC-0067",
     "Location Name": "Rocket Club Math Upper West Side",
     "Address": "522 Amsterdam Ave",
-    "Cross Streets": "Near W 86th St",
+    "Cross Streets": "86th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -616,8 +631,8 @@
     "Activity Types": "Private Lesson, Class",
     "Location ID": "LOC-0068",
     "Location Name": "",
-    "Address": "155 W 72nd St, Rooms 403–404",
-    "Cross Streets": "",
+    "Address": "155 W 72nd St",
+    "Cross Streets": "72nd & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -663,7 +678,7 @@
     "Location ID": "LOC-0070",
     "Location Name": "The Avery",
     "Address": "100 Riverside Blvd",
-    "Cross Streets": "W 65th St",
+    "Cross Streets": "65th & Riverside",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10069",
@@ -709,7 +724,7 @@
     "Location ID": "LOC-0071",
     "Location Name": "Wise Wonder Upper West Side",
     "Address": "167 W 81st St",
-    "Cross Streets": "Columbus–Amsterdam Ave",
+    "Cross Streets": "81st & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -754,8 +769,8 @@
     "Activity Types": "Class, Private Lesson, Camp",
     "Location ID": "LOC-0072",
     "Location Name": "Fusion Academy Upper West Side",
-    "Address": "157 Columbus Ave, 3rd Floor",
-    "Cross Streets": "W 66th–W 67th St",
+    "Address": "157 Columbus Ave",
+    "Cross Streets": "67th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -847,7 +862,7 @@
     "Location ID": "LOC-0075",
     "Location Name": "",
     "Address": "131 W 72nd St",
-    "Cross Streets": "Columbus–Amsterdam Ave",
+    "Cross Streets": "72nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -893,7 +908,7 @@
     "Location ID": "LOC-0076",
     "Location Name": "West Side YMCA",
     "Address": "10 W 64th St",
-    "Cross Streets": "Central Park West–Broadway",
+    "Cross Streets": "64th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -939,7 +954,7 @@
     "Location ID": "LOC-0077",
     "Location Name": "St. Paul & St. Andrew’s UMC",
     "Address": "263 W 86th St",
-    "Cross Streets": "",
+    "Cross Streets": "86th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -985,7 +1000,7 @@
     "Location ID": "LOC-0078",
     "Location Name": "Studio Maestro",
     "Address": "48 W 68th St",
-    "Cross Streets": "Columbus Ave–Central Park West",
+    "Cross Streets": "68th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -1030,8 +1045,8 @@
     "Activity Types": "Private Lesson",
     "Location ID": "LOC-0261",
     "Location Name": "",
-    "Address": "",
-    "Cross Streets": "",
+    "Address": "185 West End Ave",
+    "Cross Streets": "70th & West End Ave",
     "Neighborhood": "",
     "Borough": "",
     "Zip Code": "",
@@ -1077,7 +1092,7 @@
     "Location ID": "LOC-0080",
     "Location Name": "Bloomingdale Family Program",
     "Address": "987 Columbus Ave",
-    "Cross Streets": "W 108th–W 109th St",
+    "Cross Streets": "108th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1123,7 +1138,7 @@
     "Location ID": "LOC-0081",
     "Location Name": "Blessed Sacrament School",
     "Address": "147 W 70th St",
-    "Cross Streets": "Columbus–Amsterdam Ave",
+    "Cross Streets": "70th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -1215,7 +1230,7 @@
     "Location ID": "LOC-0083",
     "Location Name": "PS 75 gym",
     "Address": "735 West End Ave",
-    "Cross Streets": "W 95th–W 96th St",
+    "Cross Streets": "95th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1260,8 +1275,8 @@
     "Activity Types": "Class, Event",
     "Location ID": "LOC-0084",
     "Location Name": "Riverside Park",
-    "Address": "Riverside Park at W 74th St",
-    "Cross Streets": "",
+    "Address": "Riverside Park",
+    "Cross Streets": "74th & Riverside",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -1307,7 +1322,7 @@
     "Location ID": "LOC-0085",
     "Location Name": "Crossbar",
     "Address": "250 W 86th St",
-    "Cross Streets": "Broadway–West End Ave",
+    "Cross Streets": "86th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -1353,7 +1368,7 @@
     "Location ID": "LOC-0086",
     "Location Name": "BASIS Independent Manhattan",
     "Address": "795 Columbus Ave",
-    "Cross Streets": "W 97th–W 100th St",
+    "Cross Streets": "98th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1399,7 +1414,7 @@
     "Location ID": "LOC-0087",
     "Location Name": "Kumon Math and Reading Center of Upper West Side",
     "Address": "700 Columbus Ave",
-    "Cross Streets": "",
+    "Cross Streets": "94th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1445,7 +1460,7 @@
     "Location ID": "LOC-0088",
     "Location Name": "RSM Upper West Side",
     "Address": "237 W 72nd St",
-    "Cross Streets": "Broadway–West End Ave",
+    "Cross Streets": "72nd & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -1490,8 +1505,8 @@
     "Activity Types": "Class, Camp, Private Lesson",
     "Location ID": "LOC-0090",
     "Location Name": "96th Street Red Clay Courts",
-    "Address": "Riverside Park at W 96th St",
-    "Cross Streets": "",
+    "Address": "Riverside Park",
+    "Cross Streets": "96th & Riverside",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1537,7 +1552,7 @@
     "Location ID": "LOC-0091",
     "Location Name": "Arts in Action VAP Studio",
     "Address": "711 Amsterdam Ave",
-    "Cross Streets": "W 94th St",
+    "Cross Streets": "94th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1582,8 +1597,8 @@
     "Activity Types": "Class, Camp, Birthday Party",
     "Location ID": "LOC-0109",
     "Location Name": "",
-    "Address": "752 West End Ave",
-    "Cross Streets": "W 96th–W 97th St",
+    "Address": "245 W 77th St",
+    "Cross Streets": "77th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1675,7 +1690,7 @@
     "Location ID": "LOC-0146",
     "Location Name": "",
     "Address": "210 W 91st St",
-    "Cross Streets": "",
+    "Cross Streets": "91st & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -1721,7 +1736,7 @@
     "Location ID": "LOC-0147",
     "Location Name": "Upper West Side",
     "Address": "2391 Broadway",
-    "Cross Streets": "",
+    "Cross Streets": "88th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -1767,7 +1782,7 @@
     "Location ID": "LOC-0148",
     "Location Name": "Upper West Side",
     "Address": "216 W 104th St",
-    "Cross Streets": "",
+    "Cross Streets": "104th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -1813,7 +1828,7 @@
     "Location ID": "LOC-0149",
     "Location Name": "Kaufman Music Center",
     "Address": "129 W 67th St",
-    "Cross Streets": "67th & Amsterdam",
+    "Cross Streets": "67th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -2089,7 +2104,7 @@
     "Location ID": "LOC-0155",
     "Location Name": "",
     "Address": "201 W 70th St",
-    "Cross Streets": "",
+    "Cross Streets": "70th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "",
@@ -2135,7 +2150,7 @@
     "Location ID": "LOC-0156",
     "Location Name": "",
     "Address": "667 Columbus Ave",
-    "Cross Streets": "",
+    "Cross Streets": "92nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -2365,7 +2380,7 @@
     "Location ID": "LOC-0161",
     "Location Name": "",
     "Address": "442 Columbus Ave",
-    "Cross Streets": "",
+    "Cross Streets": "81st & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -2595,7 +2610,7 @@
     "Location ID": "LOC-0166",
     "Location Name": "",
     "Address": "467 Amsterdam Ave",
-    "Cross Streets": "",
+    "Cross Streets": "82nd & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -2641,7 +2656,7 @@
     "Location ID": "LOC-0167",
     "Location Name": "",
     "Address": "814 Amsterdam Ave",
-    "Cross Streets": "",
+    "Cross Streets": "100th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -2733,7 +2748,7 @@
     "Location ID": "LOC-0169",
     "Location Name": "Upper West Side",
     "Address": "232 W 61st St",
-    "Cross Streets": "",
+    "Cross Streets": "61st & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -2870,8 +2885,8 @@
     "Activity Types": "Class, Workshop",
     "Location ID": "LOC-0172",
     "Location Name": "Upper West Side",
-    "Address": "141 W 72nd St #1",
-    "Cross Streets": "",
+    "Address": "141 W 72nd St",
+    "Cross Streets": "72nd & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -2963,7 +2978,7 @@
     "Location ID": "LOC-0174",
     "Location Name": "Upper West Side",
     "Address": "213 W 79th St",
-    "Cross Streets": "",
+    "Cross Streets": "79th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -3009,7 +3024,7 @@
     "Location ID": "LOC-0175",
     "Location Name": "Upper West Side",
     "Address": "466 Columbus Ave",
-    "Cross Streets": "",
+    "Cross Streets": "82nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -3054,8 +3069,8 @@
     "Activity Types": "Birthday Party, Class",
     "Location ID": "LOC-0176",
     "Location Name": "",
-    "Address": "215 W 91st St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "215 W 91st St",
+    "Cross Streets": "91st & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -3100,8 +3115,8 @@
     "Activity Types": "Private Lesson",
     "Location ID": "LOC-0177",
     "Location Name": "",
-    "Address": "26 W 84th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "26 W 84th St",
+    "Cross Streets": "84th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -3146,8 +3161,8 @@
     "Activity Types": "Afterschool Program, Class, Summer Camp, Private Lesson, Event",
     "Location ID": "LOC-0178",
     "Location Name": "",
-    "Address": "50 W 97th St, New York, NY 10025",
-    "Cross Streets": "",
+    "Address": "50 W 97th St",
+    "Cross Streets": "97th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -3192,7 +3207,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0179",
     "Location Name": "",
-    "Address": "520 West End Ave Ste A, New York, NY 10024",
+    "Address": "520 West End Ave",
     "Cross Streets": "85th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3238,8 +3253,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0180",
     "Location Name": "",
-    "Address": "251 W 100th St, New York, NY 10025",
-    "Cross Streets": "",
+    "Address": "251 W 100th St",
+    "Cross Streets": "100th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -3284,8 +3299,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0181",
     "Location Name": "",
-    "Address": "711 Amsterdam Ave, New York, NY 10025",
-    "Cross Streets": "",
+    "Address": "711 Amsterdam Ave",
+    "Cross Streets": "94th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -3330,7 +3345,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0182",
     "Location Name": "",
-    "Address": "435 Central Park West, New York, NY 10025",
+    "Address": "435 Central Park West",
     "Cross Streets": "103rd & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3376,8 +3391,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0183",
     "Location Name": "",
-    "Address": "747 Amsterdam Ave, New York, NY 10025",
-    "Cross Streets": "",
+    "Address": "747 Amsterdam Ave",
+    "Cross Streets": "96th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -3422,7 +3437,7 @@
     "Activity Types": "Class",
     "Location ID": "LOC-0184",
     "Location Name": "Amsterdam Avenue",
-    "Address": "601 Amsterdam Ave, New York, NY 10024",
+    "Address": "601 Amsterdam Ave",
     "Cross Streets": "89th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3468,7 +3483,7 @@
     "Activity Types": "Afterschool Program",
     "Location ID": "LOC-0185",
     "Location Name": "West 96th Street",
-    "Address": "168 W 96th St, New York, NY 10025",
+    "Address": "168 W 96th St",
     "Cross Streets": "96th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3514,8 +3529,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0188",
     "Location Name": "West 97th",
-    "Address": "166 W 97th St, New York, NY 10025",
-    "Cross Streets": "97th & Amsterdam",
+    "Address": "80 Riverside Blvd",
+    "Cross Streets": "64th & Riverside",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -3560,7 +3575,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0190",
     "Location Name": "West 82nd Street",
-    "Address": "160 W 82 St, New York, NY 10024",
+    "Address": "160 W 82nd St",
     "Cross Streets": "82nd & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3606,7 +3621,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0191",
     "Location Name": "West 96th Street",
-    "Address": "103 W 96th St, New York, NY 10025",
+    "Address": "103 W 96th St",
     "Cross Streets": "96th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3790,8 +3805,8 @@
     "Activity Types": "Private Lesson",
     "Location ID": "LOC-0195",
     "Location Name": "",
-    "Address": "Astor Court Building, 210 W 90th St",
-    "Cross Streets": "",
+    "Address": "210 W 90th St",
+    "Cross Streets": "90th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -3836,7 +3851,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0196",
     "Location Name": "",
-    "Address": "525 West End Ave #1A",
+    "Address": "525 West End Ave",
     "Cross Streets": "85th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -3883,7 +3898,7 @@
     "Location ID": "LOC-0197",
     "Location Name": "",
     "Address": "103 W 73rd St",
-    "Cross Streets": "",
+    "Cross Streets": "73rd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4020,8 +4035,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0200",
     "Location Name": "",
-    "Address": "148 W 75th St #1b",
-    "Cross Streets": "",
+    "Address": "148 W 75th St",
+    "Cross Streets": "75th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4066,8 +4081,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0201",
     "Location Name": "",
-    "Address": "400 Central Park West, Suite 5R",
-    "Cross Streets": "",
+    "Address": "400 Central Park West",
+    "Cross Streets": "100th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -4113,7 +4128,7 @@
     "Location ID": "LOC-0202",
     "Location Name": "",
     "Address": "483 Columbus Ave",
-    "Cross Streets": "",
+    "Cross Streets": "83rd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -4159,7 +4174,7 @@
     "Location ID": "LOC-0203",
     "Location Name": "",
     "Address": "2067 Broadway",
-    "Cross Streets": "",
+    "Cross Streets": "70th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4204,8 +4219,8 @@
     "Activity Types": "Open Play, Afterschool Program, Event",
     "Location ID": "LOC-0204",
     "Location Name": "",
-    "Address": "154 W 70th St 2nd floor",
-    "Cross Streets": "",
+    "Address": "154 W 70th St",
+    "Cross Streets": "70th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4251,7 +4266,7 @@
     "Location ID": "LOC-0205",
     "Location Name": "",
     "Address": "444 Amsterdam Ave",
-    "Cross Streets": "",
+    "Cross Streets": "81st & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -4297,7 +4312,7 @@
     "Location ID": "LOC-0206",
     "Location Name": "David Geffen Hall",
     "Address": "10 Lincoln Center Plaza",
-    "Cross Streets": "",
+    "Cross Streets": "65th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4343,7 +4358,7 @@
     "Location ID": "LOC-0207",
     "Location Name": "Metropolitan Opera House",
     "Address": "30 Lincoln Center Plaza",
-    "Cross Streets": "",
+    "Cross Streets": "64th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4435,7 +4450,7 @@
     "Location ID": "LOC-0209",
     "Location Name": "",
     "Address": "1047 Amsterdam Ave",
-    "Cross Streets": "",
+    "Cross Streets": "112th & Amsterdam",
     "Neighborhood": "",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -4480,8 +4495,8 @@
     "Activity Types": "Class, Private Lesson, Performance",
     "Location ID": "LOC-0210",
     "Location Name": "",
-    "Address": "130 Claremont Ave, New York, NY 10027",
-    "Cross Streets": "",
+    "Address": "130 Claremont Ave",
+    "Cross Streets": "122nd & Claremont",
     "Neighborhood": "",
     "Borough": "Manhattan",
     "Zip Code": "10027",
@@ -4526,8 +4541,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0211",
     "Location Name": "",
-    "Address": "129 W 67th St, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "129 W 67th St",
+    "Cross Streets": "67th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4572,8 +4587,8 @@
     "Activity Types": "Exhibit, Event",
     "Location ID": "LOC-0212",
     "Location Name": "",
-    "Address": "40 Lincoln Center Plaza, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "40 Lincoln Center Plaza",
+    "Cross Streets": "65th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4618,8 +4633,8 @@
     "Activity Types": "Performance, Event",
     "Location ID": "LOC-0213",
     "Location Name": "",
-    "Address": "Lincoln Center, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "Lincoln Center Plaza",
+    "Cross Streets": "65th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4664,8 +4679,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0214",
     "Location Name": "",
-    "Address": "232 W 60th St, New York, NY",
-    "Cross Streets": "",
+    "Address": "232 W 60th St",
+    "Cross Streets": "60th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "",
@@ -4710,8 +4725,8 @@
     "Activity Types": "Class, Private Lesson, Summer Camp, Workshop",
     "Location ID": "LOC-0215",
     "Location Name": "",
-    "Address": "26 W 84th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "26 W 84th St",
+    "Cross Streets": "84th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -4756,8 +4771,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0216",
     "Location Name": "",
-    "Address": "",
-    "Cross Streets": "",
+    "Address": "150 West 100th Street",
+    "Cross Streets": "100th & Amsterdam",
     "Neighborhood": "",
     "Borough": "Manhattan",
     "Zip Code": "",
@@ -4802,7 +4817,7 @@
     "Activity Types": "Class, Open Play, Birthday Party",
     "Location ID": "LOC-0217",
     "Location Name": "",
-    "Address": "830 5th Ave, New York, NY 10065",
+    "Address": "Central Park",
     "Cross Streets": "63rd & Fifth",
     "Neighborhood": "Upper East Side",
     "Borough": "Manhattan",
@@ -4848,7 +4863,7 @@
     "Activity Types": "Ongoing Attraction, Exhibit",
     "Location ID": "LOC-0218",
     "Location Name": "",
-    "Address": "Central Park, New York, NY 10021",
+    "Address": "Central Park",
     "Cross Streets": "64th & Fifth",
     "Neighborhood": "Upper East Side",
     "Borough": "Manhattan",
@@ -4894,8 +4909,8 @@
     "Activity Types": "Private Lesson",
     "Location ID": "LOC-0219",
     "Location Name": "Upper West Side",
-    "Address": "131 W 72nd St, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "131 W 72nd St",
+    "Cross Streets": "72nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -4940,8 +4955,8 @@
     "Activity Types": "Private Lesson, Class, Afterschool Program",
     "Location ID": "LOC-0220",
     "Location Name": "",
-    "Address": "260 West End Ave Apt 1B, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "260 West End Ave",
+    "Cross Streets": "71st & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -5032,7 +5047,7 @@
     "Activity Types": "Class",
     "Location ID": "LOC-0222",
     "Location Name": "",
-    "Address": "236 W 73rd St, New York, NY 10023",
+    "Address": "236 W 73rd St",
     "Cross Streets": "73rd & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -5124,7 +5139,7 @@
     "Activity Types": "Class",
     "Location ID": "LOC-0224",
     "Location Name": "",
-    "Address": "133 W 72nd St, Suite 401, New York, NY 10023",
+    "Address": "133 W 72nd St",
     "Cross Streets": "72nd & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -5170,7 +5185,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0225",
     "Location Name": "",
-    "Address": "740 West End Ave, Suite 3, New York, NY 10025",
+    "Address": "740 West End Ave",
     "Cross Streets": "96th & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -5216,8 +5231,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0226",
     "Location Name": "",
-    "Address": "2067 Broadway, Suite 62, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "2067 Broadway",
+    "Cross Streets": "70th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -5262,8 +5277,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0227",
     "Location Name": "",
-    "Address": "111 W 94th St, Suite FB, New York, NY 10025",
-    "Cross Streets": "",
+    "Address": "111 W 94th St",
+    "Cross Streets": "94th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10025",
@@ -5308,8 +5323,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0228",
     "Location Name": "Preschool and Lower School",
-    "Address": "180 Amsterdam Ave, 3rd Floor, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "180 Amsterdam Ave",
+    "Cross Streets": "69th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -5354,7 +5369,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0229",
     "Location Name": "",
-    "Address": "131 W 87th St, New York, NY 10024",
+    "Address": "131 W 87th St",
     "Cross Streets": "87th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -5400,7 +5415,7 @@
     "Activity Types": "",
     "Location ID": "LOC-0230",
     "Location Name": "",
-    "Address": "433 West End Ave, New York, NY 10024",
+    "Address": "433 West End Ave",
     "Cross Streets": "81st & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -5446,8 +5461,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0231",
     "Location Name": "",
-    "Address": "138 W 90th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "138 W 90th St",
+    "Cross Streets": "90th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -5492,8 +5507,8 @@
     "Activity Types": "",
     "Location ID": "LOC-0232",
     "Location Name": "",
-    "Address": "169 W 87th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "169 W 87th St",
+    "Cross Streets": "87th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -5538,8 +5553,8 @@
     "Activity Types": "Afterschool Program",
     "Location ID": "LOC-0233",
     "Location Name": "",
-    "Address": "100 W 77th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "100 W 77th St",
+    "Cross Streets": "77th & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -5585,7 +5600,7 @@
     "Location ID": "LOC-0234",
     "Location Name": "",
     "Address": "48 W 74th St",
-    "Cross Streets": "",
+    "Cross Streets": "74th & Central Park West",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -5630,8 +5645,8 @@
     "Activity Types": "Afterschool Program",
     "Location ID": "LOC-0235",
     "Location Name": "",
-    "Address": "",
-    "Cross Streets": "",
+    "Address": "100 West 77th Street",
+    "Cross Streets": "77th & Amsterdam",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "",
@@ -5676,8 +5691,8 @@
     "Activity Types": "Afterschool Program",
     "Location ID": "LOC-0236",
     "Location Name": "",
-    "Address": "300 W 61st St, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "300 W 61st St",
+    "Cross Streets": "61st & West End",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -5952,8 +5967,8 @@
     "Activity Types": "Birthday Party, Open Play",
     "Location ID": "LOC-0252",
     "Location Name": "",
-    "Address": "250 W 86th St, New York, NY 10024",
-    "Cross Streets": "",
+    "Address": "250 W 86th St",
+    "Cross Streets": "86th & Broadway",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10024",
@@ -5998,8 +6013,8 @@
     "Activity Types": "Birthday Party, Class, Private Lesson",
     "Location ID": "LOC-0253",
     "Location Name": "",
-    "Address": "",
-    "Cross Streets": "",
+    "Address": "44 W 74th St",
+    "Cross Streets": "74th & Columbus",
     "Neighborhood": "",
     "Borough": "",
     "Zip Code": "",
@@ -6044,8 +6059,8 @@
     "Activity Types": "Birthday Party",
     "Location ID": "LOC-0254",
     "Location Name": "",
-    "Address": "117 W 72nd St, New York, NY 10023",
-    "Cross Streets": "",
+    "Address": "117 W 72nd St",
+    "Cross Streets": "72nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
     "Zip Code": "10023",
@@ -6642,7 +6657,7 @@
     "Activity Types": "Class, Event, Afterschool Program",
     "Location ID": "LOC-0257",
     "Location Name": "Juliette & Ella's Playdate",
-    "Address": "246 Columbus Ave, New York, NY 10023",
+    "Address": "UWS sessions listed at Pure Yoga West (204 W 77th St), Momentum Fitness (246 Columbus Ave), Yeoryia Studios (2067 Broadway) and Central Park lawns at W 67th, W 81st and W 93rd St.",
     "Cross Streets": "72nd & Columbus",
     "Neighborhood": "Upper West Side",
     "Borough": "Manhattan",
@@ -6691,7 +6706,9 @@
     "Source URL": "https://www.mmjccm.org/children-families",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "334 Amsterdam Ave",
+    "Cross Streets": "76th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0002",
@@ -6723,7 +6740,9 @@
     "Source URL": "https://ymcanyc.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "5 W 63rd St",
+    "Cross Streets": "63rd & Central Park West"
   },
   {
     "Organization ID": "ORG-0004",
@@ -6739,7 +6758,9 @@
     "Source URL": "https://www.childrensaidnyc.org/programs/location/frederick-douglass-community-center",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "885 Columbus Ave",
+    "Cross Streets": "103rd & Columbus"
   },
   {
     "Organization ID": "ORG-0005",
@@ -6755,7 +6776,9 @@
     "Source URL": "https://goddard.org/lsnc/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "250 W 65th St",
+    "Cross Streets": "65th & West End"
   },
   {
     "Organization ID": "ORG-0006",
@@ -6771,7 +6794,9 @@
     "Source URL": "https://goddard.org/programs/children-and-youth/beacon/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "154 W 93rd St",
+    "Cross Streets": "93rd & Amsterdam"
   },
   {
     "Organization ID": "ORG-0007",
@@ -6787,7 +6812,9 @@
     "Source URL": "https://www.supermudpottery.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2744 Broadway",
+    "Cross Streets": "105th & Broadway"
   },
   {
     "Organization ID": "ORG-0008",
@@ -6803,7 +6830,9 @@
     "Source URL": "https://www.nypl.org/locations/bloomingdale",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "150 W 100th St",
+    "Cross Streets": "100th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0009",
@@ -6819,7 +6848,9 @@
     "Source URL": "https://www.nypl.org/locations/riverside",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "127 Amsterdam Ave",
+    "Cross Streets": "65th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0010",
@@ -6835,7 +6866,9 @@
     "Source URL": "https://www.robofun.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "110 West End Ave",
+    "Cross Streets": "65th & West End"
   },
   {
     "Organization ID": "ORG-0011",
@@ -6851,7 +6884,9 @@
     "Source URL": "https://zplayschool.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "211 W 80th St",
+    "Cross Streets": "80th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0012",
@@ -6867,7 +6902,9 @@
     "Source URL": "https://www.writopialab.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "155 W 81st St",
+    "Cross Streets": "81st & Amsterdam"
   },
   {
     "Organization ID": "ORG-0013",
@@ -6883,7 +6920,9 @@
     "Source URL": "https://www.timmorehousefencing.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2710 Broadway",
+    "Cross Streets": "104th & Broadway"
   },
   {
     "Organization ID": "ORG-0014",
@@ -6899,7 +6938,9 @@
     "Source URL": "https://nycelite.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "200 Riverside Blvd",
+    "Cross Streets": "69th & Riverside"
   },
   {
     "Organization ID": "ORG-0015",
@@ -6915,7 +6956,9 @@
     "Source URL": "https://www.elliottsclasses.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "550 W 110th St",
+    "Cross Streets": "110th & Broadway"
   },
   {
     "Organization ID": "ORG-0016",
@@ -6931,7 +6974,9 @@
     "Source URL": "https://www.funfitnyc.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "752 West End Ave",
+    "Cross Streets": "97th & West End"
   },
   {
     "Organization ID": "ORG-0017",
@@ -6947,7 +6992,9 @@
     "Source URL": "https://www.centralparktenniscenter.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "Central Park",
+    "Cross Streets": "96th & Central Park West"
   },
   {
     "Organization ID": "ORG-0018",
@@ -6963,7 +7010,9 @@
     "Source URL": "https://www.discoveryprograms.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "251 W 100th St",
+    "Cross Streets": "100th & West End"
   },
   {
     "Organization ID": "ORG-0019",
@@ -6979,7 +7028,9 @@
     "Source URL": "https://harmonybykarate.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "76 W 85th St",
+    "Cross Streets": "85th & Columbus"
   },
   {
     "Organization ID": "ORG-0021",
@@ -6995,7 +7046,9 @@
     "Source URL": "https://broadwaydancecenter.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "37 W 65th St",
+    "Cross Streets": "65th & Broadway"
   },
   {
     "Organization ID": "ORG-0022",
@@ -7011,7 +7064,9 @@
     "Source URL": "https://www.playonstudios.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "263 W 86th St",
+    "Cross Streets": "86th & West End"
   },
   {
     "Organization ID": "ORG-0023",
@@ -7027,7 +7082,9 @@
     "Source URL": "https://www.playday.com/uws",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "469 Amsterdam Ave",
+    "Cross Streets": "82nd & Amsterdam"
   },
   {
     "Organization ID": "ORG-0024",
@@ -7043,7 +7100,9 @@
     "Source URL": "https://spotlightkidsny.com",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "3 W 65th St",
+    "Cross Streets": "65th & Central Park West"
   },
   {
     "Organization ID": "ORG-0025",
@@ -7075,7 +7134,9 @@
     "Source URL": "https://www.dancewithmissrachel.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "529 Columbus Ave",
+    "Cross Streets": "86th & Columbus"
   },
   {
     "Organization ID": "ORG-0027",
@@ -7091,7 +7152,9 @@
     "Source URL": "https://chessmaxacademy.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "110 W 79th St",
+    "Cross Streets": "79th & Columbus"
   },
   {
     "Organization ID": "ORG-0028",
@@ -7107,7 +7170,9 @@
     "Source URL": "https://www.schoolofmath.us/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "226 W 79th St",
+    "Cross Streets": "79th & Broadway"
   },
   {
     "Organization ID": "ORG-0029",
@@ -7123,7 +7188,9 @@
     "Source URL": "https://wisewonder.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "167 W 81st St",
+    "Cross Streets": "81st & Amsterdam"
   },
   {
     "Organization ID": "ORG-0030",
@@ -7139,7 +7206,9 @@
     "Source URL": "https://bonjourny.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2504 Broadway",
+    "Cross Streets": "93rd & Broadway"
   },
   {
     "Organization ID": "ORG-0031",
@@ -7171,7 +7240,9 @@
     "Source URL": "https://newyorkempirebaseball.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "251 W 60th St",
+    "Cross Streets": "60th & West End"
   },
   {
     "Organization ID": "ORG-0033",
@@ -7187,7 +7258,9 @@
     "Source URL": "https://www.soccerstars.com/super-soccer-stars/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "606 Columbus Ave",
+    "Cross Streets": "89th & Columbus"
   },
   {
     "Organization ID": "ORG-0034",
@@ -7203,7 +7276,9 @@
     "Source URL": "https://www.mmanewyorkcity.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "103 W 73rd St",
+    "Cross Streets": "73rd & Columbus"
   },
   {
     "Organization ID": "ORG-0035",
@@ -7219,7 +7294,9 @@
     "Source URL": "https://www.stepsnyc.com/academy/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2121 Broadway",
+    "Cross Streets": "74th & Broadway"
   },
   {
     "Organization ID": "ORG-0036",
@@ -7235,7 +7312,9 @@
     "Source URL": "https://www.bakerpianolessons.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "31 W 69th St",
+    "Cross Streets": "69th & Central Park West"
   },
   {
     "Organization ID": "ORG-0037",
@@ -7251,7 +7330,9 @@
     "Source URL": "https://www.uwspianoschool.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "123 W 71st St",
+    "Cross Streets": "71st & Columbus"
   },
   {
     "Organization ID": "ORG-0038",
@@ -7267,7 +7348,9 @@
     "Source URL": "https://www.uwskenshikai.com/index18316m.php",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "928 Columbus Ave",
+    "Cross Streets": "105th & Columbus"
   },
   {
     "Organization ID": "ORG-0039",
@@ -7283,7 +7366,9 @@
     "Source URL": "https://www.theartstudiony.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "243 W 72nd St",
+    "Cross Streets": "72nd & Broadway"
   },
   {
     "Organization ID": "ORG-0040",
@@ -7299,7 +7384,9 @@
     "Source URL": "https://launchmath.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "173 W 81st St",
+    "Cross Streets": "81st & Amsterdam"
   },
   {
     "Organization ID": "ORG-0041",
@@ -7315,7 +7402,9 @@
     "Source URL": "https://launchmath.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "752 West End Ave",
+    "Cross Streets": "97th & West End"
   },
   {
     "Organization ID": "ORG-0042",
@@ -7331,7 +7420,9 @@
     "Source URL": "https://ny-new-york.childrensartclasses.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "752 West End Ave",
+    "Cross Streets": "97th & West End"
   },
   {
     "Organization ID": "ORG-0043",
@@ -7347,7 +7438,9 @@
     "Source URL": "https://westamadeus.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "101 W 79th St",
+    "Cross Streets": "79th & Columbus"
   },
   {
     "Organization ID": "ORG-0044",
@@ -7363,7 +7456,9 @@
     "Source URL": "https://www.bsmny.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "323 W 108th St",
+    "Cross Streets": "108th & Broadway"
   },
   {
     "Organization ID": "ORG-0045",
@@ -7379,7 +7474,9 @@
     "Source URL": "https://silvermusic.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "218 W 72nd St",
+    "Cross Streets": "72nd & Broadway"
   },
   {
     "Organization ID": "ORG-0046",
@@ -7395,7 +7492,9 @@
     "Source URL": "https://www.imagineskateboarding.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "Riverside Park",
+    "Cross Streets": "108th & Riverside"
   },
   {
     "Organization ID": "ORG-0047",
@@ -7411,7 +7510,9 @@
     "Source URL": "https://www.sayninja.com/locations/amsterdam-ave/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "486 Amsterdam Ave",
+    "Cross Streets": "83rd & Amsterdam"
   },
   {
     "Organization ID": "ORG-0048",
@@ -7427,7 +7528,9 @@
     "Source URL": "https://russianchildrenstudio.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "225 W 99th St",
+    "Cross Streets": "99th & Broadway"
   },
   {
     "Organization ID": "ORG-0049",
@@ -7443,7 +7546,9 @@
     "Source URL": "https://www.shufflesnyc.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "48 W 68th St",
+    "Cross Streets": "68th & Columbus"
   },
   {
     "Organization ID": "ORG-0050",
@@ -7459,7 +7564,9 @@
     "Source URL": "https://broadwayrise.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2504 Broadway",
+    "Cross Streets": "93rd & Broadway"
   },
   {
     "Organization ID": "ORG-0051",
@@ -7491,7 +7598,9 @@
     "Source URL": "https://pianolessonsnyc7.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "817 West End Ave",
+    "Cross Streets": "100th & West End"
   },
   {
     "Organization ID": "ORG-0127",
@@ -7507,7 +7616,9 @@
     "Source URL": "https://kidville.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "205 W 88th St",
+    "Cross Streets": "88th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0128",
@@ -7523,7 +7634,9 @@
     "Source URL": "https://www.dazzlingdiscoveries.com/stemcamps",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "971 Columbus Ave",
+    "Cross Streets": "107th & Columbus"
   },
   {
     "Organization ID": "ORG-0129",
@@ -7539,7 +7652,9 @@
     "Source URL": "https://broadwaytkd.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2744 Broadway",
+    "Cross Streets": "105th & Broadway"
   },
   {
     "Organization ID": "ORG-0130",
@@ -7555,7 +7670,9 @@
     "Source URL": "https://riversideparknyc.org/parks/91st-street-hippo-parkhouse/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "Riverside Park",
+    "Cross Streets": "91st & Riverside"
   },
   {
     "Organization ID": "ORG-0131",
@@ -7571,7 +7688,9 @@
     "Source URL": "https://cmom.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "212 W 83rd St",
+    "Cross Streets": "83rd & Amsterdam"
   },
   {
     "Organization ID": "ORG-0132",
@@ -7587,7 +7706,9 @@
     "Source URL": "https://www.amnh.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "200 Central Park West",
+    "Cross Streets": "79th & Central Park West"
   },
   {
     "Organization ID": "ORG-0145",
@@ -7603,7 +7724,9 @@
     "Source URL": "https://littleshopny.com/kids-parties/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "711 Amsterdam Ave",
+    "Cross Streets": "94th & Amsterdam"
   },
   {
     "Organization ID": "ORG-0089",
@@ -7619,7 +7742,9 @@
     "Source URL": "https://aopsacademy.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "2505 Broadway",
+    "Cross Streets": "93rd & Broadway"
   },
   {
     "Organization ID": "ORG-0254",
@@ -7635,7 +7760,9 @@
     "Source URL": "https://images.getbento.com/accounts/8607393c5ad1ad81049fa3430a2f0346/media/nhtbBmwKSIuLAsa7glM5_0-1795204135189517613.pdf",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "102 W 73rd St",
+    "Cross Streets": "73rd & Columbus"
   },
   {
     "Organization ID": "ORG-0061",
@@ -7651,7 +7778,9 @@
     "Source URL": "https://prenatalyogacenter.com/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "141 W 72nd St",
+    "Cross Streets": "72nd & Amsterdam"
   },
   {
     "Organization ID": "ORG-0062",
@@ -7667,6 +7796,8 @@
     "Source URL": "https://www.bloomingbebe.org/",
     "Last Verified": null,
     "Notes": null,
-    "External ID": null
+    "External ID": null,
+    "Address": "37 W 65th St",
+    "Cross Streets": "65th & Broadway"
   }
 ]
