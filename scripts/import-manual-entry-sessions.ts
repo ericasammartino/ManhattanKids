@@ -106,6 +106,12 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "play street museum – uws": "Play Street Museum – Upper West Side",
   "play street museum - uws": "Play Street Museum – Upper West Side",
   "play street museum uws": "Play Street Museum – Upper West Side",
+  "gymboree play & music – upper west side": "Gymboree",
+  "gymboree play & music - upper west side": "Gymboree",
+  "hex & co. west": "Hex & Co",
+  "hex & co west": "Hex & Co",
+  // Sheet uses the parent name for the 114 W 91st early-childhood site.
+  "goddard riverside": "Goddard Riverside - Beacon",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */
