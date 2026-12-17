@@ -5141,74 +5141,6 @@
     "notes": null
   },
   {
-    "slug": "fusion-academy",
-    "organizationId": "ORG-0072",
-    "name": "Fusion Academy",
-    "organizationType": "School/Education",
-    "venueType": "School / Education Center",
-    "description": "Accredited private middle and high school with one-to-one classes; also offers classes for credit, tutoring/mentoring, summer programs and Homework Café.",
-    "categories": [
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "Academic",
-      "Tutoring",
-      "Homework Help"
-    ],
-    "activityTypes": [
-      "Class",
-      "Private Lesson",
-      "Camp"
-    ],
-    "locationId": "LOC-0072",
-    "locationName": "Fusion Academy Upper West Side",
-    "address": "157 Columbus Ave",
-    "crossStreets": "67th & Columbus",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10023",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 7:30 AM–7:30 PM",
-    "hoursNotes": "Rolling enrollment; students can start mid-semester. Schedules are individualized.",
-    "daysOpen": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-    ],
-    "hoursUrl": "https://www.fusionacademy.com/campuses/manhattan-upper-west-side/",
-    "admission": "Tutoring $140/session",
-    "admissionNotes": "2026–27: tutoring 10-pack $1,260; 20-pack $2,380; part-time registration $200. Standard courses per term: middle school $6,090; high school $5,525.",
-    "costStructure": "Class",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://www.fusionacademy.com/campuses/manhattan-upper-west-side/",
-    "contactEmail": "upperwestside@fusionacademy.com",
-    "phone": "212-362-1014",
-    "instagramUrl": "https://www.instagram.com/fusionacademyupperwestside/",
-    "facebookUrl": "https://www.facebook.com/fusionacademy/",
-    "featuredImage": "/images/organizations/fusion-academy.jpg",
-    "featuredImageAlt": "Students gathered on a sofa at Fusion Academy Upper West Side",
-    "logoUrl": "/logos/fusion-academy.png",
-    "logoAlt": "Fusion Academy Upper West Side logo",
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://www.fusionacademy.com/campuses/manhattan-upper-west-side/",
-      "https://www.fusionacademy.com/campuses/manhattan-upper-west-side/; https://www.fusionacademy.com/campuses/manhattan-upper-west-side/tuition/"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
     "slug": "goddard-riverside-beacon",
     "organizationId": "ORG-0006",
     "name": "Goddard Riverside - Beacon",
@@ -5460,7 +5392,7 @@
     "organizationId": "ORG-0046",
     "name": "Imagine Skateboarding",
     "organizationType": "Business",
-    "venueType": "Park",
+    "venueType": "Sports Facility / Gym",
     "description": "Skateboarding instruction from Imagine Swimming for absolute beginners through advanced skaters — open group sessions and private lessons.",
     "categories": [
       "Sports & Movement"
@@ -5473,7 +5405,7 @@
     ],
     "locationId": "LOC-0120",
     "locationName": "Andy Kessler Skatepark (Riverside Park)",
-    "address": "Riverside Park",
+    "address": "Andy Kessler Skatepark",
     "crossStreets": "108th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -5481,7 +5413,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
-    "locationNotes": "Also runs sessions at Pier 25 Skatepark in Tribeca.",
+    "locationNotes": "Lessons meet at Andy Kessler Skatepark in Riverside Park. Also runs sessions at Pier 25 Skatepark in Tribeca.",
     "hoursOfOperation": null,
     "hoursNotes": "Outdoor lessons April–December; published spring UWS classes Wednesday and Sunday, 3:20–6 PM starts. Not park operating hours.",
     "daysOpen": [],
@@ -5639,66 +5571,6 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://kidvoyage.com/camps/usa/kids-of-summer-sports-nyc; https://enrichment.kids/ny/new-york/kids-of-summer-sports-nyc-school-break-camps; https://mommypoppins.com/index%2Ephp/new-york-city-kids/directory/camps/kids-of-summer-sports-camps"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
-    "slug": "kumon",
-    "organizationId": "ORG-0087",
-    "name": "Kumon",
-    "organizationType": "Business",
-    "venueType": "School / Education Center",
-    "description": "Individualized worksheet-based after-school math and reading enrichment.",
-    "categories": [
-      "Learning & Enrichment",
-      "STEM"
-    ],
-    "subcategories": [
-      "Math",
-      "Reading"
-    ],
-    "activityTypes": [
-      "Class"
-    ],
-    "locationId": "LOC-0087",
-    "locationName": "Kumon Math and Reading Center of Upper West Side",
-    "address": "700 Columbus Ave",
-    "crossStreets": "94th & Columbus",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10025",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": null,
-    "hoursOfOperation": null,
-    "hoursNotes": "Center hours not captured; Kumon centers typically meet twice weekly.",
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": "Monthly tuition; contact center.",
-    "costStructure": "Monthly",
-    "minimumAge": 3,
-    "maximumAge": 18,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://www.kumon.com",
-    "contactEmail": null,
-    "phone": "212-866-1864",
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://www.kumon.com",
-      "https://w.nymetroparents.com/listing/Kumon-of-Manhattan; https://www.kumon.com"
     ],
     "lastVerified": "2026-12-02",
     "notes": null
@@ -7915,5 +7787,445 @@
     ],
     "lastVerified": "2026-12-02",
     "notes": null
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "little-engine-playground",
+    "organizationId": "ORG-0263",
+    "name": "Little Engine Playground",
+    "description": "Train-themed play area with rubber surfacing and sensory features for toddlers.",
+    "locationId": "LOC-0242",
+    "crossStreets": "67th–68th & Riverside",
+    "zipCode": "10023",
+    "locationNotes": "Riverside Park South.",
+    "featuredImage": "/images/organizations/little-engine-playground.jpg",
+    "featuredImageAlt": "Train-themed play structures at Little Engine Playground in Riverside Park South"
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "classic-playground",
+    "organizationId": "ORG-0264",
+    "name": "Classic Playground",
+    "description": "Playground near the Hudson River Greenway.",
+    "locationId": "LOC-0243",
+    "crossStreets": "74th & Hudson River Greenway",
+    "zipCode": "10023",
+    "locationNotes": "Hudson River Greenway.",
+    "featuredImage": "/images/organizations/classic-playground.jpg",
+    "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground"
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "elephant-playground",
+    "organizationId": "ORG-0265",
+    "name": "Neufeld (Elephant) Playground",
+    "description": "Sandpit, swings, slides and seasonal water play.",
+    "locationId": "LOC-0244",
+    "crossStreets": "76th & Riverside",
+    "zipCode": "10024",
+    "locationNotes": "40 Riverside Dr. Restroom nearby.",
+    "featuredImage": "/images/organizations/elephant-playground.jpg",
+    "featuredImageAlt": "Stone elephant sculpture and play structures at Neufeld (Elephant) Playground"
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "105th-street-tot-lot",
+    "organizationId": "ORG-0266",
+    "name": "105th Street Tot Lot",
+    "description": "Tot lot near West 105th Street.",
+    "locationId": "LOC-0245",
+    "crossStreets": "105th–106th & Riverside",
+    "zipCode": "10025",
+    "locationNotes": "Riverside Dr.",
+    "featuredImage": "/images/organizations/105th-street-tot-lot.jpg",
+    "featuredImageAlt": "Tot Lot One Hundred Five play structures and entrance sign in Riverside Park"
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "110th-street-tot-lot",
+    "organizationId": "ORG-0267",
+    "name": "110th Street Tot Lot",
+    "description": "Tot lot near West 110th Street.",
+    "locationId": "LOC-0246",
+    "crossStreets": "110th–111th & Riverside",
+    "zipCode": "10025",
+    "locationNotes": "Riverside Dr.",
+    "featuredImage": "/images/organizations/110th-street-tot-lot.jpg",
+    "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park"
+  },
+  {
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationName": "Riverside Park",
+    "address": "Riverside Park",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "hoursOfOperation": "7am–dusk",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Seating",
+      "Stroller Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [
+      "Summer"
+    ],
+    "website": "https://riversideparknyc.org/map/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://riversideparknyc.org/map/"
+    ],
+    "lastVerified": "2026-12-17",
+    "notes": null,
+    "slug": "112th-street-tot-lot",
+    "organizationId": "ORG-0268",
+    "name": "112th Street Tot Lot",
+    "description": "Adventure play structure, swings and spray shower.",
+    "locationId": "LOC-0247",
+    "crossStreets": "112th–113th & Riverside",
+    "zipCode": "10025",
+    "locationNotes": "Riverside Dr.",
+    "featuredImage": "/images/organizations/112th-street-tot-lot.jpg",
+    "featuredImageAlt": "Climbing structure and spray area at 112th Street Tot Lot in Riverside Park"
   }
 ]
