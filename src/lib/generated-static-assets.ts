@@ -16,22 +16,22 @@ import images_organizations_baker_piano_studio_8 from "../../public/images/organ
 import images_organizations_blooming_bebe_9 from "../../public/images/organizations/blooming-bebe.png";
 import images_organizations_bloomingdale_family_program_10 from "../../public/images/organizations/bloomingdale-family-program.jpg";
 import images_organizations_bloomingdale_library_11 from "../../public/images/organizations/bloomingdale-library.png";
-import images_organizations_bloomingdale_playground_12 from "../../public/images/organizations/bloomingdale-playground.jpg";
-import images_organizations_bloomingdale_school_of_music_13 from "../../public/images/organizations/bloomingdale-school-of-music.png";
-import images_organizations_bonjour_14 from "../../public/images/organizations/bonjour.png";
-import images_organizations_born_kickers_15 from "../../public/images/organizations/born-kickers.jpg";
-import images_organizations_brain_grow_16 from "../../public/images/organizations/brain-grow.jpg";
-import images_organizations_broadway_dance_center_children_and_teens_17 from "../../public/images/organizations/broadway-dance-center-children-and-teens.png";
-import images_organizations_broadway_rise_18 from "../../public/images/organizations/broadway-rise.png";
-import images_organizations_broadway_taekwondo_19 from "../../public/images/organizations/broadway-taekwondo.jpg";
-import images_organizations_center_at_west_park_20 from "../../public/images/organizations/center-at-west-park.jpg";
-import images_organizations_central_park_lake_21 from "../../public/images/organizations/central-park-lake.jpg";
-import images_organizations_central_park_tennis_center_22 from "../../public/images/organizations/central-park-tennis-center.png";
-import images_organizations_central_park_23 from "../../public/images/organizations/central-park.jpg";
-import images_organizations_central_rock_gym_24 from "../../public/images/organizations/central-rock-gym.jpg";
-import images_organizations_chaotic_good_25 from "../../public/images/organizations/chaotic-good.jpg";
-import images_organizations_chess_max_academy_26 from "../../public/images/organizations/chess-max-academy.png";
-import images_organizations_childrens_acting_academy_27 from "../../public/images/organizations/childrens-acting-academy.jpg";
+import images_organizations_bonjour_12 from "../../public/images/organizations/bonjour.png";
+import images_organizations_born_kickers_13 from "../../public/images/organizations/born-kickers.jpg";
+import images_organizations_brain_grow_14 from "../../public/images/organizations/brain-grow.jpg";
+import images_organizations_broadway_dance_center_children_and_teens_15 from "../../public/images/organizations/broadway-dance-center-children-and-teens.png";
+import images_organizations_broadway_rise_16 from "../../public/images/organizations/broadway-rise.png";
+import images_organizations_broadway_taekwondo_17 from "../../public/images/organizations/broadway-taekwondo.jpg";
+import images_organizations_center_at_west_park_18 from "../../public/images/organizations/center-at-west-park.jpg";
+import images_organizations_central_park_lake_19 from "../../public/images/organizations/central-park-lake.jpg";
+import images_organizations_central_park_tennis_center_20 from "../../public/images/organizations/central-park-tennis-center.png";
+import images_organizations_central_park_tutors_21 from "../../public/images/organizations/central-park-tutors.png";
+import images_organizations_central_park_22 from "../../public/images/organizations/central-park.jpg";
+import images_organizations_central_rock_gym_23 from "../../public/images/organizations/central-rock-gym.jpg";
+import images_organizations_chaotic_good_24 from "../../public/images/organizations/chaotic-good.jpg";
+import images_organizations_chess_max_academy_25 from "../../public/images/organizations/chess-max-academy.png";
+import images_organizations_childrens_acting_academy_26 from "../../public/images/organizations/childrens-acting-academy.jpg";
+import images_organizations_childrens_aid_frederick_douglass_community_center_27 from "../../public/images/organizations/childrens-aid-frederick-douglass-community-center.jpg";
 import images_organizations_childrens_art_classes_28 from "../../public/images/organizations/childrens-art-classes.jpg";
 import images_organizations_cmom_29 from "../../public/images/organizations/cmom.jpg";
 import images_organizations_cocoon_30 from "../../public/images/organizations/cocoon.jpg";
@@ -205,22 +205,22 @@ export const STATIC_ASSET_SRC: Record<string, string> = {
   "/images/organizations/blooming-bebe.png": images_organizations_blooming_bebe_9.src,
   "/images/organizations/bloomingdale-family-program.jpg": images_organizations_bloomingdale_family_program_10.src,
   "/images/organizations/bloomingdale-library.png": images_organizations_bloomingdale_library_11.src,
-  "/images/organizations/bloomingdale-playground.jpg": images_organizations_bloomingdale_playground_12.src,
-  "/images/organizations/bloomingdale-school-of-music.png": images_organizations_bloomingdale_school_of_music_13.src,
-  "/images/organizations/bonjour.png": images_organizations_bonjour_14.src,
-  "/images/organizations/born-kickers.jpg": images_organizations_born_kickers_15.src,
-  "/images/organizations/brain-grow.jpg": images_organizations_brain_grow_16.src,
-  "/images/organizations/broadway-dance-center-children-and-teens.png": images_organizations_broadway_dance_center_children_and_teens_17.src,
-  "/images/organizations/broadway-rise.png": images_organizations_broadway_rise_18.src,
-  "/images/organizations/broadway-taekwondo.jpg": images_organizations_broadway_taekwondo_19.src,
-  "/images/organizations/center-at-west-park.jpg": images_organizations_center_at_west_park_20.src,
-  "/images/organizations/central-park-lake.jpg": images_organizations_central_park_lake_21.src,
-  "/images/organizations/central-park-tennis-center.png": images_organizations_central_park_tennis_center_22.src,
-  "/images/organizations/central-park.jpg": images_organizations_central_park_23.src,
-  "/images/organizations/central-rock-gym.jpg": images_organizations_central_rock_gym_24.src,
-  "/images/organizations/chaotic-good.jpg": images_organizations_chaotic_good_25.src,
-  "/images/organizations/chess-max-academy.png": images_organizations_chess_max_academy_26.src,
-  "/images/organizations/childrens-acting-academy.jpg": images_organizations_childrens_acting_academy_27.src,
+  "/images/organizations/bonjour.png": images_organizations_bonjour_12.src,
+  "/images/organizations/born-kickers.jpg": images_organizations_born_kickers_13.src,
+  "/images/organizations/brain-grow.jpg": images_organizations_brain_grow_14.src,
+  "/images/organizations/broadway-dance-center-children-and-teens.png": images_organizations_broadway_dance_center_children_and_teens_15.src,
+  "/images/organizations/broadway-rise.png": images_organizations_broadway_rise_16.src,
+  "/images/organizations/broadway-taekwondo.jpg": images_organizations_broadway_taekwondo_17.src,
+  "/images/organizations/center-at-west-park.jpg": images_organizations_center_at_west_park_18.src,
+  "/images/organizations/central-park-lake.jpg": images_organizations_central_park_lake_19.src,
+  "/images/organizations/central-park-tennis-center.png": images_organizations_central_park_tennis_center_20.src,
+  "/images/organizations/central-park-tutors.png": images_organizations_central_park_tutors_21.src,
+  "/images/organizations/central-park.jpg": images_organizations_central_park_22.src,
+  "/images/organizations/central-rock-gym.jpg": images_organizations_central_rock_gym_23.src,
+  "/images/organizations/chaotic-good.jpg": images_organizations_chaotic_good_24.src,
+  "/images/organizations/chess-max-academy.png": images_organizations_chess_max_academy_25.src,
+  "/images/organizations/childrens-acting-academy.jpg": images_organizations_childrens_acting_academy_26.src,
+  "/images/organizations/childrens-aid-frederick-douglass-community-center.jpg": images_organizations_childrens_aid_frederick_douglass_community_center_27.src,
   "/images/organizations/childrens-art-classes.jpg": images_organizations_childrens_art_classes_28.src,
   "/images/organizations/cmom.jpg": images_organizations_cmom_29.src,
   "/images/organizations/cocoon.jpg": images_organizations_cocoon_30.src,
