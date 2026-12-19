@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, ChevronRight, Users } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
@@ -22,6 +23,10 @@ type Props = {
   events: UpcomingEventItem[];
   previewCount?: number;
   calendarLinkHref?: string;
+  /** Show every listing for the selected day. Used on the full week page. */
+  showAll?: boolean;
+  initialTypeId?: HomeCalendarTypeId;
+  initialSortKey?: number | null;
 };
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
@@ -53,9 +58,16 @@ export default function HomeWeekList({
   events,
   previewCount = 6,
   calendarLinkHref = "/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities",
+  showAll = false,
+  initialTypeId = "all",
+  initialSortKey = null,
 }: Props) {
-  const [typeId, setTypeId] = useState<HomeCalendarTypeId>("all");
-  const [selectedSortKey, setSelectedSortKey] = useState<number | null>(null);
+  const [typeId, setTypeId] = useState<HomeCalendarTypeId>(initialTypeId);
+  const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
+    initialSortKey
+  );
+  const router = useRouter();
+  const pathname = usePathname();
 
   const typed = useMemo(
     () => filterHomeCalendarByType(events, typeId),
@@ -65,19 +77,46 @@ export default function HomeWeekList({
     () => buildUpcomingEventDayChips(typed),
     [typed]
   );
-  const activeSortKey = selectedSortKey ?? dayChips[0]?.sortKey ?? null;
+  const selectedIsInWeek =
+    selectedSortKey != null &&
+    dayChips.some((chip) => chip.sortKey === selectedSortKey);
+  const activeSortKey = selectedIsInWeek
+    ? selectedSortKey
+    : (dayChips[0]?.sortKey ?? null);
   const dayEvents = useMemo(() => {
     if (activeSortKey === null) return [];
     return filterUpcomingEventsByDay(typed, activeSortKey);
   }, [typed, activeSortKey]);
 
-  const visible = dayEvents.slice(0, previewCount);
+  const visible = showAll ? dayEvents : dayEvents.slice(0, previewCount);
   const todayKey = dayChips[0]?.sortKey ?? null;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
+  const seeAllParams = new URLSearchParams();
+  if (activeSortKey != null) seeAllParams.set("day", String(activeSortKey));
+  if (typeId !== "all") seeAllParams.set("type", typeId);
+  const seeAllQuery = seeAllParams.toString();
+  const seeAllHref = seeAllQuery ? `/week?${seeAllQuery}` : "/week";
+  const seeAllDayLabel =
+    activeSortKey != null && activeSortKey === todayKey
+      ? "today"
+      : activeParts
+        ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
+        : "this day";
   const activeDayAria = activeParts
     ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
     : "selected day";
+
+  useEffect(() => {
+    if (!showAll) return;
+    const params = new URLSearchParams();
+    if (activeSortKey != null) params.set("day", String(activeSortKey));
+    if (typeId !== "all") params.set("type", typeId);
+    const next = params.toString();
+    const current = window.location.search.replace(/^\?/, "");
+    if (next === current) return;
+    router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
+  }, [showAll, activeSortKey, typeId, pathname, router]);
 
   if (events.length === 0) return null;
 
@@ -131,7 +170,11 @@ export default function HomeWeekList({
       </div>
 
       <div
-        className="mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={`mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          showAll
+            ? "sticky top-[6.75rem] z-20 -mx-5 bg-background/95 px-5 py-2 backdrop-blur md:top-20 md:-mx-6 md:px-6"
+            : ""
+        }`}
         role="tablist"
         aria-label="This week"
       >
@@ -238,14 +281,15 @@ export default function HomeWeekList({
         </ul>
       )}
 
-      {dayEvents.length > 0 && (
+      {!showAll && dayEvents.length > 0 && (
         <div className="mt-4 flex justify-center">
           <Link
-            href={calendarLinkHref}
+            href={seeAllHref}
             className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
           >
             See all {dayEvents.length}{" "}
-            {dayEvents.length === 1 ? "activity" : "activities"} for today
+            {dayEvents.length === 1 ? "activity" : "activities"} for{" "}
+            {seeAllDayLabel}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>

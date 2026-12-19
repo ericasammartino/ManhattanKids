@@ -12,6 +12,7 @@ export default function Nav() {
     pathname === "/organizations" || pathname.startsWith("/organizations/");
   const isProgramsActive =
     pathname === "/" ||
+    pathname === "/week" ||
     pathname === "/activities" ||
     pathname.startsWith("/activities/");
 
