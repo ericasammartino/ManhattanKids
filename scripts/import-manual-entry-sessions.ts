@@ -115,6 +115,7 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "my gym west 79th": "My Gym Upper West 79th",
   "ny preschool & kids club": "NY Kids Club",
   "swedish cottage marionette theatre": "Swedish Cottage Marionette Theater",
+  "soccer stars": "Super Soccer Stars",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */
@@ -996,6 +997,7 @@ async function main() {
     for (const day of expandedDays) {
       const slotKey = [
         actId,
+        locId ?? "",
         day ?? "",
         startTime ?? "",
         endTime ?? "",
