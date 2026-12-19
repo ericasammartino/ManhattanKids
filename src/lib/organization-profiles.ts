@@ -546,10 +546,13 @@ function namesReferToSameOrganization(a: string, b: string): boolean {
   if (!a || !b) return false;
   if (a === b) return true;
   // Accept "Playday" ↔ "Playday UWS" / "Children's Art Classes" ↔ "… NYC"
-  // only as a prefix extension — not suffix hits like "Launch @ FunFit Kids".
+  // only as a prefix extension. Names are already stripped of "@", so
+  // "Launch" must not also claim "Launch FunFit Kids".
   const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
   if (shorter.length < 4) return false;
-  return longer.startsWith(`${shorter} `);
+  if (!longer.startsWith(`${shorter} `)) return false;
+  if (shorter === "launch" && longer.includes("funfit")) return false;
+  return true;
 }
 
 function matchesOrganizationProfile(

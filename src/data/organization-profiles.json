@@ -594,7 +594,7 @@
   },
   {
     "slug": "my-gym-upper-west-79th",
-    "organizationId": "ORG-0058",
+    "organizationId": "ORG-0264",
     "name": "My Gym Upper West 79th",
     "organizationType": "Business",
     "venueType": "Studio, Sports Facility / Gym",
@@ -1044,7 +1044,7 @@
   },
   {
     "slug": "swedish-cottage-marionette-theater",
-    "organizationId": "ORG-0062",
+    "organizationId": "ORG-0267",
     "name": "Swedish Cottage Marionette Theater",
     "organizationType": "Nonprofit",
     "venueType": "Theater",
@@ -1530,7 +1530,7 @@
   },
   {
     "slug": "symphony-space",
-    "organizationId": "ORG-0069",
+    "organizationId": "ORG-0266",
     "name": "Symphony Space",
     "organizationType": "Nonprofit",
     "venueType": "Performance Venue",
@@ -2741,7 +2741,7 @@
   },
   {
     "slug": "kids-tennis-co",
-    "organizationId": "ORG-0039",
+    "organizationId": "ORG-0263",
     "name": "Kids Tennis Co",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -3161,7 +3161,7 @@
   },
   {
     "slug": "ny-kids-club",
-    "organizationId": "ORG-0048",
+    "organizationId": "ORG-0265",
     "name": "NY Kids Club",
     "organizationType": "Business",
     "venueType": "School / Education Center",

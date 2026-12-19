@@ -112,6 +112,9 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "hex & co west": "Hex & Co",
   // Sheet uses the parent name for the 114 W 91st early-childhood site.
   "goddard riverside": "Goddard Riverside - Beacon",
+  "my gym west 79th": "My Gym Upper West 79th",
+  "ny preschool & kids club": "NY Kids Club",
+  "swedish cottage marionette theatre": "Swedish Cottage Marionette Theater",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */
@@ -756,7 +759,15 @@ async function main() {
   }
 
   for (const row of rows) {
-    const orgName = canonicalOrgName(text(row.Organization)!);
+    const address = text(row.Address);
+    // The sheet lists the 97th Street Launch classes under the 81st Street name.
+    // Keep those classes on the Launch @ FunFit Kids profile.
+    const orgName =
+      canonicalOrgName(text(row.Organization)!) ===
+        "Launch Math + Science Centers" &&
+      Boolean(address && /\b97(?:th)?\b/i.test(address))
+        ? "Launch @ FunFit Kids"
+        : canonicalOrgName(text(row.Organization)!);
     const className = text(row["Session / Class Name"])!;
     const categoryRaw = text(row.Category);
     const category =
@@ -794,7 +805,6 @@ async function main() {
       text(row.Frequency) ??
       text(row["Price Frequency"]) ??
       text(row["Cost Structure"]);
-    const address = text(row.Address);
     const crossStreets = text(row["Cross Streets"]);
     // DB25+: dedicated class blurb (distinct from freeform Notes).
     const classDescription =
@@ -989,6 +999,7 @@ async function main() {
         day ?? "",
         startTime ?? "",
         endTime ?? "",
+        sessionDates ?? "",
       ].join("|");
       const existingSlot = sessionBySlot.get(slotKey);
 
