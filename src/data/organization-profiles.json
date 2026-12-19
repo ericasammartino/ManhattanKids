@@ -5595,7 +5595,7 @@
     ],
     "locationId": "LOC-0115",
     "locationName": "Launch @ FunFit Kids – 97th Street",
-    "address": "752 West End Ave",
+    "address": "260 West 97th Street",
     "crossStreets": "97th & West End",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -5603,7 +5603,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Partner location announced for February 1, 2027. Exact street address not confirmed.",
+    "locationNotes": "Launch classes at FunFit Kids, listed on the session sheet as 260 West 97th Street.",
     "hoursOfOperation": null,
     "hoursNotes": "Spring STEM classes begin February 1, 2027.",
     "daysOpen": [],
@@ -8227,5 +8227,75 @@
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/images/organizations/112th-street-tot-lot.jpg",
     "featuredImageAlt": "Climbing structure and spray area at 112th Street Tot Lot in Riverside Park"
+  },
+  {
+    "slug": "amazing-athletes",
+    "organizationId": "ORG-0268",
+    "name": "Amazing Athletes",
+    "organizationType": "Business",
+    "venueType": "Sports Facility / Gym",
+    "description": "Sports games and hands-on STEAM activities.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Multi-Sport"
+    ],
+    "activityTypes": [
+      "Holiday Camp"
+    ],
+    "locationId": "LOC-0297",
+    "locationName": "P.S. 166",
+    "address": "132 West 89th Street",
+    "crossStreets": "89th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Holiday camps also run at Calhoun School, 325 West 85th Street (85th & West End).",
+    "hoursOfOperation": null,
+    "hoursNotes": "Full-day holiday camps at P.S. 166, 132 West 89th Street, and Calhoun School, 325 West 85th Street. Confirm individual dates within the listed window.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": "Tuition is not published here. Calhoun School registration fee is $25.",
+    "costStructure": "Camp Session",
+    "minimumAge": 3,
+    "maximumAge": 12,
+    "reservationRequired": "Yes",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Kids' Classes"
+    ],
+    "seasonalTags": [
+      "School Break"
+    ],
+    "website": "https://enrichment.amazingathletes.com/camps/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://enrichment.amazingathletes.com/camps/",
+      "https://registration.youthathletesunited.com/events/ps-166-winter-2027-holiday-camps",
+      "https://registration.youthathletesunited.com/events/ps-166-spring-2027-holiday-camps",
+      "https://registration.youthathletesunited.com/events/calhoun-school-winter-2027-holiday-camps"
+    ],
+    "lastVerified": "2026-12-19",
+    "notes": null
   }
 ]
