@@ -7,6 +7,7 @@ import { ArrowRight, ChevronRight, Users } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
+import { normalizeRegistrationLabel } from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import {
@@ -203,6 +204,9 @@ export default function HomeWeekList({
               activity["Age Maximum"]
             );
             const priceLabel = eventPriceLabel(item);
+            const registrationLabel = normalizeRegistrationLabel(
+              activity["Registration Requirement"]
+            );
             const crossStreets =
               activity.location?.["Cross Streets"]?.trim() || null;
             const passed = listingHasPassed(item, clock);
@@ -251,6 +255,7 @@ export default function HomeWeekList({
                         </span>
                       )}
                       {priceLabel && <span>{priceLabel}</span>}
+                      {registrationLabel && <span>{registrationLabel}</span>}
                       {passed && showAll && <span>Ended</span>}
                     </div>
                   </div>

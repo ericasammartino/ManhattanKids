@@ -3,11 +3,13 @@ import { getEnrichedActivities } from "@/lib/data";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
-import { getHomeAfterschoolActivities } from "@/lib/home-activity-sections";
 import {
-  getThingsToDo,
-  getUpcomingEvents,
-  mergeHomeCalendarItems,
+  getHomeAfterschoolActivities,
+  getHomeHolidayCamps,
+  getHomeHolidayHappenings,
+} from "@/lib/home-activity-sections";
+import {
+  getDailyActivityListings,
   omitPastDatedEvents,
 } from "@/lib/upcoming-events";
 import QuickShortcuts from "@/components/QuickShortcuts";
@@ -38,10 +40,9 @@ export default async function Home({ searchParams }: Props) {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
-  const homeCalendarEvents = mergeHomeCalendarItems(
-    getUpcomingEvents(),
-    getThingsToDo()
-  );
+  const homeCalendarEvents = getDailyActivityListings();
+  const holidayHappenings = getHomeHolidayHappenings();
+  const holidayCamps = getHomeHolidayCamps();
   const afterschoolActivities = getHomeAfterschoolActivities();
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
@@ -102,6 +103,36 @@ export default async function Home({ searchParams }: Props) {
       {homeCalendarEvents.length > 0 && (
         <div className="pb-8 md:pb-10">
           <HomeWeekList events={homeCalendarEvents} previewCount={6} hidePast />
+        </div>
+      )}
+
+      {holidayHappenings.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <HomeActivityStripSection
+            title="Holiday Happenings"
+            headingId="home-holiday-happenings-heading"
+            seeAllHref="/holiday-events"
+            seeAllLabel="See all"
+            activities={holidayHappenings}
+            emptyLabel="No holiday happenings listed yet."
+            previewCount={3}
+            variant="photo"
+          />
+        </div>
+      )}
+
+      {holidayCamps.length > 0 && (
+        <div className="pb-8 md:pb-10">
+          <HomeActivityStripSection
+            title="Holiday Camps"
+            headingId="home-holiday-camps-heading"
+            seeAllHref="/holiday-camps"
+            seeAllLabel="See all"
+            activities={holidayCamps}
+            emptyLabel="No holiday camps listed yet."
+            previewCount={3}
+            variant="photo"
+          />
         </div>
       )}
 

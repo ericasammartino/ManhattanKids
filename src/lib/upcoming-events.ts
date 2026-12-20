@@ -1,5 +1,6 @@
 import { parseStartTimeMinutes } from "@/lib/activity-filters";
 import { getEnrichedActivities } from "@/lib/data";
+import { isDailyListingRegistration } from "@/lib/registration";
 import {
   formatCompactStartTime,
   resolveSessionOccurrenceDay,
@@ -495,8 +496,8 @@ function compareUpcomingItems(a: UpcomingEventItem, b: UpcomingEventItem): numbe
  * One listing per upcoming session occurrence (not one per activity), so
  * multi-slot Open Play / multi-date workshops each appear on the day strip.
  */
-function collectTypedUpcoming(
-  predicate: (activityType: string | null | undefined) => boolean,
+function collectUpcoming(
+  predicate: (activity: EnrichedActivity) => boolean,
   now = new Date()
 ): UpcomingEventItem[] {
   const today = todayCalendarDay(now);
@@ -505,7 +506,7 @@ function collectTypedUpcoming(
   for (const activity of getEnrichedActivities()) {
     const status = (activity.Status ?? "").toString().trim().toLowerCase();
     if (status && status !== "active") continue;
-    if (!predicate(activity["Activity Type"])) continue;
+    if (!predicate(activity)) continue;
 
     for (const session of activity.sessions ?? []) {
       const day = resolveSessionOccurrenceDay(session, today);
@@ -573,6 +574,16 @@ export function omitPastDatedEvents(
  * Active Upcoming events (Event / Performance / Workshop) with a resolvable
  * upcoming session date, sorted chronologically (soonest date, then time).
  */
+function collectTypedUpcoming(
+  predicate: (activityType: string | null | undefined) => boolean,
+  now = new Date()
+): UpcomingEventItem[] {
+  return collectUpcoming(
+    (activity) => predicate(activity["Activity Type"]),
+    now
+  );
+}
+
 export function getUpcomingEvents(now = new Date()): UpcomingEventItem[] {
   return collectTypedUpcoming(isUpcomingEventsActivityType, now);
 }
@@ -583,6 +594,21 @@ export function getUpcomingEvents(now = new Date()): UpcomingEventItem[] {
  */
 export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
   return collectTypedUpcoming(isThingsToDoActivityType, now);
+}
+
+/**
+ * Daily home and week listings: current event and drop-in types, plus every
+ * activity marked no registration required, drop-in optional, or advance
+ * registration recommended.
+ */
+export function getDailyActivityListings(
+  now = new Date()
+): UpcomingEventItem[] {
+  return collectUpcoming((activity) => {
+    if (isUpcomingEventsActivityType(activity["Activity Type"])) return true;
+    if (isThingsToDoActivityType(activity["Activity Type"])) return true;
+    return isDailyListingRegistration(activity["Registration Requirement"]);
+  }, now);
 }
 
 function isActiveActivity(activity: EnrichedActivity): boolean {
