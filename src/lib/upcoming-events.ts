@@ -3,6 +3,7 @@ import { getEnrichedActivities } from "@/lib/data";
 import {
   formatCompactStartTime,
   resolveSessionOccurrenceDay,
+  sessionOccursOnCalendarDay,
   todayCalendarDay,
   type CalendarDay,
 } from "@/lib/session-display";
@@ -134,8 +135,12 @@ export type UpcomingEventItem = {
   dateLabel: string;
   /** Compact start time for the next upcoming session (closed card). */
   timeLabel: string | null;
+  /** Compact end time when the session has one. */
+  endTimeLabel: string | null;
   /** Minutes from midnight for chronological ordering within a day. */
   timeMinutes: number | null;
+  /** Minutes from midnight for the session end time. */
+  endTimeMinutes: number | null;
 };
 
 export type UpcomingEventDateGroup = {
@@ -510,6 +515,8 @@ function collectTypedUpcoming(
       const dateLabel = formatCardDate(day, { weekday: true });
       const timeMinutes = parseStartTimeMinutes(session["Start Time"]);
       const timeLabel = formatCompactStartTime(session["Start Time"]);
+      const endTimeMinutes = parseStartTimeMinutes(session["End Time"]);
+      const endTimeLabel = formatCompactStartTime(session["End Time"]);
 
       items.push({
         activity,
@@ -517,7 +524,9 @@ function collectTypedUpcoming(
         sortKey,
         dateLabel,
         timeLabel,
+        endTimeLabel,
         timeMinutes,
+        endTimeMinutes,
       });
     }
   }
@@ -574,4 +583,137 @@ export function getUpcomingEvents(now = new Date()): UpcomingEventItem[] {
  */
 export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
   return collectTypedUpcoming(isThingsToDoActivityType, now);
+}
+
+function isActiveActivity(activity: EnrichedActivity): boolean {
+  const status = (activity.Status ?? "").toString().trim().toLowerCase();
+  return !status || status === "active";
+}
+
+function addDays(day: CalendarDay, delta: number): CalendarDay {
+  const date = new Date(day.year, day.month, day.day + delta);
+  return {
+    year: date.getFullYear(),
+    month: date.getMonth(),
+    day: date.getDate(),
+  };
+}
+
+function listingFromSession(
+  activity: EnrichedActivity,
+  session: Session,
+  day: CalendarDay
+): UpcomingEventItem {
+  return {
+    activity,
+    sessionId: session["Session ID"],
+    sortKey: calendarDayToSortKey(day),
+    dateLabel: formatCardDate(day, { weekday: true }),
+    timeLabel: formatCompactStartTime(session["Start Time"]),
+    endTimeLabel: formatCompactStartTime(session["End Time"]),
+    timeMinutes: parseStartTimeMinutes(session["Start Time"]),
+    endTimeMinutes: parseStartTimeMinutes(session["End Time"]),
+  };
+}
+
+/**
+ * Friday, Saturday, and Sunday for the current weekend when today is Fri–Sun,
+ * otherwise the upcoming Friday–Sunday.
+ */
+export function thisWeekendDays(now = new Date()): CalendarDay[] {
+  const today = todayCalendarDay(now);
+  const jsDay = new Date(today.year, today.month, today.day).getDay();
+  let fridayOffset = 5 - jsDay;
+  if (jsDay === 0) fridayOffset = -2;
+  if (jsDay === 6) fridayOffset = -1;
+  if (jsDay === 5) fridayOffset = 0;
+  const friday = addDays(today, fridayOffset);
+  return [friday, addDays(friday, 1), addDays(friday, 2)];
+}
+
+/** Every active activity session that falls on this weekend's Friday–Sunday. */
+export function getThisWeekendListings(now = new Date()): UpcomingEventItem[] {
+  const days = thisWeekendDays(now);
+  const items: UpcomingEventItem[] = [];
+
+  for (const activity of getEnrichedActivities()) {
+    if (!isActiveActivity(activity)) continue;
+    for (const session of activity.sessions ?? []) {
+      for (const day of days) {
+        if (!sessionOccursOnCalendarDay(session, day)) continue;
+        items.push(listingFromSession(activity, session, day));
+      }
+    }
+  }
+
+  items.sort(compareUpcomingItems);
+  return items;
+}
+
+/**
+ * Upcoming occurrences for matching activities, from today through `horizonDays`.
+ * Recurring sessions appear on each matching date in the window.
+ */
+export function getUpcomingListings(
+  predicate: (activity: EnrichedActivity) => boolean,
+  now = new Date(),
+  horizonDays = 60
+): UpcomingEventItem[] {
+  const today = todayCalendarDay(now);
+  const items: UpcomingEventItem[] = [];
+
+  for (const activity of getEnrichedActivities()) {
+    if (!isActiveActivity(activity)) continue;
+    if (!predicate(activity)) continue;
+    for (const session of activity.sessions ?? []) {
+      for (let offset = 0; offset < horizonDays; offset += 1) {
+        const day = addDays(today, offset);
+        if (!sessionOccursOnCalendarDay(session, day)) continue;
+        items.push(listingFromSession(activity, session, day));
+      }
+    }
+  }
+
+  items.sort(compareUpcomingItems);
+  return items;
+}
+
+/** One upcoming listing per matching activity, ordered by the next start. */
+export function getNextOccurrenceListings(
+  predicate: (activity: EnrichedActivity) => boolean,
+  now = new Date()
+): UpcomingEventItem[] {
+  const today = todayCalendarDay(now);
+  const items: UpcomingEventItem[] = [];
+
+  for (const activity of getEnrichedActivities()) {
+    if (!isActiveActivity(activity)) continue;
+    if (!predicate(activity)) continue;
+    const session = nextUpcomingSession(activity.sessions ?? [], today);
+    if (!session) continue;
+    const day = resolveSessionOccurrenceDay(session, today);
+    if (!day) continue;
+    items.push(listingFromSession(activity, session, day));
+  }
+
+  items.sort(compareUpcomingItems);
+  return items;
+}
+
+/** Occurrences of matching activities on one calendar day. */
+export function getListingsOnDay(
+  predicate: (activity: EnrichedActivity) => boolean,
+  day: CalendarDay
+): UpcomingEventItem[] {
+  const items: UpcomingEventItem[] = [];
+  for (const activity of getEnrichedActivities()) {
+    if (!isActiveActivity(activity)) continue;
+    if (!predicate(activity)) continue;
+    for (const session of activity.sessions ?? []) {
+      if (!sessionOccursOnCalendarDay(session, day)) continue;
+      items.push(listingFromSession(activity, session, day));
+    }
+  }
+  items.sort(compareUpcomingItems);
+  return items;
 }

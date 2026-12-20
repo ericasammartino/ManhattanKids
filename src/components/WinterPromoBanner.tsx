@@ -32,13 +32,13 @@ export default function WinterPromoBanner() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
-              href="/activities?type=Event,Workshop,Performance&search=holiday&looking=activities"
+              href="/holiday-events"
               className="inline-flex items-center justify-center rounded-full bg-[#1D2B4B] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#273A63]"
             >
               Holiday Happenings
             </Link>
             <Link
-              href="/activities?type=Holiday%20Camp&looking=activities"
+              href="/holiday-camps"
               className="inline-flex items-center justify-center rounded-full bg-[#E67E22] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#D96F14]"
             >
               Holiday Camps

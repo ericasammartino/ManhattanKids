@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Backpack, Calendar, Gift, MapPinned, Tent, Ticket } from "lucide-react";
-import { QUICK_SHORTCUTS, type QuickShortcut } from "@/lib/filter-options";
+import { QUICK_SHORTCUTS } from "@/lib/filter-options";
 
 const ICONS = {
   Calendar,
@@ -22,26 +22,7 @@ const TILE_STYLES: Record<string, { bg: string; icon: string }> = {
   free: { bg: "#FFF6D9", icon: "#C49212" },
 };
 
-type Props = {
-  resultsPath?: string;
-};
-
-function hrefFor(shortcut: QuickShortcut, resultsPath: string): string {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(shortcut.params)) {
-    params.set(key, value);
-  }
-  params.set("neighborhood", "all");
-  const looking = shortcut.params.looking;
-  const path =
-    looking === "activities" && resultsPath === "/"
-      ? "/activities"
-      : resultsPath;
-  const hash = path === "/activities" ? "" : "#programs";
-  return `${path}?${params.toString()}${hash}`;
-}
-
-export default function QuickShortcuts({ resultsPath = "/" }: Props) {
+export default function QuickShortcuts() {
   return (
     <section
       className="mx-auto max-w-6xl px-5 md:px-6"
@@ -57,7 +38,7 @@ export default function QuickShortcuts({ resultsPath = "/" }: Props) {
           return (
             <Link
               key={shortcut.id}
-              href={hrefFor(shortcut, resultsPath)}
+              href={shortcut.href}
               className="group flex flex-col items-center gap-2.5 text-center animate-soft-pop"
               style={{ animationDelay: `${60 + i * 35}ms` }}
             >

@@ -60,12 +60,14 @@ export default async function Home({ searchParams }: Props) {
             <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:text-[13px]">
               Upper West Side
             </p>
-            <h1 className="font-heading text-[clamp(1.85rem,6.5vw,2.75rem)] font-extrabold leading-[1.08] tracking-tight text-[#1D2B4B] md:max-w-[16ch]">
-              Kids&apos; activities on the Upper West Side
+            <h1 className="font-heading text-[clamp(1.85rem,6.5vw,2.75rem)] font-extrabold leading-[1.08] tracking-tight text-[#1D2B4B] md:max-w-[18ch]">
+              Your kid&apos;s guide to
+              <br />
+              the Upper West Side
             </h1>
             <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-muted md:mt-4 md:text-base md:leading-relaxed">
-              Your neighborhood guide to classes, camps, museums, and drop-in
-              fun — all in one place for UWS families.
+              Stop juggling tabs, group chats, and flyers. Find the right
+              activity by age, day, and time in seconds.
             </p>
           </div>
 
@@ -93,13 +95,13 @@ export default async function Home({ searchParams }: Props) {
 
       <div className="pb-8 md:pb-10">
         <Suspense fallback={null}>
-          <QuickShortcuts resultsPath="/" />
+          <QuickShortcuts />
         </Suspense>
       </div>
 
       {homeCalendarEvents.length > 0 && (
         <div className="pb-8 md:pb-10">
-          <HomeWeekList events={homeCalendarEvents} previewCount={6} />
+          <HomeWeekList events={homeCalendarEvents} previewCount={6} hidePast />
         </div>
       )}
 
@@ -108,7 +110,7 @@ export default async function Home({ searchParams }: Props) {
           <HomeActivityStripSection
             title="Afterschool Activities"
             headingId="home-afterschool-heading"
-            seeAllHref="/activities?type=Afterschool%20Program&looking=activities"
+            seeAllHref="/afterschool"
             seeAllLabel="See all"
             activities={afterschoolActivities}
             emptyLabel="No afterschool programs listed yet."

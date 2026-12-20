@@ -26,6 +26,17 @@ function textBlob(activity: EnrichedActivity): string {
     .join(" ");
 }
 
+function holidayMatchBlob(activity: EnrichedActivity): string {
+  return [
+    activity["Activity Name"],
+    activity["Activity Type"],
+    activity["Seasonal Tags"],
+    activity.Description,
+  ]
+    .map((v) => (v ?? "").toString())
+    .join(" ");
+}
+
 /** Active afterschool programs for the home Afterschool strip. */
 export function getHomeAfterschoolActivities(): EnrichedActivity[] {
   return sortActivities(
@@ -39,9 +50,9 @@ export function getHomeAfterschoolActivities(): EnrichedActivity[] {
 /** True when Activity Type is a Holiday Camp (not Summer Camp). */
 export function isHolidayCamp(activity: EnrichedActivity): boolean {
   const type = (activity["Activity Type"] ?? "").trim().toLowerCase();
-  if (type === "holiday camp") return true;
+  if (type === "holiday camp" || type === "holiday camps") return true;
   if (type === "summer camp") return false;
-  return /\bholiday\s+camp\b/i.test(textBlob(activity));
+  return /\bholiday\s+camps?\b/i.test(textBlob(activity));
 }
 
 /**
@@ -53,22 +64,34 @@ export function isHolidayHappening(activity: EnrichedActivity): boolean {
   const type = (activity["Activity Type"] ?? "").trim().toLowerCase();
   if (type === "summer camp") return false;
 
-  const blob = textBlob(activity);
-  if (HOLIDAY_NAME_RE.test(blob)) return true;
+  if (HOLIDAY_NAME_RE.test(holidayMatchBlob(activity))) return true;
 
-  const seasonal = (activity["Seasonal Tags"] ?? "")
-    .toString()
-    .toLowerCase();
-  if (
-    seasonal.includes("holiday") ||
-    seasonal.includes("thanksgiving") ||
-    seasonal.includes("halloween") ||
-    seasonal.includes("winter")
-  ) {
-    return true;
-  }
+  const seasonal = (activity["Seasonal Tags"] ?? "").toString().trim();
+  if (seasonal) return true;
 
   return false;
+}
+
+const OPEN_ON_CHRISTMAS_RE =
+  /\b(open\s+on\s+christmas|christmas\s+day\s+hours|open\s+christmas)\b/i;
+
+/** Christmas Day for the current or upcoming year. */
+export function christmasCalendarDay(now = new Date()): {
+  year: number;
+  month: number;
+  day: number;
+} {
+  const year = now.getFullYear();
+  const christmasThisYear = new Date(year, 11, 25);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const useYear =
+    today.getTime() > christmasThisYear.getTime() ? year + 1 : year;
+  return { year: useYear, month: 11, day: 25 };
+}
+
+/** Activities marked as open on Christmas, for the later-populated list. */
+export function isOpenOnChristmas(activity: EnrichedActivity): boolean {
+  return OPEN_ON_CHRISTMAS_RE.test(textBlob(activity));
 }
 
 /** Active holiday camp listings for the home Holiday Camps strip. */

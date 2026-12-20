@@ -707,6 +707,45 @@ function projectNextWeekday(
  * Prefers a concrete future date; otherwise projects the next weekday for
  * year-round, open-ended, or still-active date-range schedules.
  */
+const WEEKDAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+
+/**
+ * True when a session runs on a specific calendar day, including days that
+ * have already passed. Used for weekend and holiday date lists.
+ */
+export function sessionOccursOnCalendarDay(
+  session: Session,
+  day: CalendarDay
+): boolean {
+  const concrete = sessionCalendarDay(session);
+  const weekdays = parseDaysOfWeek(session["Days of the Week"]);
+  const bounds = sessionScheduleBounds(session);
+
+  if (bounds) {
+    if (compareCalendarDays(day, bounds.start) < 0) return false;
+    if (compareCalendarDays(day, bounds.end) > 0) return false;
+  }
+
+  if (concrete && compareCalendarDays(concrete, day) === 0) return true;
+
+  if (weekdays.length === 0) return false;
+
+  if (concrete && compareCalendarDays(concrete, day) !== 0) {
+    if (!isYearRoundNotes(session["Price Notes"]) && !bounds) return false;
+  }
+
+  const weekday = WEEKDAY_NAMES[calendarWeekdayIndex(day)];
+  return weekdays.includes(weekday);
+}
+
 export function resolveSessionOccurrenceDay(
   session: Session,
   today: CalendarDay = todayCalendarDay()

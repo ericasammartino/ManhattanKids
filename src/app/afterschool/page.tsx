@@ -1,29 +1,34 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import BrowseActivitiesPage from "@/components/BrowseActivitiesPage";
+import { isAfterschoolProgram, getEnrichedActivities } from "@/lib/data";
+import { omitPastDatedEvents } from "@/lib/upcoming-events";
+
+export const metadata: Metadata = {
+  title: "Afterschool activities on the Upper West Side | Little City Life",
+  description:
+    "Search afterschool programs on the Upper West Side by age, day, time, and location.",
+};
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-/** Afterschool browse redirects to the activities calendar with type filter. */
 export default async function AfterschoolPage({ searchParams }: Props) {
   const params = await searchParams;
-  const qs = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value == null) continue;
-    if (Array.isArray(value)) {
-      for (const v of value) qs.append(key, v);
-    } else {
-      qs.set(key, value);
-    }
-  }
-  if (!qs.has("type")) {
-    qs.set("type", "Afterschool Program");
-  }
-  qs.set("looking", qs.get("looking") ?? "activities");
-  const query = qs.toString();
-  redirect(
-    query
-      ? `/activities?${query}`
-      : "/activities?type=Afterschool%20Program&looking=activities"
+  const activities = omitPastDatedEvents(
+    getEnrichedActivities().filter((activity) => {
+      const status = (activity.Status ?? "").toString().trim().toLowerCase();
+      if (status && status !== "active") return false;
+      return isAfterschoolProgram(activity);
+    })
+  );
+
+  return (
+    <BrowseActivitiesPage
+      activities={activities}
+      searchParams={params}
+      title="Afterschool"
+      emptyLabel="afterschool programs"
+    />
   );
 }
