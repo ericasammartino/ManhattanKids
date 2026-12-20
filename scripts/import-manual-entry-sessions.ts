@@ -116,6 +116,17 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "ny preschool & kids club": "NY Kids Club",
   "swedish cottage marionette theatre": "Swedish Cottage Marionette Theater",
   "soccer stars": "Super Soccer Stars",
+  robofun: "Robofun",
+  "russian school of mathematics – upper west side":
+    "Russian School of Mathematics",
+  "russian school of mathematics - upper west side":
+    "Russian School of Mathematics",
+  "nypl – bloomingdale library": "Bloomingdale Library",
+  "nypl - bloomingdale library": "Bloomingdale Library",
+  "nypl – riverside library": "Riverside Library",
+  "nypl - riverside library": "Riverside Library",
+  "nypl – st. agnes library": "St. Agnes Library",
+  "nypl - st. agnes library": "St. Agnes Library",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */

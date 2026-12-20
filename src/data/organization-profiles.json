@@ -2831,7 +2831,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "Mon–Thu 8am–10pm; Fri 8am–11pm; Sat 9am–11pm; Sun 9am–10pm",
-    "hoursNotes": null,
+    "hoursNotes": "Board Game Library is open daily, 9am–10pm. Free kids’ play is Saturday and Sunday, 9am–12pm.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2842,12 +2842,12 @@
       "Sunday"
     ],
     "hoursUrl": "https://www.chaoticgoodcafe.com/",
-    "admission": "Free kids play on weekend mornings; other game fees vary",
-    "admissionNotes": "No prices posted; email for kids programs, after-school and party details.",
-    "costStructure": "Visit",
+    "admission": "$5 per hour for board game play; free kids’ play Saturday and Sunday, 9am–12pm",
+    "admissionNotes": "Walk in with fewer than seven guests. Groups of seven or more can reserve with a refundable $15 hold per person. Confirm free weekend play hours at info@chaoticgoodcafe.com.",
+    "costStructure": "Hourly",
     "minimumAge": null,
     "maximumAge": null,
-    "reservationRequired": null,
+    "reservationRequired": "Walk-ins Welcome",
     "amenities": [],
     "kidFriendlyFeatures": [
       "Family Programming"
@@ -2865,9 +2865,10 @@
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
-      "https://www.chaoticgoodcafe.com/"
+      "https://www.chaoticgoodcafe.com/",
+      "https://boardgamegeek.com/collection/user/ChaoticGoodCafe?own=1&subtype=boardgame&ff=1"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-20",
     "notes": null
   },
   {
@@ -3010,78 +3011,6 @@
       "https://www.dazzlingdiscoveries.com/stemcamp",
       "https://www.dazzlingdiscoveries.com/parties-events",
       "https://www.dazzlingdiscoveries.com/"
-    ],
-    "lastVerified": "2026-11-30",
-    "notes": null
-  },
-  {
-    "slug": "cocoon",
-    "organizationId": "ORG-0046",
-    "name": "Cocoon",
-    "organizationType": "Business",
-    "venueType": "Indoor Play Center",
-    "description": "Membership-based family clubhouse with play spaces, classes and opportunities for families to connect.",
-    "categories": [
-      "Play & Exploration"
-    ],
-    "subcategories": [
-      "Indoor Play"
-    ],
-    "activityTypes": [
-      "Open Play",
-      "Class"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": "408 Columbus Ave",
-    "crossStreets": "79th & Columbus",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10024",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": "Across from the American Museum of Natural History; 14,000 sq ft on basement, ground floor and mezzanine. Opened January 2025.",
-    "hoursOfOperation": null,
-    "hoursNotes": null,
-    "daysOpen": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "hoursUrl": null,
-    "admission": "Membership required",
-    "admissionNotes": "Members get seven-day access; nonmembers can rent the space for birthday parties. Pricing not published.",
-    "costStructure": null,
-    "minimumAge": 0,
-    "maximumAge": 8,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [
-      "Toddler-Friendly",
-      "Kids' Classes",
-      "Play Area"
-    ],
-    "seasonalTags": [],
-    "website": "https://www.joincocoon.com/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": "/images/organizations/cocoon.jpg",
-    "featuredImageAlt": "Cocoon membership clubhouse interior with play space",
-    "logoUrl": "/logos/cocoon.png",
-    "logoAlt": "Cocoon logo",
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://www.joincocoon.com/locations",
-      "https://commercialobserver.com/2025/02/cocoon-lease-408-columbus-avenue/",
-      "https://www.joincocoon.com/"
     ],
     "lastVerified": "2026-11-30",
     "notes": null
@@ -5834,66 +5763,6 @@
     "notes": null
   },
   {
-    "slug": "music-together",
-    "organizationId": "ORG-0059",
-    "name": "Music Together",
-    "organizationType": "Business",
-    "venueType": null,
-    "description": "Music Together is an early childhood music curriculum delivered by local licensed providers.",
-    "categories": [
-      "Arts & Creativity"
-    ],
-    "subcategories": [
-      "Music"
-    ],
-    "activityTypes": [
-      "Class"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": null,
-    "crossStreets": null,
-    "neighborhood": null,
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": null,
-    "locationNotes": null,
-    "hoursOfOperation": null,
-    "hoursNotes": null,
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": null,
-    "costStructure": null,
-    "minimumAge": 0,
-    "maximumAge": 4,
-    "reservationRequired": null,
-    "amenities": [],
-    "kidFriendlyFeatures": [
-      "Toddler-Friendly"
-    ],
-    "seasonalTags": [],
-    "website": "https://www.musictogethernyc.com/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://www.musictogethernyc.com/",
-      "https://app.mainstreetsites.com/dmn2764/; https://www.musictogethernyc.com/classes.aspx; https://kidpass.com/activities/719/2633/music-together-canta-y-baila-conmigo/eastside-westside-music-together-at-center-for-family-music"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
     "slug": "music-with-rivka",
     "organizationId": "ORG-0051",
     "name": "Music with Rivka",
@@ -6136,68 +6005,6 @@
     "sourceUrls": [
       "https://nycelite.com/upper-west-side/",
       "https://www.newyorkfamily.com/gymnastics-for-kids; https://classcub.com/provider/nyc-elite-gym-upper-west-side-new-york-ny; https://tinybeans.com/new-york/tumbling-tots-gymnastics-classes-for-your-little-olympian/; https://nycelite.com/upper-west-side/contact/; https://nycelite.com/upper-west-side/classes/; https://nycelite.com/upper-west-side/"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
-    "slug": "nyc-junior-tennis-and-learning",
-    "organizationId": "ORG-0082",
-    "name": "NYC Junior Tennis & Learning",
-    "organizationType": "Nonprofit",
-    "venueType": null,
-    "description": "Large nonprofit offering free community tennis, after-school (ACES), school-time tennis and scholar-athlete programs across NYC.",
-    "categories": [
-      "Sports & Movement",
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "Tennis",
-      "Homework Help"
-    ],
-    "activityTypes": [
-      "Class",
-      "Afterschool Program",
-      "Event"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": null,
-    "crossStreets": null,
-    "neighborhood": null,
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": null,
-    "locationNotes": "Listed address is the Long Island City main office (36-36 33rd St, Suite 504, 11106), not a UWS program site.",
-    "hoursOfOperation": null,
-    "hoursNotes": "Seasonal Community Tennis sessions; see nyjtl.org/nyjtl-sites/ for program sites.",
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": "Free",
-    "admissionNotes": "Free community tennis; equipment available. Online registration required. Attendance optional.",
-    "costStructure": "Free",
-    "minimumAge": 5,
-    "maximumAge": 18,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://www.nyjtl.org/",
-    "contactEmail": "ctp@nyjtl.org",
-    "phone": "347-417-8100",
-    "instagramUrl": "https://www.instagram.com/nyjtl/",
-    "facebookUrl": "https://www.facebook.com/NewYorkJuniorTennisandLearning",
-    "featuredImage": "/images/organizations/nyjtl.jpg",
-    "featuredImageAlt": "NYJTL Return Serve tennis program on court",
-    "logoUrl": "/logos/nyjtl.png",
-    "logoAlt": "NYJTL logo",
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://www.nyjtl.org/",
-      "https://www.nyjtl.org/; https://www.nyjtl.org/programs/ctp/"
     ],
     "lastVerified": "2026-12-02",
     "notes": null
@@ -6897,66 +6704,6 @@
     "sourceUrls": [
       "https://www.supermudpottery.com/",
       "https://www.supermudpottery.com/; https://www.timeout.com/new-york-kids/education/supermud-pottery-studio; https://www.ceramicsnow.org/?p=13241; https://www.supermudpottery.com/childrensclasses; https://www.supermudpottery.com/in-person-class-registration"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
-    "slug": "tannenbaum-tutors",
-    "organizationId": "ORG-0079",
-    "name": "Tannenbaum Tutors",
-    "organizationType": "Business",
-    "venueType": null,
-    "description": "Customized one-on-one tutoring, standardized test prep, executive-function coaching and admissions consulting.",
-    "categories": [
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "Tutoring",
-      "Test Prep",
-      "Homework Help"
-    ],
-    "activityTypes": [
-      "Private Lesson"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": "185 West End Ave",
-    "crossStreets": "70th & West End Ave",
-    "neighborhood": null,
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": null,
-    "locationNotes": null,
-    "hoursOfOperation": null,
-    "hoursNotes": "In-person and online; by appointment. Free diagnostic tests offered virtually or at JCC Manhattan.",
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": "Not published; free 20-minute consultation.",
-    "costStructure": null,
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://tannenbaumtutors.com/",
-    "contactEmail": "jon@tannenbaumtutors.com",
-    "phone": "917-828-1800",
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": "/logos/tannenbaum-tutors.png",
-    "logoAlt": "Tannenbaum Tutors logo",
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://tannenbaumtutors.com/",
-      "https://tannenbaumtutors.com/; https://www.ilovetheupperwestside.com/unlock-your-childs-academic-potential-free-session-with-tannenbaum-tutors/; https://westsiderag.com/2024/08/23/unlock-your-childs-test-prep-potential-with-tannenbaum-tutors"
     ],
     "lastVerified": "2026-12-02",
     "notes": null
@@ -8296,6 +8043,67 @@
       "https://registration.youthathletesunited.com/events/calhoun-school-winter-2027-holiday-camps"
     ],
     "lastVerified": "2026-12-19",
+    "notes": null
+  },
+  {
+    "slug": "st-agnes-library",
+    "organizationId": "ORG-0202",
+    "name": "St. Agnes Library",
+    "organizationType": "Government/Public",
+    "venueType": "Library",
+    "description": "NYPL branch library with free kids and teen programs.",
+    "categories": [
+      "Learning & Enrichment"
+    ],
+    "subcategories": [
+      "Reading"
+    ],
+    "activityTypes": [
+      "Class",
+      "Event"
+    ],
+    "locationId": null,
+    "locationName": "St. Agnes Library",
+    "address": "444 Amsterdam Avenue",
+    "crossStreets": "81st & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "See the library calendar for program times.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.nypl.org/locations/st-agnes",
+    "admission": "Free",
+    "admissionNotes": "Free.",
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Family Programming"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nypl.org/locations/st-agnes",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nypl.org/locations/st-agnes",
+      "https://www.nypl.org/events/calendar?audience_interest=1460%2C1447%2C1448%2C1449%2C1450%2C1451"
+    ],
+    "lastVerified": "2026-12-20",
     "notes": null
   }
 ]
