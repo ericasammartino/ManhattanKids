@@ -242,6 +242,8 @@ export type QuickShortcut = {
   label: string;
   /** Lucide icon name used by QuickShortcuts. */
   icon: "Calendar" | "Backpack" | "Gift" | "Tent" | "MapPinned" | "Ticket";
+  /** Destination page for this shortcut. */
+  href: string;
   /** URL query fragment applied on click (relative to results path). */
   params: Record<string, string>;
 };
@@ -252,12 +254,14 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     id: "this-weekend",
     label: "This Weekend",
     icon: "Calendar",
+    href: "/weekend",
     params: { when: "this-weekend", looking: "everything" },
   },
   {
     id: "afterschool",
     label: "Afterschool",
     icon: "Backpack",
+    href: "/afterschool",
     params: {
       type: "Afterschool Program",
       looking: "activities",
@@ -267,6 +271,7 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     id: "holiday-events",
     label: "Holiday Events",
     icon: "Gift",
+    href: "/holiday-events",
     params: {
       type: "Event,Workshop,Performance",
       search: "holiday",
@@ -277,6 +282,7 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     id: "holiday-camps",
     label: "Holiday Camps",
     icon: "Tent",
+    href: "/holiday-camps",
     params: {
       type: "Holiday Camp",
       looking: "activities",
@@ -286,12 +292,14 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     id: "places",
     label: "Places",
     icon: "MapPinned",
+    href: "/organizations",
     params: { looking: "places" },
   },
   {
     id: "free",
     label: "Free",
     icon: "Ticket",
+    href: "/free",
     params: { price: "free", looking: "everything" },
   },
 ];

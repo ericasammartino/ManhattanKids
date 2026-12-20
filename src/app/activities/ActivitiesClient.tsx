@@ -1237,6 +1237,38 @@ export default function ActivitiesClient({
 
             <div>
               <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
+                Time
+              </label>
+              <select
+                name="time"
+                value={filters.startTimes[0] ?? "all"}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  const bucket = START_TIME_OPTIONS.find(
+                    (opt) => opt.id === value
+                  )?.id;
+                  update({
+                    startTimes: bucket ? [bucket] : [],
+                    startTime: bucket ?? "all",
+                  });
+                }}
+                className={filterSelectClass}
+              >
+                <option value="all">Any time</option>
+                {START_TIME_OPTIONS.filter((opt) =>
+                  ["early-morning", "morning", "midday", "afterschool", "evening"].includes(
+                    opt.id
+                  )
+                ).map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
                 Month
               </label>
               <select

@@ -637,10 +637,8 @@ function textBlob(...parts: Array<string | null | undefined>): string {
     .toLowerCase();
 }
 
-function activityMatchesPrice(
-  activity: EnrichedActivity,
-  bucket: PriceBucket
-): boolean {
+/** True when a listing is free from price, frequency, or free wording. */
+export function isFreeActivity(activity: EnrichedActivity): boolean {
   const sessions = activity.sessions ?? [];
   const amounts = sessions
     .map((s) => s["Price Amount"])
@@ -657,10 +655,60 @@ function activityMatchesPrice(
     ...amounts,
     ...(minAct !== null ? [minAct] : []),
   ];
-  const isFree =
+  return (
     freeByFrequency ||
     allAmounts.some((n) => n === 0) ||
-    /free/i.test(textBlob(activity["Notes"], activity["Description"]));
+    /free/i.test(textBlob(activity["Notes"], activity["Description"]))
+  );
+}
+
+/**
+ * True when the listing itself is free, not merely a paid program with a
+ * free age exception or preview note.
+ */
+export function isListedAsFree(activity: EnrichedActivity): boolean {
+  const sessions = activity.sessions ?? [];
+  const amounts = sessions
+    .map((s) => s["Price Amount"])
+    .filter((n): n is number => typeof n === "number" && Number.isFinite(n));
+  const freeByFrequency = sessions.some(
+    (s) => formatFrequencyLabel(s.Frequency) === "free"
+  );
+  const minActRaw = activity["Price Minimum"];
+  const minAct =
+    typeof minActRaw === "number" && Number.isFinite(minActRaw)
+      ? minActRaw
+      : null;
+  const hasPaidPrice =
+    amounts.some((n) => n > 0) || (minAct !== null && minAct > 0);
+  if (hasPaidPrice) {
+    return freeByFrequency && amounts.every((n) => n === 0);
+  }
+  if (freeByFrequency || amounts.some((n) => n === 0) || minAct === 0) {
+    return true;
+  }
+  const blob = textBlob(activity["Notes"], activity["Description"]);
+  return /\bfree\b/i.test(blob) && !/\$\s*\d/.test(blob);
+}
+
+function activityMatchesPrice(
+  activity: EnrichedActivity,
+  bucket: PriceBucket
+): boolean {
+  const sessions = activity.sessions ?? [];
+  const amounts = sessions
+    .map((s) => s["Price Amount"])
+    .filter((n): n is number => typeof n === "number" && Number.isFinite(n));
+  const minActRaw = activity["Price Minimum"];
+  const minAct =
+    typeof minActRaw === "number" && Number.isFinite(minActRaw)
+      ? minActRaw
+      : null;
+  const allAmounts = [
+    ...amounts,
+    ...(minAct !== null ? [minAct] : []),
+  ];
+  const isFree = isFreeActivity(activity);
 
   if (bucket === "free") return isFree;
   if (allAmounts.length === 0) return false;

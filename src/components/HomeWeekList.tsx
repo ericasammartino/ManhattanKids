@@ -10,12 +10,14 @@ import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import {
-  HOME_CALENDAR_TYPE_OPTIONS,
+  formatListingTimeRange,
+  listingHasPassed,
+  nyClock,
+} from "@/lib/listing-clock";
+import {
   buildUpcomingEventDayChips,
-  filterHomeCalendarByType,
   filterUpcomingEventsByDay,
   upcomingEventDateParts,
-  type HomeCalendarTypeId,
   type UpcomingEventItem,
 } from "@/lib/upcoming-events";
 
@@ -25,7 +27,8 @@ type Props = {
   calendarLinkHref?: string;
   /** Show every listing for the selected day. Used on the full week page. */
   showAll?: boolean;
-  initialTypeId?: HomeCalendarTypeId;
+  /** Drop listings whose end time has already passed. Used on the home page. */
+  hidePast?: boolean;
   initialSortKey?: number | null;
 };
 
@@ -59,23 +62,31 @@ export default function HomeWeekList({
   previewCount = 6,
   calendarLinkHref = "/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities",
   showAll = false,
-  initialTypeId = "all",
+  hidePast = false,
   initialSortKey = null,
 }: Props) {
-  const [typeId, setTypeId] = useState<HomeCalendarTypeId>(initialTypeId);
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
   );
+  const [clock, setClock] = useState(() => nyClock());
   const router = useRouter();
   const pathname = usePathname();
 
-  const typed = useMemo(
-    () => filterHomeCalendarByType(events, typeId),
-    [events, typeId]
-  );
+  useEffect(() => {
+    const tick = () => setClock(nyClock());
+    tick();
+    const id = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const listed = useMemo(() => {
+    if (!hidePast) return events;
+    return events.filter((item) => !listingHasPassed(item, clock));
+  }, [events, hidePast, clock]);
+
   const dayChips = useMemo(
-    () => buildUpcomingEventDayChips(typed),
-    [typed]
+    () => buildUpcomingEventDayChips(listed),
+    [listed]
   );
   const selectedIsInWeek =
     selectedSortKey != null &&
@@ -85,8 +96,8 @@ export default function HomeWeekList({
     : (dayChips[0]?.sortKey ?? null);
   const dayEvents = useMemo(() => {
     if (activeSortKey === null) return [];
-    return filterUpcomingEventsByDay(typed, activeSortKey);
-  }, [typed, activeSortKey]);
+    return filterUpcomingEventsByDay(listed, activeSortKey);
+  }, [listed, activeSortKey]);
 
   const visible = showAll ? dayEvents : dayEvents.slice(0, previewCount);
   const todayKey = dayChips[0]?.sortKey ?? null;
@@ -94,7 +105,6 @@ export default function HomeWeekList({
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
   const seeAllParams = new URLSearchParams();
   if (activeSortKey != null) seeAllParams.set("day", String(activeSortKey));
-  if (typeId !== "all") seeAllParams.set("type", typeId);
   const seeAllQuery = seeAllParams.toString();
   const seeAllHref = seeAllQuery ? `/week?${seeAllQuery}` : "/week";
   const seeAllDayLabel =
@@ -111,14 +121,13 @@ export default function HomeWeekList({
     if (!showAll) return;
     const params = new URLSearchParams();
     if (activeSortKey != null) params.set("day", String(activeSortKey));
-    if (typeId !== "all") params.set("type", typeId);
     const next = params.toString();
     const current = window.location.search.replace(/^\?/, "");
     if (next === current) return;
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
-  }, [showAll, activeSortKey, typeId, pathname, router]);
+  }, [showAll, activeSortKey, pathname, router]);
 
-  if (events.length === 0) return null;
+  if (events.length === 0 && listed.length === 0) return null;
 
   return (
     <section
@@ -139,34 +148,6 @@ export default function HomeWeekList({
           View full calendar
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
-      </div>
-
-      <div
-        className="mt-4 flex flex-wrap items-center gap-2"
-        role="toolbar"
-        aria-label="Calendar type filters"
-      >
-        {HOME_CALENDAR_TYPE_OPTIONS.map((option) => {
-          const active = typeId === option.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => {
-                setTypeId(option.id);
-                setSelectedSortKey(null);
-              }}
-              className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
-                active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8] hover:bg-[#FAF7F2]"
-              }`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
       </div>
 
       <div
@@ -202,9 +183,8 @@ export default function HomeWeekList({
 
       {dayEvents.length === 0 ? (
         <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
-          No upcoming listings on {activeDayAria}
-          {typeId === "all" ? "" : " for this filter"}. Try another day or
-          browse all activities.
+          No upcoming listings on {activeDayAria}. Try another day or browse all
+          activities.
         </p>
       ) : (
         <ul
@@ -225,6 +205,7 @@ export default function HomeWeekList({
             const priceLabel = eventPriceLabel(item);
             const crossStreets =
               activity.location?.["Cross Streets"]?.trim() || null;
+            const passed = listingHasPassed(item, clock);
 
             return (
               <li
@@ -236,10 +217,12 @@ export default function HomeWeekList({
               >
                 <Link
                   href={href}
-                  className="flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
+                  className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
+                    passed && showAll ? "opacity-45" : ""
+                  }`}
                 >
-                  <p className="w-[4.25rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5rem] sm:text-[13px]">
-                    {item.timeLabel ?? "—"}
+                  <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
+                    {formatListingTimeRange(item)}
                   </p>
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
                     <OrgLogoMark
@@ -268,6 +251,7 @@ export default function HomeWeekList({
                         </span>
                       )}
                       {priceLabel && <span>{priceLabel}</span>}
+                      {passed && showAll && <span>Ended</span>}
                     </div>
                   </div>
                   <ChevronRight
