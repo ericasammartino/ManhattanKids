@@ -21,6 +21,10 @@
 import * as fs from "fs";
 import * as path from "path";
 import { logoForOrganization } from "../src/data/org-logos";
+import {
+  mergeRegistrationLabels,
+  normalizeRegistrationLabel,
+} from "../src/lib/registration";
 import { ACTIVE_SUBCATEGORIES, splitSubcategories } from "../src/lib/taxonomy";
 
 const CANONICAL_SUBCATEGORY_BY_LOWER = new Map<string, string>(
@@ -822,6 +826,7 @@ async function main() {
     const classDescription =
       text(row["Class Description"]) ?? text(row["Class description"]);
     const notes = text(row.Notes);
+    const registration = normalizeRegistrationLabel(text(row.Registration));
     const orgWebsite = websiteForOrg(orgName);
     const sourceUrl = rowWebsite(row) ?? orgWebsite;
     const sourceType = text(row["Source Type"]);
@@ -944,7 +949,7 @@ async function main() {
         "Schedule Pattern": schedulePattern,
         "Price Minimum": price,
         "Price Maximum": price,
-        "Registration Requirement": null,
+        "Registration Requirement": registration,
         "Registration URL": sourceUrl,
         "Seasonal Tags": null,
         "Image URL": null,
@@ -967,6 +972,10 @@ async function main() {
       if (sourceUrl && !text(existing["Source URL"])) {
         existing["Source URL"] = sourceUrl;
       }
+      existing["Registration Requirement"] = mergeRegistrationLabels(
+        text(existing["Registration Requirement"]),
+        registration
+      );
       if (subcategory) {
         existing.Subcategory = mergeSubcategories(
           text(existing.Subcategory),

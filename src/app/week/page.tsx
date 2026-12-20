@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import HomeWeekList from "@/components/HomeWeekList";
-import {
-  getThingsToDo,
-  getUpcomingEvents,
-  mergeHomeCalendarItems,
-} from "@/lib/upcoming-events";
+import { getDailyActivityListings } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
   title: "This week on the Upper West Side | Little City Life",
@@ -29,7 +25,7 @@ function parseSortKey(raw: string): number | null {
 
 export default async function WeekPage({ searchParams }: Props) {
   const params = await searchParams;
-  const events = mergeHomeCalendarItems(getUpcomingEvents(), getThingsToDo());
+  const events = getDailyActivityListings();
   const sortKey = parseSortKey(firstParam(params.day));
 
   return (
