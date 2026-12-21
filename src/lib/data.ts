@@ -231,8 +231,16 @@ export const getIncomingActivities = (): IncomingActivity[] =>
 export const PLACEHOLDER_IMAGES: Record<string, string> = {
   "Afterschool Care":
     "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop",
+  "Arts & Crafts":
+    "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=300&fit=crop",
   "Arts & Creativity":
     "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=300&fit=crop",
+  "Performing Arts":
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=300&fit=crop",
+  "Games & Strategy":
+    "https://images.unsplash.com/photo-1611195974226-ef743c8c8b2c?w=400&h=300&fit=crop",
+  Dining:
+    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop",
   "Sports & Movement":
     "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&h=300&fit=crop",
   STEM:
@@ -539,7 +547,11 @@ export const MONTH_OPTIONS = [...MONTHS_OF_YEAR];
  * (inline styles) so arbitrary hex washes are never purged by Tailwind JIT.
  */
 export const CATEGORY_COLORS: Record<string, string> = {
+  "Arts & Crafts": "bg-[#FED8E4] text-[#9B3D5A]",
   "Arts & Creativity": "bg-[#FED8E4] text-[#9B3D5A]",
+  "Performing Arts": "bg-[#F5D0E8] text-[#8A3A6A]",
+  "Games & Strategy": "bg-[#D7E8F5] text-[#2F5A7A]",
+  Dining: "bg-[#F8E0C8] text-[#8A4A28]",
   "Sports & Movement": "bg-[#FFF4C2] text-[#7A5C10]",
   STEM: "bg-[#F0DFF1] text-[#6B3D7A]",
   "Play & Exploration": "bg-[#DAEAAE] text-[#3F5A1F]",
@@ -553,7 +565,11 @@ export { getCategoryPillStyle, CATEGORY_PILL_FALLBACK };
 
 export const CATEGORY_ICONS: Record<string, string> = {
   "Afterschool Care": "🏫",
+  "Arts & Crafts": "🎨",
   "Arts & Creativity": "🎨",
+  "Performing Arts": "🎭",
+  "Games & Strategy": "♟️",
+  Dining: "🍽️",
   Entertainment: "🎭",
   "Learning & Enrichment": "📚",
   "Museums & Culture": "🏛️",
@@ -652,58 +668,23 @@ function textBlob(...parts: Array<string | null | undefined>): string {
     .toLowerCase();
 }
 
-/** True when a listing is free from price, frequency, or free wording. */
+/**
+ * True when Cost Type is Free (stored on session Frequency as "Free").
+ * Do not treat $0, Included with admission, or free-worded notes as free.
+ */
 export function isFreeActivity(activity: EnrichedActivity): boolean {
   const sessions = activity.sessions ?? [];
-  const amounts = sessions
-    .map((s) => s["Price Amount"])
-    .filter((n): n is number => typeof n === "number" && Number.isFinite(n));
-  const freeByFrequency = sessions.some(
+  return sessions.some(
     (s) => formatFrequencyLabel(s.Frequency) === "free"
-  );
-  const minActRaw = activity["Price Minimum"];
-  const minAct =
-    typeof minActRaw === "number" && Number.isFinite(minActRaw)
-      ? minActRaw
-      : null;
-  const allAmounts = [
-    ...amounts,
-    ...(minAct !== null ? [minAct] : []),
-  ];
-  return (
-    freeByFrequency ||
-    allAmounts.some((n) => n === 0) ||
-    /free/i.test(textBlob(activity["Notes"], activity["Description"]))
   );
 }
 
 /**
- * True when the listing itself is free, not merely a paid program with a
- * free age exception or preview note.
+ * True when the listing itself is free under Cost Type — not Included with
+ * admission/membership, and not a paid program with a free note.
  */
 export function isListedAsFree(activity: EnrichedActivity): boolean {
-  const sessions = activity.sessions ?? [];
-  const amounts = sessions
-    .map((s) => s["Price Amount"])
-    .filter((n): n is number => typeof n === "number" && Number.isFinite(n));
-  const freeByFrequency = sessions.some(
-    (s) => formatFrequencyLabel(s.Frequency) === "free"
-  );
-  const minActRaw = activity["Price Minimum"];
-  const minAct =
-    typeof minActRaw === "number" && Number.isFinite(minActRaw)
-      ? minActRaw
-      : null;
-  const hasPaidPrice =
-    amounts.some((n) => n > 0) || (minAct !== null && minAct > 0);
-  if (hasPaidPrice) {
-    return freeByFrequency && amounts.every((n) => n === 0);
-  }
-  if (freeByFrequency || amounts.some((n) => n === 0) || minAct === 0) {
-    return true;
-  }
-  const blob = textBlob(activity["Notes"], activity["Description"]);
-  return /\bfree\b/i.test(blob) && !/\$\s*\d/.test(blob);
+  return isFreeActivity(activity);
 }
 
 function activityMatchesPrice(
@@ -1298,15 +1279,27 @@ export function filterActivities(
   });
 }
 
+/** Format fractional sheet ages (months/12) for cards — e.g. 1.3333 → "1y 4m". */
+function formatAgePoint(age: number): string {
+  if (!Number.isFinite(age)) return String(age);
+  if (Number.isInteger(age)) return String(age);
+  const months = Math.round(age * 12);
+  if (months < 12) return `${months} mos`;
+  const years = Math.floor(months / 12);
+  const rem = months % 12;
+  if (rem === 0) return String(years);
+  return `${years}y ${rem}m`;
+}
+
 export function formatAgeRange(min: number | null, max: number | null): string {
   const ageMin = asAge(min);
   const ageMax = asAge(max);
   if (ageMin === null && ageMax === null) return "All ages";
-  if (ageMin === null) return `Up to ${ageMax}`;
-  if (ageMax === null) return `${ageMin}+`;
-  if (ageMin === 0) return `Up to age ${ageMax}`;
-  if (ageMin === ageMax) return `Age ${ageMin}`;
-  return `Ages ${ageMin}–${ageMax}`;
+  if (ageMin === null) return `Up to ${formatAgePoint(ageMax!)}`;
+  if (ageMax === null) return `${formatAgePoint(ageMin)}+`;
+  if (ageMin === 0) return `Up to age ${formatAgePoint(ageMax)}`;
+  if (ageMin === ageMax) return `Age ${formatAgePoint(ageMin)}`;
+  return `Ages ${formatAgePoint(ageMin)}–${formatAgePoint(ageMax)}`;
 }
 
 export function formatTime(time: string | null): string {
