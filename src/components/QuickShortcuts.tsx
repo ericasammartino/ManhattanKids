@@ -1,25 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { Backpack, Calendar, Gift, MapPinned, Tent, Ticket } from "lucide-react";
+import { BookOpen, Calendar, Map, Star, Store, Ticket } from "lucide-react";
 import { QUICK_SHORTCUTS } from "@/lib/filter-options";
 
 const ICONS = {
   Calendar,
+  BookOpen,
   Ticket,
-  Backpack,
-  Gift,
-  Tent,
-  MapPinned,
+  Map,
+  Store,
+  Star,
 } as const;
 
 const TILE_STYLES: Record<string, { bg: string; icon: string }> = {
-  "this-weekend": { bg: "#FFF1E4", icon: "#E67E22" },
-  afterschool: { bg: "#E8F2FA", icon: "#3B6EA5" },
-  "holiday-events": { bg: "#F0E8FA", icon: "#7B5EA7" },
-  "holiday-camps": { bg: "#FCE8F0", icon: "#C45B7A" },
-  places: { bg: "#E8F5EE", icon: "#3F8F6B" },
-  free: { bg: "#FFF6D9", icon: "#C49212" },
+  "this-weekend": { bg: "#F9DAB8", icon: "#D6772C" },
+  afterschool: { bg: "#CFE5E7", icon: "#5C999F" },
+  "holiday-events": { bg: "#CBF5D8", icon: "#4DA25B" },
+  "holiday-camps": { bg: "#D1AFD9", icon: "#A164AE" },
+  places: { bg: "#F7CEDF", icon: "#EA3E7A" },
+  free: { bg: "#FCF5D8", icon: "#E2B423" },
 };
 
 export default function QuickShortcuts() {
@@ -28,7 +28,7 @@ export default function QuickShortcuts() {
       className="mx-auto max-w-6xl px-5 md:px-6"
       aria-label="Quick discovery shortcuts"
     >
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">
+      <div className="flex flex-wrap items-start justify-center gap-x-7 gap-y-5 sm:gap-x-10 md:gap-x-14">
         {QUICK_SHORTCUTS.map((shortcut, i) => {
           const Icon = ICONS[shortcut.icon];
           const style = TILE_STYLES[shortcut.id] ?? {
@@ -39,11 +39,11 @@ export default function QuickShortcuts() {
             <Link
               key={shortcut.id}
               href={shortcut.href}
-              className="group flex flex-col items-center gap-2.5 text-center animate-soft-pop"
+              className="group flex w-[5.75rem] flex-col items-center gap-2 text-center animate-soft-pop sm:w-[6.5rem]"
               style={{ animationDelay: `${60 + i * 35}ms` }}
             >
               <span
-                className="flex h-[4.25rem] w-full max-w-[5.5rem] items-center justify-center rounded-[1.35rem] transition group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_rgba(29,43,75,0.08)] sm:h-[5rem] sm:max-w-none sm:rounded-[1.5rem]"
+                className="flex h-[4.35rem] w-[4.35rem] items-center justify-center rounded-full transition group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_rgba(29,43,75,0.08)] sm:h-[4.75rem] sm:w-[4.75rem]"
                 style={{ backgroundColor: style.bg }}
               >
                 <Icon
@@ -53,7 +53,7 @@ export default function QuickShortcuts() {
                   aria-hidden
                 />
               </span>
-              <span className="text-[12px] font-extrabold leading-tight text-[#1D2B4B] sm:text-[13px]">
+              <span className="text-[12px] font-semibold leading-tight text-[#292336] sm:text-[13px]">
                 {shortcut.label}
               </span>
             </Link>
