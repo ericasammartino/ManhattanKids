@@ -54,25 +54,24 @@ export default async function Home({ searchParams }: Props) {
 
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-5 pb-4 pt-5 md:px-6 md:pb-6 md:pt-10">
-        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-x-10">
+      <section className="mx-auto max-w-6xl px-5 pb-6 pt-8 md:px-6 md:pb-8 md:pt-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-x-12">
           <div className="animate-fade-up min-w-0">
-            <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22] md:text-[13px]">
-              Upper West Side
-            </p>
-            <h1 className="font-heading text-[clamp(1.85rem,6.5vw,2.75rem)] font-extrabold leading-[1.08] tracking-tight text-[#1D2B4B] md:max-w-[18ch]">
-              Your kid&apos;s guide to
+            <h1 className="font-heading text-[clamp(2.35rem,6.4vw,4.15rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
+              Your kid&apos;s guide
               <br />
-              the Upper West Side
+              to the Upper
+              <br />
+              West Side.
             </h1>
-            <p className="mt-3 max-w-lg text-[15px] leading-[1.55] text-muted md:mt-4 md:text-base md:leading-relaxed">
-              Stop juggling tabs, group chats, and flyers. Find the right
+            <p className="mt-4 max-w-md text-[15px] leading-[1.55] text-[#292336]/65 md:mt-5 md:text-[17px] md:leading-relaxed">
+              Stop juggling tabs, group chats, and screenshots. Find the right
               activity by age, day, and time in seconds.
             </p>
           </div>
 
           <div
-            className="animate-soft-pop relative hidden overflow-hidden rounded-[1.5rem] md:block md:aspect-[5/4] md:w-full md:justify-self-end"
+            className="animate-soft-pop relative hidden overflow-hidden rounded-[1.75rem] md:block md:aspect-square md:w-full md:max-w-[28rem] md:justify-self-end"
             style={{ animationDelay: "120ms" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,18 +79,18 @@ export default async function Home({ searchParams }: Props) {
               src={uwsMap.src}
               alt="Watercolor map of the Upper West Side"
               className="absolute inset-0 h-full w-full object-cover"
-              sizes="(min-width: 1024px) 420px, 380px"
+              sizes="(min-width: 1024px) 448px, 380px"
               decoding="async"
             />
           </div>
         </div>
-      </section>
 
-      <div className="pb-6 md:pb-7">
-        <Suspense fallback={null}>
-          <HomeCompactSearch resultsPath="/" defaultType="all" />
-        </Suspense>
-      </div>
+        <div className="mt-8 md:mt-10">
+          <Suspense fallback={null}>
+            <HomeCompactSearch resultsPath="/" defaultType="all" />
+          </Suspense>
+        </div>
+      </section>
 
       <div className="pb-8 md:pb-10">
         <Suspense fallback={null}>

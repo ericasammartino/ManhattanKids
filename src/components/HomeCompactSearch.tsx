@@ -8,23 +8,24 @@ import {
   useRef,
   useState,
   useTransition,
+  type ReactNode,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  Calendar,
-  ChevronDown,
-  Search,
-  SlidersHorizontal,
-  Users,
-} from "lucide-react";
-import { CATEGORIES } from "@/lib/data";
+import { ChevronDown } from "lucide-react";
+import { CATEGORIES, DAY_OPTIONS } from "@/lib/data";
 import {
   encodeFilterList,
-  emptyExtendedFilters,
   resolveActivityFilters,
   type ActivityFilters,
+  type StartTimeBucket,
 } from "@/lib/activity-filters";
-import { WHEN_PRESET_OPTIONS, type WhenPreset } from "@/lib/filter-options";
+import {
+  PRICE_OPTIONS,
+  TIME_OF_DAY_OPTIONS,
+  WHEN_PRESET_OPTIONS,
+  type PriceBucket,
+  type WhenPreset,
+} from "@/lib/filter-options";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
@@ -32,10 +33,54 @@ const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   label: age === 0 ? "Under 1" : String(age),
 }));
 
+const FORMAT_OPTIONS = [
+  "Class",
+  "Afterschool Program",
+  "Summer Camp",
+  "Private Lesson",
+  "Holiday Camp",
+  "Workshop",
+  "Birthday Party",
+  "Event",
+  "Open Play",
+  "Performance",
+  "Exhibit",
+  "Ongoing Attraction",
+  "Drop-in Class",
+  "Camp",
+  "Movie Screening",
+];
+
+const DAY_SHORT: Record<string, string> = {
+  Monday: "Mon",
+  Tuesday: "Tue",
+  Wednesday: "Wed",
+  Thursday: "Thu",
+  Friday: "Fri",
+  Saturday: "Sat",
+  Sunday: "Sun",
+};
+
+type MenuId =
+  | "age"
+  | "day"
+  | "time"
+  | "street"
+  | "interest"
+  | "format"
+  | "price"
+  | "more";
+
 type Props = {
   resultsPath?: string;
   defaultType?: string;
 };
+
+function chipLabel(base: string, values: string[]): string {
+  if (values.length === 0) return base;
+  if (values.length === 1) return values[0];
+  return `${values.length} selected`;
+}
 
 export default function HomeCompactSearch({
   resultsPath = "/",
@@ -55,9 +100,7 @@ export default function HomeCompactSearch({
   const urlKey = searchParams.toString();
   const [draft, setDraft] = useState<ActivityFilters>(fromUrl);
   const [prevUrlKey, setPrevUrlKey] = useState(urlKey);
-  const [openMenu, setOpenMenu] = useState<"age" | "date" | "filters" | null>(
-    null
-  );
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
 
   if (urlKey !== prevUrlKey) {
     setPrevUrlKey(urlKey);
@@ -85,6 +128,8 @@ export default function HomeCompactSearch({
       if (next.lookingFor !== "everything") params.set("looking", next.lookingFor);
       setList("category", next.categories);
       setList("age", next.ages.map(String));
+      setList("day", next.days);
+      setList("time", next.startTimes);
       setList("price", next.prices);
       setList("location", next.locationBands);
       if (next.whenPreset) params.set("when", next.whenPreset);
@@ -134,313 +179,509 @@ export default function HomeCompactSearch({
           : `Age ${draft.ages[0]}`
         : `${draft.ages.length} ages`;
 
-  const dateLabel = draft.whenPreset
-    ? WHEN_PRESET_OPTIONS.find((o) => o.id === draft.whenPreset)?.label ?? "Date"
-    : "Date";
+  const whenLabel = draft.whenPreset
+    ? WHEN_PRESET_OPTIONS.find((o) => o.id === draft.whenPreset)?.label
+    : null;
+  const dayLabel = whenLabel
+    ? whenLabel
+    : chipLabel(
+        "Day",
+        draft.days.map((day) => DAY_SHORT[day] ?? day)
+      );
 
-  const filtersActive =
-    draft.prices.length +
-      draft.categories.length +
-      draft.locationBands.length +
-      (draft.freeAdmission ? 1 : 0) +
-      (draft.openNow ? 1 : 0) >
-    0;
+  const timeLabel = chipLabel(
+    "Time",
+    draft.startTimes.map(
+      (id) => TIME_OF_DAY_OPTIONS.find((o) => o.id === id)?.label ?? id
+    )
+  );
+  const streetLabel = chipLabel(
+    "Street",
+    draft.locationBands.map(
+      (id) => LOCATION_BANDS.find((band) => band.id === id)?.label ?? id
+    )
+  );
+  const interestLabel = chipLabel("Interest", draft.categories);
+  const formatLabel = chipLabel("Format", draft.activityTypes);
+  const priceLabel = chipLabel(
+    "Price",
+    draft.prices.map(
+      (id) => PRICE_OPTIONS.find((option) => option.id === id)?.label ?? id
+    )
+  );
+  function toggleMenu(id: MenuId) {
+    setOpenMenu((prev) => (prev === id ? null : id));
+  }
+
+  function toggleValue<T extends string>(
+    key: "days" | "categories" | "activityTypes" | "locationBands",
+    value: T
+  ) {
+    setDraft((prev) => {
+      const current = prev[key] as string[];
+      const next = current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value];
+      return {
+        ...prev,
+        [key]: next,
+        ...(key === "days" ? { whenPreset: "" as const } : {}),
+      };
+    });
+  }
+
+  const freeSelected =
+    draft.freeAdmission || draft.prices.includes("free");
+  const moreActive = freeSelected || draft.openNow;
 
   return (
-    <section
-      ref={rootRef}
-      className="mx-auto max-w-6xl px-5 md:px-6"
-      aria-label="Search activities"
-    >
+    <section ref={rootRef} aria-label="Search activities">
       <form
         onSubmit={onSubmit}
-        className="flex flex-col gap-2 rounded-[1.35rem] border border-[#E8E1D5] bg-white p-2 shadow-[0_8px_24px_rgba(29,43,75,0.06)] sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5"
+        className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
       >
-        <div className="relative min-w-0 flex-1">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8494] sm:left-0"
-            aria-hidden
-          />
-          <input
-            type="search"
-            value={draft.search}
-            onChange={(e) =>
-              setDraft((prev) => ({ ...prev, search: e.target.value }))
-            }
-            placeholder="Search activities or providers"
-            className="w-full rounded-full bg-transparent py-2.5 pl-10 pr-3 text-[14px] text-[#1D2B4B] placeholder:text-[#8A8494] focus:outline-none sm:pl-7 sm:pr-4"
-            aria-label="Search activities or providers"
-            autoComplete="off"
-          />
+        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#E4DDD2] bg-white p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icons/hero-search.png"
+              alt=""
+              className="h-5 w-5 shrink-0 object-contain"
+            />
+            <input
+              type="search"
+              value={draft.search}
+              onChange={(e) =>
+                setDraft((prev) => ({ ...prev, search: e.target.value }))
+              }
+              placeholder="Search activities, camps, classes & more..."
+              className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px]"
+              aria-label="Search activities, camps, classes and more"
+              autoComplete="off"
+            />
+          </div>
+          <button
+            type="submit"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+          >
+            Search
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icons/hero-search-arrow.png"
+              alt=""
+              className="h-[18px] w-[18px] object-contain"
+            />
+          </button>
         </div>
 
-        <div className="hidden h-8 w-px bg-[#EFE9DF] sm:block" aria-hidden />
-
-        <div className="relative">
-          <button
-            type="button"
-            aria-expanded={openMenu === "age"}
-            aria-controls={`${baseId}-age`}
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "age" ? null : "age"))
-            }
-            className="inline-flex w-full items-center gap-2 rounded-full px-3 py-2.5 text-left text-[13px] font-bold text-[#1D2B4B] hover:bg-[#FAF7F2] sm:w-auto sm:min-w-[6.5rem]"
+        <div className="mt-3 flex flex-wrap gap-2">
+          <FilterChip
+            id={`${baseId}-age`}
+            label={ageLabel}
+            open={openMenu === "age"}
+            active={draft.ages.length > 0}
+            onClick={() => toggleMenu("age")}
           >
-            <Users className="h-3.5 w-3.5 text-[#D9820B]" aria-hidden />
-            <span className="truncate">{ageLabel}</span>
-            <ChevronDown className="ml-auto h-3.5 w-3.5 text-[#8A8494]" aria-hidden />
-          </button>
-          {openMenu === "age" && (
-            <div
-              id={`${baseId}-age`}
-              className="absolute left-0 z-40 mt-2 max-h-64 w-56 overflow-auto rounded-2xl border border-[#E8E1D5] bg-white p-2 shadow-xl"
+            <MenuButton
+              onClick={() =>
+                setDraft((prev) => ({ ...prev, ages: [], age: null }))
+              }
             >
-              <button
-                type="button"
-                onClick={() => {
-                  setDraft((prev) => ({ ...prev, ages: [], age: null }));
-                  setOpenMenu(null);
-                }}
-                className="mb-1 w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#6B6578] hover:bg-[#FAF7F2]"
-              >
-                All ages
-              </button>
-              <div className="flex flex-wrap gap-1.5 p-1">
-                {AGE_OPTIONS.map((opt) => {
-                  const active = draft.ages.map(String).includes(opt.value);
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => {
-                        const next = active
-                          ? draft.ages.filter((a) => String(a) !== opt.value)
-                          : [...draft.ages, Number(opt.value)];
-                        setDraft((prev) => ({
-                          ...prev,
-                          ages: next,
-                          age: next.length === 1 ? next[0] : null,
-                        }));
-                      }}
-                      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
-                        active
-                          ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                          : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="hidden h-8 w-px bg-[#EFE9DF] sm:block" aria-hidden />
-
-        <div className="relative">
-          <button
-            type="button"
-            aria-expanded={openMenu === "date"}
-            aria-controls={`${baseId}-date`}
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "date" ? null : "date"))
-            }
-            className="inline-flex w-full items-center gap-2 rounded-full px-3 py-2.5 text-left text-[13px] font-bold text-[#1D2B4B] hover:bg-[#FAF7F2] sm:w-auto sm:min-w-[6.5rem]"
-          >
-            <Calendar className="h-3.5 w-3.5 text-[#D9820B]" aria-hidden />
-            <span className="truncate">{dateLabel}</span>
-            <ChevronDown className="ml-auto h-3.5 w-3.5 text-[#8A8494]" aria-hidden />
-          </button>
-          {openMenu === "date" && (
-            <div
-              id={`${baseId}-date`}
-              className="absolute left-0 z-40 mt-2 w-52 rounded-2xl border border-[#E8E1D5] bg-white p-2 shadow-xl"
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setDraft((prev) => ({ ...prev, whenPreset: "" }));
-                  setOpenMenu(null);
-                }}
-                className="w-full rounded-xl px-3 py-2 text-left text-sm font-semibold text-[#6B6578] hover:bg-[#FAF7F2]"
-              >
-                Any date
-              </button>
-              {WHEN_PRESET_OPTIONS.filter((o) => o.id !== "custom").map(
-                (opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
+              All ages
+            </MenuButton>
+            <div className="flex flex-wrap gap-1.5 p-1">
+              {AGE_OPTIONS.map((opt) => {
+                const active = draft.ages.map(String).includes(opt.value);
+                return (
+                  <ChoicePill
+                    key={opt.value}
+                    active={active}
                     onClick={() => {
+                      const next = active
+                        ? draft.ages.filter((age) => String(age) !== opt.value)
+                        : [...draft.ages, Number(opt.value)];
                       setDraft((prev) => ({
                         ...prev,
-                        whenPreset: opt.id as WhenPreset,
+                        ages: next,
+                        age: next.length === 1 ? next[0] : null,
                       }));
-                      setOpenMenu(null);
                     }}
-                    className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-                      draft.whenPreset === opt.id
-                        ? "bg-[#1D2B4B] text-white"
-                        : "text-[#1D2B4B] hover:bg-[#FAF7F2]"
-                    }`}
                   >
                     {opt.label}
-                  </button>
-                )
-              )}
+                  </ChoicePill>
+                );
+              })}
             </div>
-          )}
-        </div>
+          </FilterChip>
 
-        <div className="hidden h-8 w-px bg-[#EFE9DF] sm:block" aria-hidden />
-
-        <div className="relative">
-          <button
-            type="button"
-            aria-expanded={openMenu === "filters"}
-            aria-controls={`${baseId}-filters`}
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "filters" ? null : "filters"))
-            }
-            className="inline-flex w-full items-center gap-2 rounded-full px-3 py-2.5 text-left text-[13px] font-bold text-[#1D2B4B] hover:bg-[#FAF7F2] sm:w-auto"
+          <FilterChip
+            id={`${baseId}-day`}
+            label={dayLabel}
+            open={openMenu === "day"}
+            active={draft.days.length > 0 || Boolean(draft.whenPreset)}
+            onClick={() => toggleMenu("day")}
           >
-            <SlidersHorizontal
-              className="h-3.5 w-3.5 text-[#D9820B]"
-              aria-hidden
-            />
-            <span>{filtersActive ? "Filters · on" : "Filters"}</span>
-            <ChevronDown className="ml-auto h-3.5 w-3.5 text-[#8A8494]" aria-hidden />
-          </button>
-          {openMenu === "filters" && (
-            <div
-              id={`${baseId}-filters`}
-              className="absolute right-0 z-40 mt-2 max-h-[22rem] w-72 overflow-auto rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-xl"
+            <MenuButton
+              onClick={() =>
+                setDraft((prev) => ({ ...prev, days: [], whenPreset: "" }))
+              }
             >
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#8A8494]">
-                Street
-              </p>
-              <div className="mb-3 flex flex-wrap gap-1.5">
-                {LOCATION_BANDS.map((band) => {
-                  const active = draft.locationBands.includes(band.id);
-                  return (
-                    <button
-                      key={band.id}
-                      type="button"
-                      onClick={() =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          locationBands: active
-                            ? prev.locationBands.filter((id) => id !== band.id)
-                            : [...prev.locationBands, band.id],
-                        }))
-                      }
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${
-                        active
-                          ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                          : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
-                      }`}
-                    >
-                      {band.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#8A8494]">
-                Category
-              </p>
-              <div className="mb-3 flex flex-wrap gap-1.5">
-                {CATEGORIES.slice(0, 8).map((cat) => {
-                  const active = draft.categories.includes(cat);
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          categories: active
-                            ? prev.categories.filter((c) => c !== cat)
-                            : [...prev.categories, cat],
-                        }))
-                      }
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${
-                        active
-                          ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                          : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#8A8494]">
-                Quick filters
-              </p>
-              <label className="mb-2 flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#FAF7F2]">
-                <input
-                  type="checkbox"
-                  checked={draft.freeAdmission}
-                  onChange={(e) =>
+              Any day
+            </MenuButton>
+            {WHEN_PRESET_OPTIONS.filter((option) => option.id !== "custom").map(
+              (option) => (
+                <MenuButton
+                  key={option.id}
+                  active={draft.whenPreset === option.id}
+                  onClick={() =>
                     setDraft((prev) => ({
+                      ...prev,
+                      whenPreset: option.id as WhenPreset,
+                      days: [],
+                    }))
+                  }
+                >
+                  {option.label}
+                </MenuButton>
+              )
+            )}
+            <div className="mt-1 flex flex-wrap gap-1.5 border-t border-[#EFE9DF] p-2">
+              {DAY_OPTIONS.map((day) => (
+                <ChoicePill
+                  key={day}
+                  active={draft.days.includes(day)}
+                  onClick={() => toggleValue("days", day)}
+                >
+                  {DAY_SHORT[day] ?? day}
+                </ChoicePill>
+              ))}
+            </div>
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-time`}
+            label={timeLabel}
+            open={openMenu === "time"}
+            active={draft.startTimes.length > 0}
+            onClick={() => toggleMenu("time")}
+          >
+            <MenuButton
+              onClick={() => setDraft((prev) => ({ ...prev, startTimes: [] }))}
+            >
+              Any time
+            </MenuButton>
+            {TIME_OF_DAY_OPTIONS.map((option) => {
+              const active = draft.startTimes.includes(
+                option.id as StartTimeBucket
+              );
+              return (
+                <MenuButton
+                  key={option.id}
+                  active={active}
+                  onClick={() =>
+                    setDraft((prev) => ({
+                      ...prev,
+                      startTimes: active
+                        ? prev.startTimes.filter((id) => id !== option.id)
+                        : [...prev.startTimes, option.id as StartTimeBucket],
+                    }))
+                  }
+                >
+                  {option.label}
+                </MenuButton>
+              );
+            })}
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-street`}
+            label={streetLabel}
+            open={openMenu === "street"}
+            active={draft.locationBands.length > 0}
+            onClick={() => toggleMenu("street")}
+          >
+            <MenuButton
+              onClick={() =>
+                setDraft((prev) => ({ ...prev, locationBands: [] }))
+              }
+            >
+              Entire UWS
+            </MenuButton>
+            <div className="flex flex-wrap gap-1.5 p-1">
+              {LOCATION_BANDS.map((band) => (
+                <ChoicePill
+                  key={band.id}
+                  active={draft.locationBands.includes(band.id)}
+                  onClick={() => toggleValue("locationBands", band.id)}
+                >
+                  {band.label}
+                </ChoicePill>
+              ))}
+            </div>
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-interest`}
+            label={interestLabel}
+            open={openMenu === "interest"}
+            active={draft.categories.length > 0}
+            onClick={() => toggleMenu("interest")}
+          >
+            <MenuButton
+              onClick={() => setDraft((prev) => ({ ...prev, categories: [] }))}
+            >
+              Any interest
+            </MenuButton>
+            <div className="flex flex-wrap gap-1.5 p-1">
+              {CATEGORIES.map((category) => (
+                <ChoicePill
+                  key={category}
+                  active={draft.categories.includes(category)}
+                  onClick={() => toggleValue("categories", category)}
+                >
+                  {category}
+                </ChoicePill>
+              ))}
+            </div>
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-format`}
+            label={formatLabel}
+            open={openMenu === "format"}
+            active={draft.activityTypes.length > 0}
+            onClick={() => toggleMenu("format")}
+          >
+            <MenuButton
+              onClick={() =>
+                setDraft((prev) => ({
+                  ...prev,
+                  activityTypes: [],
+                  activityType: "all",
+                }))
+              }
+            >
+              Any format
+            </MenuButton>
+            <div className="flex flex-wrap gap-1.5 p-1">
+              {FORMAT_OPTIONS.map((format) => (
+                <ChoicePill
+                  key={format}
+                  active={draft.activityTypes.includes(format)}
+                  onClick={() => toggleValue("activityTypes", format)}
+                >
+                  {format}
+                </ChoicePill>
+              ))}
+            </div>
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-price`}
+            label={priceLabel}
+            open={openMenu === "price"}
+            active={draft.prices.length > 0}
+            onClick={() => toggleMenu("price")}
+          >
+            <MenuButton
+              onClick={() =>
+                setDraft((prev) => ({
+                  ...prev,
+                  prices: [],
+                  freeAdmission: false,
+                }))
+              }
+            >
+              Any price
+            </MenuButton>
+            {PRICE_OPTIONS.map((option) => {
+              const active = draft.prices.includes(option.id);
+              return (
+                <MenuButton
+                  key={option.id}
+                  active={active}
+                  onClick={() =>
+                    setDraft((prev) => {
+                      const prices = active
+                        ? prev.prices.filter((id) => id !== option.id)
+                        : [...prev.prices, option.id as PriceBucket];
+                      return {
+                        ...prev,
+                        prices,
+                        freeAdmission: prices.includes("free"),
+                      };
+                    })
+                  }
+                >
+                  {option.label}
+                </MenuButton>
+              );
+            })}
+          </FilterChip>
+
+          <FilterChip
+            id={`${baseId}-more`}
+            label={moreActive ? "More Filters · on" : "More Filters"}
+            open={openMenu === "more"}
+            active={moreActive}
+            icon={
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src="/icons/hero-more-filters.png"
+                alt=""
+                className="h-4 w-4 object-contain"
+              />
+            }
+            onClick={() => toggleMenu("more")}
+          >
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#F7F3EC]">
+              <input
+                type="checkbox"
+                checked={freeSelected}
+                onChange={(e) =>
+                  setDraft((prev) => {
+                    const withoutFree = prev.prices.filter((id) => id !== "free");
+                    return {
                       ...prev,
                       freeAdmission: e.target.checked,
-                      prices: e.target.checked ? ["free"] : [],
-                    }))
-                  }
-                  className="accent-[#1D2B4B]"
-                />
-                <span className="text-sm font-semibold text-[#1D2B4B]">
-                  Free admission
-                </span>
-              </label>
-              <label className="mb-3 flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#FAF7F2]">
-                <input
-                  type="checkbox"
-                  checked={draft.openNow}
-                  onChange={(e) =>
-                    setDraft((prev) => ({
-                      ...prev,
-                      openNow: e.target.checked,
-                    }))
-                  }
-                  className="accent-[#1D2B4B]"
-                />
-                <span className="text-sm font-semibold text-[#1D2B4B]">
-                  Open now
-                </span>
-              </label>
-              <button
-                type="button"
-                onClick={() => {
+                      prices: e.target.checked
+                        ? [...withoutFree, "free"]
+                        : withoutFree,
+                    };
+                  })
+                }
+                className="accent-[#292336]"
+              />
+              <span className="text-sm font-semibold text-[#292336]">
+                Free admission
+              </span>
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#F7F3EC]">
+              <input
+                type="checkbox"
+                checked={draft.openNow}
+                onChange={(e) =>
                   setDraft((prev) => ({
                     ...prev,
-                    ...emptyExtendedFilters(),
-                    prices: [],
-                    categories: [],
-                    locationBands: [],
-                    freeAdmission: false,
-                    openNow: false,
-                  }));
-                }}
-                className="text-xs font-semibold text-[#6B6578] underline"
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
+                    openNow: e.target.checked,
+                  }))
+                }
+                className="accent-[#292336]"
+              />
+              <span className="text-sm font-semibold text-[#292336]">
+                Open now
+              </span>
+            </label>
+            <button
+              type="button"
+              onClick={() =>
+                setDraft((prev) => ({
+                  ...prev,
+                  freeAdmission: false,
+                  openNow: false,
+                  prices: prev.prices.filter((id) => id !== "free"),
+                }))
+              }
+              className="px-2 py-2 text-left text-xs font-semibold text-[#292336]/65 underline"
+            >
+              Clear more filters
+            </button>
+          </FilterChip>
         </div>
-
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E67E22] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#D96F14] sm:ml-1"
-        >
-          <Search className="h-3.5 w-3.5" aria-hidden />
-          Search
-        </button>
       </form>
     </section>
+  );
+}
+
+function FilterChip({
+  id,
+  label,
+  open,
+  active,
+  onClick,
+  icon,
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  active: boolean;
+  onClick: () => void;
+  icon?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={onClick}
+        className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+          active || open
+            ? "border-[#292336]/35"
+            : "border-[#E4DDD2] hover:border-[#D3CBBE]"
+        }`}
+      >
+        <span>{label}</span>
+        {icon ?? (
+          <ChevronDown className="h-3.5 w-3.5 text-[#292336]/65" aria-hidden />
+        )}
+      </button>
+      {open ? (
+        <div
+          id={id}
+          className="absolute left-0 z-40 mt-2 max-h-[min(24rem,70vh)] w-64 overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)]"
+        >
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function MenuButton({
+  children,
+  onClick,
+  active = false,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  active?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
+        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#F7F3EC]"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ChoicePill({
+  children,
+  active,
+  onClick,
+}: {
+  children: ReactNode;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+        active
+          ? "border-[#292336] bg-[#292336] text-white"
+          : "border-[#E4DDD2] bg-[#FBF8F3] text-[#292336]"
+      }`}
+    >
+      {children}
+    </button>
   );
 }
