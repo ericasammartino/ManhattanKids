@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Search, X } from "lucide-react";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
-import { subcategoriesForCategories } from "@/lib/taxonomy";
+import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
+import type { EnrichedActivity } from "@/types";
 import {
   type ActivityFilters,
   type StartTimeBucket,
@@ -54,6 +55,7 @@ type AccordionSection = "location" | "category" | "subcategory" | "month" | null
 type Props = {
   open: boolean;
   onClose: () => void;
+  activities: EnrichedActivity[];
   filters: ActivityFilters;
   onUpdate: (
     patchOrUpdater:
@@ -68,6 +70,7 @@ type Props = {
 export default function MobileFilterSheet({
   open,
   onClose,
+  activities,
   filters,
   onUpdate,
   onClearAll,
@@ -117,8 +120,8 @@ export default function MobileFilterSheet({
   const showUnderFiveRow = underFiveOpen || hasUnderFiveSelected;
 
   const availableSubcategories = useMemo(
-    () => subcategoriesForCategories(filters.categories),
-    [filters.categories]
+    () => subcategoriesPresentOnActivities(activities, filters.categories),
+    [activities, filters.categories]
   );
 
   const filteredSubcategories = useMemo(() => {
@@ -190,7 +193,9 @@ export default function MobileFilterSheet({
       const nextCategories = prev.categories.includes(cat)
         ? prev.categories.filter((c) => c !== cat)
         : [...prev.categories, cat];
-      const allowedSubs = new Set(subcategoriesForCategories(nextCategories));
+      const allowedSubs = new Set(
+        subcategoriesPresentOnActivities(activities, nextCategories)
+      );
       const nextSubcategories = prev.subcategories.filter((s) =>
         allowedSubs.has(s)
       );

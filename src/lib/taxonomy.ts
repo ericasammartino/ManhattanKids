@@ -214,6 +214,50 @@ export function subcategoriesForCategories(categories: string[]): string[] {
   return [...set].sort((a, b) => a.localeCompare(b));
 }
 
+function activityHasCategory(
+  raw: string | null | undefined,
+  selected: string
+): boolean {
+  const tokens = splitSubcategories(raw)
+    .map((token) => normalizePrimaryCategory(token))
+    .filter((token): token is string => Boolean(token));
+  if (tokens.length === 0) {
+    return normalizePrimaryCategory(raw) === selected;
+  }
+  return tokens.includes(selected);
+}
+
+/**
+ * Subcategory choices for the listings on the current page.
+ * When categories are selected, only subcategories used by those listings remain.
+ */
+export function subcategoriesPresentOnActivities(
+  activities: {
+    "Primary Category"?: string | null;
+    Subcategory?: string | null;
+  }[],
+  categories: string[]
+): string[] {
+  const selected = categories
+    .map((category) => normalizePrimaryCategory(category) ?? category.trim())
+    .filter(Boolean);
+  const present = new Set<string>();
+  for (const activity of activities) {
+    if (
+      selected.length > 0 &&
+      !selected.some((category) =>
+        activityHasCategory(activity["Primary Category"], category)
+      )
+    ) {
+      continue;
+    }
+    for (const subcategory of splitSubcategories(activity.Subcategory)) {
+      present.add(subcategory);
+    }
+  }
+  return [...present].sort((a, b) => a.localeCompare(b));
+}
+
 export const DAYS_OF_WEEK = [
   "Monday",
   "Tuesday",
