@@ -874,12 +874,20 @@ function calendarDayToSortKey(day: CalendarDay): number {
   return day.year * 10000 + (day.month + 1) * 100 + day.day;
 }
 
-/** Local "today" as a calendar day (avoids UTC midnight shifting). */
+/** Upper West Side "today" in America/New_York, so UTC midnight does not skip the local day. */
 export function todayCalendarDay(now = new Date()): CalendarDay {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((part) => part.type === type)?.value ?? "");
   return {
-    year: now.getFullYear(),
-    month: now.getMonth(),
-    day: now.getDate(),
+    year: value("year"),
+    month: value("month") - 1,
+    day: value("day"),
   };
 }
 

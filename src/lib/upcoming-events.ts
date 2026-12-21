@@ -429,12 +429,9 @@ export function buildUpcomingEventDayChips(
   }
 
   const chips: UpcomingEventDayChip[] = [];
+  const today = todayCalendarDay(now);
   for (let offset = 0; offset < dayCount; offset += 1) {
-    const date = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate() + offset
-    );
+    const date = new Date(today.year, today.month, today.day + offset);
     const iso = todayIso(date);
     const sortKey = isoToSortKey(iso);
     chips.push({
@@ -597,18 +594,17 @@ export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
 }
 
 /**
- * Daily home and week listings: current event and drop-in types, plus every
- * activity marked no registration required, drop-in optional, or advance
- * registration recommended.
+ * Daily home and week listings: every activity marked no registration
+ * required, drop-in optional, or advance registration recommended.
  */
 export function getDailyActivityListings(
   now = new Date()
 ): UpcomingEventItem[] {
-  return collectUpcoming((activity) => {
-    if (isUpcomingEventsActivityType(activity["Activity Type"])) return true;
-    if (isThingsToDoActivityType(activity["Activity Type"])) return true;
-    return isDailyListingRegistration(activity["Registration Requirement"]);
-  }, now);
+  return collectUpcoming(
+    (activity) =>
+      isDailyListingRegistration(activity["Registration Requirement"]),
+    now
+  );
 }
 
 function isActiveActivity(activity: EnrichedActivity): boolean {

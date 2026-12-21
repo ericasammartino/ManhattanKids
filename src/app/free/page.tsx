@@ -3,13 +3,14 @@ import DayGroupedListings from "@/components/DayGroupedListings";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { isListedAsFree } from "@/lib/data";
 import { toListingCards } from "@/lib/listing-card";
+import { isDailyListingRegistration } from "@/lib/registration";
 import { getNextOccurrenceListings } from "@/lib/upcoming-events";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Free activities on the Upper West Side | Little City Life",
   description:
-    "Free Upper West Side activities and places, listed in chronological order.",
+    "Free Upper West Side activities with no registration required, drop-in optional, or advance registration recommended, plus free places to visit.",
 };
 
 function orgIsFree(admission: string | null, costStructure: string | null) {
@@ -22,7 +23,11 @@ function orgIsFree(admission: string | null, costStructure: string | null) {
 }
 
 export default function FreePage() {
-  const events = getNextOccurrenceListings(isListedAsFree);
+  const events = getNextOccurrenceListings(
+    (activity) =>
+      isListedAsFree(activity) &&
+      isDailyListingRegistration(activity["Registration Requirement"])
+  );
   const freePlaces = getOrganizationProfiles()
     .filter((org) => {
       const status = (org.status ?? "").toString().trim().toLowerCase();
@@ -42,11 +47,12 @@ export default function FreePage() {
         Free
       </h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-        Free activities in date order, plus free places to visit.
+        Free activities with no registration required, a drop-in option, or
+        advanced registration recommended, plus free places to visit.
       </p>
       <DayGroupedListings
         events={toListingCards(events)}
-        emptyLabel="No free activities with upcoming times are listed yet."
+        emptyLabel="No matching free activities with upcoming times are listed yet."
         greyPast={false}
       />
       {freePlaces.length > 0 && (
