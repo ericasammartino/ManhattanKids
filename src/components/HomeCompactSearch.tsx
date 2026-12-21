@@ -357,7 +357,7 @@ export default function HomeCompactSearch({
           ) : (
             <button
               type="submit"
-              className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F6B346] px-5 py-2.5 text-[14px] font-extrabold text-[#292336] shadow-[0_2px_0_rgba(41,35,54,0.08)] transition hover:bg-[#E8A33A] sm:w-auto sm:py-2.5"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
             >
               Search
               {/* eslint-disable-next-line @next/next/no-img-element */}
