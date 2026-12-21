@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import { getEnrichedActivities } from "@/lib/data";
-import { resolveActivityFilters } from "@/lib/activity-filters";
+import {
+  resolveActivityFilters,
+  type ActivityFilters,
+} from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import {
@@ -23,6 +26,43 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function homeSearchIsActive(filters: ActivityFilters): boolean {
+  return (
+    Boolean(filters.search.trim()) ||
+    filters.lookingFor !== "everything" ||
+    filters.categories.length > 0 ||
+    filters.subcategories.length > 0 ||
+    filters.locationBands.length > 0 ||
+    filters.activityTypes.length > 0 ||
+    filters.schedulePatterns.length > 0 ||
+    filters.ages.length > 0 ||
+    filters.days.length > 0 ||
+    filters.startTimes.length > 0 ||
+    Boolean(filters.whenPreset) ||
+    Boolean(filters.dateFrom) ||
+    Boolean(filters.dateTo) ||
+    filters.customTimeFrom != null ||
+    filters.customTimeTo != null ||
+    filters.months.length > 0 ||
+    filters.prices.length > 0 ||
+    filters.registrations.length > 0 ||
+    filters.commitments.length > 0 ||
+    filters.caregivers.length > 0 ||
+    filters.schoolPickups.length > 0 ||
+    filters.durations.length > 0 ||
+    filters.accessibility.length > 0 ||
+    filters.amenities.length > 0 ||
+    filters.kidFeatures.length > 0 ||
+    filters.seasons.length > 0 ||
+    filters.schoolBreaks.length > 0 ||
+    filters.skillLevels.length > 0 ||
+    filters.settings.length > 0 ||
+    filters.venueTypes.length > 0 ||
+    filters.openNow ||
+    filters.freeAdmission
+  );
+}
+
 export default async function Home({ searchParams }: Props) {
   const params = await searchParams;
   const activities = omitPastDatedEvents(
@@ -43,6 +83,11 @@ export default async function Home({ searchParams }: Props) {
   const holidayHappenings = getHomeHolidayHappenings();
   const holidayCamps = getHomeHolidayCamps();
   const afterschoolActivities = getHomeAfterschoolActivities();
+  const searched = Array.isArray(params.searched)
+    ? params.searched[0]
+    : params.searched;
+  const showResultsUnderSearch =
+    searched === "1" || homeSearchIsActive(initialFilters);
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
@@ -55,23 +100,23 @@ export default async function Home({ searchParams }: Props) {
   return (
     <div>
       <section className="mx-auto max-w-6xl px-5 pb-6 pt-8 md:px-6 md:pb-8 md:pt-12">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-x-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10">
           <div className="animate-fade-up min-w-0">
-            <h1 className="font-heading text-[clamp(2.35rem,6.4vw,4.15rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
+            <h1 className="font-heading text-[clamp(2.7rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
               Your kid&apos;s guide
               <br />
               to the Upper
               <br />
               West Side.
             </h1>
-            <p className="mt-4 max-w-md text-[15px] leading-[1.55] text-[#292336]/65 md:mt-5 md:text-[17px] md:leading-relaxed">
+            <p className="mt-4 max-w-lg text-[17px] leading-[1.55] text-[#292336]/65 md:mt-5 md:text-[20px] md:leading-relaxed">
               Stop juggling tabs, group chats, and screenshots. Find the right
               activity by age, day, and time in seconds.
             </p>
           </div>
 
           <div
-            className="animate-soft-pop relative hidden overflow-hidden rounded-[1.75rem] md:block md:aspect-square md:w-full md:max-w-[28rem] md:justify-self-end"
+            className="animate-soft-pop relative hidden overflow-hidden rounded-[1.75rem] md:block md:aspect-square md:w-full md:max-w-[24rem] md:justify-self-end"
             style={{ animationDelay: "120ms" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -79,7 +124,7 @@ export default async function Home({ searchParams }: Props) {
               src={uwsMap.src}
               alt="Watercolor map of the Upper West Side"
               className="absolute inset-0 h-full w-full object-cover"
-              sizes="(min-width: 1024px) 448px, 380px"
+              sizes="(min-width: 1024px) 384px, 320px"
               decoding="async"
             />
           </div>
@@ -91,6 +136,15 @@ export default async function Home({ searchParams }: Props) {
           </Suspense>
         </div>
       </section>
+
+      {showResultsUnderSearch ? (
+        <HomeResults
+          activities={activities}
+          organizations={organizations}
+          reviewSummaries={reviewSummaries}
+          initialFilters={initialFilters}
+        />
+      ) : null}
 
       <div className="pb-8 md:pb-10">
         <Suspense fallback={null}>
@@ -149,30 +203,54 @@ export default async function Home({ searchParams }: Props) {
         </div>
       )}
 
-      <div id="programs" className="scroll-mt-20">
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-7xl px-4 py-8 text-muted">
-              Loading places and activities…
-            </div>
-          }
-        >
-          <ActivitiesClient
-            activities={activities}
-            organizations={organizations}
-            reviewSummaries={reviewSummaries}
-            title="Explore UWS"
-            defaultType="all"
-            defaultNeighborhood="all"
-            emptyLabel="results on the Upper West Side"
-            groupedCards
-            initialFilters={initialFilters}
-            hideInlineFilters
-            previewRows
-            organizationsAtBottom
-          />
-        </Suspense>
-      </div>
+      {showResultsUnderSearch ? null : (
+        <HomeResults
+          activities={activities}
+          organizations={organizations}
+          reviewSummaries={reviewSummaries}
+          initialFilters={initialFilters}
+        />
+      )}
+    </div>
+  );
+}
+
+function HomeResults({
+  activities,
+  organizations,
+  reviewSummaries,
+  initialFilters,
+}: {
+  activities: ReturnType<typeof getEnrichedActivities>;
+  organizations: ReturnType<typeof getOrganizationProfiles>;
+  reviewSummaries: Awaited<ReturnType<typeof getOrganizationReviewSummaries>>;
+  initialFilters: ActivityFilters;
+}) {
+  return (
+    <div id="programs" className="scroll-mt-20">
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-7xl px-4 py-8 text-muted">
+            Loading places and activities…
+          </div>
+        }
+      >
+        <ActivitiesClient
+          activities={activities}
+          organizations={organizations}
+          reviewSummaries={reviewSummaries}
+          title="Explore UWS"
+          defaultType="all"
+          defaultNeighborhood="all"
+          emptyLabel="results on the Upper West Side"
+          groupedCards
+          initialFilters={initialFilters}
+          hideInlineFilters
+          previewRows
+          organizationsAtBottom
+          heroAligned
+        />
+      </Suspense>
     </div>
   );
 }
