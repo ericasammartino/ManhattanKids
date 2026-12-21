@@ -61,7 +61,7 @@ function dayPillLabel(sortKey: number, isToday: boolean): string {
 export default function HomeWeekList({
   events,
   previewCount = 6,
-  calendarLinkHref = "/activities?type=Event,Performance,Workshop,Drop-in%20Class,Open%20Play&looking=activities",
+  calendarLinkHref = "/week",
   showAll = false,
   hidePast = false,
   initialSortKey = null,
