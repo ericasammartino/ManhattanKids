@@ -351,7 +351,15 @@ export function isIncludedWithAdmissionLabel(
   return /included\s+with\s+admission/i.test(String(raw).trim());
 }
 
-/** Normalize sheet Billing Cycle / Frequency for card display ("Semester" → "semester"). */
+/** True when Frequency means covered by membership (not free). */
+export function isIncludedWithMembershipLabel(
+  raw: string | null | undefined
+): boolean {
+  if (!raw) return false;
+  return /included\s+with\s+membership/i.test(String(raw).trim());
+}
+
+/** Normalize sheet Billing Cycle / Frequency / Priced Per for card display. */
 export function formatFrequencyLabel(
   raw: string | null | undefined
 ): string | null {
@@ -360,10 +368,19 @@ export function formatFrequencyLabel(
   if (!trimmed) return null;
   if (/^free$/i.test(trimmed)) return "free";
   if (isIncludedWithAdmissionLabel(trimmed)) return "included with admission";
+  if (isIncludedWithMembershipLabel(trimmed)) {
+    return "included with membership";
+  }
+  if (/^extra\s+ticket/i.test(trimmed)) return "extra ticket";
   if (/^bi[-\s]?monthly$/i.test(trimmed)) return "bi-monthly";
   if (/^month(ly)?$/i.test(trimmed)) return "month";
   if (/^year(ly)?$/i.test(trimmed)) return "year";
   if (/^semester$/i.test(trimmed)) return "semester";
+  if (/^term$/i.test(trimmed)) return "term";
+  if (/^week(ly)?$/i.test(trimmed)) return "week";
+  if (/^package$/i.test(trimmed)) return "package";
+  if (/^flat\s*rate$/i.test(trimmed)) return "flat rate";
+  if (/^hour(ly)?$/i.test(trimmed)) return "hour";
   if (/^class$/i.test(trimmed)) return "class";
   if (/^session$/i.test(trimmed)) return "session";
   return trimmed.toLowerCase();
@@ -393,7 +410,7 @@ export function frequencyForMinPrice(
   return null;
 }
 
-/** Card price line: "from $925/semester" (or "Free" / "Included with admission"). */
+/** Card price line: "from $925/term" (or "Free" / "Included with admission"). */
 export function formatPriceWithFrequency(
   sessions: Session[]
 ): string {
@@ -402,22 +419,30 @@ export function formatPriceWithFrequency(
   const includedWithAdmission =
     isIncludedWithAdmissionLabel(frequency) ||
     sessions.some((s) => isIncludedWithAdmissionLabel(s.Frequency));
+  const includedWithMembership =
+    isIncludedWithMembershipLabel(frequency) ||
+    sessions.some((s) => isIncludedWithMembershipLabel(s.Frequency));
 
-  // $0 (or missing amount) + included-with-admission → plain copy, not "from $0/…"
-  if (includedWithAdmission && (amount == null || amount === 0)) {
+  // Cost Type Included… wins over any listed price (never "from $35/included…").
+  if (includedWithAdmission) {
     return "Included with admission";
   }
+  if (includedWithMembership) {
+    return "Included with membership";
+  }
 
-  if (frequency === "free" && (amount == null || amount === 0)) {
+  if (frequency === "free") {
     return "Free";
   }
   if (amount == null) {
-    if (frequency === "free") return "Free";
     return "Pricing varies";
   }
 
   const pretty =
     Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+  if (frequency === "flat rate") {
+    return `from $${pretty}`;
+  }
   const unit = frequency ?? "session";
   return `from $${pretty}/${unit}`;
 }

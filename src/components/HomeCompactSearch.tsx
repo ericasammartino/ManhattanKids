@@ -49,6 +49,10 @@ const FORMAT_OPTIONS = [
   "Drop-in Class",
   "Camp",
   "Movie Screening",
+  "Team / League",
+  "Preschool Program",
+  "Facility Rental",
+  "Open House / Info Session",
 ];
 
 const DAY_SHORT: Record<string, string> = {

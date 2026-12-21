@@ -34,8 +34,26 @@ const CANONICAL_SUBCATEGORY_BY_LOWER = new Map<string, string>(
 /** Spreadsheet aliases → ACTIVE_SUBCATEGORIES labels. */
 const SUBCATEGORY_ALIASES: Record<string, string> = {
   cooking: "Cooking & Baking",
-  literacy: "Reading",
-  "early literacy": "Reading",
+  literacy: "Reading & Literacy",
+  "early literacy": "Reading & Literacy",
+  reading: "Reading & Literacy",
+  "reading & literacy": "Reading & Literacy",
+  crafts: "Crafts",
+  "hip hop": "Hip-hop",
+  "hip-hop": "Hip-hop",
+  "jazz dance": "Jazz Dance",
+  "contemporary dance": "Contemporary Dance",
+  ceramics: "Ceramics & Pottery",
+  "ceramics & pottery": "Ceramics & Pottery",
+  "museums & exhibits": "Museums & Exhibits",
+  "indoor play": "Play Spaces",
+  "play spaces": "Play Spaces",
+  "multi sport": "Multi-sport",
+  "multi-sport": "Multi-sport",
+  "painting & drawing": "Painting & Drawing",
+  language: "Languages",
+  languages: "Languages",
+  "board games & rpgs": "Board Games & RPGs",
 };
 
 function normalizeSubcategoryList(
@@ -88,10 +106,14 @@ type Row = Record<string, unknown>;
 /** Canonical Primary Categories from Lists / taxonomy (pass-through). */
 const CATEGORY_MAP: Record<string, string> = {
   "Afterschool Care": "Afterschool Care",
+  "Arts & Crafts": "Arts & Crafts",
   "Arts & Creativity": "Arts & Creativity",
+  Dining: "Dining",
   Entertainment: "Entertainment",
+  "Games & Strategy": "Games & Strategy",
   "Learning & Enrichment": "Learning & Enrichment",
   "Museums & Culture": "Museums & Culture",
+  "Performing Arts": "Performing Arts",
   "Play & Exploration": "Play & Exploration",
   "Sports & Movement": "Sports & Movement",
   STEM: "STEM",
@@ -100,8 +122,11 @@ const CATEGORY_MAP: Record<string, string> = {
   "STEM & Enrichment": "STEM",
   "Nature & Outdoors": "Play & Exploration",
   "Events & Experiences": "Entertainment",
-  "Food & Cooking": "Arts & Creativity",
-  Cooking: "Arts & Creativity",
+  "Food & Cooking": "Dining",
+  Cooking: "Dining",
+  Arts: "Arts & Crafts",
+  Performing: "Performing Arts",
+  Games: "Games & Strategy",
 };
 
 /** Canonical organization renames applied during import. */
@@ -121,6 +146,17 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "swedish cottage marionette theatre": "Swedish Cottage Marionette Theater",
   "soccer stars": "Super Soccer Stars",
   robofun: "Robofun",
+  "robo fun": "Robofun",
+  playday: "PLAYDAY UWS",
+  "playday uws": "PLAYDAY UWS",
+  "ramblin' dan music": "Ramblin' Dan",
+  "ramblin dan music": "Ramblin' Dan",
+  "ramblin' dan's freewheelin' band": "Ramblin' Dan",
+  "ramblin dans freewheelin band": "Ramblin' Dan",
+  "nyc elite gymnastics – uws": "NYC Elite Gymnastics",
+  "nyc elite gymnastics - uws": "NYC Elite Gymnastics",
+  "nyc elite – upper west side": "NYC Elite Gymnastics",
+  "nyc elite - upper west side": "NYC Elite Gymnastics",
   "russian school of mathematics – upper west side":
     "Russian School of Mathematics",
   "russian school of mathematics - upper west side":
@@ -301,6 +337,116 @@ function parseCost(value: unknown): number | null {
   if (!s) return null;
   const match = s.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
   return match ? Number(match[1]) : null;
+}
+
+/** Class/Session Name (Session 11+) or legacy Session / Class Name. */
+function sessionClassName(row: Row): string | null {
+  return text(row["Class/Session Name"]) ?? text(row["Session / Class Name"]);
+}
+
+/** Format (Session 11+) or legacy Activity Type. */
+function rowActivityFormat(row: Row): string | null {
+  return text(row.Format) ?? text(row["Activity Type"]);
+}
+
+/** Map Priced Per sheet values onto display Frequency units. */
+function mapPricedPer(raw: string | null): string | null {
+  if (!raw) return null;
+  const t = raw.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!t) return null;
+  if (/^per\s*term$/.test(t) || t === "term") return "term";
+  if (
+    /^per\s*class(?:\s*\/\s*visit)?$/.test(t) ||
+    t === "class" ||
+    t === "visit" ||
+    t === "per class / visit"
+  ) {
+    return "class";
+  }
+  if (/^per\s*month$/.test(t) || t === "month" || t === "monthly") return "month";
+  if (/^per\s*week$/.test(t) || t === "week" || t === "weekly") return "week";
+  if (/^per\s*package$/.test(t) || t === "package") return "package";
+  if (/^flat\s*rate$/.test(t)) return "flat rate";
+  if (/^per\s*year$/.test(t) || t === "year" || t === "yearly") return "year";
+  if (/^per\s*hour$/.test(t) || t === "hour" || t === "hourly") return "hour";
+  if (/^per\s*session$/.test(t) || t === "session") return "session";
+  if (/^per\s*semester$/.test(t) || t === "semester") return "semester";
+  return t.replace(/^per\s+/, "");
+}
+
+/** Keep Cost Structure display-friendly when the sheet/xlsx drops the $. */
+function formatCostStructure(priceText: string | null): string | null {
+  if (!priceText) return null;
+  const trimmed = priceText.trim();
+  if (!trimmed) return null;
+  if (/^\$/.test(trimmed) || /[a-z]/i.test(trimmed)) return trimmed;
+  if (/^\d+(?:\.\d+)?$/.test(trimmed)) return `$${trimmed}`;
+  return trimmed;
+}
+
+/**
+ * Session 11+ cost model: Cost Type + Price + Priced Per.
+ * Frequency stores Free / Included… for cost type, or the Priced Per unit for Paid.
+ * Cost Structure keeps the dollar string (Price).
+ */
+function resolveCostFields(row: Row): {
+  cost: string | null;
+  price: number | null;
+  frequency: string | null;
+} {
+  const costType = text(row["Cost Type"]);
+  const priceText = text(row.Price) ?? text(row.Cost);
+  const pricedPer = text(row["Priced Per"]);
+  const cost = formatCostStructure(priceText);
+
+  if (!costType) {
+    return {
+      cost: cost ?? priceText,
+      price: parseCost(priceText),
+      frequency:
+        text(row["Billing Cycle"]) ??
+        text(row.Frequency) ??
+        text(row["Price Frequency"]) ??
+        text(row["Cost Structure"]),
+    };
+  }
+
+  const lower = costType.toLowerCase();
+  if (lower === "free") {
+    return {
+      cost: cost ?? "Free",
+      price: parseCost(priceText),
+      frequency: "Free",
+    };
+  }
+  if (/included\s+with\s+admission/i.test(costType)) {
+    return {
+      cost: cost ?? costType,
+      price: parseCost(priceText),
+      frequency: "Included with admission",
+    };
+  }
+  if (/included\s+with\s+membership/i.test(costType)) {
+    return {
+      cost: cost ?? costType,
+      price: parseCost(priceText),
+      frequency: "Included with membership",
+    };
+  }
+  if (/extra\s+ticket/i.test(costType)) {
+    return {
+      cost: cost ?? costType,
+      price: parseCost(priceText),
+      frequency: mapPricedPer(pricedPer) ?? "extra ticket",
+    };
+  }
+
+  // Paid (and any other paid-like cost type)
+  return {
+    cost,
+    price: parseCost(priceText),
+    frequency: mapPricedPer(pricedPer),
+  };
 }
 
 /** Excel serial fraction or "5:10 PM" / "17:10" → "17:10" */
@@ -517,6 +663,8 @@ function resolveManualEntrySheet(
   if (!normalized || normalized === "session" || normalized === "manual entry session") {
     return (
       sheetNames.find((n) => /manual\s*entry\s*session/i.test(n)) ??
+      (sheetNames.length === 1 ? sheetNames[0] : null) ??
+      sheetNames.find((n) => /^sheet1$/i.test(n)) ??
       "Manual Entry Session"
     );
   }
@@ -558,12 +706,21 @@ function canonicalActivityType(
   const lower = value.toLowerCase();
   if (lower === "camp" || lower === "camps") return "Camp";
   if (/\bcamp\b/.test(lower)) return value;
-  if (lower === "classes") return "Class";
+  if (lower === "weekly class" || lower === "classes" || lower === "class") {
+    return "Class";
+  }
+  if (lower === "drop-in class" || lower === "drop in class") {
+    return "Drop-in Class";
+  }
+  if (lower === "team / league" || lower === "team/league") {
+    return "Team / League";
+  }
   if (lower.includes("private")) return "Private Lesson";
   if (lower.includes("birthday")) return "Birthday Party";
   if (lower.includes("open play") || lower.includes("playspace")) {
     return "Open Play";
   }
+  if (lower.includes("open house")) return "Open House / Info Session";
   return value;
 }
 
@@ -622,12 +779,12 @@ async function main() {
     dateNF: "yyyy-mm-dd",
   }) as Row[];
 
-  const rows = raw.filter((r) => text(r["Session / Class Name"]) && text(r.Organization));
+  const rows = raw.filter((r) => sessionClassName(r) && text(r.Organization));
   const skippedMissingNameOrOrg = raw.length - rows.length;
   console.log(`Found ${rows.length} session rows on "${sheetName}"`);
   if (skippedMissingNameOrOrg > 0) {
     console.log(
-      `⏭️  Skipped ${skippedMissingNameOrOrg} row(s) missing Organization or Session / Class Name`
+      `⏭️  Skipped ${skippedMissingNameOrOrg} row(s) missing Organization or Class/Session Name`
     );
   }
   if (consolidateByName) {
@@ -795,7 +952,7 @@ async function main() {
       Boolean(address && /\b97(?:th)?\b/i.test(address))
         ? "Launch @ FunFit Kids"
         : canonicalOrgName(text(row.Organization)!);
-    const className = text(row["Session / Class Name"])!;
+    const className = sessionClassName(row)!;
     const categoryRaw = text(row.Category);
     const category =
       (categoryRaw && CATEGORY_MAP[categoryRaw]) ||
@@ -805,9 +962,8 @@ async function main() {
       text(row.Subcategory),
       unknownSubcategories
     );
-    // CMOM Puppet Play rows often omit Activity Type; treat as Workshop
-    // (not the Session-sheet Afterschool Program default).
-    const rawActivityType = text(row["Activity Type"]);
+    // Prefer Format (Session 11+) / Activity Type; CMOM Puppet Play → Workshop.
+    const rawActivityType = rowActivityFormat(row);
     const activityType = canonicalActivityType(
       rawActivityType ??
         (className.toLowerCase().includes("puppet play")
@@ -822,16 +978,7 @@ async function main() {
     const startTime = to24h(row["Start Time"]);
     const endTime = to24h(row["End Time"]);
     const sessionDates = sessionDatesText(row["Session Dates (as shown)"]);
-    const cost = text(row.Cost);
-    const price = parseCost(row.Cost);
-    // Column M: Erica labels cost with cadence ("Billing Cycle" / "Frequency").
-    // Both Manual Entry Session and Incoming Data often put Monthly / Semester /
-    // Class in "Cost Structure" when Billing Cycle is empty — prefer that over null.
-    const frequency =
-      text(row["Billing Cycle"]) ??
-      text(row.Frequency) ??
-      text(row["Price Frequency"]) ??
-      text(row["Cost Structure"]);
+    const { cost, price, frequency } = resolveCostFields(row);
     const crossStreets = text(row["Cross Streets"]);
     // DB25+: dedicated class blurb (distinct from freeform Notes).
     const classDescription =

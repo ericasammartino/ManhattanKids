@@ -22,6 +22,7 @@ export function normalizeRegistrationLabel(
   if (!key) return null;
   if (
     key === "no registration required" ||
+    key === "no registration needed" ||
     key === "no registration" ||
     key === "walk ins welcome" ||
     key === "walk in welcome"
@@ -31,19 +32,23 @@ export function normalizeRegistrationLabel(
   if (
     key === "drop in optional" ||
     key === "drop in option" ||
-    key === "drop in"
+    key === "drop in" ||
+    key === "drop ins welcome" ||
+    key === "drop in welcome"
   ) {
     return "Drop-in Optional";
   }
   if (
     key === "advance registration recommended" ||
-    key === "advanced registration recommended"
+    key === "advanced registration recommended" ||
+    key === "registration recommended"
   ) {
     return "Advance Registration Recommended";
   }
   if (
     key === "advance registration required" ||
     key === "advanced registration required" ||
+    key === "registration required" ||
     key === "required"
   ) {
     return "Advance Registration Required";
