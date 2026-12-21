@@ -240,7 +240,7 @@ export type QuickShortcutId =
 export type QuickShortcut = {
   id: QuickShortcutId;
   label: string;
-  /** Lucide icon name used by QuickShortcuts. */
+  /** Icon key kept for shortcut data; QuickShortcuts renders the matching image. */
   icon: "Calendar" | "BookOpen" | "Ticket" | "Map" | "Store" | "Star";
   /** Destination page for this shortcut. */
   href: string;
