@@ -294,7 +294,7 @@ export default function HomeCompactSearch({
         onSubmit={onSubmit}
         className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
       >
-        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#E4DDD2] bg-white p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
           <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -337,7 +337,7 @@ export default function HomeCompactSearch({
           ) : (
             <button
               type="submit"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
             >
               Search
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -715,7 +715,7 @@ function FilterChip({
         className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
           active || open
             ? "border-[#292336]/35"
-            : "border-[#E4DDD2] hover:border-[#D3CBBE]"
+            : "border-[#EAE1D4] hover:border-[#D3CBBE]"
         }`}
       >
         <span>{label}</span>
@@ -773,7 +773,7 @@ function ChoicePill({
       className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
         active
           ? "border-[#292336] bg-[#292336] text-white"
-          : "border-[#E4DDD2] bg-[#FBF8F3] text-[#292336]"
+          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
       }`}
     >
       {children}

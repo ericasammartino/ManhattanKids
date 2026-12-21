@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import type { MouseEvent } from "react";
 import { Building2, MessageSquare } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
@@ -8,6 +9,7 @@ import brandLogo from "../../public/little-city-life-logo-dark.png";
 
 export default function Nav() {
   const pathname = usePathname();
+  const router = useRouter();
   const isOrganizationsActive =
     pathname === "/organizations" || pathname.startsWith("/organizations/");
   const isProgramsActive =
@@ -32,6 +34,26 @@ export default function Nav() {
           href="/"
           className="inline-flex flex-shrink-0 items-center"
           aria-label="Little City Life home"
+          onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey ||
+              event.button !== 0
+            ) {
+              return;
+            }
+            const onHome = pathname === "/";
+            const hasHomeState =
+              window.location.search.length > 0 ||
+              window.location.hash.length > 0;
+            if (onHome) {
+              event.preventDefault();
+              if (hasHomeState) router.push("/");
+              window.scrollTo({ top: 0, left: 0 });
+            }
+          }}
         >
           {/* Plain img + static import: hashed /_next/static/media ships with build */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
