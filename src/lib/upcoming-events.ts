@@ -600,11 +600,55 @@ export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
 export function getDailyActivityListings(
   now = new Date()
 ): UpcomingEventItem[] {
-  return collectUpcoming(
-    (activity) =>
-      isDailyListingRegistration(activity["Registration Requirement"]),
-    now
+  return dedupeSameTimeListings(
+    collectUpcoming(
+      (activity) =>
+        isDailyListingRegistration(activity["Registration Requirement"]),
+      now
+    )
   );
+}
+
+function normalizeListingName(value: string | null | undefined): string {
+  return (value ?? "")
+    .normalize("NFKC")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** Keep one row when the same activity is listed twice at the same time. */
+function dedupeSameTimeListings(
+  items: UpcomingEventItem[]
+): UpcomingEventItem[] {
+  const best = new Map<string, UpcomingEventItem>();
+  for (const item of items) {
+    const org =
+      item.activity.organization?.["Organization Name"] ??
+      item.activity["Default Location Name"];
+    const location =
+      item.activity.location?.["Location ID"] ??
+      item.activity.location?.["Street Address"] ??
+      "";
+    const key = [
+      item.sortKey,
+      normalizeListingName(org),
+      normalizeListingName(item.activity["Activity Name"]),
+      normalizeListingName(location),
+      item.timeMinutes ?? "",
+      item.endTimeMinutes ?? "",
+    ].join("|");
+    const current = best.get(key);
+    if (!current) {
+      best.set(key, item);
+      continue;
+    }
+    const currentSessions = current.activity.sessions?.length ?? 0;
+    const nextSessions = item.activity.sessions?.length ?? 0;
+    if (nextSessions > currentSessions) best.set(key, item);
+  }
+  return [...best.values()].sort(compareUpcomingItems);
 }
 
 function isActiveActivity(activity: EnrichedActivity): boolean {
@@ -719,7 +763,7 @@ export function getNextOccurrenceListings(
   }
 
   items.sort(compareUpcomingItems);
-  return items;
+  return dedupeSameTimeListings(items);
 }
 
 /** Occurrences of matching activities on one calendar day. */

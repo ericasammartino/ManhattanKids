@@ -629,12 +629,71 @@ function isYearRoundNotes(raw: string | null | undefined): boolean {
   return /year[\s-]*round|ongoing|continuous/i.test(String(raw).trim());
 }
 
+/** First Monday in September for the given year. */
+function laborDay(year: number): CalendarDay {
+  const sept1 = new Date(year, 8, 1);
+  const weekday = sept1.getDay();
+  const day = weekday === 1 ? 1 : ((8 - weekday) % 7) + 1;
+  return { year, month: 8, day };
+}
+
+/**
+ * Seasonal hours written as "Labor Day–June 30" or "July 1–Labor Day".
+ * Bounds follow the season that contains `ref`, or the season that just ended
+ * when `ref` falls in the gap, so the other season stays off the calendar.
+ */
+function laborDayScheduleBounds(
+  notes: string,
+  ref: CalendarDay
+): { start: CalendarDay; end: CalendarDay } | null {
+  const schoolYear = /^labor\s*day\s*[–—-]\s*june\s*30$/i.test(notes);
+  const summer = /^july\s*1\s*[–—-]\s*labor\s*day$/i.test(notes);
+  if (!schoolYear && !summer) return null;
+
+  if (schoolYear) {
+    const thisLaborDay = laborDay(ref.year);
+    if (compareCalendarDays(ref, thisLaborDay) >= 0) {
+      return {
+        start: thisLaborDay,
+        end: { year: ref.year + 1, month: 5, day: 30 },
+      };
+    }
+    if (ref.month < 5 || (ref.month === 5 && ref.day <= 30)) {
+      return {
+        start: laborDay(ref.year - 1),
+        end: { year: ref.year, month: 5, day: 30 },
+      };
+    }
+    return {
+      start: laborDay(ref.year - 1),
+      end: { year: ref.year, month: 5, day: 30 },
+    };
+  }
+
+  const thisLaborDay = laborDay(ref.year);
+  const summerStart = { year: ref.year, month: 6, day: 1 };
+  if (
+    compareCalendarDays(ref, summerStart) >= 0 &&
+    compareCalendarDays(ref, thisLaborDay) <= 0
+  ) {
+    return { start: summerStart, end: thisLaborDay };
+  }
+  if (compareCalendarDays(ref, summerStart) < 0) {
+    return {
+      start: { year: ref.year - 1, month: 6, day: 1 },
+      end: laborDay(ref.year - 1),
+    };
+  }
+  return { start: summerStart, end: thisLaborDay };
+}
+
 /**
  * Inclusive schedule bounds from Start/End Date fields or a Price Notes range
  * like "Sep 15, 2026 - Jan 12, 2027".
  */
 function sessionScheduleBounds(
-  session: Session
+  session: Session,
+  ref: CalendarDay = todayCalendarDay()
 ): { start: CalendarDay; end: CalendarDay } | null {
   const startField = parseCalendarDay(session["Start Date"]);
   const endField = parseCalendarDay(session["End Date"]);
@@ -644,6 +703,9 @@ function sessionScheduleBounds(
 
   const notes = String(session["Price Notes"] ?? "").trim();
   if (!notes) return null;
+
+  const seasonal = laborDayScheduleBounds(notes, ref);
+  if (seasonal) return seasonal;
 
   const rangeMatch = notes.match(
     /([A-Za-z]+\s+\d{1,2}(?:,?\s*\d{4})?)\s*[–—-]\s*([A-Za-z]+\s+\d{1,2}(?:,?\s*\d{4})?)/
@@ -727,7 +789,7 @@ export function sessionOccursOnCalendarDay(
 ): boolean {
   const concrete = sessionCalendarDay(session);
   const weekdays = parseDaysOfWeek(session["Days of the Week"]);
-  const bounds = sessionScheduleBounds(session);
+  const bounds = sessionScheduleBounds(session, day);
 
   if (bounds) {
     if (compareCalendarDays(day, bounds.start) < 0) return false;
@@ -752,7 +814,7 @@ export function resolveSessionOccurrenceDay(
 ): CalendarDay | null {
   const concrete = sessionCalendarDay(session);
   const weekdays = parseDaysOfWeek(session["Days of the Week"]);
-  const bounds = sessionScheduleBounds(session);
+  const bounds = sessionScheduleBounds(session, today);
 
   if (bounds && compareCalendarDays(today, bounds.end) > 0) {
     return null;
