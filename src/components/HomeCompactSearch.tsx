@@ -82,6 +82,44 @@ function chipLabel(base: string, values: string[]): string {
   return `${values.length} selected`;
 }
 
+function filtersAreActive(filters: ActivityFilters): boolean {
+  return (
+    Boolean(filters.search.trim()) ||
+    filters.ages.length > 0 ||
+    filters.days.length > 0 ||
+    filters.startTimes.length > 0 ||
+    Boolean(filters.whenPreset) ||
+    filters.locationBands.length > 0 ||
+    filters.categories.length > 0 ||
+    filters.activityTypes.length > 0 ||
+    filters.prices.length > 0 ||
+    filters.freeAdmission ||
+    filters.openNow
+  );
+}
+
+function clearedFilters(defaultType: string): ActivityFilters {
+  return {
+    ...resolveActivityFilters(
+      {},
+      { defaultType, defaultNeighborhood: "all" }
+    ),
+    search: "",
+    ages: [],
+    age: null,
+    days: [],
+    startTimes: [],
+    whenPreset: "",
+    locationBands: [],
+    categories: [],
+    activityTypes: defaultType !== "all" ? [defaultType] : [],
+    activityType: defaultType,
+    prices: [],
+    freeAdmission: false,
+    openNow: false,
+  };
+}
+
 export default function HomeCompactSearch({
   resultsPath = "/",
   defaultType = "all",
@@ -151,12 +189,22 @@ export default function HomeCompactSearch({
       const qs = params.toString();
       const target = resultsPath === pathname ? pathname : resultsPath;
       startTransition(() => {
-        router.replace(qs ? `${target}?${qs}` : target, {
-          scroll: false,
-        });
+        router.replace(
+          filtersAreActive(next) && qs ? `${target}?${qs}` : target,
+          { scroll: false }
+        );
       });
     },
     [defaultType, pathname, resultsPath, router]
+  );
+
+  const applyDraft = useCallback(
+    (updater: (prev: ActivityFilters) => ActivityFilters) => {
+      const next = updater(draft);
+      setDraft(next);
+      writeUrl(next);
+    },
+    [draft, writeUrl]
   );
 
   const onSubmit = (e: FormEvent) => {
@@ -212,7 +260,7 @@ export default function HomeCompactSearch({
     key: "days" | "categories" | "activityTypes" | "locationBands",
     value: T
   ) {
-    setDraft((prev) => {
+    applyDraft((prev) => {
       const current = prev[key] as string[];
       const next = current.includes(value)
         ? current.filter((item) => item !== value)
@@ -224,6 +272,8 @@ export default function HomeCompactSearch({
       };
     });
   }
+
+  const canClear = filtersAreActive(draft) || filtersAreActive(fromUrl);
 
   const freeSelected =
     draft.freeAdmission || draft.prices.includes("free");
@@ -250,10 +300,30 @@ export default function HomeCompactSearch({
                 setDraft((prev) => ({ ...prev, search: e.target.value }))
               }
               placeholder="Search activities, camps, classes & more..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px]"
+              className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               aria-label="Search activities, camps, classes and more"
               autoComplete="off"
             />
+            {draft.search ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() =>
+                  applyDraft((prev) => ({
+                    ...prev,
+                    search: "",
+                  }))
+                }
+                className="flex h-7 w-7 shrink-0 items-center justify-center"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/hero-search-clear.png"
+                  alt=""
+                  className="h-5 w-5 object-contain"
+                />
+              </button>
+            ) : null}
           </div>
           <button
             type="submit"
@@ -279,7 +349,7 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                setDraft((prev) => ({ ...prev, ages: [], age: null }))
+                applyDraft((prev) => ({ ...prev, ages: [], age: null }))
               }
             >
               All ages
@@ -292,14 +362,16 @@ export default function HomeCompactSearch({
                     key={opt.value}
                     active={active}
                     onClick={() => {
-                      const next = active
-                        ? draft.ages.filter((age) => String(age) !== opt.value)
-                        : [...draft.ages, Number(opt.value)];
-                      setDraft((prev) => ({
-                        ...prev,
-                        ages: next,
-                        age: next.length === 1 ? next[0] : null,
-                      }));
+                      applyDraft((prev) => {
+                        const next = active
+                          ? prev.ages.filter((age) => String(age) !== opt.value)
+                          : [...prev.ages, Number(opt.value)];
+                        return {
+                          ...prev,
+                          ages: next,
+                          age: next.length === 1 ? next[0] : null,
+                        };
+                      });
                     }}
                   >
                     {opt.label}
@@ -318,7 +390,7 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                setDraft((prev) => ({ ...prev, days: [], whenPreset: "" }))
+                applyDraft((prev) => ({ ...prev, days: [], whenPreset: "" }))
               }
             >
               Any day
@@ -329,7 +401,7 @@ export default function HomeCompactSearch({
                   key={option.id}
                   active={draft.whenPreset === option.id}
                   onClick={() =>
-                    setDraft((prev) => ({
+                    applyDraft((prev) => ({
                       ...prev,
                       whenPreset: option.id as WhenPreset,
                       days: [],
@@ -361,7 +433,7 @@ export default function HomeCompactSearch({
             onClick={() => toggleMenu("time")}
           >
             <MenuButton
-              onClick={() => setDraft((prev) => ({ ...prev, startTimes: [] }))}
+              onClick={() => applyDraft((prev) => ({ ...prev, startTimes: [] }))}
             >
               Any time
             </MenuButton>
@@ -374,9 +446,11 @@ export default function HomeCompactSearch({
                   key={option.id}
                   active={active}
                   onClick={() =>
-                    setDraft((prev) => ({
+                    applyDraft((prev) => ({
                       ...prev,
-                      startTimes: active
+                      startTimes: prev.startTimes.includes(
+                        option.id as StartTimeBucket
+                      )
                         ? prev.startTimes.filter((id) => id !== option.id)
                         : [...prev.startTimes, option.id as StartTimeBucket],
                     }))
@@ -397,7 +471,7 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                setDraft((prev) => ({ ...prev, locationBands: [] }))
+                applyDraft((prev) => ({ ...prev, locationBands: [] }))
               }
             >
               Entire UWS
@@ -423,7 +497,9 @@ export default function HomeCompactSearch({
             onClick={() => toggleMenu("interest")}
           >
             <MenuButton
-              onClick={() => setDraft((prev) => ({ ...prev, categories: [] }))}
+              onClick={() =>
+                applyDraft((prev) => ({ ...prev, categories: [] }))
+              }
             >
               Any interest
             </MenuButton>
@@ -449,7 +525,7 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                setDraft((prev) => ({
+                applyDraft((prev) => ({
                   ...prev,
                   activityTypes: [],
                   activityType: "all",
@@ -480,7 +556,7 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                setDraft((prev) => ({
+                applyDraft((prev) => ({
                   ...prev,
                   prices: [],
                   freeAdmission: false,
@@ -496,8 +572,8 @@ export default function HomeCompactSearch({
                   key={option.id}
                   active={active}
                   onClick={() =>
-                    setDraft((prev) => {
-                      const prices = active
+                    applyDraft((prev) => {
+                      const prices = prev.prices.includes(option.id)
                         ? prev.prices.filter((id) => id !== option.id)
                         : [...prev.prices, option.id as PriceBucket];
                       return {
@@ -534,7 +610,7 @@ export default function HomeCompactSearch({
                 type="checkbox"
                 checked={freeSelected}
                 onChange={(e) =>
-                  setDraft((prev) => {
+                  applyDraft((prev) => {
                     const withoutFree = prev.prices.filter((id) => id !== "free");
                     return {
                       ...prev,
@@ -556,7 +632,7 @@ export default function HomeCompactSearch({
                 type="checkbox"
                 checked={draft.openNow}
                 onChange={(e) =>
-                  setDraft((prev) => ({
+                  applyDraft((prev) => ({
                     ...prev,
                     openNow: e.target.checked,
                   }))
@@ -570,7 +646,7 @@ export default function HomeCompactSearch({
             <button
               type="button"
               onClick={() =>
-                setDraft((prev) => ({
+                applyDraft((prev) => ({
                   ...prev,
                   freeAdmission: false,
                   openNow: false,
@@ -582,6 +658,18 @@ export default function HomeCompactSearch({
               Clear more filters
             </button>
           </FilterChip>
+          {canClear ? (
+            <button
+              type="button"
+              onClick={() => {
+                setOpenMenu(null);
+                applyDraft(() => clearedFilters(defaultType));
+              }}
+              className="inline-flex items-center rounded-full border border-[#E4DDD2] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] hover:border-[#D3CBBE]"
+            >
+              Clear filters
+            </button>
+          ) : null}
         </div>
       </form>
     </section>
@@ -626,7 +714,7 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className="absolute left-0 z-40 mt-2 max-h-[min(24rem,70vh)] w-64 overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)]"
+          className="absolute left-0 z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)]"
         >
           {children}
         </div>
