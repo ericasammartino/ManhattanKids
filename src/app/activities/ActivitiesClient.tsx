@@ -1349,6 +1349,71 @@ export default function ActivitiesClient({
         const orgsAfterResults =
           showOrganizationsStrip && organizationsAtBottom;
 
+        const placesSection = showPlaces ? (
+          <section aria-label="Places">
+            {showActivities && (
+              <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                Places
+              </h2>
+            )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredOrgs.map((org) => (
+                <PlaceResultCard
+                  key={org.slug}
+                  org={org}
+                  reviewSummary={reviewSummaries[org.slug]}
+                />
+              ))}
+            </div>
+          </section>
+        ) : null;
+
+        const activitiesSection =
+          showActivities && sorted.length > 0 ? (
+            <section
+              aria-label={
+                isAfterschoolTypeOnly
+                  ? "Afterschool activities"
+                  : "Programs and activities"
+              }
+            >
+              {(showPlaces || showOrganizationsStrip) && (
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                  {isAfterschoolTypeOnly
+                    ? "Afterschool activities"
+                    : "Programs & activities"}
+                </h2>
+              )}
+              <div
+                className={
+                  groupedCards
+                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                }
+              >
+                {sorted.map((activity) => {
+                  const activityId = activity["Activity ID"];
+                  return groupedCards ? (
+                    <GroupedActivityCard
+                      key={activityId}
+                      activity={activity}
+                      selectedDays={activeFilterDays}
+                      selectedStartTimes={activeStartTimes}
+                      expanded={expandedActivityId === activityId}
+                      onToggle={() =>
+                        setExpandedActivityId((current) =>
+                          current === activityId ? null : activityId
+                        )
+                      }
+                    />
+                  ) : (
+                    <ActivityCard key={activityId} activity={activity} />
+                  );
+                })}
+              </div>
+            </section>
+          ) : null;
+
         return (
           <div className="space-y-10">
             {orgsBeforeResults && organizationsSection}
@@ -1376,68 +1441,16 @@ export default function ActivitiesClient({
               </div>
             ) : (
               <div className="space-y-8">
-                {showPlaces && (
-                  <section aria-label="Places">
-                    {showActivities && (
-                      <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                        Places
-                      </h2>
-                    )}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                      {filteredOrgs.map((org) => (
-                        <PlaceResultCard
-                          key={org.slug}
-                          org={org}
-                          reviewSummary={reviewSummaries[org.slug]}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {showActivities && sorted.length > 0 && (
-                  <section
-                    aria-label={
-                      isAfterschoolTypeOnly
-                        ? "Afterschool activities"
-                        : "Programs and activities"
-                    }
-                  >
-                    {(showPlaces || showOrganizationsStrip) && (
-                      <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
-                        {isAfterschoolTypeOnly
-                          ? "Afterschool activities"
-                          : "Programs & activities"}
-                      </h2>
-                    )}
-                    <div
-                      className={
-                        groupedCards
-                          ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                          : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-                      }
-                    >
-                      {sorted.map((activity) => {
-                        const activityId = activity["Activity ID"];
-                        return groupedCards ? (
-                          <GroupedActivityCard
-                            key={activityId}
-                            activity={activity}
-                            selectedDays={activeFilterDays}
-                            selectedStartTimes={activeStartTimes}
-                            expanded={expandedActivityId === activityId}
-                            onToggle={() =>
-                              setExpandedActivityId((current) =>
-                                current === activityId ? null : activityId
-                              )
-                            }
-                          />
-                        ) : (
-                          <ActivityCard key={activityId} activity={activity} />
-                        );
-                      })}
-                    </div>
-                  </section>
+                {organizationsAtBottom ? (
+                  <>
+                    {activitiesSection}
+                    {placesSection}
+                  </>
+                ) : (
+                  <>
+                    {placesSection}
+                    {activitiesSection}
+                  </>
                 )}
               </div>
             )}
