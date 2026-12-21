@@ -36,7 +36,7 @@ import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   getCategoryPillStyle,
   RESULT_PILL_CATEGORIES,
-  subcategoriesForCategories,
+  subcategoriesPresentOnActivities,
 } from "@/lib/taxonomy";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
@@ -473,8 +473,8 @@ export default function ActivitiesClient({
   );
 
   const availableSubcategories = useMemo(
-    () => subcategoriesForCategories(categories),
-    [categories]
+    () => subcategoriesPresentOnActivities(activities, categories),
+    [activities, categories]
   );
 
   const hasActiveFilters =
@@ -751,7 +751,9 @@ export default function ActivitiesClient({
         const nextCategories = filters.categories.filter(
           (item) => item !== chip.value
         );
-        const allowed = new Set(subcategoriesForCategories(nextCategories));
+        const allowed = new Set(
+          subcategoriesPresentOnActivities(activities, nextCategories)
+        );
         update({
           categories: nextCategories,
           subcategories: filters.subcategories.filter((s) => allowed.has(s)),
@@ -1017,7 +1019,7 @@ export default function ActivitiesClient({
                 onClick={() => {
                   const nextCategories = active ? [] : [c];
                   const allowedSubs = new Set(
-                    subcategoriesForCategories(nextCategories)
+                    subcategoriesPresentOnActivities(activities, nextCategories)
                   );
                   update({
                     category: active ? "all" : c,
@@ -1134,7 +1136,7 @@ export default function ActivitiesClient({
                   const nextCategories =
                     nextCat && nextCat !== "all" ? [nextCat] : [];
                   const allowed = new Set(
-                    subcategoriesForCategories(nextCategories)
+                    subcategoriesPresentOnActivities(activities, nextCategories)
                   );
                   update({
                     category: nextCat,
@@ -1440,6 +1442,7 @@ export default function ActivitiesClient({
       <MobileFilterSheet
         open={mobileSheetOpen}
         onClose={() => setMobileSheetOpen(false)}
+        activities={activities}
         filters={filters}
         onUpdate={update}
         onClearAll={clearSheetFilters}
