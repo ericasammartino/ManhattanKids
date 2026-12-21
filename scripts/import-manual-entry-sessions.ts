@@ -131,6 +131,17 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "nypl - riverside library": "Riverside Library",
   "nypl – st. agnes library": "St. Agnes Library",
   "nypl - st. agnes library": "St. Agnes Library",
+  "writopia lab": "Writopia Lab Upper West Side",
+  "uws kenshikai karate & bjj":
+    "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
+  "uws kenshikai karate and bjj":
+    "Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
+  "the new york historical": "The New York Historical Society",
+  "the baseball center nyc": "The Baseball Center",
+  "wise wonder enrichment – uws": "Wise Wonder Enrichment",
+  "wise wonder enrichment - uws": "Wise Wonder Enrichment",
+  "wise wonder enrichment – w59th": "Wise Wonder Enrichment",
+  "wise wonder enrichment - w59th": "Wise Wonder Enrichment",
 };
 
 /** Fallback provider websites when the spreadsheet omits a URL. */
