@@ -1,25 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, Calendar, Map, Star, Store, Ticket } from "lucide-react";
 import { QUICK_SHORTCUTS } from "@/lib/filter-options";
 
-const ICONS = {
-  Calendar,
-  BookOpen,
-  Ticket,
-  Map,
-  Store,
-  Star,
-} as const;
+const ICONS: Record<string, string> = {
+  "this-weekend": "/icons/shortcut-this-weekend.png",
+  afterschool: "/icons/shortcut-afterschool.png",
+  "holiday-events": "/icons/shortcut-holiday-events.png",
+  "holiday-camps": "/icons/shortcut-holiday-camps.png",
+  places: "/icons/shortcut-places.png",
+  free: "/icons/shortcut-free.png",
+};
 
-const TILE_STYLES: Record<string, { bg: string; icon: string }> = {
-  "this-weekend": { bg: "#F9DAB8", icon: "#D6772C" },
-  afterschool: { bg: "#CFE5E7", icon: "#5C999F" },
-  "holiday-events": { bg: "#CBF5D8", icon: "#4DA25B" },
-  "holiday-camps": { bg: "#D1AFD9", icon: "#A164AE" },
-  places: { bg: "#F7CEDF", icon: "#EA3E7A" },
-  free: { bg: "#FCF5D8", icon: "#E2B423" },
+const TILE_STYLES: Record<string, { bg: string }> = {
+  "this-weekend": { bg: "#F9DAB8" },
+  afterschool: { bg: "#CFE5E7" },
+  "holiday-events": { bg: "#CBF5D8" },
+  "holiday-camps": { bg: "#D1AFD9" },
+  places: { bg: "#F7CEDF" },
+  free: { bg: "#FCF5D8" },
 };
 
 export default function QuickShortcuts() {
@@ -30,11 +29,8 @@ export default function QuickShortcuts() {
     >
       <div className="flex flex-wrap items-start justify-center gap-x-7 gap-y-5 sm:gap-x-10 md:gap-x-14">
         {QUICK_SHORTCUTS.map((shortcut, i) => {
-          const Icon = ICONS[shortcut.icon];
-          const style = TILE_STYLES[shortcut.id] ?? {
-            bg: "#FAF7F2",
-            icon: "#D9820B",
-          };
+          const iconSrc = ICONS[shortcut.id];
+          const style = TILE_STYLES[shortcut.id] ?? { bg: "#FAF7F2" };
           return (
             <Link
               key={shortcut.id}
@@ -43,14 +39,14 @@ export default function QuickShortcuts() {
               style={{ animationDelay: `${60 + i * 35}ms` }}
             >
               <span
-                className="flex h-[4.35rem] w-[4.35rem] items-center justify-center rounded-full transition group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_rgba(29,43,75,0.08)] sm:h-[4.75rem] sm:w-[4.75rem]"
+                className="flex h-[5.15rem] w-[5.15rem] items-center justify-center rounded-full transition group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_rgba(29,43,75,0.08)] sm:h-[5.5rem] sm:w-[5.5rem]"
                 style={{ backgroundColor: style.bg }}
               >
-                <Icon
-                  className="h-7 w-7 sm:h-8 sm:w-8"
-                  style={{ color: style.icon }}
-                  strokeWidth={1.75}
-                  aria-hidden
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={iconSrc}
+                  alt=""
+                  className="h-[42px] w-[42px] object-contain sm:h-12 sm:w-12"
                 />
               </span>
               <span className="text-[12px] font-semibold leading-tight text-[#292336] sm:text-[13px]">
