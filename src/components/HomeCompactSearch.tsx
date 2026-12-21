@@ -313,26 +313,6 @@ export default function HomeCompactSearch({
               aria-label="Search activities, camps, classes and more"
               autoComplete="off"
             />
-            {draft.search && !showSearchClear ? (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() =>
-                  applyDraft((prev) => ({
-                    ...prev,
-                    search: "",
-                  }))
-                }
-                className="flex h-7 w-7 shrink-0 items-center justify-center"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/icons/hero-search-clear.png"
-                  alt=""
-                  className="h-5 w-5 object-contain"
-                />
-              </button>
-            ) : null}
           </div>
           {showSearchClear ? (
             <button
@@ -345,11 +325,11 @@ export default function HomeCompactSearch({
                   search: "",
                 }));
               }}
-              className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full border border-[#F0C2A0] bg-white transition hover:bg-[#FFF6F0] sm:h-10 sm:w-10"
+              className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/icons/hero-search-clear-orange.png"
+                src="/icons/hero-search-clear-gold.png"
                 alt=""
                 className="h-5 w-5 object-contain"
               />
