@@ -16,7 +16,6 @@ import QuickShortcuts from "@/components/QuickShortcuts";
 import HomeCompactSearch from "@/components/HomeCompactSearch";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
 import HomeWeekList from "@/components/HomeWeekList";
-import WinterPromoBanner from "@/components/WinterPromoBanner";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import uwsMap from "../../public/uws-map.jpg";
 
@@ -150,10 +149,6 @@ export default async function Home({ searchParams }: Props) {
           />
         </div>
       )}
-
-      <div className="pb-8 md:pb-10">
-        <WinterPromoBanner />
-      </div>
 
       <div id="programs" className="scroll-mt-20">
         <Suspense
