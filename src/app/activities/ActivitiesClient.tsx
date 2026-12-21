@@ -111,6 +111,8 @@ interface Props {
    * (bottom of the home page) instead of above the activity grid.
    */
   organizationsAtBottom?: boolean;
+  /** Match the homepage hero width and side padding. */
+  heroAligned?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
 }
@@ -248,6 +250,7 @@ export default function ActivitiesClient({
   hideInlineFilters = false,
   previewRows = false,
   organizationsAtBottom = false,
+  heroAligned = false,
   initialFilters,
 }: Props) {
   const router = useRouter();
@@ -297,8 +300,13 @@ export default function ActivitiesClient({
   }, []);
 
   const writeUrl = useCallback(
-    (next: ActivityFilters) => {
-      const qs = buildQuery(next, defaultType);
+    (next: ActivityFilters, options?: { keepSearchView?: boolean }) => {
+      const params = new URLSearchParams(buildQuery(next, defaultType));
+      const keepSearchView = options?.keepSearchView !== false;
+      if (keepSearchView && searchParams.get("searched") === "1") {
+        params.set("searched", "1");
+      }
+      const qs = params.toString();
       const current = searchParams.toString();
       if (qs === current) return;
       setRecentWrittenQs((prev) => [...prev.slice(-8), qs]);
@@ -592,7 +600,7 @@ export default function ActivitiesClient({
       ageMax: null,
     };
     applyFiltersState(cleared);
-    writeUrl(cleared);
+    writeUrl(cleared, { keepSearchView: false });
   };
 
   const clearSheetFilters = () => {
@@ -796,8 +804,8 @@ export default function ActivitiesClient({
   return (
     <div
       className={`${
-        groupedCards ? "max-w-7xl" : "max-w-6xl"
-      } mx-auto px-5 pt-2 pb-8 md:px-4 md:py-8 ${isPending ? "opacity-90" : ""}`}
+        heroAligned ? "max-w-6xl md:px-6" : groupedCards ? "max-w-7xl" : "max-w-6xl"
+      } mx-auto px-5 pt-2 pb-8 ${heroAligned ? "" : "md:px-4"} md:py-8 ${isPending ? "opacity-90" : ""}`}
     >
       <div className="mb-3 text-left md:mb-5 md:flex md:items-end md:justify-between md:gap-4">
         <div>

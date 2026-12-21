@@ -146,18 +146,13 @@ export default function HomeCompactSearch({
         setList("type", types);
       }
       params.set("neighborhood", "all");
+      params.set("searched", "1");
 
       const qs = params.toString();
       const target = resultsPath === pathname ? pathname : resultsPath;
       startTransition(() => {
-        router.replace(qs ? `${target}?${qs}#programs` : `${target}#programs`, {
+        router.replace(qs ? `${target}?${qs}` : target, {
           scroll: false,
-        });
-      });
-      requestAnimationFrame(() => {
-        document.getElementById("programs")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
         });
       });
     },
