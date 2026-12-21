@@ -139,10 +139,15 @@ export default function HomeCompactSearch({
   const [draft, setDraft] = useState<ActivityFilters>(fromUrl);
   const [prevUrlKey, setPrevUrlKey] = useState(urlKey);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [submittedSearch, setSubmittedSearch] = useState<string | null>(
+    fromUrl.search.trim() ? fromUrl.search.trim() : null
+  );
 
   if (urlKey !== prevUrlKey) {
     setPrevUrlKey(urlKey);
     setDraft(fromUrl);
+    if (fromUrl.search.trim()) setSubmittedSearch(fromUrl.search.trim());
+    else if (searchParams.get("searched") !== "1") setSubmittedSearch(null);
   }
 
   useEffect(() => {
@@ -210,8 +215,12 @@ export default function HomeCompactSearch({
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     setOpenMenu(null);
+    setSubmittedSearch(draft.search.trim());
     writeUrl(draft);
   };
+
+  const showSearchClear =
+    submittedSearch !== null && draft.search.trim() === submittedSearch;
 
   const ageLabel =
     draft.ages.length === 0
@@ -304,7 +313,7 @@ export default function HomeCompactSearch({
               aria-label="Search activities, camps, classes and more"
               autoComplete="off"
             />
-            {draft.search ? (
+            {draft.search && !showSearchClear ? (
               <button
                 type="button"
                 aria-label="Clear search"
@@ -325,18 +334,40 @@ export default function HomeCompactSearch({
               </button>
             ) : null}
           </div>
-          <button
-            type="submit"
-            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
-          >
-            Search
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icons/hero-search-arrow.png"
-              alt=""
-              className="h-[18px] w-[18px] object-contain"
-            />
-          </button>
+          {showSearchClear ? (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                setSubmittedSearch(null);
+                applyDraft((prev) => ({
+                  ...prev,
+                  search: "",
+                }));
+              }}
+              className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full border border-[#F0C2A0] bg-white transition hover:bg-[#FFF6F0] sm:h-10 sm:w-10"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/hero-search-clear-orange.png"
+                alt=""
+                className="h-5 w-5 object-contain"
+              />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F6B346] px-5 py-2.5 text-[14px] font-extrabold text-[#292336] shadow-[0_2px_0_rgba(41,35,54,0.08)] transition hover:bg-[#E8A33A] sm:w-auto sm:py-2.5"
+            >
+              Search
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/hero-search-arrow.png"
+                alt=""
+                className="h-[18px] w-[18px] object-contain"
+              />
+            </button>
+          )}
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">
@@ -663,9 +694,10 @@ export default function HomeCompactSearch({
               type="button"
               onClick={() => {
                 setOpenMenu(null);
+                setSubmittedSearch(null);
                 applyDraft(() => clearedFilters(defaultType));
               }}
-              className="inline-flex items-center rounded-full border border-[#E4DDD2] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] hover:border-[#D3CBBE]"
+              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3.5 py-2 text-[13px] font-bold text-[#292336] hover:border-[#292336]/45"
             >
               Clear filters
             </button>

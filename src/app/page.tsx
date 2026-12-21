@@ -146,61 +146,65 @@ export default async function Home({ searchParams }: Props) {
         />
       ) : null}
 
-      <div className="pb-8 md:pb-10">
-        <Suspense fallback={null}>
-          <QuickShortcuts />
-        </Suspense>
-      </div>
+      {showResultsUnderSearch ? null : (
+        <>
+          <div className="pb-8 md:pb-10">
+            <Suspense fallback={null}>
+              <QuickShortcuts />
+            </Suspense>
+          </div>
 
-      {homeCalendarEvents.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeWeekList events={homeCalendarEvents} previewCount={6} hidePast />
-        </div>
-      )}
+          {homeCalendarEvents.length > 0 && (
+            <div className="pb-8 md:pb-10">
+              <HomeWeekList events={homeCalendarEvents} previewCount={6} hidePast />
+            </div>
+          )}
 
-      {holidayHappenings.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeActivityStripSection
-            title="Holiday Happenings"
-            headingId="home-holiday-happenings-heading"
-            seeAllHref="/holiday-events"
-            seeAllLabel="See all"
-            activities={holidayHappenings}
-            emptyLabel="No holiday happenings listed yet."
-            previewCount={3}
-            variant="photo"
-          />
-        </div>
-      )}
+          {holidayHappenings.length > 0 && (
+            <div className="pb-8 md:pb-10">
+              <HomeActivityStripSection
+                title="Holiday Happenings"
+                headingId="home-holiday-happenings-heading"
+                seeAllHref="/holiday-events"
+                seeAllLabel="See all"
+                activities={holidayHappenings}
+                emptyLabel="No holiday happenings listed yet."
+                previewCount={3}
+                variant="photo"
+              />
+            </div>
+          )}
 
-      {holidayCamps.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeActivityStripSection
-            title="Holiday Camps"
-            headingId="home-holiday-camps-heading"
-            seeAllHref="/holiday-camps"
-            seeAllLabel="See all"
-            activities={holidayCamps}
-            emptyLabel="No holiday camps listed yet."
-            previewCount={3}
-            variant="photo"
-          />
-        </div>
-      )}
+          {holidayCamps.length > 0 && (
+            <div className="pb-8 md:pb-10">
+              <HomeActivityStripSection
+                title="Holiday Camps"
+                headingId="home-holiday-camps-heading"
+                seeAllHref="/holiday-camps"
+                seeAllLabel="See all"
+                activities={holidayCamps}
+                emptyLabel="No holiday camps listed yet."
+                previewCount={3}
+                variant="photo"
+              />
+            </div>
+          )}
 
-      {afterschoolActivities.length > 0 && (
-        <div className="pb-8 md:pb-10">
-          <HomeActivityStripSection
-            title="Afterschool Activities"
-            headingId="home-afterschool-heading"
-            seeAllHref="/afterschool"
-            seeAllLabel="See all"
-            activities={afterschoolActivities}
-            emptyLabel="No afterschool programs listed yet."
-            previewCount={3}
-            variant="photo"
-          />
-        </div>
+          {afterschoolActivities.length > 0 && (
+            <div className="pb-8 md:pb-10">
+              <HomeActivityStripSection
+                title="Afterschool Activities"
+                headingId="home-afterschool-heading"
+                seeAllHref="/afterschool"
+                seeAllLabel="See all"
+                activities={afterschoolActivities}
+                emptyLabel="No afterschool programs listed yet."
+                previewCount={3}
+                variant="photo"
+              />
+            </div>
+          )}
+        </>
       )}
 
       {showResultsUnderSearch ? null : (
