@@ -459,6 +459,13 @@ export const AFTERSCHOOL_ACTIVITY_TYPE = "Afterschool Program";
  * Activity-type filter match. Bare "Camp" also matches seasonal labels like
  * Holiday Camp / Summer Camp so sitewide Camp filters stay useful.
  */
+function activityTypeTokens(activityType: string): string[] {
+  return activityType
+    .split(",")
+    .map((token) => token.trim())
+    .filter(Boolean);
+}
+
 export function activityTypeMatchesFilter(
   activityType: string | null | undefined,
   filterType: string
@@ -466,6 +473,10 @@ export function activityTypeMatchesFilter(
   const actual = nonempty(activityType);
   if (!actual) return false;
   if (actual === filterType) return true;
+  const tokens = activityTypeTokens(actual);
+  if (tokens.some((token) => token.toLowerCase() === filterType.toLowerCase())) {
+    return true;
+  }
   const a = actual.toLowerCase();
   const f = filterType.toLowerCase();
   if (f === "camp" || f === "camps") return /\bcamp\b/.test(a);
@@ -476,7 +487,11 @@ export function activityTypeMatchesFilter(
 export function isAfterschoolProgram(
   activity: Activity | EnrichedActivity
 ): boolean {
-  return nonempty(activity["Activity Type"]) === AFTERSCHOOL_ACTIVITY_TYPE;
+  const actual = nonempty(activity["Activity Type"]);
+  if (!actual) return false;
+  return activityTypeTokens(actual).some(
+    (token) => token.toLowerCase() === AFTERSCHOOL_ACTIVITY_TYPE.toLowerCase()
+  );
 }
 
 export function getEnrichedActivities(): EnrichedActivity[] {
