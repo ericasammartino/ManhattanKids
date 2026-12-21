@@ -7,7 +7,9 @@ import {
   Users,
 } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import SafeFillImage from "@/components/SafeFillImage";
 import { formatAgeRange, resolveActivityImage } from "@/lib/data";
+import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import {
   closedCardStartTimeSummary,
   collectSessionDays,
@@ -97,13 +99,57 @@ function scheduleLabel(activity: EnrichedActivity): string | null {
 
 function locationLabel(activity: EnrichedActivity): string | null {
   const crossStreets = activity.location?.["Cross Streets"]?.trim() || "";
+  const streetAddress = activity.location?.["Street Address"]?.trim() || "";
   return (
     crossStreets ||
+    streetAddress ||
     activity.location?.["Location Name"]?.trim() ||
     activity.location?.["Neighborhood"]?.trim() ||
     activity["Default Location Name"]?.trim() ||
     null
   );
+}
+
+/** Organization photo or logo for the top of a home activity card. */
+function homeCardTopImage(activity: EnrichedActivity): {
+  src: string | null;
+  fit: "cover" | "contain";
+  alt: string;
+  textFallback: string | null;
+} {
+  const org = orgLabel(activity);
+  const profile = getOrganizationProfileForActivity(activity);
+  const featured = safeImageUrl(profile?.featuredImage);
+  if (featured) {
+    return {
+      src: featured,
+      fit: "cover",
+      alt: profile?.featuredImageAlt || org || "Organization image",
+      textFallback: org,
+    };
+  }
+
+  const resolved = resolveActivityImage(activity);
+  if (resolved.src && !resolved.isLogo) {
+    return {
+      src: resolved.src,
+      fit: "cover",
+      alt: activity["Activity Name"] || org || "Activity image",
+      textFallback: org,
+    };
+  }
+
+  const logo =
+    resolved.src ||
+    safeImageUrl(profile?.logoUrl) ||
+    safeImageUrl(activity.organization?.["Logo URL"]) ||
+    safeImageUrl(logoForOrganization(org));
+  return {
+    src: logo,
+    fit: "contain",
+    alt: org ? `${org} logo` : "Organization logo",
+    textFallback: resolved.textFallback || org,
+  };
 }
 
 export default function HomeActivityStripSection({
@@ -156,13 +202,13 @@ export default function HomeActivityStripSection({
           {visible.map((activity, index) => {
             const href = `/activities/${activity["Activity ID"]}`;
             const org = orgLabel(activity);
+            const topImage = homeCardTopImage(activity);
             const { src: resolvedSrc, isLogo, textFallback } =
               resolveActivityImage(activity);
             const logoSrc =
               resolvedSrc ||
               safeImageUrl(activity.organization?.["Logo URL"]) ||
               safeImageUrl(logoForOrganization(org));
-            const photoSrc = resolvedSrc && !isLogo ? resolvedSrc : null;
             const category = displayPrimaryCategory(
               activity["Primary Category"]
             );
@@ -184,30 +230,31 @@ export default function HomeActivityStripSection({
                     animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                   }}
                 >
-                  <article className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]">
-                    <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
-                      {photoSrc ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={photoSrc}
-                          alt=""
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                          decoding="async"
+                  <Link
+                    href={href}
+                    className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
+                      {topImage.src && topImage.fit === "cover" ? (
+                        <SafeFillImage
+                          src={topImage.src}
+                          alt={topImage.alt}
+                          className="object-cover"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center">
+                        <div className="flex h-full items-center justify-center px-6 py-5">
                           <OrgLogoMark
-                            src={logoSrc}
-                            alt={org ? `${org} logo` : "Organization logo"}
-                            textFallback={textFallback || org}
-                            isLogo={Boolean(logoSrc) || isLogo}
-                            className="max-h-16 max-w-[5rem] object-contain"
-                            textClassName="text-[12px]"
+                            src={topImage.src}
+                            alt={topImage.alt}
+                            textFallback={topImage.textFallback}
+                            isLogo={topImage.fit === "contain"}
+                            className="max-h-full max-w-full object-contain"
+                            textClassName="text-[15px]"
                           />
                         </div>
                       )}
-                    </Link>
+                    </div>
                     <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
                       {category && (
                         <span
@@ -221,20 +268,24 @@ export default function HomeActivityStripSection({
                         </span>
                       )}
                       <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
-                        <Link
-                          href={href}
-                          className="transition-colors hover:text-[#B85B2D]"
-                        >
-                          {activity["Activity Name"]}
-                        </Link>
+                        {activity["Activity Name"]}
                       </h3>
                       <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-[#6B6578]">
                         {ageLabel && <span>{ageLabel}</span>}
                         {ageLabel && schedule && <span aria-hidden>|</span>}
                         {schedule && <span>{schedule}</span>}
                       </p>
+                      {location && (
+                        <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#6B6578]">
+                          <MapPin
+                            className="h-3.5 w-3.5 shrink-0"
+                            aria-hidden
+                          />
+                          <span className="truncate">{location}</span>
+                        </p>
+                      )}
                     </div>
-                  </article>
+                  </Link>
                 </li>
               );
             }
