@@ -219,10 +219,26 @@ function withOrgLogo(org: Organization): Organization {
   };
 }
 
-export const getOrganizations = (): Organization[] =>
-  (organizations as unknown as Organization[]).map(withOrgLogo);
-export const getLocations = (): Location[] =>
-  (locations as unknown as Location[]).map(withResolvedNeighborhood);
+let organizationsCache: Organization[] | null = null;
+let locationsCache: Location[] | null = null;
+let enrichedActivitiesCache: EnrichedActivity[] | null = null;
+
+export const getOrganizations = (): Organization[] => {
+  if (!organizationsCache) {
+    organizationsCache = (organizations as unknown as Organization[]).map(
+      withOrgLogo
+    );
+  }
+  return organizationsCache;
+};
+export const getLocations = (): Location[] => {
+  if (!locationsCache) {
+    locationsCache = (locations as unknown as Location[]).map(
+      withResolvedNeighborhood
+    );
+  }
+  return locationsCache;
+};
 export const getActivities = (): Activity[] => activities as unknown as Activity[];
 export const getSessions = (): Session[] => sessions as unknown as Session[];
 export const getIncomingActivities = (): IncomingActivity[] =>
@@ -519,29 +535,29 @@ export function isAfterschoolProgram(
 }
 
 export function getEnrichedActivities(): EnrichedActivity[] {
+  if (enrichedActivitiesCache) return enrichedActivitiesCache;
+
   const orgs = getOrganizations();
   const locs = getLocations();
   const sess = getSessions();
   const acts = getActivities();
+  const orgById = new Map(orgs.map((org) => [org["Organization ID"], org]));
+  const locById = new Map(locs.map((loc) => [loc["Location ID"], loc]));
+  const sessionsByActivity = new Map<string, Session[]>();
+  for (const session of sess) {
+    const activityId = session["Activity ID"];
+    const list = sessionsByActivity.get(activityId);
+    if (list) list.push(session);
+    else sessionsByActivity.set(activityId, [session]);
+  }
 
-  return acts.map((activity) => {
-    const organization = orgs.find(
-      (o) => o["Organization ID"] === activity["Organization ID"]
-    );
-    const location = locs.find(
-      (l) => l["Location ID"] === activity["Default Location ID"]
-    );
-    const actSessions = sess.filter(
-      (s) => s["Activity ID"] === activity["Activity ID"]
-    );
-
-    return {
-      ...activity,
-      organization,
-      location,
-      sessions: actSessions,
-    };
-  });
+  enrichedActivitiesCache = acts.map((activity) => ({
+    ...activity,
+    organization: orgById.get(activity["Organization ID"]),
+    location: locById.get(activity["Default Location ID"]),
+    sessions: sessionsByActivity.get(activity["Activity ID"]) ?? [],
+  }));
+  return enrichedActivitiesCache;
 }
 
 /** Afterschool-only list for the dedicated Afterschool tab. */

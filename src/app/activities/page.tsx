@@ -7,6 +7,7 @@ import {
 } from "@/lib/upcoming-events";
 import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./ActivitiesClient";
+import { toClientActivities } from "@/lib/client-catalog";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -52,7 +53,7 @@ export default async function ActivitiesPage({ searchParams }: Props) {
         }
       >
         <ActivitiesClient
-          activities={activities}
+          activities={toClientActivities(activities)}
           initialFilters={initialFilters}
           title="Activities calendar"
           emptyLabel="activities"

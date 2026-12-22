@@ -21,6 +21,7 @@ import HomeCompactSearch from "@/components/HomeCompactSearch";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
 import HomeWeekList from "@/components/HomeWeekList";
 import ActivitiesClient from "./activities/ActivitiesClient";
+import { toClientActivities } from "@/lib/client-catalog";
 import uwsMap from "../../public/uws-map.jpg";
 
 type Props = {
@@ -144,6 +145,7 @@ export default async function Home({ searchParams }: Props) {
           organizations={organizations}
           reviewSummaries={reviewSummaries}
           initialFilters={initialFilters}
+          includeActivities
         />
       ) : null}
 
@@ -214,6 +216,7 @@ export default async function Home({ searchParams }: Props) {
           organizations={organizations}
           reviewSummaries={reviewSummaries}
           initialFilters={initialFilters}
+          includeActivities={false}
         />
       )}
     </div>
@@ -225,11 +228,13 @@ function HomeResults({
   organizations,
   reviewSummaries,
   initialFilters,
+  includeActivities,
 }: {
   activities: ReturnType<typeof getEnrichedActivities>;
   organizations: ReturnType<typeof getOrganizationProfiles>;
   reviewSummaries: Awaited<ReturnType<typeof getOrganizationReviewSummaries>>;
   initialFilters: ActivityFilters;
+  includeActivities: boolean;
 }) {
   return (
     <div id="programs" className="scroll-mt-20">
@@ -241,7 +246,7 @@ function HomeResults({
         }
       >
         <ActivitiesClient
-          activities={activities}
+          activities={includeActivities ? toClientActivities(activities) : []}
           organizations={organizations}
           reviewSummaries={reviewSummaries}
           title="Explore UWS"
