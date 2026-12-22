@@ -56,7 +56,7 @@ export default function AboutPage() {
             3pm.
           </p>
           <p>
-            I update the listings daily, so what you see here should match
+            I update the site regularly, so what you see here should match
             what&apos;s actually happening. Schedules can still change at the
             last minute, so check with the organizer before you head out.
           </p>
