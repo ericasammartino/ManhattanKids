@@ -361,10 +361,10 @@ export default function DiscoverySearchPanel({
     },
     {
       key: "location",
-      label: "Street",
+      label: "Where",
       value: summaryLabel(
         draft.locationBands,
-        "All streets",
+        "Anywhere",
         (id) => LOCATION_BANDS.find((b) => b.id === id)?.label ?? id
       ),
       icon: <MapPin className="h-3.5 w-3.5" aria-hidden />,
@@ -422,7 +422,7 @@ export default function DiscoverySearchPanel({
           })}
         </div>
 
-        {/* Primary filter bar: Age / Date / Time / Street / Category / More */}
+        {/* Primary filter bar: Age / Date / Time / Where / Category / More */}
         <div className="relative mt-3.5 overflow-visible rounded-[1.1rem] border border-[#E8E1D5] bg-white">
           <div className="grid grid-cols-2 divide-y divide-[#EFE9DF] sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
           {filterTiles.map((tile) => {

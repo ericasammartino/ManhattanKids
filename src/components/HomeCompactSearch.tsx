@@ -252,7 +252,7 @@ export default function HomeCompactSearch({
     )
   );
   const streetLabel = chipLabel(
-    "Street",
+    "Where",
     draft.locationBands.map(
       (id) => LOCATION_BANDS.find((band) => band.id === id)?.label ?? id
     )

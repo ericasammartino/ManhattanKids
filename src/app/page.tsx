@@ -106,11 +106,9 @@ export default async function Home({ searchParams }: Props) {
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10">
           <div className="animate-fade-up min-w-0">
             <h1 className="font-heading text-[clamp(2.7rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
-              Your kid&apos;s guide
+              Upper West Side,
               <br />
-              to the Upper
-              <br />
-              West Side.
+              kid-sized
             </h1>
             <p className="mt-4 max-w-lg text-[17px] leading-[1.55] text-[#292336]/65 md:mt-5 md:text-[20px] md:leading-relaxed">
               Stop juggling tabs, group chats, and screenshots. Find the right

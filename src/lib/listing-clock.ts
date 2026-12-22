@@ -71,3 +71,10 @@ export function formatListingTimeRange(
   }
   return item.timeLabel ?? item.endTimeLabel ?? "—";
 }
+
+/** Start time only, for compact week lists. */
+export function formatListingStartTime(
+  item: Pick<ListingTimeFields, "timeLabel" | "endTimeLabel">
+): string {
+  return item.timeLabel ?? item.endTimeLabel ?? "—";
+}
