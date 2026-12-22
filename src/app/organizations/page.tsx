@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
   }
 
   return {
-    title: "Organizations | Little City Life",
+    title: "Browse Places | Little City Life",
     description:
       "Explore Upper West Side museums, playgrounds, and indoor play centers for NYC families on Little City Life.",
   };
@@ -54,7 +54,7 @@ export default async function OrganizationsDirectoryPage() {
             Upper West Side Directory
           </p>
           <h1 className="mt-1.5 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl">
-            Family Places &amp; Organizations
+            Browse Places
           </h1>
           <p className="mt-2.5 text-[15px] leading-relaxed text-[#5A5466] sm:text-base">
             Explore dedicated guides for Upper West Side museums, playgrounds,

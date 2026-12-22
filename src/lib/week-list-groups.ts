@@ -50,6 +50,21 @@ function isDropInMenuType(item: UpcomingEventItem): boolean {
   );
 }
 
+const ALL_DAY_DROP_IN_MINUTES = 4 * 60;
+
+/** Long walk-in windows, such as open play or studio drop-in hours. */
+export function isAllDayDropIn(item: UpcomingEventItem): boolean {
+  if (item.timeMinutes == null || item.endTimeMinutes == null) return false;
+  if (item.endTimeMinutes - item.timeMinutes < ALL_DAY_DROP_IN_MINUTES) {
+    return false;
+  }
+  return isDropInMenuType(item);
+}
+
+export function weekGroupIsAllDayDropIn(group: WeekListGroup): boolean {
+  return group.items.length > 0 && group.items.every(isAllDayDropIn);
+}
+
 function dropInMenuTitle(items: UpcomingEventItem[]): string {
   const org = orgLabel(items[0]!);
   const names = items.map((item) => item.activity["Activity Name"] ?? "");

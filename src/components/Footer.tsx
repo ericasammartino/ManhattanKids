@@ -96,7 +96,7 @@ export default function Footer() {
                 href="/organizations"
                 className="transition-colors hover:text-[#1D2B4B] hover:underline underline-offset-4"
               >
-                Organizations
+                Browse Places
               </Link>
             </nav>
           )}

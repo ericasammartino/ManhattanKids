@@ -11,7 +11,7 @@ import { normalizeRegistrationLabel } from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import {
-  formatListingTimeRange,
+  formatListingStartTime,
   listingHasPassed,
   nyClock,
 } from "@/lib/listing-clock";
@@ -24,6 +24,7 @@ import {
 import {
   groupWeekListings,
   weekGroupAgeLabel,
+  weekGroupIsAllDayDropIn,
   weekGroupPriceLabel,
   weekGroupTimeBounds,
   type WeekListGroup,
@@ -61,8 +62,9 @@ function eventPriceLabel(item: UpcomingEventItem): string | null {
 function dayPillLabel(sortKey: number, isToday: boolean): string {
   const parts = upcomingEventDateParts(sortKey);
   if (!parts) return String(sortKey);
-  if (isToday) return `Today ${parts.month} ${parts.day}`;
-  return `${parts.month} ${parts.day}`;
+  const weekday = parts.weekday.toUpperCase();
+  if (isToday) return `TODAY ${weekday}`;
+  return weekday;
 }
 
 function groupHasPassed(
@@ -115,8 +117,19 @@ export default function HomeWeekList({
     return filterUpcomingEventsByDay(listed, activeSortKey);
   }, [listed, activeSortKey]);
   const dayGroups = useMemo(() => groupWeekListings(dayEvents), [dayEvents]);
+  const timedGroups = useMemo(
+    () => dayGroups.filter((group) => !weekGroupIsAllDayDropIn(group)),
+    [dayGroups]
+  );
+  const allDayGroups = useMemo(
+    () => dayGroups.filter((group) => weekGroupIsAllDayDropIn(group)),
+    [dayGroups]
+  );
 
-  const visible = showAll ? dayGroups : dayGroups.slice(0, previewCount);
+  const visibleTimed = showAll ? timedGroups : timedGroups.slice(0, previewCount);
+  const visibleAllDay = showAll
+    ? allDayGroups
+    : allDayGroups.slice(0, previewCount);
   const todayKey = dayChips[0]?.sortKey ?? null;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
@@ -174,7 +187,7 @@ export default function HomeWeekList({
       <div
         className={`mt-4 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           showAll
-            ? "sticky top-[6.75rem] z-20 -mx-5 bg-background/95 px-5 py-2 backdrop-blur md:top-20 md:-mx-6 md:px-6"
+            ? "sticky top-[4.75rem] z-20 -mx-5 bg-background/95 px-5 py-2 backdrop-blur md:top-[5.25rem] md:-mx-6 md:px-6"
             : ""
         }`}
         role="tablist"
@@ -208,11 +221,89 @@ export default function HomeWeekList({
           activities.
         </p>
       ) : (
-        <ul
-          className="mt-4 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
-          aria-label={`Listings on ${activeDayAria}`}
-        >
-          {visible.map((group, index) => {
+        <div className="mt-4 space-y-6">
+          {visibleTimed.length > 0 && (
+            <WeekGroupSection
+              title="Timed"
+              headingId="home-week-timed-heading"
+              groups={visibleTimed}
+              activeDayAria={activeDayAria}
+              clock={clock}
+              showAll={showAll}
+              expandedKey={expandedKey}
+              setExpandedKey={setExpandedKey}
+              allDay={false}
+            />
+          )}
+          {visibleAllDay.length > 0 && (
+            <WeekGroupSection
+              title="All-day drop-ins"
+              headingId="home-week-all-day-heading"
+              groups={visibleAllDay}
+              activeDayAria={activeDayAria}
+              clock={clock}
+              showAll={showAll}
+              expandedKey={expandedKey}
+              setExpandedKey={setExpandedKey}
+              allDay
+            />
+          )}
+        </div>
+      )}
+
+      {!showAll && dayGroups.length > 0 && (
+        <div className="mt-4 flex justify-center">
+          <Link
+            href={seeAllHref}
+            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          >
+            See all {dayGroups.length}{" "}
+            {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
+            {seeAllDayLabel}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function WeekGroupSection({
+  title,
+  headingId,
+  groups,
+  activeDayAria,
+  clock,
+  showAll,
+  expandedKey,
+  setExpandedKey,
+  allDay,
+}: {
+  title: string;
+  headingId: string;
+  groups: WeekListGroup[];
+  activeDayAria: string;
+  clock: ReturnType<typeof nyClock>;
+  showAll: boolean;
+  expandedKey: string | null;
+  setExpandedKey: (
+    value: string | null | ((current: string | null) => string | null)
+  ) => void;
+  allDay: boolean;
+}) {
+  return (
+    <section aria-labelledby={headingId}>
+      <h3
+        id={headingId}
+        className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]"
+      >
+        {title}
+      </h3>
+      <ul
+        className="divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
+        aria-label={`${title} listings on ${activeDayAria}`}
+      >
+          {groups.map((group, index) => {
             const item = group.items[0]!;
             const activity = item.activity;
             const grouped = group.items.length > 1;
@@ -238,11 +329,12 @@ export default function HomeWeekList({
               activity.location?.["Cross Streets"]?.trim() || null;
             const passed = groupHasPassed(group, clock);
             const expanded = expandedKey === group.key;
+            const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
 
             const summary = (
               <>
-                <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
-                  {formatListingTimeRange(bounds)}
+                <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5.25rem] sm:text-[13px]">
+                  {timeLabel}
                 </p>
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
                   <OrgLogoMark
@@ -340,7 +432,9 @@ export default function HomeWeekList({
                                     {[
                                       optionAge !== "All ages" ? optionAge : null,
                                       optionPrice,
-                                      formatListingTimeRange(option),
+                                      allDay
+                                        ? "All day"
+                                        : formatListingStartTime(option),
                                     ]
                                       .filter(Boolean)
                                       .join(" · ")}
@@ -370,22 +464,7 @@ export default function HomeWeekList({
               </li>
             );
           })}
-        </ul>
-      )}
-
-      {!showAll && dayGroups.length > 0 && (
-        <div className="mt-4 flex justify-center">
-          <Link
-            href={seeAllHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
-          >
-            See all {dayGroups.length}{" "}
-            {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
-            {seeAllDayLabel}
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
-        </div>
-      )}
+      </ul>
     </section>
   );
 }
