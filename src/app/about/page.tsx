@@ -17,18 +17,8 @@ export default function AboutPage() {
       <h1 className="mt-2 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl">
         Made by an Upper West Side mom
       </h1>
-      <p className="mt-4 text-[17px] leading-relaxed text-[#292336]/80">
-        Made by an Upper West Side mom who loves how much there is to do here,
-        and was overwhelmed trying to keep track of it all.{" "}
-        <a
-          href="#my-story"
-          className="font-semibold text-[#1D2B4B] underline decoration-[#F6B346] underline-offset-4 hover:text-[#B85B2D]"
-        >
-          Read my story
-        </a>
-      </p>
 
-      <section id="my-story" className="mt-10 scroll-mt-24 space-y-4">
+      <section id="my-story" className="mt-8 scroll-mt-24 space-y-4">
         <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1D2B4B]">
           My story
         </h2>
@@ -78,6 +68,11 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
+      <p className="mt-10 text-[17px] leading-relaxed text-[#292336]/80">
+        Made by an Upper West Side mom who loves how much there is to do here,
+        and was overwhelmed trying to keep track of it all.
+      </p>
 
       <p className="mt-10 text-sm text-[#5A5466]">
         <Link

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import ActivitiesClient from "@/app/activities/ActivitiesClient";
 import { resolveActivityFilters } from "@/lib/activity-filters";
+import { toClientActivities } from "@/lib/client-catalog";
 import type { EnrichedActivity } from "@/types";
 
 type Props = {
@@ -31,7 +32,7 @@ export default function BrowseActivitiesPage({
         }
       >
         <ActivitiesClient
-          activities={activities}
+          activities={toClientActivities(activities)}
           initialFilters={initialFilters}
           title={title}
           emptyLabel={emptyLabel}
