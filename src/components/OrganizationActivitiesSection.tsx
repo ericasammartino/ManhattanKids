@@ -67,8 +67,10 @@ function canonicalProgramTypeKey(activityType: string): string {
   const trimmed = activityType.trim();
   const lower = trimmed.toLowerCase();
   if (lower.includes("afterschool")) return "Afterschool Program";
-  if (lower === "class" || lower === "classes") return "Class";
-  // Keep Holiday Camp / Summer Camp (and other labeled camps) as their own tabs.
+  if (lower === "class" || lower === "classes" || lower === "weekly class") {
+    return "Weekly Class";
+  }
+  // Keep School Break Camp / Summer Camp (and other labeled camps) as their own tabs.
   if (lower === "camp" || lower === "camps") return "Camp";
   if (/\bcamp\b/.test(lower)) return trimmed;
   if (lower.includes("birthday")) return "Birthday Party";
@@ -77,7 +79,7 @@ function canonicalProgramTypeKey(activityType: string): string {
   if (lower.includes("open play") || lower.includes("playspace")) {
     return "Open Play";
   }
-  return trimmed || "Class";
+  return trimmed || "Weekly Class";
 }
 
 function tabLabelForType(activityType: string): { label: string; hint: string | null } {
@@ -86,11 +88,11 @@ function tabLabelForType(activityType: string): { label: string; hint: string | 
   if (lower.includes("afterschool")) {
     return { label: "Afterschool", hint: "ongoing" };
   }
-  if (lower === "class") {
-    return { label: "Classes", hint: "ongoing" };
+  if (lower === "class" || lower === "weekly class") {
+    return { label: "Weekly Classes", hint: "ongoing" };
   }
-  if (lower === "holiday camp") {
-    return { label: "Holiday Camps", hint: "seasonal" };
+  if (lower === "holiday camp" || lower === "school break camp") {
+    return { label: "School Break Camps", hint: "seasonal" };
   }
   if (lower === "summer camp") {
     return { label: "Summer Camps", hint: "seasonal" };
@@ -361,15 +363,17 @@ function buildTabs(
 
   for (const activity of programs) {
     const raw = activity["Activity Type"]?.trim();
-    const key = canonicalProgramTypeKey(raw || "Class");
+    const key = canonicalProgramTypeKey(raw || "Weekly Class");
     const list = typeBuckets.get(key) ?? [];
     list.push(activity);
     typeBuckets.set(key, list);
   }
 
   const preferredOrder = [
+    "Weekly Class",
     "Class",
     "Classes",
+    "School Break Camp",
     "Holiday Camp",
     "Summer Camp",
     "Camp",

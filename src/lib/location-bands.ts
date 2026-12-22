@@ -3,11 +3,11 @@
  */
 
 export const LOCATION_BANDS = [
-  { id: "59-69", label: "59th–69th St", min: 59, max: 69 },
-  { id: "70-79", label: "70th–79th St", min: 70, max: 79 },
-  { id: "80-89", label: "80th–89th St", min: 80, max: 89 },
-  { id: "90-99", label: "90th–99th St", min: 90, max: 99 },
-  { id: "100-110", label: "100th–110th St", min: 100, max: 110 },
+  { id: "59-69", label: "59th–69th", min: 59, max: 69 },
+  { id: "70-79", label: "70th–79th", min: 70, max: 79 },
+  { id: "80-89", label: "80th–89th", min: 80, max: 89 },
+  { id: "90-99", label: "90th–99th", min: 90, max: 99 },
+  { id: "100-110", label: "100th–110th", min: 100, max: 110 },
 ] as const;
 
 export type LocationBandId = (typeof LOCATION_BANDS)[number]["id"];

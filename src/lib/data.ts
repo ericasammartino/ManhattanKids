@@ -13,7 +13,7 @@ import type {
   EnrichedActivity,
 } from "@/types";
 import {
-  PRIMARY_CATEGORIES,
+  INTEREST_CATEGORIES,
   SUBCATEGORIES,
   DAYS_OF_WEEK,
   MONTHS_OF_YEAR,
@@ -489,6 +489,22 @@ export function activityTypeMatchesFilter(
   const f = filterType.toLowerCase();
   if (f === "camp" || f === "camps") return /\bcamp\b/.test(a);
   if (a === "camp" || a === "camps") return /\bcamp\b/.test(f);
+  if (
+    (f === "weekly class" && (a === "class" || tokens.some((t) => t.toLowerCase() === "class"))) ||
+    (f === "class" && (a === "weekly class" || tokens.some((t) => t.toLowerCase() === "weekly class")))
+  ) {
+    return true;
+  }
+  if (
+    (f === "school break camp" &&
+      (a === "holiday camp" ||
+        tokens.some((t) => t.toLowerCase() === "holiday camp"))) ||
+    (f === "holiday camp" &&
+      (a === "school break camp" ||
+        tokens.some((t) => t.toLowerCase() === "school break camp")))
+  ) {
+    return true;
+  }
   return false;
 }
 
@@ -537,7 +553,7 @@ export function getActivityById(id: string): EnrichedActivity | undefined {
   return getEnrichedActivities().find((a) => a["Activity ID"] === id);
 }
 
-export const CATEGORIES = [...PRIMARY_CATEGORIES];
+export const CATEGORIES = [...INTEREST_CATEGORIES];
 export const SUBCATEGORY_OPTIONS = [...SUBCATEGORIES];
 export const DAY_OPTIONS = [...DAYS_OF_WEEK];
 export const MONTH_OPTIONS = [...MONTHS_OF_YEAR];
@@ -746,7 +762,8 @@ function activityMatchesCommitment(
       blob.includes("recurring") ||
       blob.includes("weekly") ||
       type === "afterschool program" ||
-      type === "class"
+      type === "class" ||
+      type === "weekly class"
     );
   }
   if (commitment === "Full Semester") {

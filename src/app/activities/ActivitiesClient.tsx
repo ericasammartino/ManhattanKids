@@ -33,6 +33,7 @@ import { filterOrganizations } from "@/lib/org-filters";
 import type { OrganizationProfile } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { LOCATION_BANDS } from "@/lib/location-bands";
+import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
 import {
   getCategoryPillStyle,
   RESULT_PILL_CATEGORIES,
@@ -1265,13 +1266,9 @@ export default function ActivitiesClient({
                 className={filterSelectClass}
               >
                 <option value="all">Any time</option>
-                {START_TIME_OPTIONS.filter((opt) =>
-                  ["early-morning", "morning", "midday", "afterschool", "evening"].includes(
-                    opt.id
-                  )
-                ).map((opt) => (
+                {TIME_OF_DAY_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
-                    {opt.label}
+                    {opt.label} ({opt.hint})
                   </option>
                 ))}
               </select>

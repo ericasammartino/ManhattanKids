@@ -63,8 +63,8 @@ function dayPillLabel(sortKey: number, isToday: boolean): string {
   const parts = upcomingEventDateParts(sortKey);
   if (!parts) return String(sortKey);
   const weekday = parts.weekday.toUpperCase();
-  if (isToday) return `TODAY ${weekday}`;
-  return weekday;
+  if (isToday) return `TODAY ${weekday} ${parts.day}`;
+  return `${weekday} ${parts.day}`;
 }
 
 function groupHasPassed(

@@ -179,12 +179,12 @@ export default async function Home({ searchParams }: Props) {
           {holidayCamps.length > 0 && (
             <div className="pb-8 md:pb-10">
               <HomeActivityStripSection
-                title="Holiday Camps"
+                title="School Break Camps"
                 headingId="home-holiday-camps-heading"
                 seeAllHref="/holiday-camps"
                 seeAllLabel="See all"
                 activities={holidayCamps}
-                emptyLabel="No holiday camps listed yet."
+                emptyLabel="No school break camps listed yet."
                 previewCount={3}
                 variant="photo"
               />

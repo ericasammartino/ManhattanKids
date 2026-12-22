@@ -20,6 +20,7 @@ import {
   type StartTimeBucket,
 } from "@/lib/activity-filters";
 import {
+  FORMAT_OPTIONS,
   PRICE_OPTIONS,
   TIME_OF_DAY_OPTIONS,
   WHEN_PRESET_OPTIONS,
@@ -32,28 +33,6 @@ const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
   label: age === 0 ? "Under 1" : String(age),
 }));
-
-const FORMAT_OPTIONS = [
-  "Class",
-  "Afterschool Program",
-  "Summer Camp",
-  "Private Lesson",
-  "Holiday Camp",
-  "Workshop",
-  "Birthday Party",
-  "Event",
-  "Open Play",
-  "Performance",
-  "Exhibit",
-  "Ongoing Attraction",
-  "Drop-in Class",
-  "Camp",
-  "Movie Screening",
-  "Team / League",
-  "Preschool Program",
-  "Facility Rental",
-  "Open House / Info Session",
-];
 
 const DAY_SHORT: Record<string, string> = {
   Monday: "Mon",
@@ -446,6 +425,7 @@ export default function HomeCompactSearch({
             open={openMenu === "time"}
             active={draft.startTimes.length > 0}
             onClick={() => toggleMenu("time")}
+            menuAlign="end"
           >
             <MenuButton
               onClick={() => applyDraft((prev) => ({ ...prev, startTimes: [] }))}
@@ -471,7 +451,14 @@ export default function HomeCompactSearch({
                     }))
                   }
                 >
-                  {option.label}
+                  <span className="block">{option.label}</span>
+                  <span
+                    className={`mt-0.5 block text-[11px] font-medium ${
+                      active ? "text-white/70" : "text-[#8A8494]"
+                    }`}
+                  >
+                    {option.hint}
+                  </span>
                 </MenuButton>
               );
             })}
@@ -537,6 +524,7 @@ export default function HomeCompactSearch({
             open={openMenu === "format"}
             active={draft.activityTypes.length > 0}
             onClick={() => toggleMenu("format")}
+            menuAlign="end"
           >
             <MenuButton
               onClick={() =>
@@ -699,6 +687,7 @@ function FilterChip({
   active,
   onClick,
   icon,
+  menuAlign = "start",
   children,
 }: {
   id: string;
@@ -707,6 +696,7 @@ function FilterChip({
   active: boolean;
   onClick: () => void;
   icon?: ReactNode;
+  menuAlign?: "start" | "end";
   children: ReactNode;
 }) {
   return (
@@ -730,7 +720,9 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className="absolute left-0 z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)]"
+          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+            menuAlign === "end" ? "right-0" : "left-0"
+          }`}
         >
           {children}
         </div>
