@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import OrganizationsDirectory from "@/components/OrganizationsDirectory";
-import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
+import { ORGANIZATION_PAGES_ENABLED, REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 
@@ -38,10 +38,12 @@ export default async function OrganizationsDirectoryPage() {
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
-  try {
-    reviewSummaries = await getOrganizationReviewSummaries();
-  } catch (error) {
-    console.error("Failed to load organization review summaries", error);
+  if (REVIEWS_ENABLED) {
+    try {
+      reviewSummaries = await getOrganizationReviewSummaries();
+    } catch (error) {
+      console.error("Failed to load organization review summaries", error);
+    }
   }
 
   return (

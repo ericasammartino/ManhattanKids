@@ -39,6 +39,7 @@ import OrganizationHeroCarousel, {
   type HeroCarouselImage,
 } from "@/components/OrganizationHeroCarousel";
 import OrganizationReviews from "@/components/OrganizationReviews";
+import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import ParkPlacesSection from "@/components/ParkPlacesSection";
 
@@ -468,10 +469,12 @@ export default function OrganizationProfileView({
             </SectionCard>
           )}
 
-          <OrganizationReviews
-            organizationSlug={profile.slug}
-            organizationName={profile.name}
-          />
+          {REVIEWS_ENABLED && (
+            <OrganizationReviews
+              organizationSlug={profile.slug}
+              organizationName={profile.name}
+            />
+          )}
         </div>
 
         {/* Sidebar */}

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileBySlug } from "@/lib/organization-profiles";
 import {
   createOrganizationReview,
@@ -14,6 +15,9 @@ type RouteContext = {
 };
 
 export async function GET(_request: Request, context: RouteContext) {
+  if (!REVIEWS_ENABLED) {
+    return NextResponse.json({ error: "Reviews are unavailable." }, { status: 404 });
+  }
   const { slug } = await context.params;
   const profile = getOrganizationProfileBySlug(slug);
   if (!profile) {
@@ -33,6 +37,9 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function POST(request: Request, context: RouteContext) {
+  if (!REVIEWS_ENABLED) {
+    return NextResponse.json({ error: "Reviews are unavailable." }, { status: 404 });
+  }
   const { slug } = await context.params;
   const profile = getOrganizationProfileBySlug(slug);
   if (!profile) {

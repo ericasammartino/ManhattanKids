@@ -5,6 +5,7 @@ import {
   type ActivityFilters,
 } from "@/lib/activity-filters";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
+import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import {
   getHomeAfterschoolActivities,
@@ -91,10 +92,12 @@ export default async function Home({ searchParams }: Props) {
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>
   > = {};
-  try {
-    reviewSummaries = await getOrganizationReviewSummaries();
-  } catch (error) {
-    console.error("Failed to load organization review summaries", error);
+  if (REVIEWS_ENABLED) {
+    try {
+      reviewSummaries = await getOrganizationReviewSummaries();
+    } catch (error) {
+      console.error("Failed to load organization review summaries", error);
+    }
   }
 
   return (
