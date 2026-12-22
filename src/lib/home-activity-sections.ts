@@ -47,12 +47,19 @@ export function getHomeAfterschoolActivities(): EnrichedActivity[] {
   );
 }
 
-/** True when Activity Type is a Holiday Camp (not Summer Camp). */
+/** True when Activity Type is a School Break Camp (not Summer Camp). */
 export function isHolidayCamp(activity: EnrichedActivity): boolean {
   const type = (activity["Activity Type"] ?? "").trim().toLowerCase();
-  if (type === "holiday camp" || type === "holiday camps") return true;
+  if (
+    type === "school break camp" ||
+    type === "school break camps" ||
+    type === "holiday camp" ||
+    type === "holiday camps"
+  ) {
+    return true;
+  }
   if (type === "summer camp") return false;
-  return /\bholiday\s+camps?\b/i.test(textBlob(activity));
+  return /\b(holiday|school\s+break)\s+camps?\b/i.test(textBlob(activity));
 }
 
 /**

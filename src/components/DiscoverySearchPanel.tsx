@@ -311,7 +311,11 @@ export default function DiscoverySearchPanel({
     }
     if (types.includes("camp")) return "camps" as const;
     if (draft.lookingFor === "places") return "places" as const;
-    if (types.includes("class") || types.includes("drop-in class")) {
+    if (
+      types.includes("class") ||
+      types.includes("weekly class") ||
+      types.includes("drop-in class")
+    ) {
       return "classes" as const;
     }
     return null;

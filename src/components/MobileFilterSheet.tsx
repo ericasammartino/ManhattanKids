@@ -376,11 +376,20 @@ export default function MobileFilterSheet({
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleStartTime(opt.id)}
-                    className={`h-11 rounded-full px-3 text-[14px] font-semibold transition-colors ${
+                    className={`rounded-2xl px-3 py-2 text-left transition-colors ${
                       active ? pillActive : pillIdle
                     }`}
                   >
-                    {opt.label}
+                    <span className="block text-[14px] font-semibold">
+                      {opt.label}
+                    </span>
+                    <span
+                      className={`mt-0.5 block text-[11px] font-medium ${
+                        active ? "text-white/70" : "text-[#8A8494]"
+                      }`}
+                    >
+                      {opt.hint}
+                    </span>
                   </button>
                 );
               })}

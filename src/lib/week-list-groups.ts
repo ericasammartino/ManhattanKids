@@ -44,6 +44,7 @@ function isDropInMenuType(item: UpcomingEventItem): boolean {
   return activityTypeTokens(item).some(
     (token) =>
       token === "class" ||
+      token === "weekly class" ||
       token === "drop-in class" ||
       token === "drop in class" ||
       token === "open play"

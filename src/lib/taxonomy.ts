@@ -19,6 +19,19 @@ export const PRIMARY_CATEGORIES = [
   "Entertainment",
 ] as const;
 
+/** Interest filter options shown in search. */
+export const INTEREST_CATEGORIES = [
+  "Arts & Crafts",
+  "Dining",
+  "Games & Strategy",
+  "Learning & Enrichment",
+  "Museums & Culture",
+  "Performing Arts",
+  "Play & Exploration",
+  "Sports & Movement",
+  "STEM",
+] as const;
+
 export type PrimaryCategory = (typeof PRIMARY_CATEGORIES)[number];
 
 /** Homepage results pills — Museums / Dining / legacy categories hidden for now. */

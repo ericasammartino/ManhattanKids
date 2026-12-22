@@ -695,7 +695,7 @@ function schedulePatternForType(activityType: string | null): string | null {
 
 /**
  * Align Manual Entry Activity Type labels with site taxonomy tabs.
- * Preserve seasonal camp labels (Holiday Camp / Summer Camp) so Programs
+ * Preserve seasonal camp labels (School Break Camp / Summer Camp) so Programs
  * can show them as separate tabs; only collapse bare "Camp(s)".
  */
 function canonicalActivityType(
@@ -705,9 +705,12 @@ function canonicalActivityType(
   const value = (raw ?? "").trim() || fallback;
   const lower = value.toLowerCase();
   if (lower === "camp" || lower === "camps") return "Camp";
+  if (lower === "holiday camp" || lower === "holiday camps") {
+    return "School Break Camp";
+  }
   if (/\bcamp\b/.test(lower)) return value;
   if (lower === "weekly class" || lower === "classes" || lower === "class") {
-    return "Class";
+    return "Weekly Class";
   }
   if (lower === "drop-in class" || lower === "drop in class") {
     return "Drop-in Class";
@@ -770,7 +773,7 @@ async function main() {
 
   const isIncomingSheet = /manual\s*entry\s*incoming/i.test(sheetName);
   const defaultActivityType = isIncomingSheet
-    ? "Class"
+    ? "Weekly Class"
     : "Afterschool Program";
 
   const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {

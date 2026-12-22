@@ -23,6 +23,29 @@ export const WHEN_PRESET_OPTIONS = [
 
 export type WhenPreset = (typeof WHEN_PRESET_OPTIONS)[number]["id"];
 
+/** Format filter options shown in search. */
+export const FORMAT_OPTIONS = [
+  "Afterschool Program",
+  "Birthday Party",
+  "Drop-in Class",
+  "Event",
+  "Exhibit",
+  "Facility Rental",
+  "School Break Camp",
+  "Movie Screening",
+  "Ongoing Attraction",
+  "Open House / Info Session",
+  "Open Play",
+  "Performance",
+  "Preschool Program",
+  "Private Lesson",
+  "Summer Camp",
+  "Team / League",
+  "Tour",
+  "Weekly Class",
+  "Workshop",
+] as const;
+
 /** Time-of-day buckets from mockup 02 / Search Filters sheet. */
 export const TIME_OF_DAY_OPTIONS = [
   {
@@ -284,7 +307,7 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     icon: "Map",
     href: "/holiday-camps",
     params: {
-      type: "Holiday Camp",
+      type: "School Break Camp",
       looking: "activities",
     },
   },

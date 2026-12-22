@@ -347,7 +347,7 @@
     ],
     "activityTypes": [
       "Birthday Party",
-      "Class",
+      "Weekly Class",
       "Open Play",
       "Summer Camp",
       "Drop-in Class"
@@ -433,7 +433,7 @@
     ],
     "activityTypes": [
       "Afterschool Program",
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0071",
     "locationName": "Marlene Meyerson JCC Manhattan",
@@ -606,7 +606,7 @@
       "Gymnastics"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party"
     ],
     "locationId": null,
@@ -673,7 +673,7 @@
       "Robotics"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0080",
     "locationName": "Robofun",
@@ -746,7 +746,7 @@
       "Yoga"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp",
       "Private Lesson",
       "Birthday Party"
@@ -831,7 +831,7 @@
       "Visual Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0089",
     "locationName": "Discovery Programs",
@@ -984,7 +984,7 @@
       "Arts & Crafts"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Drop-in Class"
     ],
     "locationId": "LOC-0096",
@@ -1199,7 +1199,7 @@
     ],
     "activityTypes": [
       "Workshop",
-      "Class",
+      "Weekly Class",
       "Event"
     ],
     "locationId": null,
@@ -1271,7 +1271,7 @@
       "Arts & Crafts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0116",
     "locationName": "Children's Art Classes",
@@ -1334,7 +1334,7 @@
       "Arts & Crafts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0113",
     "locationName": "The Art Studio",
@@ -1479,7 +1479,7 @@
       "Dance"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Event",
       "Afterschool Program"
     ],
@@ -1618,7 +1618,7 @@
       "Visual Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": null,
@@ -1904,7 +1904,7 @@
       "Fitness"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": null,
@@ -2193,7 +2193,7 @@
     ],
     "activityTypes": [
       "Afterschool Program",
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0114",
     "locationName": "UWS-81st flagship",
@@ -2256,7 +2256,7 @@
       "Gymnastics"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party"
     ],
     "locationId": "LOC-0104",
@@ -2541,7 +2541,7 @@
       "Sports"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Ongoing Attraction"
     ],
     "locationId": null,
@@ -2616,7 +2616,7 @@
       "Theater"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0094",
     "locationName": "Church of St Paul and St Andrew",
@@ -2753,7 +2753,7 @@
       "Tennis"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": "Church of St Matthew and St Timothy",
@@ -2816,7 +2816,7 @@
     "activityTypes": [
       "Open Play",
       "Event",
-      "Class",
+      "Weekly Class",
       "Camp"
     ],
     "locationId": null,
@@ -2886,7 +2886,7 @@
     ],
     "activityTypes": [
       "Camp",
-      "Class",
+      "Weekly Class",
       "Event",
       "Birthday Party",
       "Open Play"
@@ -2962,7 +2962,7 @@
       "Technology"
     ],
     "activityTypes": [
-      "Holiday Camp",
+      "School Break Camp",
       "Summer Camp"
     ],
     "locationId": "LOC-0130",
@@ -3030,7 +3030,7 @@
       "Sports"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp"
     ],
     "locationId": null,
@@ -3110,7 +3110,7 @@
     ],
     "activityTypes": [
       "Camp",
-      "Class",
+      "Weekly Class",
       "Birthday Party",
       "Event",
       "Open Play"
@@ -3179,7 +3179,7 @@
       "Sports"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0106",
     "locationName": null,
@@ -3313,7 +3313,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Drop-in Class",
       "Birthday Party"
     ],
@@ -3376,7 +3376,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party"
     ],
     "locationId": null,
@@ -3438,7 +3438,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0119",
     "locationName": null,
@@ -3500,7 +3500,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0118",
     "locationName": null,
@@ -3570,7 +3570,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Open Play"
     ],
     "locationId": null,
@@ -3632,7 +3632,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": "Adventure Lawn",
@@ -3697,7 +3697,7 @@
       "Piano"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0128",
     "locationName": "Abigail Lumsden Piano Studio",
@@ -3765,7 +3765,7 @@
       "Writing"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp"
     ],
     "locationId": "LOC-0089",
@@ -3832,7 +3832,7 @@
       "Painting"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp"
     ],
     "locationId": "LOC-0091",
@@ -3897,7 +3897,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Drop-in Class",
       "Private Lesson",
       "Birthday Party"
@@ -3964,7 +3964,7 @@
       "Piano"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0109",
     "locationName": null,
@@ -4023,7 +4023,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party"
     ],
     "locationId": null,
@@ -4214,7 +4214,7 @@
       "Language"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0103",
     "locationName": "Advent Lutheran Church",
@@ -4276,7 +4276,7 @@
       "Soccer"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Private Lesson"
     ],
     "locationId": "LOC-0085",
@@ -4427,7 +4427,7 @@
       "Theater"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Drop-in Class"
     ],
     "locationId": "LOC-0092",
@@ -4503,7 +4503,7 @@
       "Dance"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0124",
     "locationName": "Advent Lutheran Church",
@@ -4562,7 +4562,7 @@
     ],
     "activityTypes": [
       "Birthday Party",
-      "Class",
+      "Weekly Class",
       "Private Lesson",
       "Summer Camp"
     ],
@@ -4631,7 +4631,7 @@
       "Tennis"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0088",
     "locationName": "Central Park Tennis Center",
@@ -4767,7 +4767,7 @@
       "Chess"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0100",
     "locationName": "Chess Max Academy UWS",
@@ -4828,7 +4828,7 @@
       "Acting"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Private Lesson",
       "Camp"
     ],
@@ -4954,7 +4954,7 @@
       "Theater"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0099",
     "locationName": "Dance with Miss Rachel – Upper West Side",
@@ -5023,7 +5023,7 @@
       "Gymnastics"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0086",
     "locationName": "Elliott's Classes",
@@ -5205,7 +5205,7 @@
       "Martial Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0090",
     "locationName": "Harmony By Karate",
@@ -5273,7 +5273,7 @@
     ],
     "activityTypes": [
       "Private Lesson",
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": null,
@@ -5330,7 +5330,7 @@
       "Skateboarding"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0120",
     "locationName": "Andy Kessler Skatepark (Riverside Park)",
@@ -5456,7 +5456,7 @@
       "Soccer"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp"
     ],
     "locationId": "LOC-0083",
@@ -5520,7 +5520,7 @@
       "Science"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0115",
     "locationName": "Launch @ FunFit Kids – 97th Street",
@@ -5578,7 +5578,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party",
       "Event"
     ],
@@ -5645,7 +5645,7 @@
       "Homework Help"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": "Mathnasium Upper West Side",
@@ -5710,7 +5710,7 @@
       "Martial Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0107",
     "locationName": "Modern Martial Arts Upper West Side",
@@ -5772,7 +5772,7 @@
     "categories": [],
     "subcategories": [],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0126",
     "locationName": null,
@@ -5827,7 +5827,7 @@
       "Baseball"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0105",
     "locationName": "The Arena",
@@ -5888,7 +5888,7 @@
     ],
     "activityTypes": [
       "Camp",
-      "Class",
+      "Weekly Class",
       "Afterschool Program"
     ],
     "locationId": "LOC-0086",
@@ -5951,7 +5951,7 @@
       "Gymnastics"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0085",
     "locationName": "NYC Elite Gym Upper West Side",
@@ -6087,7 +6087,7 @@
       "Tennis"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Camp",
       "Private Lesson"
     ],
@@ -6150,7 +6150,7 @@
       "Math"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": "Rocket Club Math Upper West Side",
@@ -6214,7 +6214,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0122",
     "locationName": "Russian Children Studio",
@@ -6274,7 +6274,7 @@
       "Test Prep"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0088",
     "locationName": "RSM Upper West Side",
@@ -6333,7 +6333,7 @@
       "Martial Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0121",
     "locationName": "SayNinja Amsterdam Ave",
@@ -6399,7 +6399,7 @@
       "Test Prep"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0101",
     "locationName": "SOMATH",
@@ -6469,7 +6469,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Birthday Party",
       "Event",
       "Camp"
@@ -6535,7 +6535,7 @@
       "Dance"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0097",
     "locationName": "Holy Trinity Lutheran Church",
@@ -6596,7 +6596,7 @@
       "Dance"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0108",
     "locationName": "Steps on Broadway",
@@ -6657,7 +6657,7 @@
       "Ceramics"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0077",
     "locationName": "Supermud Pottery",
@@ -6728,7 +6728,7 @@
     ],
     "activityTypes": [
       "Private Lesson",
-      "Class"
+      "Weekly Class"
     ],
     "locationId": null,
     "locationName": null,
@@ -6788,7 +6788,7 @@
     ],
     "activityTypes": [
       "Event",
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0077",
     "locationName": "St. Paul & St. Andrew’s UMC",
@@ -6919,7 +6919,7 @@
       "Sports"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0083",
     "locationName": "TMFC West Side (104th & Broadway)",
@@ -6977,7 +6977,7 @@
       "Martial Arts"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0112",
     "locationName": "UWS Kenshikai Karate & BJJ",
@@ -7035,7 +7035,7 @@
       "Piano"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0110",
     "locationName": "Upper West Side Piano School",
@@ -7098,7 +7098,7 @@
       "Brass"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0117",
     "locationName": "West Amadeus Music Studio",
@@ -7159,7 +7159,7 @@
       "Music"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0098",
     "locationName": null,
@@ -7222,7 +7222,7 @@
       "Soccer"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Event"
     ],
     "locationId": "LOC-0084",
@@ -7288,7 +7288,7 @@
       "Ceramics"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0073",
     "locationName": "West Side YMCA",
@@ -7357,7 +7357,7 @@
       "Language"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Event"
     ],
     "locationId": "LOC-0071",
@@ -7427,7 +7427,7 @@
       "Reading"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0082",
     "locationName": "Writopia Lab Upper West Side",
@@ -7490,7 +7490,7 @@
       "Math"
     ],
     "activityTypes": [
-      "Class"
+      "Weekly Class"
     ],
     "locationId": "LOC-0081",
     "locationName": "ZPlaySchool",
@@ -7989,7 +7989,7 @@
       "Multi-Sport"
     ],
     "activityTypes": [
-      "Holiday Camp"
+      "School Break Camp"
     ],
     "locationId": "LOC-0297",
     "locationName": "P.S. 166",
@@ -8059,7 +8059,7 @@
       "Reading"
     ],
     "activityTypes": [
-      "Class",
+      "Weekly Class",
       "Event"
     ],
     "locationId": null,
