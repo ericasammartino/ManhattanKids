@@ -280,7 +280,7 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
   },
   {
     id: "holiday-camps",
-    label: "Holiday Camps",
+    label: "School Break Camps",
     icon: "Map",
     href: "/holiday-camps",
     params: {

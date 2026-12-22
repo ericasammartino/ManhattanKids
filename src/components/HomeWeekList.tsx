@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, ChevronRight, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Users } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
@@ -21,6 +21,13 @@ import {
   upcomingEventDateParts,
   type UpcomingEventItem,
 } from "@/lib/upcoming-events";
+import {
+  groupWeekListings,
+  weekGroupAgeLabel,
+  weekGroupPriceLabel,
+  weekGroupTimeBounds,
+  type WeekListGroup,
+} from "@/lib/week-list-groups";
 
 type Props = {
   events: UpcomingEventItem[];
@@ -58,6 +65,13 @@ function dayPillLabel(sortKey: number, isToday: boolean): string {
   return `${parts.month} ${parts.day}`;
 }
 
+function groupHasPassed(
+  group: WeekListGroup,
+  clock: ReturnType<typeof nyClock>
+): boolean {
+  return group.items.every((item) => listingHasPassed(item, clock));
+}
+
 export default function HomeWeekList({
   events,
   previewCount = 6,
@@ -70,6 +84,7 @@ export default function HomeWeekList({
     initialSortKey
   );
   const [clock, setClock] = useState(() => nyClock());
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -99,8 +114,9 @@ export default function HomeWeekList({
     if (activeSortKey === null) return [];
     return filterUpcomingEventsByDay(listed, activeSortKey);
   }, [listed, activeSortKey]);
+  const dayGroups = useMemo(() => groupWeekListings(dayEvents), [dayEvents]);
 
-  const visible = showAll ? dayEvents : dayEvents.slice(0, previewCount);
+  const visible = showAll ? dayGroups : dayGroups.slice(0, previewCount);
   const todayKey = dayChips[0]?.sortKey ?? null;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
@@ -117,6 +133,10 @@ export default function HomeWeekList({
   const activeDayAria = activeParts
     ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
     : "selected day";
+
+  useEffect(() => {
+    setExpandedKey(null);
+  }, [activeSortKey]);
 
   useEffect(() => {
     if (!showAll) return;
@@ -182,7 +202,7 @@ export default function HomeWeekList({
         })}
       </div>
 
-      {dayEvents.length === 0 ? (
+      {dayGroups.length === 0 ? (
         <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No upcoming listings on {activeDayAria}. Try another day or browse all
           activities.
@@ -192,92 +212,175 @@ export default function HomeWeekList({
           className="mt-4 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
           aria-label={`Listings on ${activeDayAria}`}
         >
-          {visible.map((item, index) => {
+          {visible.map((group, index) => {
+            const item = group.items[0]!;
             const activity = item.activity;
+            const grouped = group.items.length > 1;
             const href = `/activities/${activity["Activity ID"]}`;
             const orgLabel = eventOrgLabel(item);
             const src =
               safeImageUrl(activity.organization?.["Logo URL"]) ??
               safeImageUrl(logoForOrganization(orgLabel));
-            const ageLabel = formatOrganizationAgeRange(
-              activity["Age Minimum"],
-              activity["Age Maximum"]
-            );
-            const priceLabel = eventPriceLabel(item);
+            const bounds = weekGroupTimeBounds(group);
+            const ageLabel = grouped
+              ? weekGroupAgeLabel(group)
+              : formatOrganizationAgeRange(
+                  activity["Age Minimum"],
+                  activity["Age Maximum"]
+                );
+            const priceLabel = grouped
+              ? weekGroupPriceLabel(group)
+              : eventPriceLabel(item);
             const registrationLabel = normalizeRegistrationLabel(
               activity["Registration Requirement"]
             );
             const crossStreets =
               activity.location?.["Cross Streets"]?.trim() || null;
-            const passed = listingHasPassed(item, clock);
+            const passed = groupHasPassed(group, clock);
+            const expanded = expandedKey === group.key;
+
+            const summary = (
+              <>
+                <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
+                  {formatListingTimeRange(bounds)}
+                </p>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
+                  <OrgLogoMark
+                    src={src}
+                    alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}
+                    textFallback={orgLabel}
+                    isLogo={Boolean(src)}
+                    className="max-h-8 max-w-[2.25rem] object-contain"
+                    textClassName="text-[8px]"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
+                    {group.title}
+                  </p>
+                  {(orgLabel || crossStreets) && (
+                    <p className="truncate text-[12px] font-medium text-[#8A8494]">
+                      {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
+                    {ageLabel !== "All ages" && (
+                      <span className="inline-flex items-center gap-1">
+                        <Users className="h-3 w-3" aria-hidden />
+                        {ageLabel}
+                      </span>
+                    )}
+                    {priceLabel && <span>{priceLabel}</span>}
+                    {registrationLabel && <span>{registrationLabel}</span>}
+                    {grouped && (
+                      <span>
+                        {group.items.length} options
+                      </span>
+                    )}
+                    {passed && showAll && <span>Ended</span>}
+                  </div>
+                </div>
+                {grouped ? (
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                    aria-hidden
+                  />
+                ) : (
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                    aria-hidden
+                  />
+                )}
+              </>
+            );
 
             return (
               <li
-                key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
+                key={group.key}
                 className="animate-fade-up"
                 style={{
                   animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
                 }}
               >
-                <Link
-                  href={href}
-                  className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
-                    passed && showAll ? "opacity-45" : ""
-                  }`}
-                >
-                  <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
-                    {formatListingTimeRange(item)}
-                  </p>
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
-                    <OrgLogoMark
-                      src={src}
-                      alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}
-                      textFallback={orgLabel}
-                      isLogo={Boolean(src)}
-                      className="max-h-8 max-w-[2.25rem] object-contain"
-                      textClassName="text-[8px]"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
-                      {activity["Activity Name"]}
-                    </p>
-                    {(orgLabel || crossStreets) && (
-                      <p className="truncate text-[12px] font-medium text-[#8A8494]">
-                        {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
-                      </p>
+                {grouped ? (
+                  <div className={passed && showAll ? "opacity-45" : ""}>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      onClick={() =>
+                        setExpandedKey((current) =>
+                          current === group.key ? null : group.key
+                        )
+                      }
+                      className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
+                    >
+                      {summary}
+                    </button>
+                    {expanded && (
+                      <ul className="border-t border-[#EFE9DF] bg-[#FCFBF8] px-3.5 py-2 sm:px-5">
+                        {group.items.map((option) => {
+                          const optionAge = formatOrganizationAgeRange(
+                            option.activity["Age Minimum"],
+                            option.activity["Age Maximum"]
+                          );
+                          const optionPrice = eventPriceLabel(option);
+                          return (
+                            <li key={`${option.activity["Activity ID"]}-${option.sessionId}`}>
+                              <Link
+                                href={`/activities/${option.activity["Activity ID"]}`}
+                                className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
+                              >
+                                <div className="min-w-0">
+                                  <p className="truncate text-[13px] font-bold text-[#1D2B4B]">
+                                    {option.activity["Activity Name"]}
+                                  </p>
+                                  <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">
+                                    {[
+                                      optionAge !== "All ages" ? optionAge : null,
+                                      optionPrice,
+                                      formatListingTimeRange(option),
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" · ")}
+                                  </p>
+                                </div>
+                                <ChevronRight
+                                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                                  aria-hidden
+                                />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     )}
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
-                      {ageLabel !== "All ages" && (
-                        <span className="inline-flex items-center gap-1">
-                          <Users className="h-3 w-3" aria-hidden />
-                          {ageLabel}
-                        </span>
-                      )}
-                      {priceLabel && <span>{priceLabel}</span>}
-                      {registrationLabel && <span>{registrationLabel}</span>}
-                      {passed && showAll && <span>Ended</span>}
-                    </div>
                   </div>
-                  <ChevronRight
-                    className="h-4 w-4 shrink-0 text-[#C5BBA8]"
-                    aria-hidden
-                  />
-                </Link>
+                ) : (
+                  <Link
+                    href={href}
+                    className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
+                      passed && showAll ? "opacity-45" : ""
+                    }`}
+                  >
+                    {summary}
+                  </Link>
+                )}
               </li>
             );
           })}
         </ul>
       )}
 
-      {!showAll && dayEvents.length > 0 && (
+      {!showAll && dayGroups.length > 0 && (
         <div className="mt-4 flex justify-center">
           <Link
             href={seeAllHref}
             className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
           >
-            See all {dayEvents.length}{" "}
-            {dayEvents.length === 1 ? "activity" : "activities"} for{" "}
+            See all {dayGroups.length}{" "}
+            {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
             {seeAllDayLabel}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
