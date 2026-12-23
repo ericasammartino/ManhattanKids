@@ -116,6 +116,8 @@ interface Props {
   organizationsAtBottom?: boolean;
   /** Match the homepage hero width and side padding. */
   heroAligned?: boolean;
+  /** Hide the in-results heading when the page already has its own. */
+  hideHeading?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
 }
@@ -254,6 +256,7 @@ export default function ActivitiesClient({
   previewRows = false,
   organizationsAtBottom = false,
   heroAligned = false,
+  hideHeading = false,
   initialFilters,
 }: Props) {
   const router = useRouter();
@@ -658,6 +661,8 @@ export default function ActivitiesClient({
   const showResultsBack =
     pathname === "/" &&
     (Boolean(search.trim()) || hasRealDiscoveryFilters);
+  const hideDefaultBrowseCopy =
+    hideHeading && resultsCopy.title === title;
 
   type MobileFilterChip =
     | { key: string; label: string; kind: "day"; value: string }
@@ -836,10 +841,12 @@ export default function ActivitiesClient({
       ) : null}
       <div className="mb-3 text-left md:mb-5 md:flex md:items-end md:justify-between md:gap-4">
         <div>
+          {hideDefaultBrowseCopy ? null : (
           <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
             {resultsCopy.title}
           </h1>
-          {resultsCopy.subtitle ? (
+          )}
+          {hideDefaultBrowseCopy ? null : resultsCopy.subtitle ? (
             <p className="text-sm text-gray-500">{resultsCopy.subtitle}</p>
           ) : (
             <>

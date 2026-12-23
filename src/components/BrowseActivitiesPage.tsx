@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import ActivitiesClient from "@/app/activities/ActivitiesClient";
+import HomeCompactSearch, {
+  type CompactSearchMode,
+} from "@/components/HomeCompactSearch";
 import PageBackLink from "@/components/PageBackLink";
 import { resolveActivityFilters } from "@/lib/activity-filters";
 import { toClientActivities } from "@/lib/client-catalog";
@@ -9,38 +12,67 @@ type Props = {
   activities: EnrichedActivity[];
   searchParams: Record<string, string | string[] | undefined>;
   title: string;
+  subtitle: string;
   emptyLabel: string;
+  resultsPath: string;
+  searchMode: CompactSearchMode;
 };
 
 export default function BrowseActivitiesPage({
   activities,
   searchParams,
   title,
+  subtitle,
   emptyLabel,
+  resultsPath,
+  searchMode,
 }: Props) {
   const initialFilters = resolveActivityFilters(searchParams, {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
+  const clientActivities = toClientActivities(activities);
 
   return (
     <div className="pb-8">
       <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6">
         <PageBackLink />
+        <header className="mt-4">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
+            {title}
+          </h1>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
+            {subtitle}
+          </p>
+        </header>
+        <div className="mt-6">
+          <Suspense fallback={null}>
+            <HomeCompactSearch
+              resultsPath={resultsPath}
+              defaultType="all"
+              mode={searchMode}
+              subcategoryActivities={clientActivities}
+            />
+          </Suspense>
+        </div>
       </div>
       <Suspense
         fallback={
-          <div className="mx-auto max-w-6xl px-4 py-8 text-muted">
+          <div className="mx-auto max-w-6xl px-5 py-8 text-muted md:px-6">
             Loading activities…
           </div>
         }
       >
         <ActivitiesClient
-          activities={toClientActivities(activities)}
+          activities={clientActivities}
           initialFilters={initialFilters}
           title={title}
+          subtitle={subtitle}
           emptyLabel={emptyLabel}
           groupedCards
+          hideInlineFilters
+          hideHeading
+          heroAligned
         />
       </Suspense>
     </div>
