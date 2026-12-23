@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HomeWeekList from "@/components/HomeWeekList";
 import PageBackLink from "@/components/PageBackLink";
 import {
+  formatThisWeekendDateRange,
   getThisWeekendListings,
   thisWeekendDaySortKeys,
 } from "@/lib/upcoming-events";
@@ -9,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "This weekend on the Upper West Side | Little City Life",
   description:
-    "Friday, Saturday, and Sunday drop-in classes, events, exhibits, movies, attractions, open play, performances, tours, and workshops on the Upper West Side.",
+    "What to do with the kids on the Upper West Side this weekend.",
 };
 
 type Props = {
@@ -32,6 +33,10 @@ export default async function WeekendPage({ searchParams }: Props) {
   const events = getThisWeekendListings();
   const daySortKeys = thisWeekendDaySortKeys();
   const sortKey = parseSortKey(firstParam(params.day));
+  const kindRaw = firstParam(params.kind);
+  const initialKind =
+    kindRaw === "timed" || kindRaw === "all-day" ? kindRaw : null;
+  const weekendDates = formatThisWeekendDateRange();
 
   return (
     <div className="pb-10 pt-6 md:pt-8">
@@ -44,10 +49,14 @@ export default async function WeekendPage({ searchParams }: Props) {
         initialSortKey={sortKey}
         heading="This weekend"
         headingId="weekend-heading"
+        headingAs="h1"
+        subheading={`What to do with the kids on the Upper West Side, ${weekendDates}.`}
         showCalendarLink={false}
         daySortKeys={daySortKeys}
         tablistLabel="This weekend"
         listPath="/weekend"
+        showKindFilter
+        initialKind={initialKind}
       />
     </div>
   );

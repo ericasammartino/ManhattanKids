@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BrowseActivitiesPage from "@/components/BrowseActivitiesPage";
-import { isAfterschoolProgram, getEnrichedActivities } from "@/lib/data";
+import { getEnrichedActivities, isAfterschoolSearchActivity } from "@/lib/data";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default async function AfterschoolPage({ searchParams }: Props) {
     getEnrichedActivities().filter((activity) => {
       const status = (activity.Status ?? "").toString().trim().toLowerCase();
       if (status && status !== "active") return false;
-      return isAfterschoolProgram(activity);
+      return isAfterschoolSearchActivity(activity);
     })
   );
 

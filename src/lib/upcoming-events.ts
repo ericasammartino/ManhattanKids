@@ -743,6 +743,26 @@ export function thisWeekendDaySortKeys(now = new Date()): number[] {
   return thisWeekendDays(now).map(calendarDayToSortKey);
 }
 
+function calendarDayMonthName(day: CalendarDay): string {
+  return new Date(day.year, day.month, day.day).toLocaleDateString("en-US", {
+    month: "long",
+  });
+}
+
+/** Weekend date span for page copy, such as "December 25–27". */
+export function formatThisWeekendDateRange(now = new Date()): string {
+  const days = thisWeekendDays(now);
+  const first = days[0]!;
+  const last = days[days.length - 1]!;
+  if (first.year === last.year && first.month === last.month) {
+    return `${calendarDayMonthName(first)} ${first.day}–${last.day}`;
+  }
+  if (first.year === last.year) {
+    return `${calendarDayMonthName(first)} ${first.day}–${calendarDayMonthName(last)} ${last.day}`;
+  }
+  return `${calendarDayMonthName(first)} ${first.day}, ${first.year}–${calendarDayMonthName(last)} ${last.day}, ${last.year}`;
+}
+
 /**
  * This weekend's Friday–Sunday sessions for drop-in, event, exhibit,
  * screening, attraction, open play, performance, tour, and workshop listings.

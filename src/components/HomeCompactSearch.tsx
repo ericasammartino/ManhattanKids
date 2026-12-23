@@ -337,7 +337,10 @@ export default function HomeCompactSearch({
 
   const freeSelected =
     draft.freeAdmission || draft.prices.includes("free");
-  const moreActive = freeSelected || draft.openNow;
+  const moreActive =
+    freeSelected ||
+    draft.openNow ||
+    (!isBrowsePage && draft.subcategories.length > 0);
 
   return (
     <section ref={rootRef} aria-label="Search activities">
@@ -773,6 +776,8 @@ export default function HomeCompactSearch({
               />
             }
             onClick={() => toggleMenu("more")}
+            menuAlign="end"
+            menuClassName={!isBrowsePage ? "w-80" : undefined}
           >
             <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#F7F3EC]">
               <input
@@ -812,6 +817,39 @@ export default function HomeCompactSearch({
                 Open now
               </span>
             </label>
+            {!isBrowsePage ? (
+              <div className="mt-1 border-t border-[#EFE9DF] px-1 pt-2">
+                <p className="px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
+                  Subcategories
+                </p>
+                <div className="mt-2 flex max-h-48 flex-wrap gap-1.5 overflow-y-auto p-1">
+                  {subcategoryOptions.map((subcategory) => (
+                    <ChoicePill
+                      key={subcategory}
+                      active={draft.subcategories.includes(subcategory)}
+                      onClick={() =>
+                        applyDraft((prev) => {
+                          const subcategories = prev.subcategories.includes(
+                            subcategory
+                          )
+                            ? prev.subcategories.filter(
+                                (item) => item !== subcategory
+                              )
+                            : [...prev.subcategories, subcategory];
+                          return {
+                            ...prev,
+                            subcategories,
+                            subcategory: subcategories[0] ?? "all",
+                          };
+                        })
+                      }
+                    >
+                      {subcategory}
+                    </ChoicePill>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <button
               type="button"
               onClick={() =>
@@ -820,6 +858,8 @@ export default function HomeCompactSearch({
                   freeAdmission: false,
                   openNow: false,
                   prices: prev.prices.filter((id) => id !== "free"),
+                  subcategories: [],
+                  subcategory: "all",
                 }))
               }
               className="px-2 py-2 text-left text-xs font-semibold text-[#292336]/65 underline"
@@ -856,6 +896,7 @@ function FilterChip({
   onClick,
   icon,
   menuAlign = "start",
+  menuClassName,
   children,
 }: {
   id: string;
@@ -865,6 +906,7 @@ function FilterChip({
   onClick: () => void;
   icon?: ReactNode;
   menuAlign?: "start" | "end";
+  menuClassName?: string;
   children: ReactNode;
 }) {
   return (
@@ -888,7 +930,9 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] ${
+            menuClassName ?? "w-64"
+          } max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >

@@ -29,6 +29,7 @@ import {
 import { parseMonthsFromText, sessionRunsInMonth } from "@/lib/session-display";
 import { locationBandIdFromCrossStreets } from "@/lib/location-bands";
 import {
+  parseStartTimeMinutes,
   sessionMatchesStartTime,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
@@ -531,6 +532,63 @@ export function isAfterschoolProgram(
   if (!actual) return false;
   return activityTypeTokens(actual).some(
     (token) => token.toLowerCase() === AFTERSCHOOL_ACTIVITY_TYPE.toLowerCase()
+  );
+}
+
+const AFTERSCHOOL_CLASS_TYPES = new Set([
+  "drop-in class",
+  "drop in class",
+  "weekly class",
+]);
+const AFTERSCHOOL_WEEKDAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+] as const;
+const AFTERSCHOOL_START_MINUTES = 14 * 60;
+
+function asAfterschoolAge(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function sessionIsAfterschoolClass(
+  activity: Activity | EnrichedActivity,
+  session: Session
+): boolean {
+  const weekday = AFTERSCHOOL_WEEKDAYS.some((day) =>
+    sessionRunsOnDay(session["Days of the Week"], day)
+  );
+  if (!weekday) return false;
+
+  const start = parseStartTimeMinutes(session["Start Time"]);
+  if (start === null || start < AFTERSCHOOL_START_MINUTES) return false;
+
+  const minAge =
+    asAfterschoolAge(session["Minimum Age Override"]) ??
+    asAfterschoolAge(activity["Age Minimum"]);
+  return minAge !== null && minAge >= 4;
+}
+
+/**
+ * Afterschool search results: labeled Afterschool Programs, plus weekday
+ * drop-in and weekly classes that start at 2pm or later for ages 4 and up.
+ */
+export function isAfterschoolSearchActivity(
+  activity: EnrichedActivity
+): boolean {
+  if (isAfterschoolProgram(activity)) return true;
+  const actual = nonempty(activity["Activity Type"]);
+  if (!actual) return false;
+  const isClass = activityTypeTokens(actual).some((token) =>
+    AFTERSCHOOL_CLASS_TYPES.has(token.toLowerCase())
+  );
+  if (!isClass) return false;
+  return (activity.sessions ?? []).some((session) =>
+    sessionIsAfterschoolClass(activity, session)
   );
 }
 
