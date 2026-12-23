@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DayGroupedListings from "@/components/DayGroupedListings";
+import PageBackLink from "@/components/PageBackLink";
 import { toListingCards } from "@/lib/listing-card";
 import {
   christmasCalendarDay,
@@ -37,6 +38,9 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:px-6 md:pt-8">
+      <div className="mb-4">
+        <PageBackLink />
+      </div>
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
         Upper West Side
       </p>

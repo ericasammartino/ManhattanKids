@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import OrganizationsDirectory from "@/components/OrganizationsDirectory";
+import PageBackLink from "@/components/PageBackLink";
 import { ORGANIZATION_PAGES_ENABLED, REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfiles } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
@@ -48,6 +49,9 @@ export default async function OrganizationsDirectoryPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10">
+      <div className="mb-4">
+        <PageBackLink />
+      </div>
       <header className="flex flex-col gap-4 border-b border-[#E8E1D5] pb-7 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
           <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B86E08] sm:text-xs">
