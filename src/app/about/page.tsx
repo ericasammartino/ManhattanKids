@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageBackLink from "@/components/PageBackLink";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pb-12 pt-8 md:px-6 md:pt-12">
+      <div className="mb-4">
+        <PageBackLink />
+      </div>
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B86E08] sm:text-xs">
         About
       </p>

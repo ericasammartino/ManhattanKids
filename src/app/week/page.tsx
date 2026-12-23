@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeWeekList from "@/components/HomeWeekList";
+import PageBackLink from "@/components/PageBackLink";
 import { getDailyActivityListings } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
@@ -30,6 +31,9 @@ export default async function WeekPage({ searchParams }: Props) {
 
   return (
     <div className="pb-10 pt-6 md:pt-8">
+      <div className="mx-auto mb-4 max-w-6xl px-5 md:px-6">
+        <PageBackLink />
+      </div>
       {events.length > 0 ? (
         <HomeWeekList events={events} showAll initialSortKey={sortKey} />
       ) : (

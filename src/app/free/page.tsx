@@ -6,6 +6,7 @@ import { toListingCards } from "@/lib/listing-card";
 import { isDailyListingRegistration } from "@/lib/registration";
 import { getNextOccurrenceListings } from "@/lib/upcoming-events";
 import Link from "next/link";
+import PageBackLink from "@/components/PageBackLink";
 
 export const metadata: Metadata = {
   title: "Free activities on the Upper West Side | Little City Life",
@@ -40,6 +41,9 @@ export default function FreePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:px-6 md:pt-8">
+      <div className="mb-4">
+        <PageBackLink />
+      </div>
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
         Upper West Side
       </p>

@@ -39,6 +39,14 @@ type Props = {
   /** Drop listings whose end time has already passed. Used on the home page. */
   hidePast?: boolean;
   initialSortKey?: number | null;
+  heading?: string;
+  headingId?: string;
+  showCalendarLink?: boolean;
+  /** When set, day chips are exactly these YYYYMMDD keys, even if a day is empty. */
+  daySortKeys?: number[];
+  tablistLabel?: string;
+  /** Path used when a selected day is written to the URL on full-list pages. */
+  listPath?: string;
 };
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
@@ -81,6 +89,12 @@ export default function HomeWeekList({
   showAll = false,
   hidePast = false,
   initialSortKey = null,
+  heading = "This week on the UWS",
+  headingId = "home-week-heading",
+  showCalendarLink = true,
+  daySortKeys,
+  tablistLabel = "This week",
+  listPath = "/week",
 }: Props) {
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
@@ -102,16 +116,35 @@ export default function HomeWeekList({
     return events.filter((item) => !listingHasPassed(item, clock));
   }, [events, hidePast, clock]);
 
-  const dayChips = useMemo(
-    () => buildUpcomingEventDayChips(listed),
-    [listed]
-  );
+  const dayChips = useMemo(() => {
+    if (!daySortKeys || daySortKeys.length === 0) {
+      return buildUpcomingEventDayChips(listed);
+    }
+    const counts = new Map<number, number>();
+    for (const item of listed) {
+      counts.set(item.sortKey, (counts.get(item.sortKey) ?? 0) + 1);
+    }
+    return daySortKeys.flatMap((sortKey) => {
+      const parts = upcomingEventDateParts(sortKey);
+      if (!parts) return [];
+      return [
+        {
+          sortKey,
+          iso: String(sortKey),
+          weekday: parts.weekday.toUpperCase(),
+          day: parts.day,
+          eventCount: counts.get(sortKey) ?? 0,
+        },
+      ];
+    });
+  }, [listed, daySortKeys]);
   const selectedIsInWeek =
     selectedSortKey != null &&
     dayChips.some((chip) => chip.sortKey === selectedSortKey);
+  const todayChip = dayChips.find((chip) => chip.sortKey === clock.sortKey);
   const activeSortKey = selectedIsInWeek
     ? selectedSortKey
-    : (dayChips[0]?.sortKey ?? null);
+    : (todayChip?.sortKey ?? dayChips[0]?.sortKey ?? null);
   const dayEvents = useMemo(() => {
     if (activeSortKey === null) return [];
     return filterUpcomingEventsByDay(listed, activeSortKey);
@@ -130,13 +163,13 @@ export default function HomeWeekList({
   const visibleAllDay = showAll
     ? allDayGroups
     : allDayGroups.slice(0, previewCount);
-  const todayKey = dayChips[0]?.sortKey ?? null;
+  const todayKey = clock.sortKey;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
   const seeAllParams = new URLSearchParams();
   if (activeSortKey != null) seeAllParams.set("day", String(activeSortKey));
   const seeAllQuery = seeAllParams.toString();
-  const seeAllHref = seeAllQuery ? `/week?${seeAllQuery}` : "/week";
+  const seeAllHref = seeAllQuery ? `${listPath}?${seeAllQuery}` : listPath;
   const seeAllDayLabel =
     activeSortKey != null && activeSortKey === todayKey
       ? "today"
@@ -161,27 +194,35 @@ export default function HomeWeekList({
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
   }, [showAll, activeSortKey, pathname, router]);
 
-  if (events.length === 0 && listed.length === 0) return null;
+  if (
+    events.length === 0 &&
+    listed.length === 0 &&
+    (!daySortKeys || daySortKeys.length === 0)
+  ) {
+    return null;
+  }
 
   return (
     <section
       className="mx-auto max-w-6xl px-5 md:px-6"
-      aria-labelledby="home-week-heading"
+      aria-labelledby={headingId}
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
-          id="home-week-heading"
+          id={headingId}
           className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
         >
-          This week on the UWS
+          {heading}
         </h2>
-        <Link
-          href={calendarLinkHref}
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
-        >
-          View full calendar
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </Link>
+        {showCalendarLink ? (
+          <Link
+            href={calendarLinkHref}
+            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          >
+            View full calendar
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          </Link>
+        ) : null}
       </div>
 
       <div
@@ -191,7 +232,7 @@ export default function HomeWeekList({
             : ""
         }`}
         role="tablist"
-        aria-label="This week"
+        aria-label={tablistLabel}
       >
         {dayChips.map((chip) => {
           const active = chip.sortKey === activeSortKey;

@@ -34,6 +34,8 @@ import type { OrganizationProfile } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
+import { searchResultsCopy } from "@/lib/search-results-copy";
+import PageBackLink from "@/components/PageBackLink";
 import {
   getCategoryPillStyle,
   RESULT_PILL_CATEGORIES,
@@ -301,7 +303,10 @@ export default function ActivitiesClient({
   }, []);
 
   const writeUrl = useCallback(
-    (next: ActivityFilters, options?: { keepSearchView?: boolean }) => {
+    (
+      next: ActivityFilters,
+      options?: { keepSearchView?: boolean; replace?: boolean }
+    ) => {
       const params = new URLSearchParams(buildQuery(next, defaultType));
       const keepSearchView = options?.keepSearchView !== false;
       if (keepSearchView && searchParams.get("searched") === "1") {
@@ -311,8 +316,10 @@ export default function ActivitiesClient({
       const current = searchParams.toString();
       if (qs === current) return;
       setRecentWrittenQs((prev) => [...prev.slice(-8), qs]);
+      const href = qs ? `${pathname}?${qs}` : pathname;
       startTransition(() => {
-        router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+        if (options?.replace) router.replace(href, { scroll: false });
+        else router.push(href, { scroll: false });
       });
     },
     [defaultType, pathname, router, searchParams]
@@ -440,7 +447,10 @@ export default function ActivitiesClient({
 
       if (searchTimer.current) clearTimeout(searchTimer.current);
       if (options?.debounceSearch && patch.search !== undefined) {
-        searchTimer.current = setTimeout(() => writeUrl(next), 250);
+        searchTimer.current = setTimeout(
+          () => writeUrl(next, { replace: true }),
+          250
+        );
         return;
       }
       writeUrl(next);
@@ -637,6 +647,17 @@ export default function ActivitiesClient({
   const isAfterschoolTab = defaultType === "Afterschool Program";
   const showPlaces = filters.lookingFor !== "activities" && filteredOrgs.length > 0;
   const showActivities = filters.lookingFor !== "places";
+  const resultsCopy = searchResultsCopy({
+    search,
+    filters,
+    programCount: showActivities ? sorted.length : 0,
+    placeCount: showPlaces ? filteredOrgs.length : 0,
+    defaultTitle: title,
+    defaultSubtitle: subtitle,
+  });
+  const showResultsBack =
+    pathname === "/" &&
+    (Boolean(search.trim()) || hasRealDiscoveryFilters);
 
   type MobileFilterChip =
     | { key: string; label: string; kind: "day"; value: string }
@@ -808,29 +829,42 @@ export default function ActivitiesClient({
         heroAligned ? "max-w-6xl md:px-6" : groupedCards ? "max-w-7xl" : "max-w-6xl"
       } mx-auto px-5 pt-2 pb-8 ${heroAligned ? "" : "md:px-4"} md:py-8 ${isPending ? "opacity-90" : ""}`}
     >
+      {showResultsBack ? (
+        <div className="mb-3">
+          <PageBackLink href="/" />
+        </div>
+      ) : null}
       <div className="mb-3 text-left md:mb-5 md:flex md:items-end md:justify-between md:gap-4">
         <div>
           <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
-            {title}
+            {resultsCopy.title}
           </h1>
-          <p className="hidden text-sm text-gray-500 md:block">
-            {totalResultCount} {emptyLabel}
-            {filteredOrgs.length > 0 && sorted.length > 0 && (
-              <span className="text-gray-400">
-                {" "}
-                · {sorted.length} programs · {filteredOrgs.length} places
-              </span>
-            )}
-            {search.trim() && (
-              <span className="text-gray-400"> matching “{search.trim()}”</span>
-            )}
-          </p>
-          <p className="text-[13px] font-medium text-[#6B6578] md:hidden">
-            {totalResultCount} {mobileCountNoun}
-            {search.trim() && (
-              <span className="text-[#8A8494]"> · matching “{search.trim()}”</span>
-            )}
-          </p>
+          {resultsCopy.subtitle ? (
+            <p className="text-sm text-gray-500">{resultsCopy.subtitle}</p>
+          ) : (
+            <>
+              <p className="hidden text-sm text-gray-500 md:block">
+                {totalResultCount} {emptyLabel}
+                {filteredOrgs.length > 0 && sorted.length > 0 && (
+                  <span className="text-gray-400">
+                    {" "}
+                    · {sorted.length} {sorted.length === 1 ? "program" : "programs"} ·{" "}
+                    {filteredOrgs.length}{" "}
+                    {filteredOrgs.length === 1 ? "place" : "places"}
+                  </span>
+                )}
+                {search.trim() && (
+                  <span className="text-gray-400"> matching “{search.trim()}”</span>
+                )}
+              </p>
+              <p className="text-[13px] font-medium text-[#6B6578] md:hidden">
+                {totalResultCount} {mobileCountNoun}
+                {search.trim() && (
+                  <span className="text-[#8A8494]"> · matching “{search.trim()}”</span>
+                )}
+              </p>
+            </>
+          )}
         </div>
 
         {/* Desktop sort control */}
@@ -1419,14 +1453,10 @@ export default function ActivitiesClient({
               <div className="text-center py-16">
                 <div className="text-5xl mb-3">🔍</div>
                 <h3 className="text-lg font-semibold text-gray-700 mb-1">
-                  {category !== "all" || subcategory !== "all"
-                    ? "Check back soon…"
-                    : "No results found"}
+                  {resultsCopy.title}
                 </h3>
                 <p className="text-sm text-gray-500 mb-4">
-                  {category !== "all" || subcategory !== "all"
-                    ? "We’re still adding programs in this category. Try another interest or clear filters."
-                    : "Try a different search term or clear filters"}
+                  {resultsCopy.subtitle || "Try a different search term or clear filters"}
                 </p>
                 <button
                   type="button"

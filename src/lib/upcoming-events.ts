@@ -682,6 +682,47 @@ function listingFromSession(
   };
 }
 
+/** Formats shown on the This Weekend page. */
+export const WEEKEND_ACTIVITY_TYPES = [
+  "Drop-in Class",
+  "Event",
+  "Exhibit",
+  "Movie Screening",
+  "Ongoing Attraction",
+  "Open Play",
+  "Performance",
+  "Tour",
+  "Workshop",
+] as const;
+
+function weekendActivityTypeTokens(
+  activityType: string | null | undefined
+): string[] {
+  return (activityType ?? "")
+    .split(",")
+    .map((token) => token.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** True when an activity belongs on the This Weekend list. */
+export function isWeekendActivityType(
+  activityType: string | null | undefined
+): boolean {
+  const tokens = weekendActivityTypeTokens(activityType);
+  if (tokens.length === 0) return false;
+  return WEEKEND_ACTIVITY_TYPES.some((allowed) => {
+    const needle = allowed.toLowerCase();
+    return tokens.some((token) => {
+      if (token === needle) return true;
+      if (needle === "drop-in class") {
+        return token === "drop in class" || token === "drop-in";
+      }
+      if (needle === "event") return token === "events";
+      return false;
+    });
+  });
+}
+
 /**
  * Friday, Saturday, and Sunday for the current weekend when today is Fri–Sun,
  * otherwise the upcoming Friday–Sunday.
@@ -697,13 +738,22 @@ export function thisWeekendDays(now = new Date()): CalendarDay[] {
   return [friday, addDays(friday, 1), addDays(friday, 2)];
 }
 
-/** Every active activity session that falls on this weekend's Friday–Sunday. */
+/** YYYYMMDD keys for this weekend's Friday, Saturday, and Sunday. */
+export function thisWeekendDaySortKeys(now = new Date()): number[] {
+  return thisWeekendDays(now).map(calendarDayToSortKey);
+}
+
+/**
+ * This weekend's Friday–Sunday sessions for drop-in, event, exhibit,
+ * screening, attraction, open play, performance, tour, and workshop listings.
+ */
 export function getThisWeekendListings(now = new Date()): UpcomingEventItem[] {
   const days = thisWeekendDays(now);
   const items: UpcomingEventItem[] = [];
 
   for (const activity of getEnrichedActivities()) {
     if (!isActiveActivity(activity)) continue;
+    if (!isWeekendActivityType(activity["Activity Type"])) continue;
     for (const session of activity.sessions ?? []) {
       for (const day of days) {
         if (!sessionOccursOnCalendarDay(session, day)) continue;
@@ -713,7 +763,7 @@ export function getThisWeekendListings(now = new Date()): UpcomingEventItem[] {
   }
 
   items.sort(compareUpcomingItems);
-  return items;
+  return dedupeSameTimeListings(items);
 }
 
 /**

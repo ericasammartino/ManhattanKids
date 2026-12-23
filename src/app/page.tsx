@@ -249,7 +249,7 @@ function HomeResults({
           activities={includeActivities ? toClientActivities(activities) : []}
           organizations={organizations}
           reviewSummaries={reviewSummaries}
-          title="Explore UWS"
+          title="Explore the Upper West Side"
           defaultType="all"
           defaultNeighborhood="all"
           emptyLabel="results on the Upper West Side"

@@ -7,6 +7,7 @@ import {
 } from "@/lib/upcoming-events";
 import UpcomingEventsSection from "@/components/UpcomingEventsSection";
 import ActivitiesClient from "./ActivitiesClient";
+import PageBackLink from "@/components/PageBackLink";
 import { toClientActivities } from "@/lib/client-catalog";
 
 type Props = {
@@ -35,6 +36,9 @@ export default async function ActivitiesPage({ searchParams }: Props) {
 
   return (
     <div className="pb-10">
+      <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6">
+        <PageBackLink />
+      </div>
       {!hasDiscoveryQuery && upcomingEvents.length > 0 && (
         <div className="mx-auto max-w-6xl px-5 pb-8 pt-6 md:px-6 md:pb-10 md:pt-8">
           <UpcomingEventsSection

@@ -176,14 +176,17 @@ export default function HomeCompactSearch({
 
       const qs = params.toString();
       const target = resultsPath === pathname ? pathname : resultsPath;
+      const href =
+        filtersAreActive(next) && qs ? `${target}?${qs}` : target;
+      const current = searchParams.toString()
+        ? `${pathname}?${searchParams.toString()}`
+        : pathname;
+      if (href === current) return;
       startTransition(() => {
-        router.replace(
-          filtersAreActive(next) && qs ? `${target}?${qs}` : target,
-          { scroll: false }
-        );
+        router.push(href, { scroll: false });
       });
     },
-    [defaultType, pathname, resultsPath, router]
+    [defaultType, pathname, resultsPath, router, searchParams]
   );
 
   const applyDraft = useCallback(
