@@ -577,9 +577,16 @@ function sessionIsAfterschoolClass(
  * Afterschool search results: labeled Afterschool Programs, plus weekday
  * drop-in and weekly classes that start at 2pm or later for ages 4 and up.
  */
+function isBabyToddlerMovement(activity: EnrichedActivity): boolean {
+  return splitSubcategories(activity.Subcategory).some(
+    (token) => token.toLowerCase() === "baby & toddler movement"
+  );
+}
+
 export function isAfterschoolSearchActivity(
   activity: EnrichedActivity
 ): boolean {
+  if (isBabyToddlerMovement(activity)) return false;
   if (isAfterschoolProgram(activity)) return true;
   const actual = nonempty(activity["Activity Type"]);
   if (!actual) return false;

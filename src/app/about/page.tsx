@@ -36,7 +36,7 @@ export default function AboutPage() {
           </p>
           <p>
             Now he&apos;s in elementary school, and the naps have been replaced
-            by after-school programs and summer camps. There are more options
+            by afterschool programs and summer camps. There are more options
             than I can keep track of.
           </p>
           <p>
