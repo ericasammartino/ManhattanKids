@@ -4,7 +4,7 @@ import { getEnrichedActivities, isAfterschoolSearchActivity } from "@/lib/data";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
-  title: "After-school programs on the Upper West Side | Little City Life",
+  title: "Afterschool programs on the Upper West Side | Little City Life",
   description:
     "Ways to fill the hours after pickup on the Upper West Side.",
 };
@@ -27,7 +27,7 @@ export default async function AfterschoolPage({ searchParams }: Props) {
     <BrowseActivitiesPage
       activities={activities}
       searchParams={params}
-      title="After-school programs"
+      title="Afterschool programs"
       subtitle={`${activities.length} ways to fill the hours after pickup on the Upper West Side.`}
       emptyLabel="afterschool programs"
       resultsPath="/afterschool"
