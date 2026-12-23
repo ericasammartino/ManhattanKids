@@ -7,11 +7,9 @@ import {
   Building2,
   Clock,
   MapPin,
-  Search,
   Sun,
   Ticket,
   Users,
-  X,
 } from "lucide-react";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
@@ -23,6 +21,7 @@ import {
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
+import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   DAYS_OF_WEEK,
   getCategoryPillStyle,
@@ -36,55 +35,120 @@ type Props = {
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
 
+const GOOD_TO_KNOW_OPTIONS = [
+  { id: "stroller", label: "Stroller accessible", match: ["stroller accessible"] },
+  { id: "wheelchair", label: "Wheelchair accessible", match: ["wheelchair accessible"] },
+  { id: "changing", label: "Changing table", match: ["changing table"] },
+  { id: "restrooms", label: "Restrooms", match: ["restrooms", "family restroom"] },
+  { id: "food", label: "Food available", match: ["food available"] },
+  {
+    id: "sensory",
+    label: "Sensory-friendly",
+    match: ["sensory-friendly", "sensory-friendly options", "sensory kits"],
+  },
+] as const;
+
+function placeHasGoodToKnow(
+  org: OrganizationProfile,
+  option: (typeof GOOD_TO_KNOW_OPTIONS)[number]
+): boolean {
+  const hay = [...org.amenities, ...org.kidFriendlyFeatures].map((item) =>
+    item.toLowerCase()
+  );
+  return option.match.some((needle) =>
+    hay.some((item) => item.includes(needle))
+  );
+}
+
 export default function OrganizationsDirectory({
   organizations,
   reviewSummaries,
 }: Props) {
   const [search, setSearch] = useState("");
+  const [submittedSearch, setSubmittedSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [venueType, setVenueType] = useState("all");
   const [setting, setSetting] = useState("all");
   const [age, setAge] = useState("all");
+  const [locationBand, setLocationBand] = useState("all");
   const [day, setDay] = useState("all");
   const [freeOnly, setFreeOnly] = useState(false);
+  const [goodToKnow, setGoodToKnow] = useState<string[]>([]);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const venueTypes = useMemo(() => {
     const values = new Set<string>();
     for (const org of organizations) {
-      if (org.venueType) values.add(org.venueType);
+      for (const part of (org.venueType ?? "").split(",")) {
+        const trimmed = part.trim();
+        if (trimmed) values.add(trimmed);
+      }
     }
     return [...values].sort((a, b) => a.localeCompare(b, "en"));
   }, [organizations]);
 
+  const interestOptions = useMemo(() => {
+    const present = new Set(
+      organizations.flatMap((org) => org.categories)
+    );
+    return PRIMARY_CATEGORIES.filter((item) => present.has(item));
+  }, [organizations]);
+
   const filtered = useMemo(() => {
-    return filterOrganizations(organizations, {
-      search,
+    const next = filterOrganizations(organizations, {
+      search: submittedSearch,
       category,
       venueTypes: venueType === "all" ? [] : [venueType],
       settings: setting === "all" ? [] : [setting],
       age: age === "all" ? null : Number(age),
+      locationBands: locationBand === "all" ? [] : [locationBand],
       day,
       freeAdmission: freeOnly,
     });
-  }, [organizations, search, category, venueType, setting, age, day, freeOnly]);
+    if (goodToKnow.length === 0) return next;
+    return next.filter((org) =>
+      goodToKnow.every((id) => {
+        const option = GOOD_TO_KNOW_OPTIONS.find((item) => item.id === id);
+        return option ? placeHasGoodToKnow(org, option) : true;
+      })
+    );
+  }, [
+    organizations,
+    submittedSearch,
+    category,
+    venueType,
+    setting,
+    age,
+    locationBand,
+    day,
+    freeOnly,
+    goodToKnow,
+  ]);
 
   const hasFilters =
     Boolean(search.trim()) ||
+    Boolean(submittedSearch.trim()) ||
     category !== "all" ||
     venueType !== "all" ||
     setting !== "all" ||
     age !== "all" ||
+    locationBand !== "all" ||
     day !== "all" ||
-    freeOnly;
+    freeOnly ||
+    goodToKnow.length > 0;
 
   function clearFilters() {
     setSearch("");
+    setSubmittedSearch("");
     setCategory("all");
     setVenueType("all");
     setSetting("all");
     setAge("all");
+    setLocationBand("all");
     setDay("all");
     setFreeOnly(false);
+    setGoodToKnow([]);
+    setMoreOpen(false);
   }
 
   const selectClass =
@@ -93,56 +157,74 @@ export default function OrganizationsDirectory({
   return (
     <div>
       <form
-        className="mt-6 rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_6px_18px_rgba(29,43,75,0.04)]"
+        className="mt-6 rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
         role="search"
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSubmittedSearch(search.trim());
+        }}
       >
         <label className="sr-only" htmlFor="places-search">
           Search places
         </label>
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B6578]" />
-          <input
-            id="places-search"
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search places by name, neighborhood, or amenity"
-            className="hero-search w-full rounded-full py-2.5 pl-10 pr-10 text-sm text-[#1D2B4B] placeholder:text-[#8A8494] focus:outline-none"
-            autoComplete="off"
-          />
-          {search && (
+        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icons/hero-search.png"
+              alt=""
+              className="h-5 w-5 shrink-0 object-contain"
+            />
+            <input
+              id="places-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search places to visit..."
+              className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+              autoComplete="off"
+            />
+          </div>
+          {submittedSearch && search.trim() === submittedSearch ? (
             <button
               type="button"
-              onClick={() => setSearch("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8494] hover:text-[#1D2B4B]"
               aria-label="Clear search"
+              onClick={() => {
+                setSearch("");
+                setSubmittedSearch("");
+              }}
+              className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
             >
-              <X className="h-4 w-4" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/hero-search-clear-gold.png"
+                alt=""
+                className="h-5 w-5 object-contain brightness-[0.58] contrast-125"
+              />
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+            >
+              Search
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/hero-search-arrow.png"
+                alt=""
+                className="h-[18px] w-[18px] object-contain"
+              />
             </button>
           )}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <select
-            aria-label="Category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">All categories</option>
-            {PRIMARY_CATEGORIES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Place type"
+            aria-label="Type of place"
             value={venueType}
             onChange={(event) => setVenueType(event.target.value)}
             className={selectClass}
           >
-            <option value="all">All place types</option>
+            <option value="all">Type of place</option>
             {venueTypes.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -150,14 +232,17 @@ export default function OrganizationsDirectory({
             ))}
           </select>
           <select
-            aria-label="Setting"
-            value={setting}
-            onChange={(event) => setSetting(event.target.value)}
+            aria-label="Interest"
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
             className={selectClass}
           >
-            <option value="all">Indoor or outdoor</option>
-            <option value="Indoor">Indoor</option>
-            <option value="Outdoor">Outdoor</option>
+            <option value="all">Interest</option>
+            {interestOptions.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
           </select>
           <select
             aria-label="Age"
@@ -165,7 +250,7 @@ export default function OrganizationsDirectory({
             onChange={(event) => setAge(event.target.value)}
             className={selectClass}
           >
-            <option value="all">Any age</option>
+            <option value="all">Age</option>
             {AGE_OPTIONS.map((item) => (
               <option key={item} value={item}>
                 {item === 0 ? "Under 1" : `Age ${item}`}
@@ -173,17 +258,27 @@ export default function OrganizationsDirectory({
             ))}
           </select>
           <select
-            aria-label="Day open"
-            value={day}
-            onChange={(event) => setDay(event.target.value)}
+            aria-label="Where"
+            value={locationBand}
+            onChange={(event) => setLocationBand(event.target.value)}
             className={selectClass}
           >
-            <option value="all">Any day</option>
-            {DAYS_OF_WEEK.map((item) => (
-              <option key={item} value={item}>
-                {item}
+            <option value="all">Where</option>
+            {LOCATION_BANDS.map((band) => (
+              <option key={band.id} value={band.id}>
+                {band.label}
               </option>
             ))}
+          </select>
+          <select
+            aria-label="Indoor or outdoor"
+            value={setting}
+            onChange={(event) => setSetting(event.target.value)}
+            className={selectClass}
+          >
+            <option value="all">Indoor/Outdoor</option>
+            <option value="Indoor">Indoor</option>
+            <option value="Outdoor">Outdoor</option>
           </select>
           <button
             type="button"
@@ -197,6 +292,73 @@ export default function OrganizationsDirectory({
           >
             Free
           </button>
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((value) => !value)}
+              className={`rounded-full border px-3.5 py-2 text-[13px] font-semibold ${
+                moreOpen || day !== "all" || goodToKnow.length > 0
+                  ? "border-[#292336]/35 bg-white text-[#292336]"
+                  : "border-[#EAE1D4] bg-white text-[#292336]"
+              }`}
+            >
+              More Filters
+            </button>
+            {moreOpen ? (
+              <div className="absolute left-0 z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E7E1D6] bg-white p-3 shadow-[0_12px_28px_rgba(41,35,54,0.08)]">
+                <p className="px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
+                  Open on
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {DAYS_OF_WEEK.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setDay((current) => (current === item ? "all" : item))}
+                      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+                        day === item
+                          ? "border-[#292336] bg-[#292336] text-white"
+                          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
+                      }`}
+                    >
+                      {item.slice(0, 3)}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
+                  Good to know
+                </p>
+                <div className="mt-2 space-y-1">
+                  {GOOD_TO_KNOW_OPTIONS.map((option) => {
+                    const checked = goodToKnow.includes(option.id);
+                    return (
+                      <label
+                        key={option.id}
+                        className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-[#F7F3EC]"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() =>
+                            setGoodToKnow((current) =>
+                              checked
+                                ? current.filter((id) => id !== option.id)
+                                : [...current, option.id]
+                            )
+                          }
+                          className="accent-[#292336]"
+                        />
+                        <span className="text-sm font-semibold text-[#292336]">
+                          {option.label}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </div>
           {hasFilters && (
             <button
               type="button"
@@ -210,7 +372,7 @@ export default function OrganizationsDirectory({
         <p className="mt-3 text-[13px] font-semibold text-[#6B6578]">
           {filtered.length}{" "}
           {filtered.length === 1 ? "place" : "places"}
-          {search.trim() ? ` matching “${search.trim()}”` : ""}
+          {submittedSearch.trim() ? ` matching “${submittedSearch.trim()}”` : ""}
         </p>
       </form>
 

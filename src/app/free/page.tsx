@@ -9,9 +9,9 @@ import Link from "next/link";
 import PageBackLink from "@/components/PageBackLink";
 
 export const metadata: Metadata = {
-  title: "Free activities on the Upper West Side | Little City Life",
+  title: "Free things to do on the Upper West Side | Little City Life",
   description:
-    "Free Upper West Side activities with no registration required, drop-in optional, or advance registration recommended, plus free places to visit.",
+    "Storytimes, singalongs, playgrounds, and more on the Upper West Side. No wallet required.",
 };
 
 function orgIsFree(admission: string | null, costStructure: string | null) {
@@ -48,11 +48,11 @@ export default function FreePage() {
         Upper West Side
       </p>
       <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
-        Free
+        Free things to do
       </h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-        Free activities with no registration required, a drop-in option, or
-        advanced registration recommended, plus free places to visit.
+        Storytimes, singalongs, playgrounds, and more on the Upper West Side. No
+        wallet required.
       </p>
       <DayGroupedListings
         events={toListingCards(events)}

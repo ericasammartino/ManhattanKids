@@ -6,7 +6,7 @@ import { resolveWhenPreset } from "@/lib/when-presets";
 import {
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
-import { DAYS_OF_WEEK } from "@/lib/taxonomy";
+import { DAYS_OF_WEEK, normalizePrimaryCategory } from "@/lib/taxonomy";
 
 function orgMatchesSearch(org: OrganizationProfile, query: string): boolean {
   const q = normalizeSearchText(query);
@@ -125,7 +125,22 @@ export function filterOrganizations(
           ? [filters.category]
           : [];
     if (categories.length > 0) {
-      if (!categories.some((c) => org.categories.includes(c))) return false;
+      const selected = categories.map(
+        (c) => normalizePrimaryCategory(c) ?? c
+      );
+      const orgCategories = org.categories.map(
+        (c) => normalizePrimaryCategory(c) ?? c
+      );
+      const matches = selected.some((c) => {
+        if (orgCategories.includes(c)) return true;
+        if (c === "Arts & Crafts" || c === "Arts & Creativity") {
+          return orgCategories.some(
+            (item) => item === "Arts & Crafts" || item === "Arts & Creativity"
+          );
+        }
+        return false;
+      });
+      if (!matches) return false;
     }
 
     const subcategories =

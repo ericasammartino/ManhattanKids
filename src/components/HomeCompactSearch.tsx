@@ -28,11 +28,32 @@ import {
   type WhenPreset,
 } from "@/lib/filter-options";
 import { LOCATION_BANDS } from "@/lib/location-bands";
+import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
   label: age === 0 ? "Under 1" : String(age),
 }));
+
+const AFTERSCHOOL_AGE_OPTIONS = [
+  { value: "under-5", label: "Under 5" },
+  ...Array.from({ length: 14 }, (_, index) => {
+    const age = index + 5;
+    return { value: String(age), label: String(age) };
+  }),
+];
+
+const WEEKDAY_OPTIONS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+] as const;
+
+const AFTERSCHOOL_TIME_IDS = ["midday", "afterschool", "evening"] as const;
+
+const UNDER_FIVE_AGES = [0, 1, 2, 3, 4];
 
 const DAY_SHORT: Record<string, string> = {
   Monday: "Mon",
@@ -52,11 +73,21 @@ type MenuId =
   | "interest"
   | "format"
   | "price"
-  | "more";
+  | "more"
+  | "subcategory";
+
+export type CompactSearchMode = "home" | "afterschool" | "camps";
+
+type SubcategorySource = {
+  "Primary Category"?: string | null;
+  Subcategory?: string | null;
+};
 
 type Props = {
   resultsPath?: string;
   defaultType?: string;
+  mode?: CompactSearchMode;
+  subcategoryActivities?: SubcategorySource[];
 };
 
 function chipLabel(base: string, values: string[]): string {
@@ -75,6 +106,7 @@ function filtersAreActive(filters: ActivityFilters): boolean {
     filters.locationBands.length > 0 ||
     filters.categories.length > 0 ||
     filters.activityTypes.length > 0 ||
+    filters.subcategories.length > 0 ||
     filters.prices.length > 0 ||
     filters.freeAdmission ||
     filters.openNow
@@ -95,6 +127,8 @@ function clearedFilters(defaultType: string): ActivityFilters {
     whenPreset: "",
     locationBands: [],
     categories: [],
+    subcategories: [],
+    subcategory: "all",
     activityTypes: defaultType !== "all" ? [defaultType] : [],
     activityType: defaultType,
     prices: [],
@@ -106,7 +140,21 @@ function clearedFilters(defaultType: string): ActivityFilters {
 export default function HomeCompactSearch({
   resultsPath = "/",
   defaultType = "all",
+  mode = "home",
+  subcategoryActivities = [],
 }: Props) {
+  const isBrowsePage = mode === "afterschool" || mode === "camps";
+  const dayOptions = isBrowsePage ? WEEKDAY_OPTIONS : DAY_OPTIONS;
+  const timeOptions =
+    mode === "afterschool"
+      ? TIME_OF_DAY_OPTIONS.filter((option) =>
+          (AFTERSCHOOL_TIME_IDS as readonly string[]).includes(option.id)
+        ).map((option) =>
+          option.id === "afterschool"
+            ? { ...option, label: "Afternoon" }
+            : option
+        )
+      : TIME_OF_DAY_OPTIONS;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -153,6 +201,7 @@ export default function HomeCompactSearch({
       if (next.search.trim()) params.set("search", next.search.trim());
       if (next.lookingFor !== "everything") params.set("looking", next.lookingFor);
       setList("category", next.categories);
+      setList("subcategory", next.subcategories);
       setList("age", next.ages.map(String));
       setList("day", next.days);
       setList("time", next.startTimes);
@@ -208,14 +257,25 @@ export default function HomeCompactSearch({
   const showSearchClear =
     submittedSearch !== null && draft.search.trim() === submittedSearch;
 
-  const ageLabel =
-    draft.ages.length === 0
-      ? "Age"
-      : draft.ages.length === 1
-        ? draft.ages[0] === 0
-          ? "Under 1"
-          : `Age ${draft.ages[0]}`
-        : `${draft.ages.length} ages`;
+  const underFiveSelected =
+    mode === "afterschool" &&
+    UNDER_FIVE_AGES.every((age) => draft.ages.includes(age));
+  const visibleAges =
+    mode === "afterschool"
+      ? draft.ages.filter((age) => age >= 5)
+      : draft.ages;
+  const ageLabel = (() => {
+    if (draft.ages.length === 0) return "Age";
+    if (underFiveSelected && visibleAges.length === 0) return "Under 5";
+    if (!underFiveSelected && visibleAges.length === 1 && mode !== "afterschool") {
+      return visibleAges[0] === 0 ? "Under 1" : `Age ${visibleAges[0]}`;
+    }
+    if (!underFiveSelected && draft.ages.length === 1) {
+      return draft.ages[0] === 0 ? "Under 1" : `Age ${draft.ages[0]}`;
+    }
+    const count = visibleAges.length + (underFiveSelected ? 1 : 0);
+    return `${count} ages`;
+  })();
 
   const whenLabel = draft.whenPreset
     ? WHEN_PRESET_OPTIONS.find((o) => o.id === draft.whenPreset)?.label
@@ -230,7 +290,7 @@ export default function HomeCompactSearch({
   const timeLabel = chipLabel(
     "Time",
     draft.startTimes.map(
-      (id) => TIME_OF_DAY_OPTIONS.find((o) => o.id === id)?.label ?? id
+      (id) => timeOptions.find((o) => o.id === id)?.label ?? id
     )
   );
   const streetLabel = chipLabel(
@@ -240,6 +300,11 @@ export default function HomeCompactSearch({
     )
   );
   const interestLabel = chipLabel("Interest", draft.categories);
+  const subcategoryOptions = subcategoriesPresentOnActivities(
+    subcategoryActivities,
+    draft.categories
+  );
+  const subcategoryLabel = chipLabel("Subcategories", draft.subcategories);
   const formatLabel = chipLabel("Format", draft.activityTypes);
   const priceLabel = chipLabel(
     "Price",
@@ -352,29 +417,48 @@ export default function HomeCompactSearch({
               All ages
             </MenuButton>
             <div className="flex flex-wrap gap-1.5 p-1">
-              {AGE_OPTIONS.map((opt) => {
-                const active = draft.ages.map(String).includes(opt.value);
-                return (
-                  <ChoicePill
-                    key={opt.value}
-                    active={active}
-                    onClick={() => {
-                      applyDraft((prev) => {
-                        const next = active
-                          ? prev.ages.filter((age) => String(age) !== opt.value)
-                          : [...prev.ages, Number(opt.value)];
-                        return {
-                          ...prev,
-                          ages: next,
-                          age: next.length === 1 ? next[0] : null,
-                        };
-                      });
-                    }}
-                  >
-                    {opt.label}
-                  </ChoicePill>
-                );
-              })}
+              {(mode === "afterschool" ? AFTERSCHOOL_AGE_OPTIONS : AGE_OPTIONS).map(
+                (opt) => {
+                  const active =
+                    opt.value === "under-5"
+                      ? underFiveSelected
+                      : draft.ages.map(String).includes(opt.value);
+                  return (
+                    <ChoicePill
+                      key={opt.value}
+                      active={active}
+                      onClick={() => {
+                        applyDraft((prev) => {
+                          let next: number[];
+                          if (opt.value === "under-5") {
+                            next = active
+                              ? prev.ages.filter(
+                                  (age) => !UNDER_FIVE_AGES.includes(age)
+                                )
+                              : Array.from(
+                                  new Set([...prev.ages, ...UNDER_FIVE_AGES])
+                                );
+                          } else {
+                            next = active
+                              ? prev.ages.filter(
+                                  (age) => String(age) !== opt.value
+                                )
+                              : [...prev.ages, Number(opt.value)];
+                          }
+                          next.sort((a, b) => a - b);
+                          return {
+                            ...prev,
+                            ages: next,
+                            age: next.length === 1 ? next[0] : null,
+                          };
+                        });
+                      }}
+                    >
+                      {opt.label}
+                    </ChoicePill>
+                  );
+                }
+              )}
             </div>
           </FilterChip>
 
@@ -392,25 +476,30 @@ export default function HomeCompactSearch({
             >
               Any day
             </MenuButton>
-            {WHEN_PRESET_OPTIONS.filter((option) => option.id !== "custom").map(
-              (option) => (
-                <MenuButton
-                  key={option.id}
-                  active={draft.whenPreset === option.id}
-                  onClick={() =>
-                    applyDraft((prev) => ({
-                      ...prev,
-                      whenPreset: option.id as WhenPreset,
-                      days: [],
-                    }))
-                  }
-                >
-                  {option.label}
-                </MenuButton>
-              )
-            )}
-            <div className="mt-1 flex flex-wrap gap-1.5 border-t border-[#EFE9DF] p-2">
-              {DAY_OPTIONS.map((day) => (
+            {!isBrowsePage &&
+              WHEN_PRESET_OPTIONS.filter((option) => option.id !== "custom").map(
+                (option) => (
+                  <MenuButton
+                    key={option.id}
+                    active={draft.whenPreset === option.id}
+                    onClick={() =>
+                      applyDraft((prev) => ({
+                        ...prev,
+                        whenPreset: option.id as WhenPreset,
+                        days: [],
+                      }))
+                    }
+                  >
+                    {option.label}
+                  </MenuButton>
+                )
+              )}
+            <div
+              className={`flex flex-wrap gap-1.5 p-2 ${
+                isBrowsePage ? "" : "mt-1 border-t border-[#EFE9DF]"
+              }`}
+            >
+              {dayOptions.map((day) => (
                 <ChoicePill
                   key={day}
                   active={draft.days.includes(day)}
@@ -435,7 +524,7 @@ export default function HomeCompactSearch({
             >
               Any time
             </MenuButton>
-            {TIME_OF_DAY_OPTIONS.map((option) => {
+            {timeOptions.map((option) => {
               const active = draft.startTimes.includes(
                 option.id as StartTimeBucket
               );
@@ -503,7 +592,12 @@ export default function HomeCompactSearch({
           >
             <MenuButton
               onClick={() =>
-                applyDraft((prev) => ({ ...prev, categories: [] }))
+                applyDraft((prev) => ({
+                  ...prev,
+                  categories: [],
+                  subcategories: [],
+                  subcategory: "all",
+                }))
               }
             >
               Any interest
@@ -513,7 +607,26 @@ export default function HomeCompactSearch({
                 <ChoicePill
                   key={category}
                   active={draft.categories.includes(category)}
-                  onClick={() => toggleValue("categories", category)}
+                  onClick={() =>
+                    applyDraft((prev) => {
+                      const categories = prev.categories.includes(category)
+                        ? prev.categories.filter((item) => item !== category)
+                        : [...prev.categories, category];
+                      const allowed = new Set(
+                        subcategoriesPresentOnActivities(
+                          subcategoryActivities,
+                          categories
+                        )
+                      );
+                      return {
+                        ...prev,
+                        categories,
+                        subcategories: prev.subcategories.filter((item) =>
+                          allowed.has(item)
+                        ),
+                      };
+                    })
+                  }
                 >
                   {category}
                 </ChoicePill>
@@ -521,6 +634,56 @@ export default function HomeCompactSearch({
             </div>
           </FilterChip>
 
+          {isBrowsePage ? (
+            <FilterChip
+              id={`${baseId}-subcategory`}
+              label={subcategoryLabel}
+              open={openMenu === "subcategory"}
+              active={draft.subcategories.length > 0}
+              onClick={() => toggleMenu("subcategory")}
+            >
+              <MenuButton
+                onClick={() =>
+                  applyDraft((prev) => ({
+                    ...prev,
+                    subcategories: [],
+                    subcategory: "all",
+                  }))
+                }
+              >
+                Any subcategory
+              </MenuButton>
+              <div className="flex flex-wrap gap-1.5 p-1">
+                {subcategoryOptions.map((subcategory) => (
+                  <ChoicePill
+                    key={subcategory}
+                    active={draft.subcategories.includes(subcategory)}
+                    onClick={() =>
+                      applyDraft((prev) => {
+                        const subcategories = prev.subcategories.includes(
+                          subcategory
+                        )
+                          ? prev.subcategories.filter(
+                              (item) => item !== subcategory
+                            )
+                          : [...prev.subcategories, subcategory];
+                        return {
+                          ...prev,
+                          subcategories,
+                          subcategory: subcategories[0] ?? "all",
+                        };
+                      })
+                    }
+                  >
+                    {subcategory}
+                  </ChoicePill>
+                ))}
+              </div>
+            </FilterChip>
+          ) : null}
+
+          {!isBrowsePage ? (
+          <>
           <FilterChip
             id={`${baseId}-format`}
             label={formatLabel}
@@ -664,6 +827,8 @@ export default function HomeCompactSearch({
               Clear more filters
             </button>
           </FilterChip>
+          </>
+          ) : null}
           {canClear ? (
             <button
               type="button"

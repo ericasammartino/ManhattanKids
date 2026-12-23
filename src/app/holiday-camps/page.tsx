@@ -5,9 +5,9 @@ import { isHolidayCamp } from "@/lib/home-activity-sections";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
-  title: "School break camps on the Upper West Side | Little City Life",
+  title: "School's closed | Little City Life",
   description:
-    "Search school break camps on the Upper West Side by age, day, time, and location.",
+    "School break camps on the Upper West Side.",
 };
 
 type Props = {
@@ -28,8 +28,11 @@ export default async function HolidayCampsPage({ searchParams }: Props) {
     <BrowseActivitiesPage
       activities={activities}
       searchParams={params}
-      title="School break camps"
+      title="School's closed"
+      subtitle={`We found ${activities.length} camps on the Upper West Side that aren't.`}
       emptyLabel="school break camps"
+      resultsPath="/holiday-camps"
+      searchMode="camps"
     />
   );
 }

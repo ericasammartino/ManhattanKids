@@ -79,6 +79,72 @@ export function getOrganizationProfiles(): OrganizationProfile[] {
   return PROFILES;
 }
 
+const VISIT_VENUE_TYPES = new Set([
+  "playground",
+  "park",
+  "museum",
+  "library",
+  "indoor play center",
+  "garden / nature center",
+  "historic / landmark site",
+  "cultural center",
+  "restaurant / café",
+  "restaurant / cafe",
+  "toy / game store",
+  "bookstore",
+  "movie theater",
+  "recreation center",
+  "pool / aquatic center",
+  "performance venue",
+  "theater",
+  "community center",
+]);
+
+const VISIT_ACTIVITY_TYPES = new Set([
+  "open play",
+  "drop-in class",
+  "drop in class",
+  "ongoing attraction",
+  "exhibit",
+  "tour",
+  "movie screening",
+]);
+
+function splitProfileTags(value: string | string[] | null | undefined): string[] {
+  if (!value) return [];
+  const parts = Array.isArray(value) ? value : [value];
+  return parts
+    .flatMap((part) => String(part).split(","))
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Places families can visit without enrolling in an ongoing class.
+ * Studios and schools that only offer enrollment stay off the Places list.
+ */
+export function isVisitablePlace(profile: OrganizationProfile): boolean {
+  const status = (profile.status ?? "").toString().trim().toLowerCase();
+  if (status && status !== "active") return false;
+
+  const venues = splitProfileTags(profile.venueType).map((item) =>
+    item.toLowerCase()
+  );
+  if (venues.some((venue) => VISIT_VENUE_TYPES.has(venue))) return true;
+
+  const types = splitProfileTags(profile.activityTypes).map((item) =>
+    item.toLowerCase()
+  );
+  if (types.some((type) => VISIT_ACTIVITY_TYPES.has(type))) return true;
+
+  const cost = (profile.costStructure ?? "").toLowerCase();
+  return /\bvisit\b/.test(cost);
+}
+
+export function getVisitablePlaces(): OrganizationProfile[] {
+  return PROFILES.filter(isVisitablePlace);
+}
+
 export function getOrganizationSlugs(): string[] {
   return PROFILES.map((profile) => profile.slug);
 }
