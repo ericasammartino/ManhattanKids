@@ -47,7 +47,14 @@ type Props = {
   tablistLabel?: string;
   /** Path used when a selected day is written to the URL on full-list pages. */
   listPath?: string;
+  subheading?: string;
+  headingAs?: "h1" | "h2";
+  /** Weekend page filter between timed listings and all-day drop-ins. */
+  showKindFilter?: boolean;
+  initialKind?: "timed" | "all-day" | null;
 };
+
+type WeekendKind = "timed" | "all-day";
 
 function eventOrgLabel(item: UpcomingEventItem): string | null {
   return (
@@ -95,10 +102,15 @@ export default function HomeWeekList({
   daySortKeys,
   tablistLabel = "This week",
   listPath = "/week",
+  subheading,
+  headingAs = "h2",
+  showKindFilter = false,
+  initialKind = null,
 }: Props) {
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
   );
+  const [kind, setKind] = useState<WeekendKind | null>(initialKind);
   const [clock, setClock] = useState(() => nyClock());
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const router = useRouter();
@@ -159,10 +171,18 @@ export default function HomeWeekList({
     [dayGroups]
   );
 
-  const visibleTimed = showAll ? timedGroups : timedGroups.slice(0, previewCount);
-  const visibleAllDay = showAll
-    ? allDayGroups
-    : allDayGroups.slice(0, previewCount);
+  const showTimed = !showKindFilter || kind !== "all-day";
+  const showAllDay = !showKindFilter || kind !== "timed";
+  const visibleTimed = !showTimed
+    ? []
+    : showAll
+      ? timedGroups
+      : timedGroups.slice(0, previewCount);
+  const visibleAllDay = !showAllDay
+    ? []
+    : showAll
+      ? allDayGroups
+      : allDayGroups.slice(0, previewCount);
   const todayKey = clock.sortKey;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
@@ -188,11 +208,12 @@ export default function HomeWeekList({
     if (!showAll) return;
     const params = new URLSearchParams();
     if (activeSortKey != null) params.set("day", String(activeSortKey));
+    if (showKindFilter && kind) params.set("kind", kind);
     const next = params.toString();
     const current = window.location.search.replace(/^\?/, "");
     if (next === current) return;
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
-  }, [showAll, activeSortKey, pathname, router]);
+  }, [showAll, activeSortKey, kind, showKindFilter, pathname, router]);
 
   if (
     events.length === 0 &&
@@ -208,12 +229,28 @@ export default function HomeWeekList({
       aria-labelledby={headingId}
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h2
-          id={headingId}
-          className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
-        >
-          {heading}
-        </h2>
+        <div>
+          {headingAs === "h1" ? (
+            <h1
+              id={headingId}
+              className="font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl"
+            >
+              {heading}
+            </h1>
+          ) : (
+            <h2
+              id={headingId}
+              className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+            >
+              {heading}
+            </h2>
+          )}
+          {subheading ? (
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
+              {subheading}
+            </p>
+          ) : null}
+        </div>
         {showCalendarLink ? (
           <Link
             href={calendarLinkHref}
@@ -256,7 +293,37 @@ export default function HomeWeekList({
         })}
       </div>
 
-      {dayGroups.length === 0 ? (
+      {showKindFilter ? (
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Listing type">
+          {(
+            [
+              { id: "timed", label: "Timed events" },
+              { id: "all-day", label: "All-day drop-in" },
+            ] as const
+          ).map((option) => {
+            const active = kind === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() =>
+                  setKind((current) => (current === option.id ? null : option.id))
+                }
+                className={`rounded-full border px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
+                  active
+                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {dayGroups.length === 0 || (visibleTimed.length === 0 && visibleAllDay.length === 0) ? (
         <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No upcoming listings on {activeDayAria}. Try another day or browse all
           activities.

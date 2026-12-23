@@ -134,7 +134,14 @@ export default async function Home({ searchParams }: Props) {
 
         <div className="mt-8 md:mt-10">
           <Suspense fallback={null}>
-            <HomeCompactSearch resultsPath="/" defaultType="all" />
+            <HomeCompactSearch
+              resultsPath="/"
+              defaultType="all"
+              subcategoryActivities={activities.map((activity) => ({
+                "Primary Category": activity["Primary Category"],
+                Subcategory: activity.Subcategory,
+              }))}
+            />
           </Suspense>
         </div>
       </section>
