@@ -344,95 +344,69 @@ export default async function ActivityDetailPage({ params }: Props) {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
-          {isDropIn ? (
-            <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
-              <div className="relative h-36 bg-[#E7F0D8]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/uws-map.jpg"
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#5B4B8A] text-white shadow-md">
-                  <MapPin className="h-4 w-4" aria-hidden />
-                </span>
-              </div>
-              <div className="space-y-3 p-4">
-                {address && (
-                  <div>
-                    <div className="text-sm font-bold text-[#1D2B4B]">
-                      {address}
-                    </div>
-                    <div className="text-sm text-[#6B6578]">
-                      {[locationName, crossStreets].filter(Boolean).join(" · ")}
-                    </div>
-                  </div>
-                )}
-                {model.visitSticker && (
-                  <span className="inline-flex rounded-full bg-[#FFF4C2] px-2.5 py-1 text-xs font-bold text-[#7A5C10]">
-                    {model.visitSticker}
-                  </span>
-                )}
-                {visitUrl && (
-                  <a
-                    href={visitUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
-                  >
-                    Plan your visit
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </a>
-                )}
-                <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
-                  {directionsUrl && (
-                    <a
-                      href={directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:underline"
-                    >
-                      Directions
-                    </a>
-                  )}
-                  <SharePageButton
-                    title={activity["Activity Name"]}
-                    className="hover:underline"
-                  />
-                </div>
-              </div>
+          <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
+            <div className="relative h-36 bg-[#E7F0D8]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/uws-map.jpg"
+                alt=""
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#5B4B8A] text-white shadow-md">
+                <MapPin className="h-4 w-4" aria-hidden />
+              </span>
             </div>
-          ) : (
-            <div className="rounded-[24px] border border-[#E8E1D5] bg-white p-5">
-              {model.priceHeadline && (
+            <div className="space-y-3 p-4">
+              {address && (
+                <div>
+                  <div className="text-sm font-bold text-[#1D2B4B]">
+                    {address}
+                  </div>
+                  <div className="text-sm text-[#6B6578]">
+                    {[locationName, crossStreets].filter(Boolean).join(" · ")}
+                  </div>
+                </div>
+              )}
+              {!isDropIn && model.priceHeadline && (
                 <div className="text-2xl font-extrabold text-[#1D2B4B]">
                   {model.priceHeadline}
                 </div>
               )}
-              {model.nextClassLabel && (
-                <p className="mt-1 text-sm leading-snug text-[#6B6578]">
+              {!isDropIn && model.nextClassLabel && (
+                <p className="text-sm leading-snug text-[#6B6578]">
                   Next class
                   <span className="mt-0.5 block font-medium text-[#1D2B4B]">
                     {model.nextClassLabel}
                   </span>
                 </p>
               )}
-              {model.signUpUrl && (
+              {model.visitSticker && (
+                <span className="inline-flex rounded-full bg-[#FFF4C2] px-2.5 py-1 text-xs font-bold text-[#7A5C10]">
+                  {model.visitSticker}
+                </span>
+              )}
+              {isDropIn && visitUrl && (
+                <a
+                  href={visitUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                >
+                  Plan your visit
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </a>
+              )}
+              {!isDropIn && model.signUpUrl && (
                 <a
                   href={model.signUpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 flex w-full items-center justify-center rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                  className="flex w-full items-center justify-center rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
                 >
                   Sign up
                 </a>
               )}
-              {model.signUpUrl && (
-                <p className="mt-2 text-center text-xs text-[#6B6578]">
-                  Opens the studio’s website
-                </p>
-              )}
-              <div className="mt-4 flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
+              <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
                 {directionsUrl && (
                   <a
                     href={directionsUrl}
@@ -448,14 +422,8 @@ export default async function ActivityDetailPage({ params }: Props) {
                   className="hover:underline"
                 />
               </div>
-              {address && (
-                <p className="mt-4 text-xs leading-relaxed text-[#6B6578]">
-                  {address}
-                  {crossStreets ? ` · ${crossStreets}` : ""}
-                </p>
-              )}
             </div>
-          )}
+          </div>
 
           <div className="px-1 text-xs text-[#6B6578]">
             {model.lastChecked && <p>{model.lastChecked}.</p>}

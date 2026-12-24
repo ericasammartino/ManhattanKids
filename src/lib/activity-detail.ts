@@ -126,21 +126,6 @@ function calendarKey(day: CalendarDay): string {
   return `${day.year}-${String(day.month + 1).padStart(2, "0")}-${String(day.day).padStart(2, "0")}`;
 }
 
-function formatShortDays(days: string[]): string {
-  const ordered = DAYS_OF_WEEK.filter((day) => days.includes(day));
-  if (ordered.length === 0) return "";
-  const contiguous = ordered.every((day, index) => {
-    if (index === 0) return true;
-    return (
-      DAYS_OF_WEEK.indexOf(day) === DAYS_OF_WEEK.indexOf(ordered[index - 1]) + 1
-    );
-  });
-  if (contiguous && ordered.length > 2) {
-    return `${DAY_SHORT[ordered[0]]}–${DAY_SHORT[ordered[ordered.length - 1]]}`;
-  }
-  return ordered.map((day) => DAY_SHORT[day] ?? day).join(", ");
-}
-
 function sessionTimeLabel(session: Session): string | null {
   const start = nonempty(session["Start Time"]);
   const end = nonempty(session["End Time"]);
@@ -219,7 +204,7 @@ function collectNoteChunks(
   const push = (raw: string | null | undefined) => {
     const text = nonempty(raw);
     if (!text) return;
-    for (const part of text.split(/\s*·\s*/)) {
+    for (const part of text.split(/\s*(?:·|\|)\s*/)) {
       const note = part.trim();
       if (!note) continue;
       const key = note.toLowerCase();
@@ -285,7 +270,7 @@ function priceTile(
   ) {
     return {
       label: "With admission",
-      value: "With admission",
+      value: "Free with admission",
       hint: "Included with museum or venue admission",
     };
   }
@@ -497,7 +482,9 @@ function buildFacts(
         ),
       ];
       if (days.length > 0) {
-        caregiver.hint = formatShortDays(days);
+        caregiver.hint = DAYS_OF_WEEK.filter((day) => days.includes(day)).join(
+          ", "
+        );
       }
     }
     tiles.push(caregiver);
@@ -722,36 +709,121 @@ function buildClassDates(
   return rows;
 }
 
+function normalizeFactText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\bpick[\s-]?ups?\b/g, "pickup")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const FACT_STOP_WORDS = new Set([
+  "the",
+  "and",
+  "for",
+  "from",
+  "with",
+  "that",
+  "this",
+  "are",
+  "was",
+  "available",
+  "only",
+]);
+
+function factTokens(value: string): string[] {
+  return normalizeFactText(value)
+    .split(" ")
+    .filter((token) => token.length > 2 && !FACT_STOP_WORDS.has(token));
+}
+
+function isInternalNote(text: string): boolean {
+  return (
+    text.trim().startsWith("|") ||
+    /master database/i.test(text) ||
+    /not verified against/i.test(text)
+  );
+}
+
+function goodToKnowAlreadyShown(
+  card: GoodToKnowCard,
+  shownText: string,
+  closedDays: Set<string>
+): boolean {
+  const text = normalizeFactText(
+    [card.title, card.body].filter(Boolean).join(" ")
+  );
+  if (!text) return true;
+  if (shownText.includes(text)) return true;
+  const tokens = factTokens(text);
+  if (
+    tokens.length >= 3 &&
+    tokens.every((token) => shownText.includes(token))
+  ) {
+    return true;
+  }
+
+  const closed = text.match(
+    /^closed (?:on )?(mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)$/
+  );
+  if (closed) {
+    const day =
+      closed[1].replace(/s$/, "").replace(/^./, (letter) => letter.toUpperCase());
+    if (closedDays.has(day)) return true;
+  }
+
+  const floor = text.match(/^floor (\d+)$/);
+  if (floor && shownText.includes(`floor ${floor[1]}`)) return true;
+
+  if (
+    /^(adult|caregiver) required$/.test(text) &&
+    /\b(adult|grown up|caregiver)\b/.test(shownText)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 function splitGoodToKnow(
   activity: EnrichedActivity,
-  sessions: Session[]
+  sessions: Session[],
+  shownText: string,
+  closedDays: Set<string>
 ): GoodToKnowCard[] {
   const cards: GoodToKnowCard[] = [];
   const seen = new Set<string>();
   for (const chunk of collectNoteChunks(activity, sessions)) {
+    if (isInternalNote(chunk)) continue;
     const sentences = chunk
       .split(/(?<=\.)\s+/)
       .map((part) => part.replace(/\s+/g, " ").trim())
       .filter(Boolean);
     const pieces = sentences.length > 1 ? sentences : [chunk.replace(/\s+/g, " ").trim()];
     for (const piece of pieces) {
-      if (!piece) continue;
+      if (!piece || isInternalNote(piece)) continue;
       const key = piece.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
       const clean = piece.replace(/\.$/, "");
+      let card: GoodToKnowCard;
       if (clean.length <= 48) {
-        cards.push({ title: clean, body: "" });
-        continue;
+        card = { title: clean, body: "" };
+      } else {
+        const title = /^pick up\b/i.test(clean) && /\bpass\b/i.test(clean)
+          ? "Pick up a pass"
+          : /^pick up\b/i.test(clean) || /^school pick/i.test(clean)
+            ? "School pickup"
+            : /^also applies\b/i.test(clean)
+              ? "School holidays"
+              : /^floor\b/i.test(clean)
+                ? clean
+                : null;
+        card = title ? { title, body: piece } : { title: clean, body: "" };
       }
-      const title = /^pick up\b/i.test(clean)
-        ? "Pick up a pass"
-        : /^also applies\b/i.test(clean)
-          ? "School holidays"
-          : /^floor\b/i.test(clean)
-            ? clean
-            : clean.split(/\s+/).slice(0, 5).join(" ");
-      cards.push({ title, body: piece });
+      if (goodToKnowAlreadyShown(card, shownText, closedDays)) continue;
+      cards.push(card);
     }
   }
   return cards.slice(0, 8);
@@ -874,16 +946,46 @@ export function buildActivityDetailModel(
   const next = classDates[0];
 
   const whenRows = when?.rows ?? [];
+  const invite = inviteLine(activity, sessions, layout);
+  const sticker = visitSticker(activity, sessions);
+  const closedDays = new Set(
+    whenRows.filter((row) => row.closed).map((row) => row.daysLabel)
+  );
+  const shownText = normalizeFactText(
+    [
+      activity["Activity Name"],
+      activity["Description"],
+      invite,
+      sticker,
+      when?.note,
+      activity.location?.["Street Address"],
+      activity.location?.["Cross Streets"],
+      activity.location?.["Location Name"],
+      ...facts.flatMap((fact) => [fact.label, fact.value, fact.hint]),
+      ...whenRows.flatMap((row) => [
+        row.daysLabel,
+        row.closed ? "Closed" : null,
+        ...row.times.flatMap((slot) => [slot.timeLabel, slot.ageLabel]),
+      ]),
+      ...classDates.flatMap((row) => [
+        row.dateLabel,
+        row.timeLabel,
+        row.ageLabel,
+      ]),
+    ]
+      .filter((part): part is string => Boolean(part))
+      .join(" ")
+  );
   return {
     layout,
     facts,
-    inviteLine: inviteLine(activity, sessions, layout),
+    inviteLine: invite,
     weekDays: layout === "drop-in" ? weekDaysFor(activity, sessions) : [],
     whenToGo: whenRows,
     scheduleNote: when?.note ?? null,
     classDates,
-    goodToKnow: splitGoodToKnow(activity, sessions),
-    visitSticker: visitSticker(activity, sessions),
+    goodToKnow: splitGoodToKnow(activity, sessions, shownText, closedDays),
+    visitSticker: sticker,
     priceHeadline: price?.value ?? null,
     nextClassLabel: next
       ? [next.dateLabel.replace(/^[^,]+,\s*/, ""), next.timeLabel]
