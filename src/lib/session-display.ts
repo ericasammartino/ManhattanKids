@@ -881,7 +881,7 @@ function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string 
 
 /** Single-session date label for Upcoming Sessions rows (e.g. "Sun, Dec 6"). */
 export function sessionDateLabel(session: Session): string | null {
-  const day = sessionCalendarDay(session);
+  const day = resolveSessionOccurrenceDay(session);
   if (!day) return null;
   return formatCardDate(day, { weekday: true });
 }
