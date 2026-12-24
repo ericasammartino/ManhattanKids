@@ -48,6 +48,22 @@ export type ActivityFactTile = {
   hint: string | null;
 };
 
+export type WeekDayStatus = {
+  day: string;
+  short: string;
+  status: "open" | "closed" | "none";
+};
+
+export type GoodToKnowCard = {
+  title: string;
+  body: string;
+};
+
+export type HoursSummary = {
+  timeLabel: string;
+  detail: string | null;
+};
+
 export type WhenToGoRow = {
   id: string;
   daysLabel: string;
@@ -68,10 +84,14 @@ export type ClassDateRow = {
 export type ActivityDetailModel = {
   layout: ActivityDetailLayout;
   facts: ActivityFactTile[];
+  inviteLine: string | null;
+  weekDays: WeekDayStatus[];
+  hoursSummary: HoursSummary | null;
   whenToGo: WhenToGoRow[];
   scheduleNote: string | null;
   classDates: ClassDateRow[];
-  goodToKnow: string[];
+  goodToKnow: GoodToKnowCard[];
+  visitSticker: string | null;
   priceHeadline: string | null;
   nextClassLabel: string | null;
   visitUrl: string | null;
@@ -460,13 +480,34 @@ function buildFacts(
   activity: EnrichedActivity,
   sessions: Session[]
 ): ActivityFactTile[] {
-  const tiles: ActivityFactTile[] = [ageTile(activity)];
+  const age = ageTile(activity);
+  if (
+    !age.hint &&
+    /preschool/i.test(activity["Description"] ?? "")
+  ) {
+    age.hint = "Preschool session";
+  }
+  const tiles: ActivityFactTile[] = [age];
   const price = priceTile(activity, sessions);
   if (price) tiles.push(price);
   const signup = signupTile(activity);
   if (signup) tiles.push(signup);
   const caregiver = caregiverTile(activity);
-  if (caregiver) tiles.push(caregiver);
+  if (caregiver) {
+    if (caregiver.label === "Type" && !caregiver.hint) {
+      const days = [
+        ...new Set(
+          sessions.flatMap((session) =>
+            parseDaysOfWeek(session["Days of the Week"])
+          )
+        ),
+      ];
+      if (days.length > 0) {
+        caregiver.hint = formatShortDays(days);
+      }
+    }
+    tiles.push(caregiver);
+  }
   return tiles;
 }
 
@@ -679,11 +720,120 @@ function buildClassDates(
 function splitGoodToKnow(
   activity: EnrichedActivity,
   sessions: Session[]
-): string[] {
-  return collectNoteChunks(activity, sessions)
-    .map((chunk) => chunk.replace(/\s+/g, " ").trim())
-    .filter(Boolean)
-    .slice(0, 8);
+): GoodToKnowCard[] {
+  const cards: GoodToKnowCard[] = [];
+  const seen = new Set<string>();
+  for (const chunk of collectNoteChunks(activity, sessions)) {
+    const sentences = chunk
+      .split(/(?<=\.)\s+/)
+      .map((part) => part.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+    const pieces = sentences.length > 1 ? sentences : [chunk.replace(/\s+/g, " ").trim()];
+    for (const piece of pieces) {
+      if (!piece) continue;
+      const key = piece.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const clean = piece.replace(/\.$/, "");
+      if (clean.length <= 48) {
+        cards.push({ title: clean, body: "" });
+        continue;
+      }
+      const title = /^pick up\b/i.test(clean)
+        ? "Pick up a pass"
+        : /^also applies\b/i.test(clean)
+          ? "School holidays"
+          : /^floor\b/i.test(clean)
+            ? clean
+            : clean.split(/\s+/).slice(0, 5).join(" ");
+      cards.push({ title, body: piece });
+    }
+  }
+  return cards.slice(0, 8);
+}
+
+function inviteLine(
+  activity: EnrichedActivity,
+  sessions: Session[],
+  layout: ActivityDetailLayout
+): string | null {
+  const blob = collectNoteChunks(activity, sessions).join(" ");
+  const minutes = blob.match(/(\d+)[-\s]?minute/i);
+  if (minutes) {
+    return /\bfree\b/i.test(blob)
+      ? `Free ${minutes[1]}-minute pass`
+      : `${minutes[1]}-minute visit`;
+  }
+  if (layout === "drop-in") {
+    const registration = normalizeRegistrationLabel(
+      activity["Registration Requirement"]
+    );
+    if (!registration || registration === "No Registration Required") {
+      return "Just show up";
+    }
+  }
+  const age =
+    activity["Age Minimum"] === 0 && activity["Age Maximum"] == null
+      ? "All ages"
+      : formatAgeRange(activity["Age Minimum"], activity["Age Maximum"]);
+  const signup = signupTile(activity)?.value;
+  const parts = [age, signup].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+function weekDaysFor(
+  activity: EnrichedActivity,
+  sessions: Session[]
+): WeekDayStatus[] {
+  const open = new Set(
+    sessions.flatMap((session) => parseDaysOfWeek(session["Days of the Week"]))
+  );
+  const closed = new Set(closedDaysFromNotes(activity));
+  if (open.size === 0 && closed.size === 0) return [];
+  return DAYS_OF_WEEK.map((day) => ({
+    day,
+    short: DAY_SHORT[day],
+    status:
+      closed.has(day) && !open.has(day)
+        ? "closed"
+        : open.has(day)
+          ? "open"
+          : "none",
+  }));
+}
+
+function hoursSummaryFor(
+  rows: WhenToGoRow[],
+  scheduleNote: string | null
+): HoursSummary | null {
+  const openRows = rows.filter((row) => !row.closed);
+  if (openRows.length === 0) return null;
+  const times = new Set(
+    openRows.flatMap((row) =>
+      row.times.map((slot) => `${slot.timeLabel}|${slot.ageLabel ?? ""}`)
+    )
+  );
+  if (times.size !== 1) return null;
+  const slot = openRows[0].times[0];
+  if (!slot || slot.timeLabel === "Time TBA") return null;
+  return {
+    timeLabel: slot.timeLabel,
+    detail: scheduleNote,
+  };
+}
+
+function visitSticker(
+  activity: EnrichedActivity,
+  sessions: Session[]
+): string | null {
+  const blob = collectNoteChunks(activity, sessions).join(" ");
+  const parts: string[] = [];
+  const floor = blob.match(/\bfloor\s+(\d+)\b/i);
+  if (floor) parts.push(`Floor ${floor[1]}`);
+  if (/\bfree\b/i.test(blob) && /\bpass\b/i.test(blob)) {
+    parts.push("free pass at the door");
+  }
+  return parts.length > 0 ? parts.join(" · ") : null;
 }
 
 function formatLastChecked(activity: EnrichedActivity): string | null {
@@ -736,13 +886,21 @@ export function buildActivityDetailModel(
       : [];
   const next = classDates[0];
 
+  const whenRows = when?.rows ?? [];
   return {
     layout,
     facts,
-    whenToGo: when?.rows ?? [],
+    inviteLine: inviteLine(activity, sessions, layout),
+    weekDays: layout === "drop-in" ? weekDaysFor(activity, sessions) : [],
+    hoursSummary:
+      layout === "drop-in"
+        ? hoursSummaryFor(whenRows, when?.note ?? null)
+        : null,
+    whenToGo: whenRows,
     scheduleNote: when?.note ?? null,
     classDates,
     goodToKnow: splitGoodToKnow(activity, sessions),
+    visitSticker: visitSticker(activity, sessions),
     priceHeadline: price?.value ?? null,
     nextClassLabel: next
       ? [next.dateLabel.replace(/^[^,]+,\s*/, ""), next.timeLabel]
