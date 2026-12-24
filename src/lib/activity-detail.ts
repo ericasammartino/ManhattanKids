@@ -59,11 +59,6 @@ export type GoodToKnowCard = {
   body: string;
 };
 
-export type HoursSummary = {
-  timeLabel: string;
-  detail: string | null;
-};
-
 export type WhenToGoRow = {
   id: string;
   daysLabel: string;
@@ -86,7 +81,6 @@ export type ActivityDetailModel = {
   facts: ActivityFactTile[];
   inviteLine: string | null;
   weekDays: WeekDayStatus[];
-  hoursSummary: HoursSummary | null;
   whenToGo: WhenToGoRow[];
   scheduleNote: string | null;
   classDates: ClassDateRow[];
@@ -511,6 +505,21 @@ function buildFacts(
   return tiles;
 }
 
+function addTimeSlot(
+  slots: { timeLabel: string; ageLabel: string | null; startMinutes: number }[],
+  slot: { timeLabel: string; ageLabel: string | null; startMinutes: number }
+) {
+  if (
+    slots.some(
+      (item) =>
+        item.timeLabel === slot.timeLabel && item.ageLabel === slot.ageLabel
+    )
+  ) {
+    return;
+  }
+  slots.push(slot);
+}
+
 function buildWhenToGo(
   activity: EnrichedActivity,
   sessions: Session[]
@@ -519,86 +528,78 @@ function buildWhenToGo(
     timeLabel: string;
     ageLabel: string | null;
     startMinutes: number;
-    days: Set<string>;
-    dateLabel: string | null;
   };
-  const slots = new Map<string, TimeSlot>();
+
+  const byDay = new Map<string, TimeSlot[]>();
+  const dateRows: WhenToGoRow[] = [];
+  const undated: TimeSlot[] = [];
 
   for (const session of sessions) {
     const days = parseDaysOfWeek(session["Days of the Week"]);
-    const timeLabel = sessionTimeLabel(session) ?? "Time TBA";
-    const ageLabel = sessionAgeLabel(activity, session);
-    const startMinutes =
-      sessionStartTimeMinutes(session["Start Time"]) ?? 24 * 60;
+    const slot: TimeSlot = {
+      timeLabel: sessionTimeLabel(session) ?? "Time TBA",
+      ageLabel: sessionAgeLabel(activity, session),
+      startMinutes:
+        sessionStartTimeMinutes(session["Start Time"]) ?? 24 * 60,
+    };
     const calendarDay = sessionCalendarDay(session);
-    const dateLabel =
-      days.length === 0 && calendarDay ? formatLongDate(calendarDay) : null;
-    const slotKey = `${timeLabel}|${ageLabel ?? ""}|${dateLabel ?? ""}`;
-    const existing = slots.get(slotKey) ?? {
-      timeLabel,
-      ageLabel,
-      startMinutes,
-      days: new Set<string>(),
-      dateLabel,
-    };
-    for (const day of days) existing.days.add(day);
-    slots.set(slotKey, existing);
-  }
 
-  const clusters = new Map<
-    string,
-    { daysLabel: string; times: TimeSlot[]; sortKey: number }
-  >();
-  for (const slot of slots.values()) {
-    const days = DAYS_OF_WEEK.filter((day) => slot.days.has(day));
-    const weekendish =
-      days.length > 0 &&
-      days.every((day) => day === "Saturday" || day === "Sunday");
-    let daysLabel: string;
-    let sortKey = 99;
     if (days.length > 0) {
-      daysLabel = formatShortDays(days);
-      if (weekendish && notesMentionSchoolHolidays(activity)) {
-        daysLabel = `${daysLabel}, and school holidays`;
+      for (const day of days) {
+        const list = byDay.get(day) ?? [];
+        addTimeSlot(list, slot);
+        byDay.set(day, list);
       }
-      sortKey = DAYS_OF_WEEK.indexOf(days[0]);
-    } else if (slot.dateLabel) {
-      daysLabel = slot.dateLabel;
-      sortKey = 50;
-    } else {
-      daysLabel = "When available";
+      continue;
     }
-    const existing = clusters.get(daysLabel) ?? {
-      daysLabel,
-      times: [],
-      sortKey,
-    };
-    if (
-      !existing.times.some(
-        (item) =>
-          item.timeLabel === slot.timeLabel && item.ageLabel === slot.ageLabel
-      )
-    ) {
-      existing.times.push(slot);
+
+    if (calendarDay) {
+      dateRows.push({
+        id: `when-date-${session["Session ID"]}`,
+        daysLabel: formatLongDate(calendarDay),
+        times: [{ timeLabel: slot.timeLabel, ageLabel: slot.ageLabel }],
+        closed: false,
+      });
+      continue;
     }
-    clusters.set(daysLabel, existing);
+
+    addTimeSlot(undated, slot);
   }
 
-  const rows: WhenToGoRow[] = [...clusters.values()].map((cluster, index) => ({
-    id: `when-${index}`,
-    daysLabel: cluster.daysLabel,
-    times: [...cluster.times]
-      .sort((a, b) => a.startMinutes - b.startMinutes)
-      .map((slot) => ({
-        timeLabel: slot.timeLabel,
-        ageLabel: slot.ageLabel,
-      })),
-    closed: false,
-  }));
+  const rows: WhenToGoRow[] = [];
+  for (const day of DAYS_OF_WEEK) {
+    const times = byDay.get(day);
+    if (!times || times.length === 0) continue;
+    rows.push({
+      id: `when-${day}`,
+      daysLabel: day,
+      times: [...times]
+        .sort((a, b) => a.startMinutes - b.startMinutes)
+        .map((item) => ({
+          timeLabel: item.timeLabel,
+          ageLabel: item.ageLabel,
+        })),
+      closed: false,
+    });
+  }
 
-  const scheduledDays = new Set(
-    sessions.flatMap((session) => parseDaysOfWeek(session["Days of the Week"]))
-  );
+  rows.push(...dateRows);
+
+  if (undated.length > 0) {
+    rows.push({
+      id: "when-available",
+      daysLabel: "When available",
+      times: [...undated]
+        .sort((a, b) => a.startMinutes - b.startMinutes)
+        .map((item) => ({
+          timeLabel: item.timeLabel,
+          ageLabel: item.ageLabel,
+        })),
+      closed: false,
+    });
+  }
+
+  const scheduledDays = new Set(byDay.keys());
   for (const day of closedDaysFromNotes(activity)) {
     if (scheduledDays.has(day)) continue;
     rows.push({
@@ -610,12 +611,8 @@ function buildWhenToGo(
   }
 
   const rowSortKey = (row: WhenToGoRow): number => {
-    const first = DAYS_OF_WEEK.find(
-      (day) =>
-        row.daysLabel === day ||
-        row.daysLabel.startsWith(`${DAY_SHORT[day]}`)
-    );
-    return first ? DAYS_OF_WEEK.indexOf(first) : 50;
+    const dayIndex = (DAYS_OF_WEEK as readonly string[]).indexOf(row.daysLabel);
+    return dayIndex >= 0 ? dayIndex : 50;
   };
   rows.sort((a, b) => rowSortKey(a) - rowSortKey(b));
 
@@ -627,14 +624,22 @@ function buildWhenToGo(
         .filter((note) => /[–—-]/.test(note) && !note.includes(","))
     ),
   ];
-  const note =
-    seasonNotes.length === 1
-      ? `These hours: ${seasonNotes[0]}. Hours change with the season.`
-      : seasonNotes.length > 1
-        ? `Hours: ${seasonNotes.join("; ")}.`
-        : null;
+  const notes: string[] = [];
+  if (seasonNotes.length === 1) {
+    notes.push(
+      `These hours: ${seasonNotes[0]}. Hours change with the season.`
+    );
+  } else if (seasonNotes.length > 1) {
+    notes.push(`Hours: ${seasonNotes.join("; ")}.`);
+  }
+  if (
+    notesMentionSchoolHolidays(activity) &&
+    (byDay.has("Saturday") || byDay.has("Sunday"))
+  ) {
+    notes.push("Also applies on school holidays.");
+  }
 
-  return { rows, note };
+  return { rows, note: notes.length > 0 ? notes.join(" ") : null };
 }
 
 function availabilityLabel(session: Session): string | null {
@@ -769,7 +774,7 @@ function inviteLine(
       activity["Registration Requirement"]
     );
     if (!registration || registration === "No Registration Required") {
-      return "Just show up";
+      return null;
     }
   }
   const age =
@@ -777,7 +782,9 @@ function inviteLine(
       ? "All ages"
       : formatAgeRange(activity["Age Minimum"], activity["Age Maximum"]);
   const signup = signupTile(activity)?.value;
-  const parts = [age, signup].filter(Boolean);
+  const parts = [age, signup].filter(
+    (part): part is string => Boolean(part) && part !== "Just show up"
+  );
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
@@ -800,26 +807,6 @@ function weekDaysFor(
           ? "open"
           : "none",
   }));
-}
-
-function hoursSummaryFor(
-  rows: WhenToGoRow[],
-  scheduleNote: string | null
-): HoursSummary | null {
-  const openRows = rows.filter((row) => !row.closed);
-  if (openRows.length === 0) return null;
-  const times = new Set(
-    openRows.flatMap((row) =>
-      row.times.map((slot) => `${slot.timeLabel}|${slot.ageLabel ?? ""}`)
-    )
-  );
-  if (times.size !== 1) return null;
-  const slot = openRows[0].times[0];
-  if (!slot || slot.timeLabel === "Time TBA") return null;
-  return {
-    timeLabel: slot.timeLabel,
-    detail: scheduleNote,
-  };
 }
 
 function visitSticker(
@@ -892,10 +879,6 @@ export function buildActivityDetailModel(
     facts,
     inviteLine: inviteLine(activity, sessions, layout),
     weekDays: layout === "drop-in" ? weekDaysFor(activity, sessions) : [],
-    hoursSummary:
-      layout === "drop-in"
-        ? hoursSummaryFor(whenRows, when?.note ?? null)
-        : null,
     whenToGo: whenRows,
     scheduleNote: when?.note ?? null,
     classDates,
