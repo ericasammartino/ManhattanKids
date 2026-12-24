@@ -870,6 +870,22 @@ export function resolveSessionOccurrenceDay(
   return projected;
 }
 
+/**
+ * True when a weekday session repeats across dates, rather than landing on
+ * one concrete day. Used to summarize ongoing classes by day and time.
+ */
+export function sessionRepeatsWeekly(
+  session: Session,
+  today: CalendarDay = todayCalendarDay()
+): boolean {
+  const weekdays = parseDaysOfWeek(session["Days of the Week"]);
+  if (weekdays.length === 0) return false;
+  if (isYearRoundNotes(session["Price Notes"])) return true;
+  const bounds = sessionScheduleBounds(session, today);
+  if (bounds) return compareCalendarDays(bounds.start, bounds.end) !== 0;
+  return sessionCalendarDay(session) == null;
+}
+
 function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string {
   const date = new Date(day.year, day.month, day.day);
   return date.toLocaleDateString("en-US", {

@@ -22,6 +22,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CalendarDays,
+  ClipboardList,
   MapPin,
   Ticket,
   UserRound,
@@ -63,6 +64,26 @@ function factIconWash(label: string): string {
   if (key.includes("sign")) return "#E7F0D8";
   if (key.includes("grown") || key.includes("drop")) return "#FDE4EE";
   return "#F3EDE4";
+}
+
+function SectionHeading({
+  title,
+  icon: Icon,
+  wash,
+}: {
+  title: string;
+  icon: typeof CalendarDays;
+  wash: string;
+}) {
+  return (
+    <div
+      className="mb-4 flex items-center gap-2 rounded-2xl px-4 py-2.5"
+      style={{ backgroundColor: wash }}
+    >
+      <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+      <h2 className="text-lg font-extrabold text-[#1D2B4B]">{title}</h2>
+    </div>
+  );
 }
 
 export default async function ActivityDetailPage({ params }: Props) {
@@ -109,6 +130,7 @@ export default async function ActivityDetailPage({ params }: Props) {
   const directionsUrl = mapsDirectionsUrl(activity);
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
+  const showSectionHeadings = isDropIn || model.ongoingClass;
   const orgHref =
     ORGANIZATION_PAGES_ENABLED && organizationProfile
       ? `/organizations/${organizationProfile.slug}`
@@ -203,31 +225,40 @@ export default async function ActivityDetailPage({ params }: Props) {
       </div>
 
       {model.facts.length > 0 && (
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {model.facts.map((fact) => {
-            const Icon = factIcon(fact.label);
-            return (
-              <div
-                key={`${fact.label}-${fact.value}`}
-                className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
-              >
-                <span
-                  className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
-                  style={{ backgroundColor: factIconWash(fact.label) }}
+        <div className="mt-8">
+          {showSectionHeadings && (
+            <SectionHeading
+              title="At a glance"
+              icon={ClipboardList}
+              wash="#E7F0D8"
+            />
+          )}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {model.facts.map((fact) => {
+              const Icon = factIcon(fact.label);
+              return (
+                <div
+                  key={`${fact.label}-${fact.value}`}
+                  className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
                 >
-                  <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
-                </span>
-                <div className="text-[15px] font-bold text-[#1D2B4B]">
-                  {fact.value}
-                </div>
-                {fact.hint && (
-                  <div className="mt-1 text-xs leading-snug text-[#6B6578]">
-                    {fact.hint}
+                  <span
+                    className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
+                    style={{ backgroundColor: factIconWash(fact.label) }}
+                  >
+                    <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                  </span>
+                  <div className="text-[15px] font-bold text-[#1D2B4B]">
+                    {fact.value}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                  {fact.hint && (
+                    <div className="mt-1 text-xs leading-snug text-[#6B6578]">
+                      {fact.hint}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -235,7 +266,15 @@ export default async function ActivityDetailPage({ params }: Props) {
         <div>
           {isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0) && (
             <section>
-              <h2 className="text-xl font-extrabold text-[#1D2B4B]">When to go</h2>
+              {showSectionHeadings ? (
+                <SectionHeading
+                  title="When to go"
+                  icon={CalendarDays}
+                  wash="#EFE6F8"
+                />
+              ) : (
+                <h2 className="text-xl font-extrabold text-[#1D2B4B]">When to go</h2>
+              )}
               {model.weekDays.length > 0 && (
                 <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2">
                   {model.weekDays.map((day) => (
@@ -300,7 +339,46 @@ export default async function ActivityDetailPage({ params }: Props) {
             </section>
           )}
 
-          {!isDropIn && model.classDates.length > 0 && (
+          {!isDropIn && model.ongoingClass && model.classSchedule.length > 0 && (
+            <section>
+              <SectionHeading
+                title="Class schedule"
+                icon={CalendarDays}
+                wash="#EFE6F8"
+              />
+              <div className="divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
+                {model.classSchedule.map((row) => (
+                  <div
+                    key={row.id}
+                    className="grid gap-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start"
+                  >
+                    <div className="text-[15px] font-semibold text-[#1D2B4B]">
+                      {row.dayLabel}
+                    </div>
+                    <div>
+                      {row.timeLabel && (
+                        <div className="text-[15px] text-[#1D2B4B]">
+                          {row.timeLabel}
+                        </div>
+                      )}
+                      {row.durationLabel && (
+                        <div className="mt-0.5 text-sm text-[#6B6578]">
+                          {row.durationLabel}
+                        </div>
+                      )}
+                      {row.ageLabel && (
+                        <span className="mt-1 inline-flex rounded-full bg-[#F3E2C4] px-2 py-0.5 text-[11px] font-semibold text-[#7A5C10]">
+                          {row.ageLabel}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {!isDropIn && !model.ongoingClass && model.classDates.length > 0 && (
             <section>
               <h2 className="text-xl font-extrabold text-[#1D2B4B]">
                 Pick a date
@@ -313,9 +391,17 @@ export default async function ActivityDetailPage({ params }: Props) {
 
           {model.goodToKnow.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-xl font-extrabold text-[#1D2B4B]">
-                Good to know
-              </h2>
+              {showSectionHeadings ? (
+                <SectionHeading
+                  title="Good to know"
+                  icon={ClipboardList}
+                  wash="#FFF4C2"
+                />
+              ) : (
+                <h2 className="text-xl font-extrabold text-[#1D2B4B]">
+                  Good to know
+                </h2>
+              )}
               <div className="mt-3 grid items-start gap-3 sm:grid-cols-2">
                 {model.goodToKnow.map((card) => (
                   <article
@@ -345,6 +431,17 @@ export default async function ActivityDetailPage({ params }: Props) {
 
         <aside className="space-y-4 lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
+            {showSectionHeadings && (
+              <div
+                className="flex items-center gap-2 px-4 py-2.5"
+                style={{ backgroundColor: "#E4F1FA" }}
+              >
+                <MapPin className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+                  Location
+                </h2>
+              </div>
+            )}
             <div className="relative h-36 bg-[#E7F0D8]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
