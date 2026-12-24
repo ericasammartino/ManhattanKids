@@ -5,6 +5,7 @@ import {
   getEnrichedActivities,
   resolveActivityImage,
   safeExternalUrl,
+  safeImageUrl,
 } from "@/lib/data";
 import {
   buildActivityDetailModel,
@@ -76,29 +77,29 @@ export default async function ActivityDetailPage({ params }: Props) {
     "";
   const pillStyle = getCategoryPillStyle(category);
   const { src: imgSrc, isLogo, textFallback } = resolveActivityImage(activity);
-  const showPhoto = Boolean(imgSrc) && !isLogo;
+  const organizationProfile = getOrganizationProfileForActivity(activity);
+  const orgName =
+    activity.organization?.["Organization Name"] ??
+    organizationProfile?.name ??
+    null;
+  const orgPhoto = safeImageUrl(organizationProfile?.featuredImage);
+  const photoSrc = orgPhoto ?? (Boolean(imgSrc) && !isLogo ? imgSrc : null);
+  const photoAlt =
+    (orgPhoto && organizationProfile?.featuredImageAlt) ||
+    orgName ||
+    activity["Activity Name"];
+  const showPhoto = Boolean(photoSrc);
   const registrationUrl = safeExternalUrl(activity["Registration URL"]);
   const sourceUrl = safeExternalUrl(activity["Source URL"]);
   const organizationWebsite = safeExternalUrl(
     activity.organization?.["Website"]
   );
   const locationWebsite = safeExternalUrl(activity.location?.["Website"]);
-  const organizationProfile = ORGANIZATION_PAGES_ENABLED
-    ? getOrganizationProfileForActivity(activity)
-    : undefined;
   const model = buildActivityDetailModel(activity, {
     registrationUrl,
     sourceUrl,
     organizationWebsite,
   });
-  const orgName =
-    activity.organization?.["Organization Name"] ??
-    organizationProfile?.name ??
-    null;
-  const neighborhood =
-    activity.location?.["Neighborhood"] ??
-    organizationProfile?.crossStreets ??
-    null;
   const address = activity.location?.["Street Address"] ?? null;
   const locationName = activity.location?.["Location Name"] ?? orgName;
   const crossStreets =
@@ -108,8 +109,10 @@ export default async function ActivityDetailPage({ params }: Props) {
   const directionsUrl = mapsDirectionsUrl(activity);
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
-  const showGroupedHours =
-    isDropIn && model.whenToGo.length > 0 && !model.hoursSummary;
+  const orgHref =
+    ORGANIZATION_PAGES_ENABLED && organizationProfile
+      ? `/organizations/${organizationProfile.slug}`
+      : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5 md:px-6 md:py-9">
@@ -137,11 +140,11 @@ export default async function ActivityDetailPage({ params }: Props) {
           <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
             {activity["Activity Name"]}
           </h1>
-          {(orgName || neighborhood) && (
+          {(orgName || crossStreets) && (
             <p className="mt-2 text-sm text-[#6B6578]">
-              {organizationProfile ? (
+              {orgHref ? (
                 <Link
-                  href={`/organizations/${organizationProfile.slug}`}
+                  href={orgHref}
                   className="font-medium text-[#1D2B4B] hover:underline"
                 >
                   {orgName}
@@ -149,8 +152,8 @@ export default async function ActivityDetailPage({ params }: Props) {
               ) : (
                 orgName
               )}
-              {orgName && neighborhood ? " · " : null}
-              {neighborhood}
+              {orgName && crossStreets ? " · " : null}
+              {crossStreets}
             </p>
           )}
           {activity["Description"] && (
@@ -171,8 +174,8 @@ export default async function ActivityDetailPage({ params }: Props) {
         >
           {showPhoto ? (
             <OrgLogoMark
-              src={imgSrc}
-              alt={activity["Activity Name"]}
+              src={photoSrc}
+              alt={photoAlt}
               isLogo={false}
               className="h-full w-full object-cover"
             />
@@ -238,7 +241,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   {model.weekDays.map((day) => (
                     <div
                       key={day.day}
-                      className={`rounded-2xl border px-1 py-2.5 text-center ${
+                      className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-2xl border px-1 py-2.5 text-center ${
                         day.status === "open"
                           ? "border-[#E0D2F0] bg-[#EFE6F8]"
                           : "border-[#E8E1D5] bg-[#F6F3EE]"
@@ -247,32 +250,16 @@ export default async function ActivityDetailPage({ params }: Props) {
                       <div className="text-[11px] font-bold text-[#6B6578]">
                         {day.short}
                       </div>
-                      <div className="mt-1 text-[11px] font-extrabold text-[#1D2B4B] sm:text-xs">
-                        {day.status === "open"
-                          ? "Open"
-                          : day.status === "closed"
-                            ? "Closed"
-                            : ""}
-                      </div>
+                      {day.status === "closed" && (
+                        <div className="mt-1 text-[11px] font-extrabold text-[#1D2B4B] sm:text-xs">
+                          Closed
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
               )}
-              {model.hoursSummary && (
-                <div className="mt-3 flex flex-wrap items-end justify-between gap-2 rounded-[20px] border border-[#E8E1D5] bg-white px-4 py-4">
-                  <div>
-                    <div className="text-xl font-extrabold text-[#1D2B4B]">
-                      {model.hoursSummary.timeLabel}
-                    </div>
-                    {model.hoursSummary.detail && (
-                      <p className="mt-1 text-xs font-medium text-[#6B6578]">
-                        {model.hoursSummary.detail}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-              {showGroupedHours && (
+              {model.whenToGo.length > 0 && (
                 <div className="mt-4 divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
                   {model.whenToGo.map((row) => (
                     <div
@@ -305,7 +292,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   ))}
                 </div>
               )}
-              {model.scheduleNote && !model.hoursSummary && (
+              {model.scheduleNote && (
                 <p className="mt-3 text-xs leading-relaxed text-[#6B6578]">
                   {model.scheduleNote}
                 </p>
@@ -395,16 +382,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                   >
                     Plan your visit
                     <ArrowRight className="h-4 w-4" aria-hidden />
-                  </a>
-                )}
-                {visitUrl && (
-                  <a
-                    href={visitUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block text-center text-xs font-medium text-[#6B6578] hover:text-[#1D2B4B]"
-                  >
-                    Opens the venue website
                   </a>
                 )}
                 <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
