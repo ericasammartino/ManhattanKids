@@ -3,39 +3,25 @@ import Link from "next/link";
 import {
   getActivityById,
   getEnrichedActivities,
-  formatAgeRange,
-  formatTime,
-  CATEGORY_ICONS,
   resolveActivityImage,
   safeExternalUrl,
 } from "@/lib/data";
 import {
-  resolveSessionOccurrenceDay,
-  sessionCalendarDay,
-  sessionDateLabel,
-  sessionStartTimeMinutes,
-} from "@/lib/session-display";
-import { parseDaysOfWeek } from "@/lib/taxonomy";
+  buildActivityDetailModel,
+  mapsDirectionsUrl,
+} from "@/lib/activity-detail";
 import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
 } from "@/lib/taxonomy";
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
-import {
-  MapPin,
-  Clock,
-  Calendar,
-  ExternalLink,
-  ArrowUpRight,
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Info,
-  Tag,
-} from "lucide-react";
+import { FEEDBACK_FORM_URL } from "@/lib/constants";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import BackNavLink from "@/components/BackNavLink";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import SharePageButton from "@/components/SharePageButton";
+import ActivityDateList from "@/components/ActivityDateList";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -57,369 +43,331 @@ export default async function ActivityDetailPage({ params }: Props) {
     activity["Primary Category"] ??
     "";
   const pillStyle = getCategoryPillStyle(category);
-  const icon = CATEGORY_ICONS[category] ?? "🎯";
-  const ageRange = formatAgeRange(activity["Age Minimum"], activity["Age Maximum"]);
-
   const { src: imgSrc, isLogo, textFallback } = resolveActivityImage(activity);
   const registrationUrl = safeExternalUrl(activity["Registration URL"]);
   const sourceUrl = safeExternalUrl(activity["Source URL"]);
+  const organizationWebsite = safeExternalUrl(
+    activity.organization?.["Website"]
+  );
   const locationWebsite = safeExternalUrl(activity.location?.["Website"]);
   const organizationProfile = ORGANIZATION_PAGES_ENABLED
     ? getOrganizationProfileForActivity(activity)
     : undefined;
-
-  // Deduped notes for page bottom (not repeated on each session block).
-  const detailNotes = (() => {
-    const seen = new Set<string>();
-    const notes: string[] = [];
-    const push = (raw: string | null | undefined) => {
-      const note = raw?.trim();
-      if (!note || seen.has(note)) return;
-      seen.add(note);
-      notes.push(note);
-    };
-    push(activity["Notes"]);
-    for (const session of activity.sessions ?? []) {
-      push(session["Notes"]);
-    }
-    return notes;
-  })();
+  const model = buildActivityDetailModel(activity, {
+    registrationUrl,
+    sourceUrl,
+    organizationWebsite,
+  });
+  const orgName =
+    activity.organization?.["Organization Name"] ??
+    organizationProfile?.name ??
+    null;
+  const neighborhood =
+    activity.location?.["Neighborhood"] ??
+    organizationProfile?.crossStreets ??
+    null;
+  const address = activity.location?.["Street Address"] ?? null;
+  const locationName = activity.location?.["Location Name"] ?? orgName;
+  const crossStreets =
+    activity.location?.["Cross Streets"] ??
+    organizationProfile?.crossStreets ??
+    null;
+  const directionsUrl = mapsDirectionsUrl(activity);
+  const visitUrl = model.visitUrl ?? locationWebsite;
+  const isDropIn = model.layout === "drop-in";
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Back */}
+    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5 md:px-6 md:py-9">
       <BackNavLink
         href="/activities"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#1D2B4B]"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back
+        Back to results
       </BackNavLink>
 
-      {/* Hero image */}
-      <div
-        className={`relative h-64 md:h-80 rounded-2xl overflow-hidden mb-6 ${
-          isLogo || textFallback
-            ? "bg-white border border-[#E5DFD5]"
-            : "bg-gray-100"
-        }`}
-      >
-        <OrgLogoMark
-          src={imgSrc}
-          alt={
-            activity.organization?.["Organization Name"] ??
-            activity["Activity Name"]
-          }
-          textFallback={textFallback}
-          isLogo={isLogo}
-          className={
-            isLogo
-              ? "w-full h-full object-contain p-10"
-              : "w-full h-full object-cover"
-          }
-          textClassName="text-2xl md:text-3xl px-8"
-        />
-        {category && (
-          <span
-            className="absolute top-4 left-4 px-3 py-1.5 rounded-full text-sm font-semibold"
-            style={{
-              backgroundColor: pillStyle.background,
-              color: pillStyle.color,
-            }}
-          >
-            {icon} {category}
-          </span>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Main content */}
-        <div className="md:col-span-2">
-          {organizationProfile ? (
-            <div className="mb-2">
-              <Link
-                href={`/organizations/${organizationProfile.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-3 py-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:border-[#F6B346] hover:bg-[#FFF6E5]"
-              >
-                <Building2 className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-                <span>
-                  {activity.organization?.["Organization Name"] ??
-                    organizationProfile.name}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-              </Link>
-            </div>
-          ) : (
-            <div className="mb-1 text-sm text-gray-500 font-medium">
-              {activity.organization?.["Organization Name"]}
-            </div>
+      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_220px] lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div>
+          {category && (
+            <span
+              className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
+              style={{
+                backgroundColor: pillStyle.background,
+                color: pillStyle.color,
+              }}
+            >
+              {category}
+            </span>
           )}
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="mt-3 text-[2rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
             {activity["Activity Name"]}
           </h1>
-
+          {(orgName || neighborhood) && (
+            <p className="mt-2 text-sm text-[#6B6578]">
+              {organizationProfile ? (
+                <Link
+                  href={`/organizations/${organizationProfile.slug}`}
+                  className="font-medium text-[#1D2B4B] hover:underline"
+                >
+                  {orgName}
+                </Link>
+              ) : (
+                orgName
+              )}
+              {orgName && neighborhood ? " · " : null}
+              {neighborhood}
+            </p>
+          )}
           {activity["Description"] && (
-            <p className="text-gray-600 leading-relaxed mb-6">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#4C4658]">
               {activity["Description"]}
             </p>
           )}
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {activity["Activity Type"] && (
-              <span className="flex items-center gap-1 px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
-                <Tag className="w-3.5 h-3.5" />
-                {activity["Activity Type"]}
-              </span>
-            )}
-            {activity["Schedule Pattern"] && (
-              <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
-                {activity["Schedule Pattern"]}
-              </span>
-            )}
-            {activity["Setting"] && (
-              <span className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
-                {activity["Setting"]}
-              </span>
-            )}
-            {activity["Seasonal Tags"] && (
-              <span className="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-sm">
-                🍂 {activity["Seasonal Tags"]}
-              </span>
-            )}
-          </div>
-
-          {/* Upcoming sessions */}
-          {(() => {
-            const upcomingSessions = (activity.sessions ?? []).filter(
-              (session) => {
-                if (resolveSessionOccurrenceDay(session)) return true;
-                const hasSchedule =
-                  sessionCalendarDay(session) != null ||
-                  parseDaysOfWeek(session["Days of the Week"]).length > 0;
-                return !hasSchedule;
-              }
-            );
-            if (upcomingSessions.length === 0) return null;
-            return (
-            <div className="mb-8">
-              <h2 className="text-lg font-bold text-gray-900 mb-3">
-                Upcoming Sessions
-              </h2>
-              <div className="space-y-3">
-                {[...upcomingSessions]
-                  .sort((a, b) => {
-                    const dayA = resolveSessionOccurrenceDay(a);
-                    const dayB = resolveSessionOccurrenceDay(b);
-                    const keyA = dayA
-                      ? dayA.year * 10000 + (dayA.month + 1) * 100 + dayA.day
-                      : Number.MAX_SAFE_INTEGER;
-                    const keyB = dayB
-                      ? dayB.year * 10000 + (dayB.month + 1) * 100 + dayB.day
-                      : Number.MAX_SAFE_INTEGER;
-                    if (keyA !== keyB) return keyA - keyB;
-                    return (
-                      (sessionStartTimeMinutes(a["Start Time"]) ?? 0) -
-                      (sessionStartTimeMinutes(b["Start Time"]) ?? 0)
-                    );
-                  })
-                  .map((session) => {
-                  const dateLabel = sessionDateLabel(session);
-                  return (
-                    <div
-                      key={session["Session ID"]}
-                      className="flex items-center justify-between gap-3 p-4 rounded-xl border border-gray-200 bg-white"
-                    >
-                      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                        {dateLabel && (
-                          <span className="flex items-center gap-1.5 text-gray-700">
-                            <Calendar className="w-4 h-4 shrink-0 text-gray-400" />
-                            {dateLabel}
-                          </span>
-                        )}
-                        {session["Start Time"] && (
-                          <span className="flex items-center gap-1.5 text-gray-700">
-                            <Clock className="w-4 h-4 shrink-0 text-gray-400" />
-                            {formatTime(session["Start Time"])}
-                            {session["End Time"] &&
-                              ` – ${formatTime(session["End Time"])}`}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            );
-          })()}
-
-          {/* Notes — page bottom only (not repeated per session) */}
-          {detailNotes.length > 0 && (
-            <div className="flex flex-wrap gap-2" aria-label="Notes">
-              {detailNotes.map((note) => (
-                <span
-                  key={note}
-                  className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-3 py-1.5 text-[12.5px] font-medium leading-snug text-[#5A5466]"
-                >
-                  <Info
-                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094]"
-                    aria-hidden
-                  />
-                  <span className="break-words">{note}</span>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Sidebar */}
-        <div className="space-y-4">
-          {/* Quick info card */}
-          <div className="p-5 rounded-2xl border border-gray-200 bg-white space-y-4">
-            <h3 className="font-bold text-gray-900 text-sm uppercase tracking-wide">
-              Details
-            </h3>
+        <div
+          className="relative mx-auto flex h-48 w-full max-w-[240px] items-center justify-center overflow-hidden rounded-[28px] md:h-52"
+          style={{ backgroundColor: pillStyle.background }}
+        >
+          <OrgLogoMark
+            src={imgSrc}
+            alt={orgName ?? activity["Activity Name"]}
+            textFallback={textFallback}
+            isLogo={isLogo}
+            className={
+              isLogo
+                ? "h-full w-full object-contain p-8"
+                : "h-full w-full object-cover"
+            }
+            textClassName="text-xl px-6"
+          />
+        </div>
+      </div>
 
-            {ageRange && (
-              <div>
-                <div className="text-xs text-gray-400 mb-0.5">Age Range</div>
-                <div className="text-sm font-medium text-gray-900">👦 {ageRange}</div>
+      {model.facts.length > 0 && (
+        <div className="mt-8 grid overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white sm:grid-cols-2 lg:grid-cols-4">
+          {model.facts.map((fact, index) => (
+            <div
+              key={`${fact.label}-${fact.value}`}
+              className={`px-5 py-4 ${
+                index > 0 ? "border-t border-[#E8E1D5]" : ""
+              } ${index % 2 === 1 ? "sm:border-l sm:border-t-0 sm:border-[#E8E1D5]" : ""} ${
+                index >= 2 ? "sm:border-t lg:border-t-0" : ""
+              } ${index > 0 ? "lg:border-l lg:border-[#E8E1D5]" : ""}`}
+            >
+              <div className="text-[15px] font-bold text-[#1D2B4B]">
+                {fact.value}
               </div>
-            )}
-
-            {(activity["Price Minimum"] !== null ||
-              activity["Price Maximum"] !== null) && (
-              <div>
-                <div className="text-xs text-gray-400 mb-0.5">Price</div>
-                <div className="text-sm font-medium text-gray-900">
-                  {activity["Price Minimum"] === 0 && activity["Price Maximum"] === 0
-                    ? "Free"
-                    : activity["Price Minimum"] !== null &&
-                        activity["Price Maximum"] !== null &&
-                        activity["Price Minimum"] === activity["Price Maximum"]
-                    ? `$${activity["Price Minimum"]}`
-                    : activity["Price Minimum"] !== null && activity["Price Maximum"] !== null
-                    ? `$${activity["Price Minimum"]}–$${activity["Price Maximum"]}`
-                    : activity["Price Minimum"] !== null
-                    ? `From $${activity["Price Minimum"]}`
-                    : `Up to $${activity["Price Maximum"]}`}
+              {fact.hint && (
+                <div className="mt-1 text-xs leading-snug text-[#6B6578]">
+                  {fact.hint}
                 </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div>
+          {isDropIn && model.whenToGo.length > 0 && (
+            <section>
+              <h2 className="text-xl font-extrabold text-[#1D2B4B]">When to go</h2>
+              <div className="mt-4 divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
+                {model.whenToGo.map((row) => (
+                  <div
+                    key={row.id}
+                    className="grid gap-2 py-3.5 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-start"
+                  >
+                    <div
+                      className={`text-[15px] font-semibold ${
+                        row.closed ? "text-[#6B6578]" : "text-[#1D2B4B]"
+                      }`}
+                    >
+                      {row.daysLabel}
+                    </div>
+                    <div className="space-y-1">
+                      {row.times.map((slot) => (
+                        <div
+                          key={`${slot.timeLabel}-${slot.ageLabel ?? ""}`}
+                          className="flex flex-wrap items-baseline gap-2 text-[15px] text-[#1D2B4B]"
+                        >
+                          <span>{slot.timeLabel}</span>
+                          {slot.ageLabel && (
+                            <span className="rounded-full bg-[#F3E2C4] px-2 py-0.5 text-[11px] font-semibold text-[#7A5C10]">
+                              {slot.ageLabel}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-            )}
-
-            {activity["Registration Requirement"] && (
-              <div>
-                <div className="text-xs text-gray-400 mb-0.5">Registration</div>
-                <div className="text-sm font-medium text-gray-900">
-                  {activity["Registration Requirement"]}
-                </div>
-              </div>
-            )}
-
-            {activity["Drop-Off Allowed"] && (
-              <div>
-                <div className="text-xs text-gray-400 mb-0.5">Drop-off</div>
-                <div className="text-sm font-medium text-gray-900">
-                  {activity["Drop-Off Allowed"]}
-                </div>
-              </div>
-            )}
-
-            {registrationUrl && (
-              <a
-                href={registrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-opacity"
-                style={{ background: "#2d5a3d" }}
-              >
-                Register / Learn More
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-
-            {sourceUrl && !registrationUrl && (
-              <a
-                href={sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-opacity"
-                style={{ background: "#2d5a3d" }}
-              >
-                View Details
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
-          </div>
-
-          {/* Organization profile card */}
-          {organizationProfile && (
-            <div className="rounded-2xl border border-[#E8E1D5] bg-[#FAF7F2] p-5 space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#5A5466]">
-                Organization
-              </h3>
-              <div className="text-sm font-bold text-[#1D2B4B]">
-                {organizationProfile.name}
-              </div>
-              {organizationProfile.venueType && (
-                <p className="text-xs text-[#5A5466]">
-                  {organizationProfile.venueType}
-                  {organizationProfile.crossStreets
-                    ? ` · ${organizationProfile.crossStreets}`
-                    : ""}
+              {model.scheduleNote && (
+                <p className="mt-3 text-xs leading-relaxed text-[#6B6578]">
+                  {model.scheduleNote}
                 </p>
               )}
-              <Link
-                href={`/organizations/${organizationProfile.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
-              >
-                <span>View organization page</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#B86E08]" aria-hidden />
-              </Link>
-            </div>
+            </section>
           )}
 
-          {/* Location card */}
-          {activity.location && (
-            <div className="p-5 rounded-2xl border border-gray-200 bg-white space-y-3">
-              <h3 className="font-bold text-gray-900 text-sm uppercase tracking-wide">
-                Location
-              </h3>
-              <div>
-                <div className="text-sm font-semibold text-gray-900 mb-1">
-                  {activity.location["Location Name"]}
-                </div>
-                {activity.location["Street Address"] && (
-                  <div className="flex items-start gap-1.5 text-sm text-gray-600">
-                    <MapPin className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
-                    <span>
-                      {activity.location["Street Address"]}
-                      {activity.location["Neighborhood"] &&
-                        `, ${activity.location["Neighborhood"]}`}
-                    </span>
-                  </div>
-                )}
-                {activity.location["Zip Code"] && (
-                  <div className="text-sm text-gray-500 ml-5.5">
-                    NYC {activity.location["Zip Code"]}
-                  </div>
-                )}
+          {!isDropIn && model.classDates.length > 0 && (
+            <section>
+              <h2 className="text-xl font-extrabold text-[#1D2B4B]">
+                Pick a date
+              </h2>
+              <div className="mt-3">
+                <ActivityDateList rows={model.classDates} />
               </div>
-              {locationWebsite && (
+            </section>
+          )}
+
+          {model.goodToKnow.length > 0 && (
+            <section className="mt-10">
+              <h2 className="text-xl font-extrabold text-[#1D2B4B]">
+                Good to know
+              </h2>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-[#4C4658]">
+                {model.goodToKnow.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <aside className="space-y-4 lg:sticky lg:top-24">
+          {isDropIn ? (
+            <div className="overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white">
+              <div className="relative h-36 bg-[#E7F0D8]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/uws-map.jpg"
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#5B4B8A] text-white shadow-md">
+                  <MapPin className="h-4 w-4" aria-hidden />
+                </span>
+              </div>
+              <div className="space-y-3 p-4">
+                {address && (
+                  <div>
+                    <div className="text-sm font-bold text-[#1D2B4B]">
+                      {address}
+                    </div>
+                    <div className="text-sm text-[#6B6578]">
+                      {[locationName, crossStreets].filter(Boolean).join(" · ")}
+                    </div>
+                  </div>
+                )}
+                {visitUrl && (
+                  <a
+                    href={visitUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                  >
+                    Plan your visit
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </a>
+                )}
+                {visitUrl && (
+                  <a
+                    href={visitUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-xs font-medium text-[#6B6578] hover:text-[#1D2B4B]"
+                  >
+                    Opens the venue website
+                  </a>
+                )}
+                <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
+                  {directionsUrl && (
+                    <a
+                      href={directionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline"
+                    >
+                      Directions
+                    </a>
+                  )}
+                  <SharePageButton
+                    title={activity["Activity Name"]}
+                    className="hover:underline"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[#E8E1D5] bg-white p-5">
+              {model.priceHeadline && (
+                <div className="text-2xl font-extrabold text-[#1D2B4B]">
+                  {model.priceHeadline}
+                </div>
+              )}
+              {model.nextClassLabel && (
+                <p className="mt-1 text-sm leading-snug text-[#6B6578]">
+                  Next class
+                  <span className="mt-0.5 block font-medium text-[#1D2B4B]">
+                    {model.nextClassLabel}
+                  </span>
+                </p>
+              )}
+              {model.signUpUrl && (
                 <a
-                  href={locationWebsite}
+                  href={model.signUpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium"
+                  className="mt-4 flex w-full items-center justify-center rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
                 >
-                  <span>Website</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
+                  Sign up
                 </a>
+              )}
+              {model.signUpUrl && (
+                <p className="mt-2 text-center text-xs text-[#6B6578]">
+                  Opens the studio’s website
+                </p>
+              )}
+              <div className="mt-4 flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
+                {directionsUrl && (
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    Directions
+                  </a>
+                )}
+                <SharePageButton
+                  title={activity["Activity Name"]}
+                  className="hover:underline"
+                />
+              </div>
+              {address && (
+                <p className="mt-4 text-xs leading-relaxed text-[#6B6578]">
+                  {address}
+                  {crossStreets ? ` · ${crossStreets}` : ""}
+                </p>
               )}
             </div>
           )}
-        </div>
+
+          <div className="px-1 text-xs text-[#6B6578]">
+            {model.lastChecked && <p>{model.lastChecked}.</p>}
+            <a
+              href={FEEDBACK_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#1D2B4B] hover:underline"
+            >
+              Report a change
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   );
