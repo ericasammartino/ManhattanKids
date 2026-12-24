@@ -35,7 +35,12 @@ export default async function WeekPage({ searchParams }: Props) {
         <PageBackLink />
       </div>
       {events.length > 0 ? (
-        <HomeWeekList events={events} showAll initialSortKey={sortKey} />
+        <HomeWeekList
+          events={events}
+          showAll
+          initialSortKey={sortKey}
+          showCalendarLink={false}
+        />
       ) : (
         <p className="mx-auto max-w-6xl px-5 text-sm text-[#5A5466] md:px-6">
           No upcoming listings this week.

@@ -9,7 +9,13 @@ import {
   resolveActivityImage,
   safeExternalUrl,
 } from "@/lib/data";
-import { sessionDateLabel } from "@/lib/session-display";
+import {
+  resolveSessionOccurrenceDay,
+  sessionCalendarDay,
+  sessionDateLabel,
+  sessionStartTimeMinutes,
+} from "@/lib/session-display";
+import { parseDaysOfWeek } from "@/lib/taxonomy";
 import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
@@ -184,17 +190,41 @@ export default async function ActivityDetailPage({ params }: Props) {
           </div>
 
           {/* Upcoming sessions */}
-          {(activity.sessions?.length ?? 0) > 0 && (
+          {(() => {
+            const upcomingSessions = (activity.sessions ?? []).filter(
+              (session) => {
+                if (resolveSessionOccurrenceDay(session)) return true;
+                const hasSchedule =
+                  sessionCalendarDay(session) != null ||
+                  parseDaysOfWeek(session["Days of the Week"]).length > 0;
+                return !hasSchedule;
+              }
+            );
+            if (upcomingSessions.length === 0) return null;
+            return (
             <div className="mb-8">
               <h2 className="text-lg font-bold text-gray-900 mb-3">
                 Upcoming Sessions
               </h2>
               <div className="space-y-3">
-                {activity.sessions!.map((session) => {
+                {[...upcomingSessions]
+                  .sort((a, b) => {
+                    const dayA = resolveSessionOccurrenceDay(a);
+                    const dayB = resolveSessionOccurrenceDay(b);
+                    const keyA = dayA
+                      ? dayA.year * 10000 + (dayA.month + 1) * 100 + dayA.day
+                      : Number.MAX_SAFE_INTEGER;
+                    const keyB = dayB
+                      ? dayB.year * 10000 + (dayB.month + 1) * 100 + dayB.day
+                      : Number.MAX_SAFE_INTEGER;
+                    if (keyA !== keyB) return keyA - keyB;
+                    return (
+                      (sessionStartTimeMinutes(a["Start Time"]) ?? 0) -
+                      (sessionStartTimeMinutes(b["Start Time"]) ?? 0)
+                    );
+                  })
+                  .map((session) => {
                   const dateLabel = sessionDateLabel(session);
-                  const sessionRegUrl = safeExternalUrl(
-                    session["Registration URL"]
-                  );
                   return (
                     <div
                       key={session["Session ID"]}
@@ -216,22 +246,13 @@ export default async function ActivityDetailPage({ params }: Props) {
                           </span>
                         )}
                       </div>
-                      {sessionRegUrl ? (
-                        <a
-                          href={sessionRegUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-green-700 hover:text-green-900"
-                        >
-                          Register <ExternalLink className="w-3 h-3" />
-                        </a>
-                      ) : null}
                     </div>
                   );
                 })}
               </div>
             </div>
-          )}
+            );
+          })()}
 
           {/* Notes — page bottom only (not repeated per session) */}
           {detailNotes.length > 0 && (
