@@ -10,6 +10,7 @@ import {
 import {
   buildActivityDetailModel,
   mapsDirectionsUrl,
+  mapsEmbedUrl,
 } from "@/lib/activity-detail";
 import {
   getCategoryPillStyle,
@@ -128,6 +129,13 @@ export default async function ActivityDetailPage({ params }: Props) {
     organizationProfile?.crossStreets ??
     null;
   const directionsUrl = mapsDirectionsUrl(activity);
+  const mapEmbedUrl = mapsEmbedUrl(activity, {
+    address: organizationProfile?.address,
+    neighborhood: organizationProfile?.neighborhood,
+    borough: organizationProfile?.borough,
+    zipCode: organizationProfile?.zipCode,
+    crossStreets: organizationProfile?.crossStreets,
+  });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
   const showSectionHeadings = isDropIn || model.ongoingClass;
@@ -442,17 +450,17 @@ export default async function ActivityDetailPage({ params }: Props) {
                 </h2>
               </div>
             )}
-            <div className="relative h-36 bg-[#E7F0D8]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/uws-map.jpg"
-                alt=""
-                className="h-full w-full object-cover"
-              />
-              <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#5B4B8A] text-white shadow-md">
-                <MapPin className="h-4 w-4" aria-hidden />
-              </span>
-            </div>
+            {mapEmbedUrl && (
+              <div className="h-44 w-full bg-[#EFE9DF]">
+                <iframe
+                  title={`${locationName || activity["Activity Name"]} map`}
+                  src={mapEmbedUrl}
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            )}
             <div className="space-y-3 p-4">
               {address && (
                 <div>

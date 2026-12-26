@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,10 +12,15 @@ import {
   Layers,
   Sparkles,
   Tent,
-  type LucideIcon,
+  X,
 } from "lucide-react";
-import { sortActivities } from "@/lib/activity-filters";
+import {
+  sessionMatchesStartTime,
+  sortActivities,
+  type StartTimeBucket,
+} from "@/lib/activity-filters";
 import { safeExternalUrl } from "@/lib/data";
+import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
 import {
   campTypeNameFromActivityName,
   formatOrganizationAgeRange,
@@ -26,6 +31,11 @@ import {
   minPriceAmount,
   programCardDateLabel,
 } from "@/lib/session-display";
+import {
+  DAYS_OF_WEEK,
+  sessionRunsOnDay,
+  type DayOfWeek,
+} from "@/lib/taxonomy";
 import type { EnrichedActivity } from "@/types";
 
 interface Props {
@@ -415,29 +425,32 @@ function buildTabs(
   return tabs;
 }
 
-function programTypeIcon(activityType: string | null | undefined): LucideIcon {
-  const lower = (activityType ?? "").toLowerCase();
-  if (lower.includes("camp")) return Tent;
-  if (lower.includes("birthday")) return Cake;
-  if (lower.includes("open play") || lower.includes("play")) return DoorOpen;
-  if (lower.includes("event")) return CalendarDays;
-  if (lower.includes("class") || lower.includes("lesson")) return Sparkles;
-  if (lower.includes("afterschool") || lower.includes("program")) return Layers;
-  return Sparkles;
-}
-
 function ProgramTypeIconBadge({
   activityType,
 }: {
   activityType: string | null | undefined;
 }) {
-  const Icon = programTypeIcon(activityType);
+  const lower = (activityType ?? "").toLowerCase();
+  let icon: ReactNode = <Sparkles className="h-4 w-4" />;
+  if (lower.includes("camp")) {
+    icon = <Tent className="h-4 w-4" />;
+  } else if (lower.includes("birthday")) {
+    icon = <Cake className="h-4 w-4" />;
+  } else if (lower.includes("open play") || lower.includes("play")) {
+    icon = <DoorOpen className="h-4 w-4" />;
+  } else if (lower.includes("event")) {
+    icon = <CalendarDays className="h-4 w-4" />;
+  } else if (lower.includes("class") || lower.includes("lesson")) {
+    icon = <Sparkles className="h-4 w-4" />;
+  } else if (lower.includes("afterschool") || lower.includes("program")) {
+    icon = <Layers className="h-4 w-4" />;
+  }
   return (
     <span
       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF2D6] text-[#B86E08]"
       aria-hidden
     >
-      <Icon className="h-4 w-4" />
+      {icon}
     </span>
   );
 }
@@ -605,21 +618,322 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
   );
 }
 
+type ProgramFilterMenuId = "age" | "day" | "time" | "category";
+
+const PROGRAM_AGE_OPTIONS = Array.from({ length: 19 }, (_, idx) => idx);
+
+const PROGRAM_TIME_OPTIONS = TIME_OF_DAY_OPTIONS.map((option) =>
+  option.id === "afterschool" ? { ...option, label: "Afternoon" } : option
+);
+
+function formatAgeOption(age: number): string {
+  return age === 0 ? "Under 1" : String(age);
+}
+
+function formatAgeChipLabel(ages: number[]): string {
+  if (ages.length === 0) return "Age";
+  if (ages.length === 1) {
+    return ages[0] === 0 ? "Under 1" : `Age ${ages[0]}`;
+  }
+  return `${ages.length} ages`;
+}
+
+function formatDayChipLabel(days: DayOfWeek[]): string {
+  if (days.length === 0) return "Day";
+  if (days.length === 1) return days[0].slice(0, 3);
+  return `${days.length} days`;
+}
+
+function formatTimeChipLabel(times: StartTimeBucket[]): string {
+  if (times.length === 0) return "Time";
+  if (times.length === 1) {
+    return (
+      PROGRAM_TIME_OPTIONS.find((opt) => opt.id === times[0])?.label ??
+      "Time"
+    );
+  }
+  return `${times.length} times`;
+}
+
+function formatCategoryChipLabel(categories: string[]): string {
+  if (categories.length === 0) return "Category";
+  if (categories.length === 1) return categories[0];
+  return `${categories.length} categories`;
+}
+
+function cardActivities(card: ProgramCardModel): EnrichedActivity[] {
+  return card.kind === "camp-group" ? card.group.activities : [card.activity];
+}
+
+function activityMatchesAges(activity: EnrichedActivity, ages: number[]): boolean {
+  if (ages.length === 0) return true;
+  const min =
+    typeof activity["Age Minimum"] === "number" &&
+    Number.isFinite(activity["Age Minimum"])
+      ? activity["Age Minimum"]
+      : null;
+  const max =
+    typeof activity["Age Maximum"] === "number" &&
+    Number.isFinite(activity["Age Maximum"])
+      ? activity["Age Maximum"]
+      : null;
+  if (min === null && max === null) return true;
+  return ages.some((age) => {
+    if (age === 0) {
+      return (min === null || min < 1) && (max === null || max >= 0);
+    }
+    const lowerOk = min === null || age >= Math.floor(min);
+    const upperOk = max === null || age <= Math.ceil(max);
+    return lowerOk && upperOk;
+  });
+}
+
+function activityMatchesSchedule(
+  activity: EnrichedActivity,
+  days: DayOfWeek[],
+  startTimes: StartTimeBucket[]
+): boolean {
+  if (days.length === 0 && startTimes.length === 0) return true;
+  const sessions = activity.sessions ?? [];
+  if (sessions.length === 0) return false;
+  return sessions.some((session) => {
+    const dayOk =
+      days.length === 0 ||
+      days.some((day) => sessionRunsOnDay(session["Days of the Week"], day));
+    const timeOk =
+      startTimes.length === 0 ||
+      startTimes.some((bucket) =>
+        sessionMatchesStartTime(session["Start Time"], bucket)
+      );
+    return dayOk && timeOk;
+  });
+}
+
+type CategoryFilterMode = "primary" | "subcategory";
+
+function resolveCategoryOptions(cards: ProgramCardModel[]): {
+  mode: CategoryFilterMode;
+  options: string[];
+} {
+  const primaries = new Set<string>();
+  const subcategories = new Set<string>();
+  for (const card of cards) {
+    for (const activity of cardActivities(card)) {
+      const primary = activity["Primary Category"]?.trim();
+      const sub = activity.Subcategory?.trim();
+      if (primary) primaries.add(primary);
+      if (sub) subcategories.add(sub);
+    }
+  }
+  if (primaries.size > 1) {
+    return {
+      mode: "primary",
+      options: [...primaries].sort((a, b) => a.localeCompare(b)),
+    };
+  }
+  if (subcategories.size > 1) {
+    return {
+      mode: "subcategory",
+      options: [...subcategories].sort((a, b) => a.localeCompare(b)),
+    };
+  }
+  if (primaries.size === 1) {
+    return { mode: "primary", options: [...primaries] };
+  }
+  return {
+    mode: "subcategory",
+    options: [...subcategories].sort((a, b) => a.localeCompare(b)),
+  };
+}
+
+function activityMatchesCategories(
+  activity: EnrichedActivity,
+  selected: string[],
+  mode: CategoryFilterMode
+): boolean {
+  if (selected.length === 0) return true;
+  const value =
+    mode === "primary"
+      ? activity["Primary Category"]?.trim()
+      : activity.Subcategory?.trim();
+  return Boolean(value && selected.includes(value));
+}
+
+function ProgramFilterChip({
+  id,
+  label,
+  open,
+  active,
+  onClick,
+  menuAlign = "start",
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  active: boolean;
+  onClick: () => void;
+  menuAlign?: "start" | "end";
+  children: ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={onClick}
+        className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] transition ${
+          active || open
+            ? "border-[#1D2B4B] ring-1 ring-[#1D2B4B]/15"
+            : "border-[#E3DBCE] hover:border-[#C5BBA8]"
+        }`}
+      >
+        <span>{label}</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 text-[#5A5466] transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+          aria-hidden
+        />
+      </button>
+      {open && (
+        <div
+          id={id}
+          className={`absolute top-full z-30 mt-2 rounded-2xl border border-[#E8E1D5] bg-white p-3.5 shadow-[0_14px_34px_rgba(29,43,75,0.14)] ${
+            menuAlign === "end" ? "right-0" : "left-0"
+          }`}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function OrganizationActivitiesSection({
   organizationName,
   afterschool,
   programs,
 }: Props) {
+  const baseId = useId();
+  const filterBarRef = useRef<HTMLDivElement>(null);
   const tabs = useMemo(
     () => buildTabs(afterschool, programs),
     [afterschool, programs]
   );
   const [activeTabId, setActiveTabId] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<ProgramFilterMenuId | null>(null);
+  const [ages, setAges] = useState<number[]>([]);
+  const [days, setDays] = useState<DayOfWeek[]>([]);
+  const [startTimes, setStartTimes] = useState<StartTimeBucket[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
 
-  if (tabs.length === 0) return null;
+  useEffect(() => {
+    if (!openMenu) return;
+    const onDoc = (event: MouseEvent) => {
+      if (!filterBarRef.current?.contains(event.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenu]);
 
   const activeTab =
     tabs.find((tab) => tab.id === (activeTabId ?? tabs[0]?.id)) ?? tabs[0];
+
+  const showFilters = Boolean(activeTab && activeTab.cards.length > 10);
+
+  const categoryConfig = useMemo(
+    () =>
+      activeTab
+        ? resolveCategoryOptions(activeTab.cards)
+        : { mode: "primary" as const, options: [] },
+    [activeTab]
+  );
+
+  const filteredCards = useMemo(() => {
+    if (!activeTab) return [];
+    if (!showFilters) return activeTab.cards;
+    return activeTab.cards.filter((card) =>
+      cardActivities(card).some(
+        (activity) =>
+          activityMatchesAges(activity, ages) &&
+          activityMatchesSchedule(activity, days, startTimes) &&
+          activityMatchesCategories(activity, categories, categoryConfig.mode)
+      )
+    );
+  }, [
+    activeTab,
+    showFilters,
+    ages,
+    days,
+    startTimes,
+    categories,
+    categoryConfig.mode,
+  ]);
+
+  if (!activeTab) return null;
+
+  const hasActiveFilters =
+    ages.length > 0 ||
+    days.length > 0 ||
+    startTimes.length > 0 ||
+    categories.length > 0;
+
+  const clearFilters = () => {
+    setAges([]);
+    setDays([]);
+    setStartTimes([]);
+    setCategories([]);
+    setOpenMenu(null);
+  };
+
+  const handleSelectTab = (tabId: string) => {
+    setActiveTabId(tabId);
+    setAges([]);
+    setDays([]);
+    setStartTimes([]);
+    setCategories([]);
+    setOpenMenu(null);
+  };
+
+  const toggleAge = (age: number) => {
+    setAges((prev) =>
+      prev.includes(age) ? prev.filter((item) => item !== age) : [...prev, age]
+    );
+  };
+
+  const toggleDay = (day: DayOfWeek) => {
+    setDays((prev) =>
+      prev.includes(day) ? prev.filter((item) => item !== day) : [...prev, day]
+    );
+  };
+
+  const toggleTime = (bucket: StartTimeBucket) => {
+    setStartTimes((prev) =>
+      prev.includes(bucket)
+        ? prev.filter((item) => item !== bucket)
+        : [...prev, bucket]
+    );
+  };
+
+  const toggleCategory = (category: string) => {
+    setCategories((prev) =>
+      prev.includes(category)
+        ? prev.filter((item) => item !== category)
+        : [...prev, category]
+    );
+  };
+
   const listingCount = afterschool.length + programs.length;
   const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
@@ -649,7 +963,7 @@ export default function OrganizationActivitiesSection({
               type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => setActiveTabId(tab.id)}
+              onClick={() => handleSelectTab(tab.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
                 selected
                   ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.18)]"
@@ -680,9 +994,16 @@ export default function OrganizationActivitiesSection({
 
       <div className="mt-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
-            {activeTab.label}
-          </h3>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
+              {activeTab.label}
+            </h3>
+            {showFilters && hasActiveFilters && (
+              <span className="text-xs font-semibold text-[#6F687B]">
+                Showing {filteredCards.length} of {activeTab.cards.length}
+              </span>
+            )}
+          </div>
           {afterschool.length > 0 && activeTab.id === "afterschool" && (
             <Link
               href={browseAllHref}
@@ -697,21 +1018,249 @@ export default function OrganizationActivitiesSection({
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-          {activeTab.cards.map((card) =>
-            card.kind === "camp-group" ? (
-              <CampTypeCard
-                key={`camp:${card.group.typeName}`}
-                group={card.group}
-              />
-            ) : (
-              <FeaturedProgramCard
-                key={card.activity["Activity ID"]}
-                activity={card.activity}
-              />
-            )
-          )}
-        </div>
+        {showFilters && (
+          <div
+            ref={filterBarRef}
+            aria-label={`Filter ${activeTab.label}`}
+            className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-[#EFE9DF] bg-[#FAF7F2]/80 px-3 py-2.5"
+          >
+            <ProgramFilterChip
+              id={`${baseId}-age`}
+              label={formatAgeChipLabel(ages)}
+              open={openMenu === "age"}
+              active={ages.length > 0}
+              onClick={() => setOpenMenu((m) => (m === "age" ? null : "age"))}
+            >
+              <div className="w-[240px]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[#6F687B]">
+                    Child age
+                  </span>
+                  {ages.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setAges([])}
+                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {PROGRAM_AGE_OPTIONS.map((age) => {
+                    const checked = ages.includes(age);
+                    return (
+                      <button
+                        key={age}
+                        type="button"
+                        aria-pressed={checked}
+                        onClick={() => toggleAge(age)}
+                        className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
+                          checked
+                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                        } ${age === 0 ? "col-span-2" : ""}`}
+                      >
+                        {formatAgeOption(age)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ProgramFilterChip>
+
+            <ProgramFilterChip
+              id={`${baseId}-day`}
+              label={formatDayChipLabel(days)}
+              open={openMenu === "day"}
+              active={days.length > 0}
+              onClick={() => setOpenMenu((m) => (m === "day" ? null : "day"))}
+            >
+              <div className="w-[230px]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[#6F687B]">
+                    Day of week
+                  </span>
+                  {days.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setDays([])}
+                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {DAYS_OF_WEEK.map((day) => {
+                    const checked = days.includes(day);
+                    return (
+                      <button
+                        key={day}
+                        type="button"
+                        aria-pressed={checked}
+                        onClick={() => toggleDay(day)}
+                        className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
+                          checked
+                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                        }`}
+                      >
+                        {day}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ProgramFilterChip>
+
+            <ProgramFilterChip
+              id={`${baseId}-time`}
+              label={formatTimeChipLabel(startTimes)}
+              open={openMenu === "time"}
+              active={startTimes.length > 0}
+              onClick={() => setOpenMenu((m) => (m === "time" ? null : "time"))}
+            >
+              <div className="w-[230px]">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wide text-[#6F687B]">
+                    Start time
+                  </span>
+                  {startTimes.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setStartTimes([])}
+                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  {PROGRAM_TIME_OPTIONS.map((option) => {
+                    const checked = startTimes.includes(option.id);
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={checked}
+                        onClick={() => toggleTime(option.id)}
+                        className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
+                          checked
+                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                        }`}
+                      >
+                        <span>{option.label}</span>
+                        <span
+                          className={`text-[11px] font-normal ${
+                            checked ? "text-white/75" : "text-[#7A7485]"
+                          }`}
+                        >
+                          {option.hint}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ProgramFilterChip>
+
+            {categoryConfig.options.length > 0 && (
+              <ProgramFilterChip
+                id={`${baseId}-category`}
+                label={formatCategoryChipLabel(categories)}
+                open={openMenu === "category"}
+                active={categories.length > 0}
+                onClick={() =>
+                  setOpenMenu((m) => (m === "category" ? null : "category"))
+                }
+              >
+                <div className="w-[240px]">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wide text-[#6F687B]">
+                      Category
+                    </span>
+                    {categories.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setCategories([])}
+                        className="text-xs font-semibold text-[#B86E08] hover:underline"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex max-h-60 flex-col gap-1.5 overflow-y-auto pr-0.5">
+                    {categoryConfig.options.map((option) => {
+                      const checked = categories.includes(option);
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          aria-pressed={checked}
+                          onClick={() => toggleCategory(option)}
+                          className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
+                            checked
+                              ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                              : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </ProgramFilterChip>
+            )}
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-[#6F687B] transition hover:bg-white hover:text-[#1D2B4B]"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden />
+                <span>Clear filters</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        {filteredCards.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-[#DFD7C8] bg-[#FAF7F2]/70 px-5 py-8 text-center">
+            <p className="font-heading text-sm font-bold text-[#1D2B4B]">
+              No programs match those filters
+            </p>
+            <p className="mt-1 text-xs text-[#6F687B]">
+              Try adjusting your age, day, time, or category selection.
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#273A63]"
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredCards.map((card) =>
+              card.kind === "camp-group" ? (
+                <CampTypeCard
+                  key={`camp:${card.group.typeName}`}
+                  group={card.group}
+                />
+              ) : (
+                <FeaturedProgramCard
+                  key={card.activity["Activity ID"]}
+                  activity={card.activity}
+                />
+              )
+            )}
+          </div>
+        )}
 
         {afterschool.length > 0 && activeTab.id !== "afterschool" && (
           <div className="mt-4">
