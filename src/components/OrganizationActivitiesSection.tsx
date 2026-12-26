@@ -432,22 +432,30 @@ function ProgramTypeIconBadge({
 }) {
   const lower = (activityType ?? "").toLowerCase();
   let icon: ReactNode = <Sparkles className="h-4 w-4" />;
+  let wash = "#EFE6F8";
   if (lower.includes("camp")) {
     icon = <Tent className="h-4 w-4" />;
+    wash = "#E7F0D8";
   } else if (lower.includes("birthday")) {
     icon = <Cake className="h-4 w-4" />;
+    wash = "#FDE4EE";
   } else if (lower.includes("open play") || lower.includes("play")) {
     icon = <DoorOpen className="h-4 w-4" />;
+    wash = "#E4F1FA";
   } else if (lower.includes("event")) {
     icon = <CalendarDays className="h-4 w-4" />;
+    wash = "#FFF4C2";
   } else if (lower.includes("class") || lower.includes("lesson")) {
     icon = <Sparkles className="h-4 w-4" />;
+    wash = "#EFE6F8";
   } else if (lower.includes("afterschool") || lower.includes("program")) {
     icon = <Layers className="h-4 w-4" />;
+    wash = "#E7F0D8";
   }
   return (
     <span
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF2D6] text-[#B86E08]"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#1D2B4B]"
+      style={{ backgroundColor: wash }}
       aria-hidden
     >
       {icon}
@@ -457,7 +465,7 @@ function ProgramTypeIconBadge({
 
 function CardShell({ children }: { children: ReactNode }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white p-4 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E8E1D5] bg-white p-4 transition hover:border-[#D6CBB8]">
       {children}
     </article>
   );
@@ -938,22 +946,24 @@ export default function OrganizationActivitiesSection({
   const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
   return (
-    <section className="rounded-[1.5rem] border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-            Programs
-          </h2>
-          <p className="mt-1 text-sm text-[#5A5466]">
-            {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
-          </p>
+    <section>
+      <div
+        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
+        style={{ backgroundColor: "#EFE6F8" }}
+      >
+        <div className="flex items-center gap-2">
+          <CalendarDays className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+          <h2 className="text-lg font-extrabold text-[#1D2B4B]">Programs</h2>
         </div>
+        <span className="text-xs font-bold text-[#5A5466]">
+          {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
+        </span>
       </div>
 
       <div
         role="tablist"
         aria-label="Program types"
-        className="mt-4 flex flex-wrap gap-2"
+        className="flex flex-wrap gap-2"
       >
         {tabs.map((tab) => {
           const selected = tab.id === activeTab.id;
@@ -966,8 +976,8 @@ export default function OrganizationActivitiesSection({
               onClick={() => handleSelectTab(tab.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
                 selected
-                  ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.18)]"
-                  : "border border-[#E8E1D5] bg-[#FAF7F2] text-[#1D2B4B] hover:border-[#D0C5B2] hover:bg-white"
+                  ? "bg-[#1D2B4B] text-white"
+                  : "border border-[#E8E1D5] bg-white text-[#1D2B4B] hover:border-[#D0C5B2]"
               }`}
             >
               <span>{tab.label}</span>

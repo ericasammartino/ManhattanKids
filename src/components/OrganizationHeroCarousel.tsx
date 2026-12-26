@@ -38,13 +38,13 @@ export default function OrganizationHeroCarousel({
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.35rem] bg-[#EFE9DF] sm:aspect-[5/4] lg:aspect-auto lg:min-h-[340px] lg:h-full">
+    <div className="relative mx-auto h-56 w-full overflow-hidden rounded-[32px] bg-[#EFE9DF] md:h-56 md:max-w-[340px] lg:h-60">
       <SafeFillImage
         src={current.src}
         alt={current.alt}
         priority={safeIndex === 0}
         className="object-cover transition-opacity duration-300"
-        sizes="(max-width: 1024px) 100vw, 48vw"
+        sizes="(max-width: 768px) 100vw, 340px"
         onFailed={() =>
           setFailedSrcs((prev) => ({ ...prev, [current.src]: true }))
         }

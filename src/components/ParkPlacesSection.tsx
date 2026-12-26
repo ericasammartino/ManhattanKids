@@ -12,30 +12,39 @@ type Props = {
 export default function ParkPlacesSection({ parkName, places }: Props) {
   if (places.length === 0) return null;
 
-  return (
-    <section className="rounded-[1.5rem] border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-            Programs
-          </h2>
-          <p className="mt-1 text-sm text-[#5A5466]">
-            {parkName.toLowerCase() === "central park"
-              ? "Playgrounds and Swedish Cottage"
-              : parkName.toLowerCase() === "riverside park"
-                ? "Playgrounds, Pier I, and Ellington in the Park"
-                : "Playgrounds"}{" "}
-            in {parkName}
-          </p>
-        </div>
-      </div>
+  const subtitle =
+    parkName.toLowerCase() === "central park"
+      ? "Playgrounds and Swedish Cottage"
+      : parkName.toLowerCase() === "riverside park"
+        ? "Playgrounds, Pier I, and Ellington in the Park"
+        : "Playgrounds";
 
-      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+  return (
+    <section>
+      <div
+        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
+        style={{ backgroundColor: "#EFE6F8" }}
+      >
+        <div className="flex items-center gap-2">
+          <MapPin className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+          <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+            Places to visit
+          </h2>
+        </div>
+        <span className="text-xs font-bold text-[#5A5466]">
+          {places.length} spot{places.length === 1 ? "" : "s"} in {parkName}
+        </span>
+      </div>
+      <p className="mb-4 text-sm text-[#6B6578]">
+        {subtitle} in {parkName}
+      </p>
+
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {places.map((place) => (
           <li key={place.slug}>
             <Link
               href={`/organizations/${place.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-[#FDFBF7] transition hover:border-[#D5C8B3] hover:bg-white hover:shadow-[0_8px_24px_rgba(29,43,75,0.07)]"
+              className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E8E1D5] bg-white transition hover:border-[#D5C8B3]"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                 {place.featuredImage ? (
