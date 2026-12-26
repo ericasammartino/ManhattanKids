@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import type { OrganizationProfile } from "@/lib/organization-profiles";
@@ -12,30 +13,39 @@ type Props = {
 export default function ParkPlacesSection({ parkName, places }: Props) {
   if (places.length === 0) return null;
 
-  return (
-    <section className="rounded-[1.5rem] border border-[#E8E1D5] bg-white p-5 shadow-[0_4px_18px_rgba(29,43,75,0.04)] sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B] sm:text-xl">
-            Programs
-          </h2>
-          <p className="mt-1 text-sm text-[#5A5466]">
-            {parkName.toLowerCase() === "central park"
-              ? "Playgrounds and Swedish Cottage"
-              : parkName.toLowerCase() === "riverside park"
-                ? "Playgrounds, Pier I, and Ellington in the Park"
-                : "Playgrounds"}{" "}
-            in {parkName}
-          </p>
-        </div>
-      </div>
+  const subtitle =
+    parkName.toLowerCase() === "central park"
+      ? "Playgrounds and Swedish Cottage"
+      : parkName.toLowerCase() === "riverside park"
+        ? "Playgrounds, Pier I, and Ellington in the Park"
+        : "Playgrounds";
 
-      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+  return (
+    <section>
+      <div
+        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
+        style={{ backgroundColor: "#EFE6F8" }}
+      >
+        <div className="flex items-center gap-2">
+          <HandDrawnIcon name="pin" className="h-5 w-5" />
+          <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+            Places to visit
+          </h2>
+        </div>
+        <span className="text-xs font-bold text-[#5A5466]">
+          {places.length} spot{places.length === 1 ? "" : "s"} in {parkName}
+        </span>
+      </div>
+      <p className="mb-4 text-sm text-[#6B6578]">
+        {subtitle} in {parkName}
+      </p>
+
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {places.map((place) => (
           <li key={place.slug}>
             <Link
               href={`/organizations/${place.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E1D5] bg-[#FDFBF7] transition hover:border-[#D5C8B3] hover:bg-white hover:shadow-[0_8px_24px_rgba(29,43,75,0.07)]"
+              className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E8E1D5] bg-white transition hover:border-[#D5C8B3]"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                 {place.featuredImage ? (
@@ -66,10 +76,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
                     {place.name}
                   </h3>
                   <p className="mt-1 flex items-start gap-1 text-xs font-medium text-[#5A5466]">
-                    <MapPin
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B86E08]"
-                      aria-hidden
-                    />
+                    <HandDrawnIcon name="pin" className="mt-0.5 h-3.5 w-3.5" />
                     <span>
                       {[place.venueType, place.crossStreets]
                         .filter(Boolean)
