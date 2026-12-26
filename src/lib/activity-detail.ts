@@ -1037,6 +1037,64 @@ export function mapsDirectionsUrl(activity: EnrichedActivity): string | null {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+export function mapsEmbedUrl(
+  activity: EnrichedActivity,
+  fallback?: {
+    address?: string | null;
+    neighborhood?: string | null;
+    borough?: string | null;
+    zipCode?: string | null;
+    crossStreets?: string | null;
+  }
+): string | null {
+  const activityStreet = nonempty(activity.location?.["Street Address"]);
+  if (activityStreet) {
+    if (/\b(new york|ny)\b/i.test(activityStreet)) {
+      return `https://maps.google.com/maps?q=${encodeURIComponent(activityStreet)}&z=15&output=embed`;
+    }
+    const parts = [
+      activityStreet,
+      nonempty(activity.location?.["Neighborhood"]),
+      nonempty(activity.location?.["Borough"]) ?? "Manhattan",
+      "NY",
+      nonempty(activity.location?.["Zip Code"]),
+    ].filter(Boolean);
+    return `https://maps.google.com/maps?q=${encodeURIComponent(parts.join(", "))}&z=15&output=embed`;
+  }
+
+  const fallbackStreet = nonempty(fallback?.address);
+  if (fallbackStreet) {
+    if (/\b(new york|ny)\b/i.test(fallbackStreet)) {
+      return `https://maps.google.com/maps?q=${encodeURIComponent(fallbackStreet)}&z=15&output=embed`;
+    }
+    const parts = [
+      fallbackStreet,
+      nonempty(fallback?.neighborhood),
+      nonempty(fallback?.borough) ?? "Manhattan",
+      "NY",
+      nonempty(fallback?.zipCode),
+    ].filter(Boolean);
+    return `https://maps.google.com/maps?q=${encodeURIComponent(parts.join(", "))}&z=15&output=embed`;
+  }
+
+  const neighborhood =
+    nonempty(activity.location?.["Neighborhood"]) ??
+    nonempty(fallback?.neighborhood);
+  const borough =
+    nonempty(activity.location?.["Borough"]) ??
+    nonempty(fallback?.borough) ??
+    "Manhattan";
+  const name =
+    nonempty(activity.location?.["Location Name"]) ??
+    nonempty(activity.organization?.["Organization Name"]);
+  const cross =
+    nonempty(activity.location?.["Cross Streets"]) ??
+    nonempty(fallback?.crossStreets);
+  const fallbackParts = [name, cross, neighborhood || "Upper West Side", borough, "NY"].filter(Boolean);
+  if (fallbackParts.length <= 2) return null;
+  return `https://maps.google.com/maps?q=${encodeURIComponent(fallbackParts.join(", "))}&z=15&output=embed`;
+}
+
 export function buildActivityDetailModel(
   activity: EnrichedActivity,
   urls: {
