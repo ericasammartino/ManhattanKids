@@ -117,6 +117,18 @@ const VISIT_ACTIVITY_TYPES = new Set([
   "workshop",
 ]);
 
+const ADVANCE_CLASS_ACTIVITY_TYPES = new Set([
+  "weekly class",
+  "class",
+  "classes",
+  "private lesson",
+  "private lessons",
+  "preschool program",
+  "afterschool program",
+  "afterschool",
+  "team / league",
+]);
+
 function splitProfileTags(value: string | string[] | null | undefined): string[] {
   if (!value) return [];
   const parts = Array.isArray(value) ? value : [value];
@@ -127,6 +139,7 @@ function splitProfileTags(value: string | string[] | null | undefined): string[]
 }
 
 let cachedDropInActivitySlugs: Set<string> | null = null;
+let cachedClassOrganizationSlugs: Set<string> | null = null;
 
 function orgSlugsWithDropInActivities(): Set<string> {
   if (cachedDropInActivitySlugs) return cachedDropInActivitySlugs;
@@ -147,6 +160,47 @@ function orgSlugsWithDropInActivities(): Set<string> {
     if (matched) slugs.add(matched.slug);
   }
   cachedDropInActivitySlugs = slugs;
+  return slugs;
+}
+
+function getClassOrganizationSlugSet(): Set<string> {
+  if (cachedClassOrganizationSlugs) return cachedClassOrganizationSlugs;
+  const slugs = new Set<string>();
+
+  for (const profile of PROFILES) {
+    const status = (profile.status ?? "").toString().trim().toLowerCase();
+    if (status && status !== "active") continue;
+
+    const linked = getLinkedActivitiesForOrganization(profile);
+    const linkedActivities = [...linked.programs, ...linked.afterschool];
+
+    if (linkedActivities.length > 0) {
+      const hasAdvanceClass = linkedActivities.some((activity) => {
+        const types = splitProfileTags(activity["Activity Type"]).map((item) =>
+          item.toLowerCase()
+        );
+        if (!types.some((type) => ADVANCE_CLASS_ACTIVITY_TYPES.has(type))) {
+          return false;
+        }
+        const reg = normalizeRegistrationLabel(
+          activity["Registration Requirement"]
+        );
+        return (
+          reg !== "No Registration Required" && reg !== "Drop-in Optional"
+        );
+      });
+      if (hasAdvanceClass) slugs.add(profile.slug);
+    } else {
+      const types = splitProfileTags(profile.activityTypes).map((item) =>
+        item.toLowerCase()
+      );
+      if (types.some((type) => ADVANCE_CLASS_ACTIVITY_TYPES.has(type))) {
+        slugs.add(profile.slug);
+      }
+    }
+  }
+
+  cachedClassOrganizationSlugs = slugs;
   return slugs;
 }
 
@@ -176,6 +230,19 @@ export function isVisitablePlace(profile: OrganizationProfile): boolean {
 
 export function getVisitablePlaces(): OrganizationProfile[] {
   return PROFILES.filter(isVisitablePlace);
+}
+
+/**
+ * Studios, schools, and programs where families sign up for classes in advance
+ * rather than simply dropping in. May overlap with visitable places when an
+ * organization offers both drop-in play/visits and advance-registration classes.
+ */
+export function isClassOrganization(profile: OrganizationProfile): boolean {
+  return getClassOrganizationSlugSet().has(profile.slug);
+}
+
+export function getClassOrganizations(): OrganizationProfile[] {
+  return PROFILES.filter(isClassOrganization);
 }
 
 export function getOrganizationSlugs(): string[] {

@@ -7,6 +7,7 @@ import {
   type ActivityFilters,
 } from "@/lib/activity-filters";
 import {
+  getClassOrganizations,
   getOrganizationProfiles,
   getVisitablePlaces,
 } from "@/lib/organization-profiles";
@@ -90,7 +91,17 @@ export default async function Home({ searchParams }: Props) {
   const homeCalendarEvents = getDailyActivityListings();
   const holidayCamps = getHomeHolidayCamps();
   const afterschoolActivities = getHomeAfterschoolActivities();
-  const homePlaces = shuffleForDay(getVisitablePlaces(), calendarDayKey());
+  const dayKey = calendarDayKey();
+  const homePlaces = shuffleForDay(getVisitablePlaces(), dayKey);
+  const previewPlaceSlugs = new Set(homePlaces.slice(0, 3).map((p) => p.slug));
+  const shuffledClasses = shuffleForDay(
+    getClassOrganizations(),
+    `${dayKey}:classes`
+  );
+  const homeClasses = [
+    ...shuffledClasses.filter((org) => !previewPlaceSlugs.has(org.slug)),
+    ...shuffledClasses.filter((org) => previewPlaceSlugs.has(org.slug)),
+  ];
   const searched = Array.isArray(params.searched)
     ? params.searched[0]
     : params.searched;
@@ -214,6 +225,19 @@ export default async function Home({ searchParams }: Props) {
                 seeAllHref="/organizations"
                 seeAllLabel="See all"
                 places={homePlaces}
+                previewCount={3}
+              />
+            </div>
+          )}
+
+          {homeClasses.length > 0 && (
+            <div id="classes" className="scroll-mt-20 pb-8 md:pb-10">
+              <HomePlacesStripSection
+                title="Explore classes on the UWS"
+                headingId="home-classes-heading"
+                seeAllHref="/classes"
+                seeAllLabel="See all"
+                places={homeClasses}
                 previewCount={3}
               />
             </div>
