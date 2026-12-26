@@ -168,6 +168,10 @@ export const ORG_LOGOS: Record<string, string> = {
   Shuffles: "/logos/shuffles-nyc.png",
   "The Marjorie S Deane Little Theater": "/logos/ymca.png",
   "Wise Wonder Enrichment": "/logos/wise-wonder.png",
+  SwimJim: "/logos/swimjim.png",
+  "Take Me To The Water Swim School":
+    "/logos/take-me-to-the-water-swim-school.png",
+  "Take Me To The Water": "/logos/take-me-to-the-water-swim-school.png",
 };
 
 function normalizeOrgName(name: string): string {
