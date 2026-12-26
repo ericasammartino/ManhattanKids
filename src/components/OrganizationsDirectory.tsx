@@ -1,10 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Building2,
+  ChevronDown,
   Clock,
   MapPin,
   Sun,
@@ -14,6 +22,12 @@ import {
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
+import type { StartTimeBucket } from "@/lib/activity-filters";
+import {
+  PRICE_OPTIONS,
+  TIME_OF_DAY_OPTIONS,
+  type PriceBucket,
+} from "@/lib/filter-options";
 import { filterOrganizations } from "@/lib/org-filters";
 import {
   formatDaysOpenSummary,
@@ -33,348 +47,424 @@ type Props = {
   reviewSummaries: Record<string, OrganizationReviewSummary>;
 };
 
-const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => age);
+type MenuId = "age" | "day" | "time" | "where" | "interest" | "price";
 
-const GOOD_TO_KNOW_OPTIONS = [
-  { id: "stroller", label: "Stroller accessible", match: ["stroller accessible"] },
-  { id: "wheelchair", label: "Wheelchair accessible", match: ["wheelchair accessible"] },
-  { id: "changing", label: "Changing table", match: ["changing table"] },
-  { id: "restrooms", label: "Restrooms", match: ["restrooms", "family restroom"] },
-  { id: "food", label: "Food available", match: ["food available"] },
-  {
-    id: "sensory",
-    label: "Sensory-friendly",
-    match: ["sensory-friendly", "sensory-friendly options", "sensory kits"],
-  },
-] as const;
+const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
+  value: age,
+  label: age === 0 ? "Under 1" : String(age),
+}));
 
-function placeHasGoodToKnow(
-  org: OrganizationProfile,
-  option: (typeof GOOD_TO_KNOW_OPTIONS)[number]
-): boolean {
-  const hay = [...org.amenities, ...org.kidFriendlyFeatures].map((item) =>
-    item.toLowerCase()
-  );
-  return option.match.some((needle) =>
-    hay.some((item) => item.includes(needle))
-  );
+const DAY_SHORT: Record<string, string> = {
+  Monday: "Mon",
+  Tuesday: "Tue",
+  Wednesday: "Wed",
+  Thursday: "Thu",
+  Friday: "Fri",
+  Saturday: "Sat",
+  Sunday: "Sun",
+};
+
+const PLACES_TIME_OPTIONS = TIME_OF_DAY_OPTIONS.map((option) =>
+  option.id === "afterschool" ? { ...option, label: "Afternoon" } : option
+);
+
+function chipLabel(base: string, values: string[]): string {
+  if (values.length === 0) return base;
+  if (values.length === 1) return values[0];
+  return `${values.length} selected`;
 }
 
 export default function OrganizationsDirectory({
   organizations,
   reviewSummaries,
 }: Props) {
+  const baseId = useId();
+  const rootRef = useRef<HTMLElement>(null);
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
-  const [category, setCategory] = useState("all");
-  const [venueType, setVenueType] = useState("all");
-  const [setting, setSetting] = useState("all");
-  const [age, setAge] = useState("all");
-  const [locationBand, setLocationBand] = useState("all");
-  const [day, setDay] = useState("all");
-  const [freeOnly, setFreeOnly] = useState(false);
-  const [goodToKnow, setGoodToKnow] = useState<string[]>([]);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [ages, setAges] = useState<number[]>([]);
+  const [days, setDays] = useState<string[]>([]);
+  const [startTimes, setStartTimes] = useState<StartTimeBucket[]>([]);
+  const [locationBands, setLocationBands] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [prices, setPrices] = useState<PriceBucket[]>([]);
 
-  const venueTypes = useMemo(() => {
-    const values = new Set<string>();
-    for (const org of organizations) {
-      for (const part of (org.venueType ?? "").split(",")) {
-        const trimmed = part.trim();
-        if (trimmed) values.add(trimmed);
-      }
-    }
-    return [...values].sort((a, b) => a.localeCompare(b, "en"));
-  }, [organizations]);
+  useEffect(() => {
+    if (!openMenu) return;
+    const onDoc = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenu]);
 
   const interestOptions = useMemo(() => {
-    const present = new Set(
-      organizations.flatMap((org) => org.categories)
-    );
+    const present = new Set(organizations.flatMap((org) => org.categories));
     return PRIMARY_CATEGORIES.filter((item) => present.has(item));
   }, [organizations]);
 
   const filtered = useMemo(() => {
-    const next = filterOrganizations(organizations, {
+    return filterOrganizations(organizations, {
       search: submittedSearch,
-      category,
-      venueTypes: venueType === "all" ? [] : [venueType],
-      settings: setting === "all" ? [] : [setting],
-      age: age === "all" ? null : Number(age),
-      locationBands: locationBand === "all" ? [] : [locationBand],
-      day,
-      freeAdmission: freeOnly,
+      ages,
+      days,
+      startTimes,
+      locationBands,
+      categories,
+      prices,
     });
-    if (goodToKnow.length === 0) return next;
-    return next.filter((org) =>
-      goodToKnow.every((id) => {
-        const option = GOOD_TO_KNOW_OPTIONS.find((item) => item.id === id);
-        return option ? placeHasGoodToKnow(org, option) : true;
-      })
-    );
   }, [
     organizations,
     submittedSearch,
-    category,
-    venueType,
-    setting,
-    age,
-    locationBand,
-    day,
-    freeOnly,
-    goodToKnow,
+    ages,
+    days,
+    startTimes,
+    locationBands,
+    categories,
+    prices,
   ]);
 
   const hasFilters =
     Boolean(search.trim()) ||
     Boolean(submittedSearch.trim()) ||
-    category !== "all" ||
-    venueType !== "all" ||
-    setting !== "all" ||
-    age !== "all" ||
-    locationBand !== "all" ||
-    day !== "all" ||
-    freeOnly ||
-    goodToKnow.length > 0;
+    ages.length > 0 ||
+    days.length > 0 ||
+    startTimes.length > 0 ||
+    locationBands.length > 0 ||
+    categories.length > 0 ||
+    prices.length > 0;
 
   function clearFilters() {
+    setOpenMenu(null);
     setSearch("");
     setSubmittedSearch("");
-    setCategory("all");
-    setVenueType("all");
-    setSetting("all");
-    setAge("all");
-    setLocationBand("all");
-    setDay("all");
-    setFreeOnly(false);
-    setGoodToKnow([]);
-    setMoreOpen(false);
+    setAges([]);
+    setDays([]);
+    setStartTimes([]);
+    setLocationBands([]);
+    setCategories([]);
+    setPrices([]);
   }
 
-  const selectClass =
-    "rounded-full border border-[#DDD6CA] bg-white px-3 py-2 text-[13px] font-semibold text-[#1D2B4B] focus:border-[#1D2B4B]/50 focus:outline-none focus:ring-2 focus:ring-[#F6B346]/35";
+  function toggleMenu(id: MenuId) {
+    setOpenMenu((prev) => (prev === id ? null : id));
+  }
+
+  const ageLabel =
+    ages.length === 0
+      ? "Age"
+      : ages.length === 1
+        ? ages[0] === 0
+          ? "Under 1"
+          : `Age ${ages[0]}`
+        : `${ages.length} ages`;
+
+  const dayLabel = chipLabel(
+    "Day",
+    days.map((day) => DAY_SHORT[day] ?? day)
+  );
+  const timeLabel = chipLabel(
+    "Time",
+    startTimes.map(
+      (id) => PLACES_TIME_OPTIONS.find((opt) => opt.id === id)?.label ?? id
+    )
+  );
+  const whereLabel = chipLabel(
+    "Where",
+    locationBands.map(
+      (id) => LOCATION_BANDS.find((band) => band.id === id)?.label ?? id
+    )
+  );
+  const interestLabel = chipLabel("Interest", categories);
+  const priceLabel = chipLabel(
+    "Price",
+    prices.map(
+      (id) => PRICE_OPTIONS.find((option) => option.id === id)?.label ?? id
+    )
+  );
 
   return (
     <div>
-      <form
-        className="mt-6 rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
-        role="search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setSubmittedSearch(search.trim());
-        }}
-      >
-        <label className="sr-only" htmlFor="places-search">
-          Search places
-        </label>
-        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
-          <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/icons/hero-search.png"
-              alt=""
-              className="h-5 w-5 shrink-0 object-contain"
-            />
-            <input
-              id="places-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search places to visit..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
-              autoComplete="off"
-            />
+      <section ref={rootRef} aria-label="Search places to visit" className="mt-6">
+        <form
+          className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setOpenMenu(null);
+            setSubmittedSearch(search.trim());
+          }}
+        >
+          <label className="sr-only" htmlFor="places-search">
+            Search places
+          </label>
+          <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icons/hero-search.png"
+                alt=""
+                className="h-5 w-5 shrink-0 object-contain"
+              />
+              <input
+                id="places-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search places to visit..."
+                className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                autoComplete="off"
+              />
+            </div>
+            {submittedSearch && search.trim() === submittedSearch ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setSearch("");
+                  setSubmittedSearch("");
+                }}
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/hero-search-clear-gold.png"
+                  alt=""
+                  className="h-5 w-5 object-contain brightness-[0.58] contrast-125"
+                />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+              >
+                Search
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/icons/hero-search-arrow.png"
+                  alt=""
+                  className="h-[18px] w-[18px] object-contain"
+                />
+              </button>
+            )}
           </div>
-          {submittedSearch && search.trim() === submittedSearch ? (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => {
-                setSearch("");
-                setSubmittedSearch("");
-              }}
-              className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
+
+          <div className="mt-3 flex flex-wrap gap-2">
+            <FilterChip
+              id={`${baseId}-age`}
+              label={ageLabel}
+              open={openMenu === "age"}
+              active={ages.length > 0}
+              onClick={() => toggleMenu("age")}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/icons/hero-search-clear-gold.png"
-                alt=""
-                className="h-5 w-5 object-contain brightness-[0.58] contrast-125"
-              />
-            </button>
-          ) : (
-            <button
-              type="submit"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+              <MenuButton onClick={() => setAges([])}>All ages</MenuButton>
+              <div className="flex flex-wrap gap-1.5 p-1">
+                {AGE_OPTIONS.map((opt) => {
+                  const active = ages.includes(opt.value);
+                  return (
+                    <ChoicePill
+                      key={opt.value}
+                      active={active}
+                      onClick={() =>
+                        setAges((prev) => {
+                          const next = active
+                            ? prev.filter((item) => item !== opt.value)
+                            : [...prev, opt.value];
+                          next.sort((a, b) => a - b);
+                          return next;
+                        })
+                      }
+                    >
+                      {opt.label}
+                    </ChoicePill>
+                  );
+                })}
+              </div>
+            </FilterChip>
+
+            <FilterChip
+              id={`${baseId}-day`}
+              label={dayLabel}
+              open={openMenu === "day"}
+              active={days.length > 0}
+              onClick={() => toggleMenu("day")}
             >
-              Search
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/icons/hero-search-arrow.png"
-                alt=""
-                className="h-[18px] w-[18px] object-contain"
-              />
-            </button>
-          )}
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <select
-            aria-label="Type of place"
-            value={venueType}
-            onChange={(event) => setVenueType(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Type of place</option>
-            {venueTypes.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Interest"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Interest</option>
-            {interestOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Age"
-            value={age}
-            onChange={(event) => setAge(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Age</option>
-            {AGE_OPTIONS.map((item) => (
-              <option key={item} value={item}>
-                {item === 0 ? "Under 1" : `Age ${item}`}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Where"
-            value={locationBand}
-            onChange={(event) => setLocationBand(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Where</option>
-            {LOCATION_BANDS.map((band) => (
-              <option key={band.id} value={band.id}>
-                {band.label}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Indoor or outdoor"
-            value={setting}
-            onChange={(event) => setSetting(event.target.value)}
-            className={selectClass}
-          >
-            <option value="all">Indoor/Outdoor</option>
-            <option value="Indoor">Indoor</option>
-            <option value="Outdoor">Outdoor</option>
-          </select>
-          <button
-            type="button"
-            aria-pressed={freeOnly}
-            onClick={() => setFreeOnly((value) => !value)}
-            className={`rounded-full border px-3.5 py-2 text-[13px] font-bold transition-colors ${
-              freeOnly
-                ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                : "border-[#DDD6CA] bg-white text-[#1D2B4B] hover:border-[#C7BEB0]"
-            }`}
-          >
-            Free
-          </button>
-          <div className="relative">
-            <button
-              type="button"
-              aria-expanded={moreOpen}
-              onClick={() => setMoreOpen((value) => !value)}
-              className={`rounded-full border px-3.5 py-2 text-[13px] font-semibold ${
-                moreOpen || day !== "all" || goodToKnow.length > 0
-                  ? "border-[#292336]/35 bg-white text-[#292336]"
-                  : "border-[#EAE1D4] bg-white text-[#292336]"
-              }`}
+              <MenuButton onClick={() => setDays([])}>Any day</MenuButton>
+              <div className="flex flex-wrap gap-1.5 p-2">
+                {DAYS_OF_WEEK.map((day) => {
+                  const active = days.includes(day);
+                  return (
+                    <ChoicePill
+                      key={day}
+                      active={active}
+                      onClick={() =>
+                        setDays((prev) =>
+                          active
+                            ? prev.filter((item) => item !== day)
+                            : [...prev, day]
+                        )
+                      }
+                    >
+                      {DAY_SHORT[day] ?? day}
+                    </ChoicePill>
+                  );
+                })}
+              </div>
+            </FilterChip>
+
+            <FilterChip
+              id={`${baseId}-time`}
+              label={timeLabel}
+              open={openMenu === "time"}
+              active={startTimes.length > 0}
+              onClick={() => toggleMenu("time")}
+              menuAlign="end"
             >
-              More Filters
-            </button>
-            {moreOpen ? (
-              <div className="absolute left-0 z-[60] mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E7E1D6] bg-white p-3 shadow-[0_12px_28px_rgba(41,35,54,0.08)]">
-                <p className="px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
-                  Open on
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {DAYS_OF_WEEK.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => setDay((current) => (current === item ? "all" : item))}
-                      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
-                        day === item
-                          ? "border-[#292336] bg-[#292336] text-white"
-                          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
+              <MenuButton onClick={() => setStartTimes([])}>Any time</MenuButton>
+              {PLACES_TIME_OPTIONS.map((option) => {
+                const active = startTimes.includes(option.id as StartTimeBucket);
+                return (
+                  <MenuButton
+                    key={option.id}
+                    active={active}
+                    onClick={() =>
+                      setStartTimes((prev) =>
+                        active
+                          ? prev.filter((id) => id !== option.id)
+                          : [...prev, option.id as StartTimeBucket]
+                      )
+                    }
+                  >
+                    <span className="block">{option.label}</span>
+                    <span
+                      className={`mt-0.5 block text-[11px] font-medium ${
+                        active ? "text-white/70" : "text-[#8A8494]"
                       }`}
                     >
-                      {item.slice(0, 3)}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-3 px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
-                  Good to know
-                </p>
-                <div className="mt-2 space-y-1">
-                  {GOOD_TO_KNOW_OPTIONS.map((option) => {
-                    const checked = goodToKnow.includes(option.id);
-                    return (
-                      <label
-                        key={option.id}
-                        className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-[#F7F3EC]"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() =>
-                            setGoodToKnow((current) =>
-                              checked
-                                ? current.filter((id) => id !== option.id)
-                                : [...current, option.id]
-                            )
-                          }
-                          className="accent-[#292336]"
-                        />
-                        <span className="text-sm font-semibold text-[#292336]">
-                          {option.label}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
+                      {option.hint}
+                    </span>
+                  </MenuButton>
+                );
+              })}
+            </FilterChip>
+
+            <FilterChip
+              id={`${baseId}-where`}
+              label={whereLabel}
+              open={openMenu === "where"}
+              active={locationBands.length > 0}
+              onClick={() => toggleMenu("where")}
+            >
+              <MenuButton onClick={() => setLocationBands([])}>
+                Entire UWS
+              </MenuButton>
+              <div className="flex flex-wrap gap-1.5 p-1">
+                {LOCATION_BANDS.map((band) => {
+                  const active = locationBands.includes(band.id);
+                  return (
+                    <ChoicePill
+                      key={band.id}
+                      active={active}
+                      onClick={() =>
+                        setLocationBands((prev) =>
+                          active
+                            ? prev.filter((item) => item !== band.id)
+                            : [...prev, band.id]
+                        )
+                      }
+                    >
+                      {band.label}
+                    </ChoicePill>
+                  );
+                })}
               </div>
+            </FilterChip>
+
+            <FilterChip
+              id={`${baseId}-interest`}
+              label={interestLabel}
+              open={openMenu === "interest"}
+              active={categories.length > 0}
+              onClick={() => toggleMenu("interest")}
+            >
+              <MenuButton onClick={() => setCategories([])}>
+                Any interest
+              </MenuButton>
+              <div className="flex flex-wrap gap-1.5 p-1">
+                {interestOptions.map((category) => {
+                  const active = categories.includes(category);
+                  return (
+                    <ChoicePill
+                      key={category}
+                      active={active}
+                      onClick={() =>
+                        setCategories((prev) =>
+                          active
+                            ? prev.filter((item) => item !== category)
+                            : [...prev, category]
+                        )
+                      }
+                    >
+                      {category}
+                    </ChoicePill>
+                  );
+                })}
+              </div>
+            </FilterChip>
+
+            <FilterChip
+              id={`${baseId}-price`}
+              label={priceLabel}
+              open={openMenu === "price"}
+              active={prices.length > 0}
+              onClick={() => toggleMenu("price")}
+            >
+              <MenuButton onClick={() => setPrices([])}>Any price</MenuButton>
+              {PRICE_OPTIONS.map((option) => {
+                const active = prices.includes(option.id);
+                return (
+                  <MenuButton
+                    key={option.id}
+                    active={active}
+                    onClick={() =>
+                      setPrices((prev) =>
+                        active
+                          ? prev.filter((id) => id !== option.id)
+                          : [...prev, option.id as PriceBucket]
+                      )
+                    }
+                  >
+                    {option.label}
+                  </MenuButton>
+                );
+              })}
+            </FilterChip>
+
+            {hasFilters ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3.5 py-2 text-[13px] font-bold text-[#292336] hover:border-[#292336]/45"
+              >
+                Clear filters
+              </button>
             ) : null}
           </div>
-          {hasFilters && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="px-2 py-2 text-[13px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
-        <p className="mt-3 text-[13px] font-semibold text-[#6B6578]">
-          {filtered.length}{" "}
-          {filtered.length === 1 ? "place" : "places"}
-          {submittedSearch.trim() ? ` matching “${submittedSearch.trim()}”` : ""}
-        </p>
-      </form>
+        </form>
+      </section>
+
+      <p className="mt-5 text-[13px] font-semibold text-[#6B6578]">
+        {filtered.length} {filtered.length === 1 ? "place" : "places"}
+        {submittedSearch.trim() ? ` matching “${submittedSearch.trim()}”` : ""}
+      </p>
 
       {filtered.length === 0 ? (
         <p className="mt-7 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
@@ -588,5 +678,98 @@ export default function OrganizationsDirectory({
         </div>
       )}
     </div>
+  );
+}
+
+function FilterChip({
+  id,
+  label,
+  open,
+  active,
+  onClick,
+  menuAlign = "start",
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  active: boolean;
+  onClick: () => void;
+  menuAlign?: "start" | "end";
+  children: ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={onClick}
+        className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+          active || open
+            ? "border-[#292336]/35"
+            : "border-[#EAE1D4] hover:border-[#D3CBBE]"
+        }`}
+      >
+        <span>{label}</span>
+        <ChevronDown className="h-3.5 w-3.5 text-[#292336]/65" aria-hidden />
+      </button>
+      {open ? (
+        <div
+          id={id}
+          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+            menuAlign === "end" ? "right-0" : "left-0"
+          }`}
+        >
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function MenuButton({
+  children,
+  onClick,
+  active = false,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  active?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
+        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#F7F3EC]"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+function ChoicePill({
+  children,
+  active,
+  onClick,
+}: {
+  children: ReactNode;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+        active
+          ? "border-[#292336] bg-[#292336] text-white"
+          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
+      }`}
+    >
+      {children}
+    </button>
   );
 }

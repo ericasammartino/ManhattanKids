@@ -5,6 +5,7 @@ import {
   isAfterschoolProgram,
   normalizeSearchText,
 } from "@/lib/data";
+import { normalizeRegistrationLabel } from "@/lib/registration";
 import { DAYS_OF_WEEK, formatDayRange } from "@/lib/taxonomy";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
@@ -101,13 +102,19 @@ const VISIT_VENUE_TYPES = new Set([
 ]);
 
 const VISIT_ACTIVITY_TYPES = new Set([
-  "open play",
   "drop-in class",
   "drop in class",
-  "ongoing attraction",
+  "drop-in",
+  "event",
+  "events",
   "exhibit",
-  "tour",
+  "facility rental",
   "movie screening",
+  "ongoing attraction",
+  "open play",
+  "performance",
+  "tour",
+  "workshop",
 ]);
 
 function splitProfileTags(value: string | string[] | null | undefined): string[] {
@@ -119,9 +126,33 @@ function splitProfileTags(value: string | string[] | null | undefined): string[]
     .filter(Boolean);
 }
 
+let cachedDropInActivitySlugs: Set<string> | null = null;
+
+function orgSlugsWithDropInActivities(): Set<string> {
+  if (cachedDropInActivitySlugs) return cachedDropInActivitySlugs;
+  const slugs = new Set<string>();
+  for (const activity of omitPastDatedEvents(getEnrichedActivities())) {
+    const status = (activity.Status ?? "").trim().toLowerCase();
+    if (status && status !== "active") continue;
+    const types = splitProfileTags(activity["Activity Type"]).map((item) =>
+      item.toLowerCase()
+    );
+    const reg = normalizeRegistrationLabel(activity["Registration Requirement"]);
+    const hasDropInOption =
+      types.some((type) => VISIT_ACTIVITY_TYPES.has(type)) ||
+      reg === "No Registration Required" ||
+      reg === "Drop-in Optional";
+    if (!hasDropInOption) continue;
+    const matched = getOrganizationProfileForActivity(activity);
+    if (matched) slugs.add(matched.slug);
+  }
+  cachedDropInActivitySlugs = slugs;
+  return slugs;
+}
+
 /**
- * Places families can visit without enrolling in an ongoing class.
- * Studios and schools that only offer enrollment stay off the Places list.
+ * Places families can visit or drop in at — every active organization that
+ * isn't exclusively for weekly/enrollment classes.
  */
 export function isVisitablePlace(profile: OrganizationProfile): boolean {
   const status = (profile.status ?? "").toString().trim().toLowerCase();
@@ -138,7 +169,9 @@ export function isVisitablePlace(profile: OrganizationProfile): boolean {
   if (types.some((type) => VISIT_ACTIVITY_TYPES.has(type))) return true;
 
   const cost = (profile.costStructure ?? "").toLowerCase();
-  return /\bvisit\b/.test(cost);
+  if (/\bvisit\b/.test(cost)) return true;
+
+  return orgSlugsWithDropInActivities().has(profile.slug);
 }
 
 export function getVisitablePlaces(): OrganizationProfile[] {

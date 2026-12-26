@@ -1,9 +1,14 @@
 import type { FilterState } from "@/lib/data";
 import { activityTypeMatchesFilter, normalizeSearchText } from "@/lib/data";
 import { locationBandIdFromCrossStreets } from "@/lib/location-bands";
-import type { PriceBucket } from "@/lib/filter-options";
+import {
+  TIME_OF_DAY_OPTIONS,
+  type PriceBucket,
+} from "@/lib/filter-options";
+import type { StartTimeBucket } from "@/lib/activity-filters";
 import { resolveWhenPreset } from "@/lib/when-presets";
 import {
+  buildWeeklyHoursRows,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import { DAYS_OF_WEEK, normalizePrimaryCategory } from "@/lib/taxonomy";
@@ -38,36 +43,79 @@ function orgMatchesSearch(org: OrganizationProfile, query: string): boolean {
 function orgMatchesAge(org: OrganizationProfile, age: number): boolean {
   const min = org.minimumAge;
   const max = org.maximumAge;
-  if (min === null && max === null) return false;
+  if (min === null && max === null) return true;
   if (min !== null && age < min) return false;
   if (max !== null && age > max) return false;
   return true;
 }
 
+function parseTimeToken(
+  token: string,
+  fallbackMeridiem?: string
+): number | null {
+  const lower = token.trim().toLowerCase();
+  if (!lower) return null;
+  if (lower === "dawn") return 6 * 60;
+  if (lower === "noon") return 12 * 60;
+  if (lower === "dusk" || lower === "sunset") return 19 * 60;
+  if (lower === "midnight") return 24 * 60;
+  const match = lower.match(/^(\d{1,2})(?::(\d{2}))?\s*([ap]m)?$/);
+  if (!match) return null;
+  let hoursN = Number(match[1]);
+  const minutesN = match[2] ? Number(match[2]) : 0;
+  const meridiem = (match[3] || fallbackMeridiem)?.toLowerCase();
+  if (meridiem === "pm" && hoursN < 12) hoursN += 12;
+  if (meridiem === "am" && hoursN === 12) hoursN = 0;
+  return hoursN * 60 + minutesN;
+}
+
+const TIME_TOKEN_RE =
+  /(?:dawn|noon|dusk|sunset|midnight|\d{1,2}(?::\d{2})?\s*(?:[ap]m)?)/i;
+
 function parseHourRange(
   hours: string | null | undefined
 ): { open: number; close: number } | null {
   if (!hours) return null;
-  const m = hours.match(
-    /(\d{1,2})(?::(\d{2}))?\s*([AaPp][Mm])?\s*[-–—to]+\s*(\d{1,2})(?::(\d{2}))?\s*([AaPp][Mm])?/
+  const rangeRe = new RegExp(
+    `(${TIME_TOKEN_RE.source})\\s*(?:[-–—]|\\bto\\b)\\s*(${TIME_TOKEN_RE.source})`,
+    "i"
   );
+  const m = hours.match(rangeRe);
   if (!m) return null;
-  const toMins = (
-    h: string,
-    min: string | undefined,
-    mer: string | undefined
-  ) => {
-    let hoursN = Number(h);
-    const minutesN = min ? Number(min) : 0;
-    const meridiem = mer?.toLowerCase();
-    if (meridiem === "pm" && hoursN < 12) hoursN += 12;
-    if (meridiem === "am" && hoursN === 12) hoursN = 0;
-    return hoursN * 60 + minutesN;
-  };
-  return {
-    open: toMins(m[1], m[2], m[3] || m[6]),
-    close: toMins(m[4], m[5], m[6] || m[3]),
-  };
+  const startMer = m[1].match(/[ap]m/i)?.[0];
+  const endMer = m[2].match(/[ap]m/i)?.[0];
+  const open = parseTimeToken(m[1], endMer);
+  const closeRaw = parseTimeToken(m[2], startMer);
+  if (open === null || closeRaw === null) return null;
+  const close = closeRaw <= open ? 24 * 60 : closeRaw;
+  return { open, close };
+}
+
+function orgMatchesStartTimes(
+  org: OrganizationProfile,
+  startTimes: StartTimeBucket[],
+  effectiveDays: string[]
+): boolean {
+  if (!org.hoursOfOperation) return false;
+  const rows = buildWeeklyHoursRows(org).filter((row) => {
+    if (row.isClosed) return false;
+    if (effectiveDays.length > 0 && !effectiveDays.includes(row.day)) {
+      return false;
+    }
+    return true;
+  });
+  const ranges = rows
+    .map((row) => parseHourRange(row.label))
+    .filter((r): r is { open: number; close: number } => r !== null);
+  if (ranges.length === 0) return false;
+
+  return startTimes.some((bucketId) => {
+    const bucket = TIME_OF_DAY_OPTIONS.find((opt) => opt.id === bucketId);
+    if (!bucket) return false;
+    return ranges.some(
+      (range) => range.open < bucket.endMin && range.close > bucket.startMin
+    );
+  });
 }
 
 export function orgIsOpenNow(
@@ -95,11 +143,10 @@ function orgMatchesPrice(
   const isFree =
     admission.includes("free") || org.costStructure?.toLowerCase() === "free";
   if (bucket === "free") return Boolean(isFree);
-  if (isFree) return false;
-  const nums = [...admission.matchAll(/\$?\s*(\d+(?:\.\d+)?)/g)].map((m) =>
+  const nums = [...admission.matchAll(/\$\s*(\d+(?:\.\d+)?)/g)].map((m) =>
     Number(m[1])
   );
-  if (nums.length === 0) return true;
+  if (nums.length === 0) return false;
   const min = Math.min(...nums);
   if (bucket === "under-25") return min > 0 && min < 25;
   if (bucket === "25-75") return min >= 25 && min <= 75;
@@ -208,6 +255,16 @@ export function filterOrganizations(
     const effectiveDays = days.length > 0 ? days : when.days;
     if (effectiveDays.length > 0 && org.daysOpen.length > 0) {
       if (!effectiveDays.some((d) => org.daysOpen.includes(d))) return false;
+    }
+
+    const startTimes =
+      filters.startTimes && filters.startTimes.length > 0
+        ? filters.startTimes
+        : filters.startTime && filters.startTime !== "all"
+          ? [filters.startTime]
+          : [];
+    if (startTimes.length > 0) {
+      if (!orgMatchesStartTimes(org, startTimes, effectiveDays)) return false;
     }
 
     if (filters.prices && filters.prices.length > 0) {

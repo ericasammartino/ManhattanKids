@@ -1,24 +1,30 @@
 import { Suspense } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getEnrichedActivities } from "@/lib/data";
 import {
   resolveActivityFilters,
   type ActivityFilters,
 } from "@/lib/activity-filters";
-import { getOrganizationProfiles } from "@/lib/organization-profiles";
+import {
+  getOrganizationProfiles,
+  getVisitablePlaces,
+} from "@/lib/organization-profiles";
 import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import {
   getHomeAfterschoolActivities,
   getHomeHolidayCamps,
-  getHomeHolidayHappenings,
 } from "@/lib/home-activity-sections";
 import {
   getDailyActivityListings,
   omitPastDatedEvents,
 } from "@/lib/upcoming-events";
+import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import QuickShortcuts from "@/components/QuickShortcuts";
 import HomeCompactSearch from "@/components/HomeCompactSearch";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
+import HomePlacesStripSection from "@/components/HomePlacesStripSection";
 import HomeWeekList from "@/components/HomeWeekList";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import { toClientActivities } from "@/lib/client-catalog";
@@ -82,9 +88,9 @@ export default async function Home({ searchParams }: Props) {
     defaultNeighborhood: "all",
   });
   const homeCalendarEvents = getDailyActivityListings();
-  const holidayHappenings = getHomeHolidayHappenings();
   const holidayCamps = getHomeHolidayCamps();
   const afterschoolActivities = getHomeAfterschoolActivities();
+  const homePlaces = shuffleForDay(getVisitablePlaces(), calendarDayKey());
   const searched = Array.isArray(params.searched)
     ? params.searched[0]
     : params.searched;
@@ -170,21 +176,6 @@ export default async function Home({ searchParams }: Props) {
             </div>
           )}
 
-          {holidayHappenings.length > 0 && (
-            <div className="pb-8 md:pb-10">
-              <HomeActivityStripSection
-                title="Holiday Happenings"
-                headingId="home-holiday-happenings-heading"
-                seeAllHref="/holiday-events"
-                seeAllLabel="See all"
-                activities={holidayHappenings}
-                emptyLabel="No holiday happenings listed yet."
-                previewCount={3}
-                variant="photo"
-              />
-            </div>
-          )}
-
           {holidayCamps.length > 0 && (
             <div className="pb-8 md:pb-10">
               <HomeActivityStripSection
@@ -214,18 +205,48 @@ export default async function Home({ searchParams }: Props) {
               />
             </div>
           )}
+
+          {homePlaces.length > 0 && (
+            <div id="programs" className="scroll-mt-20 pb-8 md:pb-10">
+              <HomePlacesStripSection
+                title="Explore places to visit on the UWS"
+                headingId="home-places-heading"
+                seeAllHref="/organizations"
+                seeAllLabel="See all"
+                places={homePlaces}
+                previewCount={3}
+              />
+            </div>
+          )}
         </>
       )}
 
-      {showResultsUnderSearch ? null : (
-        <HomeResults
-          activities={activities}
-          organizations={organizations}
-          reviewSummaries={reviewSummaries}
-          initialFilters={initialFilters}
-          includeActivities={false}
-        />
-      )}
+      <section
+        aria-labelledby="home-about-mom-heading"
+        className="mx-auto max-w-6xl px-5 pt-4 md:px-6"
+      >
+        <div className="rounded-[1.5rem] border border-[#E8E1D5] bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
+          <h2
+            id="home-about-mom-heading"
+            className="font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl"
+          >
+            Made by an Upper West Side mom
+          </h2>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#292336]/80 sm:text-[16px]">
+            Made by an Upper West Side mom who loves how much there is to do
+            here, and was overwhelmed trying to keep track of it all.
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] underline decoration-[#F6B346] underline-offset-4 transition-colors hover:text-[#B85B2D]"
+            >
+              Read my story
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
