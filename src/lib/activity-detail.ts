@@ -8,6 +8,7 @@ import {
   resolveSessionOccurrenceDay,
   sessionCalendarDay,
   sessionOccursOnCalendarDay,
+  sessionRepeatsWeekly,
   sessionStartTimeMinutes,
   todayCalendarDay,
   type CalendarDay,
@@ -20,6 +21,21 @@ import {
 import type { EnrichedActivity, Session } from "@/types";
 
 const DROP_IN_TYPES = new Set([
+  "Open Play",
+  "Ongoing Attraction",
+  "Exhibit",
+  "Drop-in Class",
+  "Drop-In Class",
+]);
+
+const CAMP_TYPES = new Set(["Camp", "Summer Camp", "School Break Camp"]);
+
+const ONE_OFF_CLASS_TYPES = new Set([
+  "Event",
+  "Performance",
+  "Open House / Info Session",
+  "Birthday Party",
+  "Facility Rental",
   "Open Play",
   "Ongoing Attraction",
   "Exhibit",
@@ -76,14 +92,24 @@ export type ClassDateRow = {
   statusLabel: string | null;
 };
 
+export type ClassScheduleRow = {
+  id: string;
+  dayLabel: string;
+  timeLabel: string | null;
+  durationLabel: string | null;
+  ageLabel: string | null;
+};
+
 export type ActivityDetailModel = {
   layout: ActivityDetailLayout;
+  ongoingClass: boolean;
   facts: ActivityFactTile[];
   inviteLine: string | null;
   weekDays: WeekDayStatus[];
   whenToGo: WhenToGoRow[];
   scheduleNote: string | null;
   classDates: ClassDateRow[];
+  classSchedule: ClassScheduleRow[];
   goodToKnow: GoodToKnowCard[];
   visitSticker: string | null;
   priceHeadline: string | null;
@@ -639,6 +665,95 @@ function availabilityLabel(session: Session): string | null {
   return raw;
 }
 
+function isOngoingClass(
+  activity: EnrichedActivity,
+  sessions: Session[]
+): boolean {
+  if (activityDetailLayout(activity) !== "class") return false;
+  const type = nonempty(activity["Activity Type"]);
+  if (type && (CAMP_TYPES.has(type) || ONE_OFF_CLASS_TYPES.has(type))) {
+    return false;
+  }
+  const pattern = nonempty(activity["Schedule Pattern"]) ?? "";
+  const registration = normalizeRegistrationLabel(
+    activity["Registration Requirement"]
+  );
+  const recurring =
+    /recurring weekly|seasonal/i.test(pattern) ||
+    registration === "Ongoing Enrollment" ||
+    /weekly class|afterschool|private lesson|preschool|team/i.test(type ?? "");
+  if (!recurring) return false;
+  return sessions.some((session) => sessionRepeatsWeekly(session));
+}
+
+function classDurationLabel(session: Session): string | null {
+  const notes = nonempty(session["Price Notes"]);
+  if (!notes || /^weekly$/i.test(notes)) return null;
+  return notes.replace(/\s*[–—-]\s*/g, " – ");
+}
+
+function buildOngoingClassSchedule(
+  activity: EnrichedActivity,
+  sessions: Session[]
+): ClassScheduleRow[] {
+  const groups = new Map<
+    string,
+    {
+      days: Set<string>;
+      timeLabel: string | null;
+      durationLabel: string | null;
+      ageLabel: string | null;
+      startMinutes: number;
+      fallbackLabel: string | null;
+      id: string;
+    }
+  >();
+
+  for (const session of sessions) {
+    const days = parseDaysOfWeek(session["Days of the Week"]);
+    const timeLabel = sessionTimeLabel(session);
+    const durationLabel = classDurationLabel(session);
+    const ageLabel = sessionAgeLabel(activity, session);
+    const key = `${timeLabel ?? ""}|${durationLabel}|${ageLabel ?? ""}`;
+    const existing = groups.get(key) ?? {
+      days: new Set<string>(),
+      timeLabel,
+      durationLabel,
+      ageLabel,
+      startMinutes:
+        sessionStartTimeMinutes(session["Start Time"]) ?? 24 * 60,
+      fallbackLabel: nonempty(session["Session Name"]),
+      id: session["Session ID"],
+    };
+    for (const day of days) existing.days.add(day);
+    groups.set(key, existing);
+  }
+
+  return [...groups.values()]
+    .sort((a, b) => {
+      const aDay = DAYS_OF_WEEK.find((day) => a.days.has(day));
+      const bDay = DAYS_OF_WEEK.find((day) => b.days.has(day));
+      const dayDiff =
+        (aDay ? DAYS_OF_WEEK.indexOf(aDay) : 99) -
+        (bDay ? DAYS_OF_WEEK.indexOf(bDay) : 99);
+      if (dayDiff !== 0) return dayDiff;
+      return a.startMinutes - b.startMinutes;
+    })
+    .map((group) => {
+      const days = DAYS_OF_WEEK.filter((day) => group.days.has(day));
+      return {
+        id: `${group.id}-${days.join("-") || "session"}`,
+        dayLabel:
+          days.length > 0
+            ? formatDayRange(days) ?? days.join(", ")
+            : group.fallbackLabel ?? "Upcoming",
+        timeLabel: group.timeLabel,
+        durationLabel: group.durationLabel,
+        ageLabel: group.ageLabel,
+      };
+    });
+}
+
 function buildClassDates(
   activity: EnrichedActivity,
   sessions: Session[],
@@ -939,11 +1054,19 @@ export function buildActivityDetailModel(
   const facts = buildFacts(activity, sessions);
   const price = priceTile(activity, sessions);
   const when = layout === "drop-in" ? buildWhenToGo(activity, sessions) : null;
+  const ongoingClass = isOngoingClass(activity, sessions);
+  const classSchedule = ongoingClass
+    ? buildOngoingClassSchedule(activity, sessions)
+    : [];
   const classDates =
+    layout === "class" && !ongoingClass
+      ? buildClassDates(activity, sessions, today, signUpUrl)
+      : [];
+  const nextDates =
     layout === "class"
       ? buildClassDates(activity, sessions, today, signUpUrl)
       : [];
-  const next = classDates[0];
+  const next = nextDates[0];
 
   const whenRows = when?.rows ?? [];
   const invite = inviteLine(activity, sessions, layout);
@@ -972,18 +1095,26 @@ export function buildActivityDetailModel(
         row.timeLabel,
         row.ageLabel,
       ]),
+      ...classSchedule.flatMap((row) => [
+        row.dayLabel,
+        row.timeLabel,
+        row.durationLabel,
+        row.ageLabel,
+      ]),
     ]
       .filter((part): part is string => Boolean(part))
       .join(" ")
   );
   return {
     layout,
+    ongoingClass,
     facts,
     inviteLine: invite,
     weekDays: layout === "drop-in" ? weekDaysFor(activity, sessions) : [],
     whenToGo: whenRows,
     scheduleNote: when?.note ?? null,
     classDates,
+    classSchedule,
     goodToKnow: splitGoodToKnow(activity, sessions, shownText, closedDays),
     visitSticker: sticker,
     priceHeadline: price?.value ?? null,
