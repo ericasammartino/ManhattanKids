@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, ChevronLeft, ChevronRight, Sun } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import SafeFillImage from "@/components/SafeFillImage";
 
 export interface HeroCarouselImage {
@@ -29,7 +30,7 @@ export default function OrganizationHeroCarousel({
   const safeIndex = ((index % total) + total) % total;
   const current = visible[safeIndex];
   // Setting (Indoor/Outdoor) is intentionally omitted on org pages.
-  const isOutdoor = setting?.toLowerCase() === "outdoor";
+  void setting;
   const badgeParts = [venueType].filter(Boolean);
   const canNavigate = total > 1;
 
@@ -72,12 +73,8 @@ export default function OrganizationHeroCarousel({
       )}
 
       {badgeParts.length > 0 && (
-        <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-[#1D2B4B]/72 px-3 py-1.5 text-[11px] font-bold text-white backdrop-blur-sm sm:text-xs">
-          {isOutdoor ? (
-            <Sun className="h-3.5 w-3.5 shrink-0 text-[#F6B346]" aria-hidden />
-          ) : (
-            <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          )}
+        <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#1D2B4B] backdrop-blur-sm sm:text-xs">
+          <HandDrawnIcon name="arch" className="h-4 w-4" />
           <span className="truncate">{badgeParts.join(" · ")}</span>
         </span>
       )}

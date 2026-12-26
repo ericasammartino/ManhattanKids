@@ -1,27 +1,9 @@
 import Link from "next/link";
 import {
-  Accessibility,
-  Armchair,
   ArrowLeft,
   ArrowRight,
-  ArrowUpDown,
   ArrowUpRight,
-  Baby,
-  Building2,
-  CalendarDays,
-  CheckCircle2,
   ChevronRight,
-  ClipboardList,
-  Clock,
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
-  Sparkles,
-  Ticket,
-  UserRound,
-  Utensils,
-  Wifi,
 } from "lucide-react";
 import {
   buildGoogleMapsUrl,
@@ -41,6 +23,9 @@ import { getCategoryPillStyle } from "@/lib/taxonomy";
 import { safeImageUrl } from "@/lib/url";
 import ActivityCategoryArt from "@/components/ActivityCategoryArt";
 import BackNavLink from "@/components/BackNavLink";
+import HandDrawnIcon, {
+  type HandDrawnIconName,
+} from "@/components/HandDrawnIcon";
 import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSection";
 import OrganizationHeroCarousel, {
   type HeroCarouselImage,
@@ -146,36 +131,6 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-function AmenityIcon({ label }: { label: string }) {
-  const lower = label.toLowerCase();
-  if (lower.includes("wheelchair") || lower.includes("accessible")) {
-    return <Accessibility className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (
-    lower.includes("stroller") ||
-    lower.includes("changing") ||
-    lower.includes("toddler")
-  ) {
-    return <Baby className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (lower.includes("elevator")) {
-    return <ArrowUpDown className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (lower.includes("food") || lower.includes("caf")) {
-    return <Utensils className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (lower.includes("seating")) {
-    return <Armchair className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (lower.includes("wi-fi") || lower.includes("wifi")) {
-    return <Wifi className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  if (lower.includes("restroom")) {
-    return <Building2 className="h-4 w-4 shrink-0" aria-hidden />;
-  }
-  return <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />;
-}
-
 function amenityIconWash(label: string, kind: "feature" | "amenity"): string {
   const lower = label.toLowerCase();
   if (lower.includes("toddler") || lower.includes("play")) return "#FDE4EE";
@@ -249,12 +204,12 @@ function collectHeroImages(
 
 function SectionHeading({
   title,
-  icon: Icon,
+  icon,
   wash,
   trailing,
 }: {
   title: string;
-  icon: typeof CalendarDays;
+  icon: HandDrawnIconName;
   wash: string;
   trailing?: string | null;
 }) {
@@ -264,7 +219,7 @@ function SectionHeading({
       style={{ backgroundColor: wash }}
     >
       <div className="flex items-center gap-2">
-        <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+        <HandDrawnIcon name={icon} className="h-5 w-5" />
         <h2 className="text-lg font-extrabold text-[#1D2B4B]">{title}</h2>
       </div>
       {trailing && (
@@ -279,7 +234,7 @@ interface GlanceFact {
   value: string;
   hint: string | null;
   wash: string;
-  icon: typeof CalendarDays;
+  icon: HandDrawnIconName;
 }
 
 function formatRegistrationFact(
@@ -350,7 +305,7 @@ function buildAtAGlanceFacts(
       value: formatOrganizationAgeRange(minAge, maxAge),
       hint: null,
       wash: "#EFE6F8",
-      icon: UserRound,
+      icon: "person",
     });
   } else if (isAllAgesVenue) {
     facts.push({
@@ -358,7 +313,7 @@ function buildAtAGlanceFacts(
       value: "All ages",
       hint: null,
       wash: "#EFE6F8",
-      icon: UserRound,
+      icon: "person",
     });
   }
 
@@ -390,7 +345,7 @@ function buildAtAGlanceFacts(
       value,
       hint,
       wash: "#FFF4C2",
-      icon: Ticket,
+      icon: "ticket",
     });
   }
 
@@ -402,7 +357,7 @@ function buildAtAGlanceFacts(
       value: regFact.value,
       hint: regFact.hint,
       wash: "#E7F0D8",
-      icon: ArrowRight,
+      icon: "arrow-right",
     });
   } else if (daysOpenSummary) {
     facts.push({
@@ -414,7 +369,7 @@ function buildAtAGlanceFacts(
           : profile.hoursNotes
         : null,
       wash: "#E7F0D8",
-      icon: Clock,
+      icon: "calendar",
     });
   }
 
@@ -442,7 +397,7 @@ function buildAtAGlanceFacts(
       value: venueLabel,
       hint,
       wash: "#F3EDE4",
-      icon: CalendarDays,
+      icon: "arch",
     });
   }
 
@@ -593,12 +548,12 @@ export default function OrganizationProfileView({
                 href={neighborhoodHref}
                 className="inline-flex items-center gap-1 transition-colors hover:text-[#1D2B4B]"
               >
-                <MapPin className="h-3.5 w-3.5" aria-hidden />
+                <HandDrawnIcon name="pin" className="h-4 w-4" />
                 {profile.neighborhood}
               </Link>
             ) : (
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5" aria-hidden />
+                <HandDrawnIcon name="pin" className="h-4 w-4" />
                 {profile.neighborhood}
               </span>
             ))}
@@ -717,34 +672,34 @@ export default function OrganizationProfileView({
         <section className="mt-8">
           <SectionHeading
             title="At a glance"
-            icon={ClipboardList}
+            icon="clipboard"
             wash="#E7F0D8"
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {atAGlanceFacts.map((fact) => {
-              const Icon = fact.icon;
-              return (
-                <div
-                  key={fact.id}
-                  className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
+            {atAGlanceFacts.map((fact) => (
+              <div
+                key={fact.id}
+                className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
+              >
+                <span
+                  className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
+                  style={{ backgroundColor: fact.wash }}
                 >
-                  <span
-                    className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: fact.wash }}
-                  >
-                    <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
-                  </span>
-                  <div className="text-[15px] font-bold text-[#1D2B4B]">
-                    {fact.value}
-                  </div>
-                  {fact.hint && (
-                    <div className="mt-1 text-xs leading-snug text-[#6B6578]">
-                      {fact.hint}
-                    </div>
-                  )}
+                  <HandDrawnIcon
+                    name={fact.icon}
+                    className="h-5 w-5"
+                  />
+                </span>
+                <div className="text-[15px] font-bold text-[#1D2B4B]">
+                  {fact.value}
                 </div>
-              );
-            })}
+                {fact.hint && (
+                  <div className="mt-1 text-xs leading-snug text-[#6B6578]">
+                    {fact.hint}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -767,7 +722,7 @@ export default function OrganizationProfileView({
             <section>
               <SectionHeading
                 title="When to go"
-                icon={Clock}
+                icon="calendar"
                 wash="#EFE6F8"
                 trailing={daysOpenSummary}
               />
@@ -835,7 +790,7 @@ export default function OrganizationProfileView({
             <section>
               <SectionHeading
                 title="Good to know"
-                icon={Sparkles}
+                icon="wand"
                 wash="#FFF4C2"
               />
 
@@ -858,7 +813,7 @@ export default function OrganizationProfileView({
                       className="flex items-center gap-3 rounded-[18px] border border-[#E8E1D5] bg-white px-4 py-3 text-sm font-semibold text-[#1D2B4B]"
                     >
                       <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#1D2B4B]"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
                         style={{
                           backgroundColor: amenityIconWash(
                             item.label,
@@ -866,7 +821,10 @@ export default function OrganizationProfileView({
                           ),
                         }}
                       >
-                        <AmenityIcon label={item.label} />
+                        <HandDrawnIcon
+                          name="check"
+                          className="h-5 w-5"
+                        />
                       </span>
                       <span>{item.label}</span>
                     </li>
@@ -892,7 +850,7 @@ export default function OrganizationProfileView({
                 className="flex items-center gap-2 px-4 py-2.5"
                 style={{ backgroundColor: "#E4F1FA" }}
               >
-                <MapPin className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                <HandDrawnIcon name="pin" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
                   Location
                 </h2>
@@ -978,7 +936,7 @@ export default function OrganizationProfileView({
                 className="flex items-center gap-2 px-4 py-2.5"
                 style={{ backgroundColor: "#FDE4EE" }}
               >
-                <Phone className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                <HandDrawnIcon name="phone" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
                   Contact
                 </h2>
@@ -992,7 +950,7 @@ export default function OrganizationProfileView({
                         href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
                         className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
                       >
-                        <Phone className="h-4 w-4 shrink-0 text-[#6B6578]" aria-hidden />
+                        <HandDrawnIcon name="phone" className="h-[18px] w-[18px]" />
                         <span>{profile.phone}</span>
                       </a>
                     </li>
@@ -1003,7 +961,7 @@ export default function OrganizationProfileView({
                         href={`mailto:${profile.contactEmail}`}
                         className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
                       >
-                        <Mail className="h-4 w-4 shrink-0 text-[#6B6578]" aria-hidden />
+                        <HandDrawnIcon name="mail" className="h-[18px] w-[18px]" />
                         <span className="break-all">{profile.contactEmail}</span>
                       </a>
                     </li>
@@ -1016,7 +974,7 @@ export default function OrganizationProfileView({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
                       >
-                        <Globe className="h-4 w-4 shrink-0 text-[#6B6578]" aria-hidden />
+                        <HandDrawnIcon name="link" className="h-[18px] w-[18px]" />
                         <span>{formatWebsiteHost(profile.website)}</span>
                       </a>
                     </li>
@@ -1072,7 +1030,7 @@ export default function OrganizationProfileView({
         <section className="mt-12">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E7F0D8] px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+              <HandDrawnIcon name="arch" className="h-5 w-5" />
               <h2 className="text-lg font-extrabold text-[#1D2B4B]">
                 More{" "}
                 {profile.neighborhood
@@ -1118,10 +1076,7 @@ export default function OrganizationProfileView({
                           className="max-h-full w-auto max-w-[140px] object-contain"
                         />
                       ) : (
-                        <Building2
-                          className="h-4 w-4 text-[#8A8494]"
-                          aria-hidden
-                        />
+                        <HandDrawnIcon name="arch" className="h-5 w-5 opacity-70" />
                       )}
                     </div>
                     <h3 className="mt-3 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] group-hover:underline">

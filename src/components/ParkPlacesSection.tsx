@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import type { OrganizationProfile } from "@/lib/organization-profiles";
@@ -26,7 +27,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
         style={{ backgroundColor: "#EFE6F8" }}
       >
         <div className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+          <HandDrawnIcon name="pin" className="h-5 w-5" />
           <h2 className="text-lg font-extrabold text-[#1D2B4B]">
             Places to visit
           </h2>
@@ -75,10 +76,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
                     {place.name}
                   </h3>
                   <p className="mt-1 flex items-start gap-1 text-xs font-medium text-[#5A5466]">
-                    <MapPin
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B86E08]"
-                      aria-hidden
-                    />
+                    <HandDrawnIcon name="pin" className="mt-0.5 h-3.5 w-3.5" />
                     <span>
                       {[place.venueType, place.crossStreets]
                         .filter(Boolean)

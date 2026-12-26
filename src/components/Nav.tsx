@@ -2,8 +2,8 @@
 import { useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search } from "lucide-react";
 import { FEEDBACK_FORM_URL, LIST_ACTIVITY_URL } from "@/lib/constants";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
 
 const NAV_LINK =
@@ -106,10 +106,7 @@ export default function Nav() {
             className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
           >
             <div className="flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-[#FEFDFB] py-1 pl-3.5 pr-1 shadow-[0_2px_8px_rgba(41,35,54,0.04)] focus-within:border-[#1D2B4B]">
-              <Search
-                className="h-3.5 w-3.5 shrink-0 text-[#6B6578]"
-                aria-hidden
-              />
+              <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
               <label htmlFor="nav-site-search" className="sr-only">
                 Search activities or places
               </label>

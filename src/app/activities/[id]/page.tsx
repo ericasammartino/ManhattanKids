@@ -19,18 +19,11 @@ import {
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  ClipboardList,
-  MapPin,
-  Ticket,
-  UserRound,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import BackNavLink from "@/components/BackNavLink";
+import HandDrawnIcon, {
+  type HandDrawnIconName,
+} from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SharePageButton from "@/components/SharePageButton";
 import ActivityDateList from "@/components/ActivityDateList";
@@ -45,15 +38,15 @@ export async function generateStaticParams() {
   return activities.map((a) => ({ id: a["Activity ID"] }));
 }
 
-function factIcon(label: string) {
+function factIconName(label: string): HandDrawnIconName {
   const key = label.toLowerCase();
-  if (key.includes("age") || key.includes("best")) return UserRound;
+  if (key.includes("age") || key.includes("best")) return "person";
   if (key.includes("admission") || key.includes("price") || key.includes("member")) {
-    return key.includes("price") ? Wallet : Ticket;
+    return "ticket";
   }
-  if (key.includes("sign")) return ArrowRight;
-  if (key.includes("grown") || key.includes("drop")) return Users;
-  return CalendarDays;
+  if (key.includes("sign")) return "arrow-right";
+  if (key.includes("grown") || key.includes("drop")) return "smiley";
+  return "calendar";
 }
 
 function factIconWash(label: string): string {
@@ -69,11 +62,11 @@ function factIconWash(label: string): string {
 
 function SectionHeading({
   title,
-  icon: Icon,
+  icon,
   wash,
 }: {
   title: string;
-  icon: typeof CalendarDays;
+  icon: HandDrawnIconName;
   wash: string;
 }) {
   return (
@@ -81,7 +74,7 @@ function SectionHeading({
       className="mb-4 flex items-center gap-2 rounded-2xl px-4 py-2.5"
       style={{ backgroundColor: wash }}
     >
-      <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+      <HandDrawnIcon name={icon} className="h-5 w-5" />
       <h2 className="text-lg font-extrabold text-[#1D2B4B]">{title}</h2>
     </div>
   );
@@ -237,13 +230,13 @@ export default async function ActivityDetailPage({ params }: Props) {
           {showSectionHeadings && (
             <SectionHeading
               title="At a glance"
-              icon={ClipboardList}
+              icon="clipboard"
               wash="#E7F0D8"
             />
           )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {model.facts.map((fact) => {
-              const Icon = factIcon(fact.label);
+              const iconName = factIconName(fact.label);
               return (
                 <div
                   key={`${fact.label}-${fact.value}`}
@@ -253,7 +246,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                     className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
                     style={{ backgroundColor: factIconWash(fact.label) }}
                   >
-                    <Icon className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                    <HandDrawnIcon name={iconName} className="h-5 w-5" />
                   </span>
                   <div className="text-[15px] font-bold text-[#1D2B4B]">
                     {fact.value}
@@ -277,7 +270,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               {showSectionHeadings ? (
                 <SectionHeading
                   title="When to go"
-                  icon={CalendarDays}
+                  icon="calendar"
                   wash="#EFE6F8"
                 />
               ) : (
@@ -351,7 +344,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             <section>
               <SectionHeading
                 title="Class schedule"
-                icon={CalendarDays}
+                icon="calendar"
                 wash="#EFE6F8"
               />
               <div className="divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
@@ -402,7 +395,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               {showSectionHeadings ? (
                 <SectionHeading
                   title="Good to know"
-                  icon={ClipboardList}
+                  icon="wand"
                   wash="#FFF4C2"
                 />
               ) : (
@@ -444,7 +437,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 className="flex items-center gap-2 px-4 py-2.5"
                 style={{ backgroundColor: "#E4F1FA" }}
               >
-                <MapPin className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+                <HandDrawnIcon name="pin" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
                   Location
                 </h2>

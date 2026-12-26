@@ -5,15 +5,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Cake,
-  CalendarDays,
   ChevronDown,
-  DoorOpen,
-  Layers,
-  Sparkles,
-  Tent,
   X,
 } from "lucide-react";
+import HandDrawnIcon, {
+  type HandDrawnIconName,
+} from "@/components/HandDrawnIcon";
 import {
   sessionMatchesStartTime,
   sortActivities,
@@ -431,34 +428,34 @@ function ProgramTypeIconBadge({
   activityType: string | null | undefined;
 }) {
   const lower = (activityType ?? "").toLowerCase();
-  let icon: ReactNode = <Sparkles className="h-4 w-4" />;
+  let icon: HandDrawnIconName = "star";
   let wash = "#EFE6F8";
   if (lower.includes("camp")) {
-    icon = <Tent className="h-4 w-4" />;
+    icon = "flag";
     wash = "#E7F0D8";
   } else if (lower.includes("birthday")) {
-    icon = <Cake className="h-4 w-4" />;
+    icon = "cake";
     wash = "#FDE4EE";
   } else if (lower.includes("open play") || lower.includes("play")) {
-    icon = <DoorOpen className="h-4 w-4" />;
+    icon = "smiley";
     wash = "#E4F1FA";
   } else if (lower.includes("event")) {
-    icon = <CalendarDays className="h-4 w-4" />;
+    icon = "calendar";
     wash = "#FFF4C2";
   } else if (lower.includes("class") || lower.includes("lesson")) {
-    icon = <Sparkles className="h-4 w-4" />;
+    icon = "star";
     wash = "#EFE6F8";
   } else if (lower.includes("afterschool") || lower.includes("program")) {
-    icon = <Layers className="h-4 w-4" />;
+    icon = "wand";
     wash = "#E7F0D8";
   }
   return (
     <span
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#1D2B4B]"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
       style={{ backgroundColor: wash }}
       aria-hidden
     >
-      {icon}
+      <HandDrawnIcon name={icon} className="h-5 w-5" />
     </span>
   );
 }
@@ -952,7 +949,7 @@ export default function OrganizationActivitiesSection({
         style={{ backgroundColor: "#EFE6F8" }}
       >
         <div className="flex items-center gap-2">
-          <CalendarDays className="h-4 w-4 text-[#1D2B4B]" aria-hidden />
+          <HandDrawnIcon name="calendar" className="h-5 w-5" />
           <h2 className="text-lg font-extrabold text-[#1D2B4B]">Programs</h2>
         </div>
         <span className="text-xs font-bold text-[#5A5466]">
