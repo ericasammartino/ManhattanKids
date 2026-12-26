@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronRight,
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import {
   buildGoogleMapsUrl,
   buildWeeklyHoursRows,
@@ -340,12 +335,16 @@ function buildAtAGlanceFacts(
     } else if (value.toLowerCase() === "free") {
       hint = "No admission fee";
     }
+    const isClassPricing =
+      /class|semester|tuition|session|lesson|program/i.test(
+        `${value} ${costStructure ?? ""}`
+      );
     facts.push({
       id: "admission",
       value,
       hint,
       wash: "#FFF4C2",
-      icon: "ticket",
+      icon: isClassPricing ? "cash" : "ticket",
     });
   }
 
@@ -369,7 +368,7 @@ function buildAtAGlanceFacts(
           : profile.hoursNotes
         : null,
       wash: "#E7F0D8",
-      icon: "calendar",
+      icon: "clock",
     });
   }
 
@@ -534,7 +533,7 @@ export default function OrganizationProfileView({
           href="/organizations"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#1D2B4B]"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
+          <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
           <span>Back to places</span>
         </BackNavLink>
 
@@ -630,7 +629,11 @@ export default function OrganizationProfileView({
                 className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#273A63]"
               >
                 <span>Visit website</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden />
+                <HandDrawnIcon
+                  name="external-link"
+                  className="h-4 w-4"
+                  inverted
+                />
               </a>
             </div>
           )}
@@ -722,7 +725,7 @@ export default function OrganizationProfileView({
             <section>
               <SectionHeading
                 title="When to go"
-                icon="calendar"
+                icon="clock"
                 wash="#EFE6F8"
                 trailing={daysOpenSummary}
               />
@@ -906,7 +909,11 @@ export default function OrganizationProfileView({
                     className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#273A63]"
                   >
                     <span>{primaryActionLabel}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden />
+                    <HandDrawnIcon
+                      name="external-link"
+                      className="h-4 w-4"
+                      inverted
+                    />
                   </a>
                 )}
 
@@ -916,9 +923,13 @@ export default function OrganizationProfileView({
                       href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:underline"
+                      className="inline-flex items-center gap-1.5 hover:underline"
                     >
-                      Directions
+                      <HandDrawnIcon
+                        name="external-link"
+                        className="h-3.5 w-3.5"
+                      />
+                      <span>Directions</span>
                     </a>
                   )}
                   <SharePageButton
@@ -1043,7 +1054,7 @@ export default function OrganizationProfileView({
               className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] hover:underline"
             >
               <span>View all</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -1091,7 +1102,7 @@ export default function OrganizationProfileView({
 
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] group-hover:underline">
                     <span>View place</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
                   </span>
                 </Link>
               ))}

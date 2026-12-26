@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 
 export default function SharePageButton({
   title,
@@ -31,8 +32,13 @@ export default function SharePageButton({
   }
 
   return (
-    <button type="button" onClick={share} className={className}>
-      {copied ? "Copied" : "Share"}
+    <button
+      type="button"
+      onClick={share}
+      className={`inline-flex items-center gap-1.5 ${className ?? ""}`}
+    >
+      <HandDrawnIcon name={copied ? "check" : "share"} className="h-4 w-4" />
+      <span>{copied ? "Copied" : "Share"}</span>
     </button>
   );
 }
