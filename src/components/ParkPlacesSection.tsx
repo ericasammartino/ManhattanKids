@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -84,9 +83,9 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
                     </span>
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#3B6EA5] group-hover:text-[#1D2B4B]">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] group-hover:underline">
                   <span>View place</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>

@@ -2,12 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  X,
-} from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import HandDrawnIcon, {
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
@@ -515,7 +510,7 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
           aria-label={`View ${activity["Activity Name"]}`}
           className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
         >
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" inverted />
         </Link>
       </div>
     </CardShell>
@@ -604,7 +599,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                     aria-label={`Register for ${group.typeName} ${variant.label}`}
                     className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-white"
                   >
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                    <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
                   </a>
                 )}
                 <Link
@@ -612,7 +607,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                   aria-label={`View ${group.typeName} ${variant.label}`}
                   className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
                 >
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" inverted />
                 </Link>
               </div>
             </li>
@@ -1020,7 +1015,7 @@ export default function OrganizationActivitiesSection({
                 View all {afterschool.length} afterschool program
                 {afterschool.length === 1 ? "" : "s"}
               </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
           )}
         </div>
@@ -1279,7 +1274,7 @@ export default function OrganizationActivitiesSection({
                 View all {afterschool.length} afterschool program
                 {afterschool.length === 1 ? "" : "s"}
               </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
           </div>
         )}

@@ -19,7 +19,6 @@ import {
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import BackNavLink from "@/components/BackNavLink";
 import HandDrawnIcon, {
   type HandDrawnIconName,
@@ -42,7 +41,7 @@ function factIconName(label: string): HandDrawnIconName {
   const key = label.toLowerCase();
   if (key.includes("age") || key.includes("best")) return "person";
   if (key.includes("admission") || key.includes("price") || key.includes("member")) {
-    return "ticket";
+    return key.includes("price") ? "cash" : "ticket";
   }
   if (key.includes("sign")) return "arrow-right";
   if (key.includes("grown") || key.includes("drop")) return "smiley";
@@ -143,7 +142,7 @@ export default async function ActivityDetailPage({ params }: Props) {
         href="/activities"
         className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#1D2B4B]"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
         Back to results
       </BackNavLink>
 
@@ -491,7 +490,11 @@ export default async function ActivityDetailPage({ params }: Props) {
                   className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
                 >
                   Plan your visit
-                  <ArrowRight className="h-4 w-4" aria-hidden />
+                  <HandDrawnIcon
+                    name="external-link"
+                    className="h-4 w-4"
+                    inverted
+                  />
                 </a>
               )}
               {!isDropIn && model.signUpUrl && (
@@ -499,9 +502,14 @@ export default async function ActivityDetailPage({ params }: Props) {
                   href={model.signUpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
                 >
                   Sign up
+                  <HandDrawnIcon
+                    name="external-link"
+                    className="h-4 w-4"
+                    inverted
+                  />
                 </a>
               )}
               <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
@@ -510,9 +518,10 @@ export default async function ActivityDetailPage({ params }: Props) {
                     href={directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline"
+                    className="inline-flex items-center gap-1.5 hover:underline"
                   >
-                    Directions
+                    <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
+                    <span>Directions</span>
                   </a>
                 )}
                 <SharePageButton
