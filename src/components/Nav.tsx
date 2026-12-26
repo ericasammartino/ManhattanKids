@@ -134,7 +134,7 @@ export default function Nav() {
 
         <div className="order-2 flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:gap-x-4 md:order-3 md:flex-nowrap">
           <Link
-            href="/week"
+            href="/calendar"
             aria-current={isCalendarActive ? "page" : undefined}
             className={`${NAV_LINK} ${isCalendarActive ? NAV_LINK_ACTIVE : ""}`}
           >
