@@ -6,7 +6,7 @@ import { QUICK_SHORTCUTS } from "@/lib/filter-options";
 const ICONS: Record<string, string> = {
   "this-weekend": "/icons/shortcut-this-weekend.png",
   afterschool: "/icons/shortcut-afterschool.png",
-  "holiday-events": "/icons/shortcut-holiday-events.png",
+  "summer-camps": "/icons/shortcut-summer-camps.png",
   "holiday-camps": "/icons/shortcut-holiday-camps.png",
   places: "/icons/shortcut-places.png",
   free: "/icons/shortcut-free.png",
@@ -15,7 +15,7 @@ const ICONS: Record<string, string> = {
 const TILE_STYLES: Record<string, { bg: string }> = {
   "this-weekend": { bg: "#F9DAB8" },
   afterschool: { bg: "#CFE5E7" },
-  "holiday-events": { bg: "#CBF5D8" },
+  "summer-camps": { bg: "#CBF5D8" },
   "holiday-camps": { bg: "#D1AFD9" },
   places: { bg: "#F7CEDF" },
   free: { bg: "#FCF5D8" },

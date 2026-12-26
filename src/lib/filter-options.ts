@@ -255,7 +255,7 @@ export const CONTEXTUAL_FILTERS_BY_FOCUS = {
 export type QuickShortcutId =
   | "this-weekend"
   | "afterschool"
-  | "holiday-events"
+  | "summer-camps"
   | "holiday-camps"
   | "places"
   | "free";
@@ -291,13 +291,12 @@ export const QUICK_SHORTCUTS: QuickShortcut[] = [
     },
   },
   {
-    id: "holiday-events",
-    label: "Holiday Events",
-    icon: "Ticket",
-    href: "/holiday-events",
+    id: "summer-camps",
+    label: "Summer Camps",
+    icon: "Map",
+    href: "/summer-camps",
     params: {
-      type: "Event,Workshop,Performance",
-      search: "holiday",
+      type: "Summer Camp",
       looking: "activities",
     },
   },
