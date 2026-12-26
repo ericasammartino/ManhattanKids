@@ -45,6 +45,10 @@ import {
 type Props = {
   organizations: OrganizationProfile[];
   reviewSummaries: Record<string, OrganizationReviewSummary>;
+  searchPlaceholder?: string;
+  searchAriaLabel?: string;
+  singularLabel?: string;
+  pluralLabel?: string;
 };
 
 type MenuId = "age" | "day" | "time" | "where" | "interest" | "price";
@@ -77,6 +81,10 @@ function chipLabel(base: string, values: string[]): string {
 export default function OrganizationsDirectory({
   organizations,
   reviewSummaries,
+  searchPlaceholder = "Search places to visit...",
+  searchAriaLabel = "Search places to visit",
+  singularLabel = "place",
+  pluralLabel = "places",
 }: Props) {
   const baseId = useId();
   const rootRef = useRef<HTMLElement>(null);
@@ -193,7 +201,7 @@ export default function OrganizationsDirectory({
 
   return (
     <div>
-      <section ref={rootRef} aria-label="Search places to visit" className="mt-6">
+      <section ref={rootRef} aria-label={searchAriaLabel} className="mt-6">
         <form
           className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
           role="search"
@@ -203,8 +211,8 @@ export default function OrganizationsDirectory({
             setSubmittedSearch(search.trim());
           }}
         >
-          <label className="sr-only" htmlFor="places-search">
-            Search places
+          <label className="sr-only" htmlFor={`${baseId}-search`}>
+            {searchAriaLabel}
           </label>
           <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
             <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
@@ -215,11 +223,11 @@ export default function OrganizationsDirectory({
                 className="h-5 w-5 shrink-0 object-contain"
               />
               <input
-                id="places-search"
+                id={`${baseId}-search`}
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search places to visit..."
+                placeholder={searchPlaceholder}
                 className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
                 autoComplete="off"
               />
@@ -462,13 +470,14 @@ export default function OrganizationsDirectory({
       </section>
 
       <p className="mt-5 text-[13px] font-semibold text-[#6B6578]">
-        {filtered.length} {filtered.length === 1 ? "place" : "places"}
+        {filtered.length}{" "}
+        {filtered.length === 1 ? singularLabel : pluralLabel}
         {submittedSearch.trim() ? ` matching “${submittedSearch.trim()}”` : ""}
       </p>
 
       {filtered.length === 0 ? (
         <p className="mt-7 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
-          No places match those filters. Try a different search.
+          No {pluralLabel} match those filters. Try a different search.
         </p>
       ) : (
         <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
