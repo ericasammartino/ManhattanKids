@@ -19,7 +19,7 @@
     ],
     "locationId": "LOC-0133",
     "locationName": "Upper West Side",
-    "address": "Riverside Park",
+    "address": "W 91 St & Riverside Dr",
     "crossStreets": "91st & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -27,9 +27,9 @@
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
-    "locationNotes": null,
-    "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": "7am-dusk",
+    "hoursNotes": "Seasonal hours; check posted signs",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -51,11 +51,13 @@
       "Seating",
       "Stroller Accessible",
       "Stroller Parking",
-      "Accessible Entrance"
+      "Accessible Entrance",
+      "Wheelchair Accessible"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
-      "Toddler-Friendly"
+      "Toddler-Friendly",
+      "Sensory-Friendly Options"
     ],
     "seasonalTags": [
       "Halloween"
@@ -109,7 +111,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "Mon–Fri 8:30am–6pm; Sat–Sun 9–10:30am limited public play",
-    "hoursNotes": "In timed sessions",
+    "hoursNotes": "in timed sessions",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -270,7 +272,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "10am–5pm",
-    "hoursNotes": "Summer and holiday Mondays vary",
+    "hoursNotes": "summer and holiday Mondays vary",
     "daysOpen": [
       "Tuesday",
       "Wednesday",
@@ -329,7 +331,7 @@
     "organizationId": "ORG-0127",
     "name": "Kidville",
     "organizationType": "Business",
-    "venueType": "Indoor Play Center",
+    "venueType": "Indoor Play Center, School / Education Center",
     "description": "Early childhood center with music, movement, art, science classes, indoor play and camps.",
     "categories": [
       "Arts & Creativity",
@@ -353,7 +355,7 @@
       "Drop-in Class"
     ],
     "locationId": "LOC-0129",
-    "locationName": "Kidville",
+    "locationName": "Upper West Side",
     "address": "205 W 88th St",
     "crossStreets": "88th & Amsterdam",
     "neighborhood": "Upper West Side",
@@ -364,7 +366,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "9am–6pm",
-    "hoursNotes": "Weekends by party schedule",
+    "hoursNotes": "weekends by party schedule",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -513,7 +515,7 @@
     "name": "FunFit Kids",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
-    "description": "Children's movement and sports center with gymnastics, open play, enrichment and afterschool care.",
+    "description": "Children’s movement and sports center with gymnastics, open play, enrichment and afterschool care.",
     "categories": [
       "Sports & Movement",
       "Afterschool Care"
@@ -536,7 +538,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–5pm; Fri 9am–4pm; Sat 10am–5pm; Sun 10am–6pm",
+    "hoursOfOperation": "Mon-Thurs 9AM-5PM, Friday 9AM-4PM, Saturday 10AM-5PM, Sunday 10AM -6PM",
     "hoursNotes": "Hours vary by program.",
     "daysOpen": [
       "Monday",
@@ -595,10 +597,10 @@
   {
     "slug": "my-gym-upper-west-79th",
     "organizationId": "ORG-0264",
-    "name": "My Gym Upper West 79th",
+    "name": "My Gym West 79th",
     "organizationType": "Business",
     "venueType": "Studio, Sports Facility / Gym",
-    "description": "Children's movement and gymnastics activities with play equipment and birthday parties.",
+    "description": "Children’s movement and gymnastics activities with play equipment and birthday parties.",
     "categories": [
       "Sports & Movement"
     ],
@@ -620,7 +622,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon, Tue, Thu 9am–6pm; Wed 9am–5pm; Fri 9am–2pm; Sat 9am–1pm",
+    "hoursOfOperation": "Mon, Tue, Thu 9AM-6PM, Wed 9AM-5PM, Fri 9AM-2PM, Sat 9AM-1PM",
     "hoursNotes": "Members may arrive up to 15 minutes before class and remain up to 15 minutes afterward.",
     "daysOpen": [
       "Monday",
@@ -686,7 +688,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Sun–Fri 9am–6pm; Sat 9am–5pm",
+    "hoursOfOperation": "Sun-Fri 9AM-6PM, Sat 9AM-5PM",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -762,7 +764,7 @@
     "longitude": null,
     "setting": "Both",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 9am–4pm; Sat 9am–3pm; Sun 9am–5pm",
+    "hoursOfOperation": "Mon-Fri 9AM-4PM, Sat 9AM-3PM, Sun 9AM-5PM",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -844,7 +846,7 @@
     "longitude": null,
     "setting": "Indoor",
     "locationNotes": null,
-    "hoursOfOperation": "Mon–Thu 9am–8pm; Fri 9am–6pm; Sat 9:30am–1pm",
+    "hoursOfOperation": "Mon-Thu 9AM-8PM, Fri 9AM-6PM, Sat 9:30AM-1PM",
     "hoursNotes": null,
     "daysOpen": [
       "Monday",
@@ -1469,8 +1471,8 @@
     "organizationId": "ORG-0020",
     "name": "Juliette & Ella's Playdate",
     "organizationType": "Business",
-    "venueType": "Indoor Play Center",
-    "description": "Music and movement classes for babies and toddlers featuring songs, dance, stories and sign language; also offers party entertainment.",
+    "venueType": "Studio",
+    "description": "Offers interactive music and movement classes for babies and toddlers, combining popular songs, dance, storytelling and American Sign Language to support early childhood development and socialization. They also offer private group classes, afterschool programming and birthday party entertainment.",
     "categories": [
       "Arts & Creativity"
     ],
@@ -1485,14 +1487,14 @@
     ],
     "locationId": null,
     "locationName": "Juliette & Ella's Playdate",
-    "address": "UWS sessions listed at Pure Yoga West (204 W 77th St), Momentum Fitness (246 Columbus Ave), Yeoryia Studios (2067 Broadway) and Central Park lawns at W 67th, W 81st and W 93rd St.",
+    "address": "246 Columbus Ave",
     "crossStreets": "72nd & Columbus",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
-    "zipCode": "10024",
+    "zipCode": "10023",
     "latitude": null,
     "longitude": null,
-    "setting": "Indoor, Outdoor",
+    "setting": "Both",
     "locationNotes": "UWS sessions listed at Pure Yoga West (204 W 77th St), Momentum Fitness (246 Columbus Ave), Yeoryia Studios (2067 Broadway) and Central Park lawns at W 67th, W 81st and W 93rd St.",
     "hoursOfOperation": null,
     "hoursNotes": "Weekend classes and pop-ups; book through the online booking site.",
@@ -1690,7 +1692,7 @@
     ],
     "locationId": null,
     "locationName": null,
-    "address": "Riverside Park",
+    "address": "W 83 St & Riverside Dr",
     "crossStreets": "83rd & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -1764,7 +1766,7 @@
     ],
     "locationId": null,
     "locationName": null,
-    "address": "Central Park",
+    "address": "68 St & Central Park West (W)",
     "crossStreets": "67th & Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -1970,7 +1972,7 @@
     ],
     "locationId": null,
     "locationName": null,
-    "address": "Central Park",
+    "address": "93 St & Central Park West",
     "crossStreets": "93rd & Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -1980,7 +1982,7 @@
     "setting": "Outdoor",
     "locationNotes": "Near the W 93rd St entrance. Preschool and school-age; accessible surface, water feature, sand table and adaptive swings.",
     "hoursOfOperation": "8am–sunset, weather permitting",
-    "hoursNotes": null,
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -2045,7 +2047,7 @@
     ],
     "locationId": null,
     "locationName": null,
-    "address": "Riverside Park",
+    "address": "W 97 St & Riverside Dr",
     "crossStreets": "97th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -2073,7 +2075,8 @@
     "maximumAge": null,
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
-      "Wheelchair Accessible"
+      "Wheelchair Accessible",
+      "Restrooms"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
@@ -2126,7 +2129,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
-    "locationNotes": "Enter at W 103rd St; ramp and stairs available.",
+    "locationNotes": "Enter at W 103rd St; ramp and stairs available. Public restroom hours: Seasonal; hours vary.",
     "hoursOfOperation": "Daily in season; published closing times differ (8 PM or 11 PM). Weather dependent.",
     "hoursNotes": "2026 season opened Apr 23; open daily late April–October and closes in November. FAQ lists 11am–11pm; location page lists 11am–8pm. Check Instagram on rainy days.",
     "daysOpen": [
@@ -3091,7 +3094,7 @@
   {
     "slug": "ny-kids-club",
     "organizationId": "ORG-0265",
-    "name": "NY Kids Club",
+    "name": "NY Preschool & Kids Club",
     "organizationType": "Business",
     "venueType": "School / Education Center",
     "description": "Early childhood enrichment center with gymnastics facilities, preschool, classes, camps and family events.",
@@ -3319,15 +3322,15 @@
     ],
     "locationId": null,
     "locationName": "The Jewish Center",
-    "address": "131 W 86th St",
-    "crossStreets": "86th & Columbus",
+    "address": "30 W 68th St",
+    "crossStreets": "68th & Columbus",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": "10024",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": "Website now lists the second UWS venue as Stephen Wise Free Synagogue, 30 W 68th St (not Momentum Fitness).",
+    "locationNotes": "Website now lists the second UWS venue as Stephen Wise Free Synagogue, 30 W 68th St (not Momentum Fitness). Also at 131 W 86th St (86th & Columbus).",
     "hoursOfOperation": null,
     "hoursNotes": "Class days and times on each location's registration page.",
     "daysOpen": [],
@@ -3643,7 +3646,7 @@
     "zipCode": "10023",
     "latitude": null,
     "longitude": null,
-    "setting": "Outdoor, Indoor",
+    "setting": "Both",
     "locationNotes": null,
     "hoursOfOperation": "Mon–Wed 10:30am & 11:30am classes; Mon 3:45pm",
     "hoursNotes": "Fall II (6 weeks) at Studio Maestro, 48 W 68th St; registration Nov 9–Dec 16. Mon 3:45pm class (ages 3+) meets outdoors at 69th & CPW. Classes run 40 min.",
@@ -3954,7 +3957,7 @@
     "organizationId": "ORG-0036",
     "name": "Baker Piano Studio",
     "organizationType": "Individual Provider",
-    "venueType": null,
+    "venueType": "Studio",
     "description": "Private piano lessons for children and adults, beginner to advanced, with Jonathan Baker (Manhattan School of Music master's).",
     "categories": [
       "Arts & Creativity"
@@ -4155,7 +4158,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": null,
+    "locationNotes": "Public restroom hours: Mon–Tue 10 AM–7 PM; Wed–Thu 11 AM–7 PM; Fri–Sat 10 AM–5 PM; Sun closed.",
     "hoursOfOperation": "Mon–Tue 10 AM–7 PM; Wed–Thu 11 AM–7 PM; Fri–Sat 10 AM–5 PM; Sun closed",
     "hoursNotes": null,
     "daysOpen": [
@@ -4174,7 +4177,8 @@
     "maximumAge": 18,
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
-      "Wheelchair Accessible"
+      "Wheelchair Accessible",
+      "Restrooms"
     ],
     "kidFriendlyFeatures": [
       "Storytime",
@@ -4342,7 +4346,7 @@
     "organizationId": "ORG-0070",
     "name": "Brain-Grow Tutoring",
     "organizationType": "Business",
-    "venueType": null,
+    "venueType": "School / Education Center",
     "description": "Individual academic tutoring and test preparation, including reading, writing, math and study skills.",
     "categories": [
       "Learning & Enrichment"
@@ -5321,7 +5325,7 @@
     "organizationId": "ORG-0046",
     "name": "Imagine Skateboarding",
     "organizationType": "Business",
-    "venueType": "Sports Facility / Gym",
+    "venueType": "Park",
     "description": "Skateboarding instruction from Imagine Swimming for absolute beginners through advanced skaters — open group sessions and private lessons.",
     "categories": [
       "Sports & Movement"
@@ -5334,7 +5338,7 @@
     ],
     "locationId": "LOC-0120",
     "locationName": "Andy Kessler Skatepark (Riverside Park)",
-    "address": "Andy Kessler Skatepark",
+    "address": "Riverside Park",
     "crossStreets": "108th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -5444,7 +5448,7 @@
     "organizationId": "ORG-0083",
     "name": "Kids of Summer Sports NYC",
     "organizationType": "Business",
-    "venueType": null,
+    "venueType": "Camp",
     "description": "Family-run youth sports program offering baseball, basketball, soccer, flag football and multi-sport after-school classes, weekend clinics and camps.",
     "categories": [
       "Sports & Movement"
@@ -5524,7 +5528,7 @@
     ],
     "locationId": "LOC-0115",
     "locationName": "Launch @ FunFit Kids – 97th Street",
-    "address": "260 West 97th Street",
+    "address": "752 West End Ave",
     "crossStreets": "97th & West End",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -5766,9 +5770,9 @@
     "slug": "music-with-rivka",
     "organizationId": "ORG-0051",
     "name": "Music with Rivka",
-    "organizationType": null,
-    "venueType": null,
-    "description": "",
+    "organizationType": "Individual Provider",
+    "venueType": "Studio",
+    "description": "Offers personalized private and small-group music lessons for children of all ages and abilities. Lessons include piano, guitar, ukulele and voice, with an inclusive approach tailored to each child’s interests, strengths and learning style.",
     "categories": [],
     "subcategories": [],
     "activityTypes": [
@@ -5778,12 +5782,12 @@
     "locationName": null,
     "address": null,
     "crossStreets": null,
-    "neighborhood": null,
+    "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": null,
     "latitude": null,
     "longitude": null,
-    "setting": null,
+    "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
     "hoursNotes": null,
@@ -5876,7 +5880,7 @@
     "organizationId": "ORG-0086",
     "name": "NORY",
     "organizationType": "Business",
-    "venueType": null,
+    "venueType": "Camp",
     "description": "STEM camps and after-school programs in robotics, coding, woodworking and science.",
     "categories": [
       "STEM"
@@ -6035,7 +6039,7 @@
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": null,
+    "locationNotes": "Public restroom hours: During library hours.",
     "hoursOfOperation": null,
     "hoursNotes": null,
     "daysOpen": [],
@@ -6047,7 +6051,8 @@
     "maximumAge": 18,
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
-      "Wheelchair Accessible"
+      "Wheelchair Accessible",
+      "Restrooms"
     ],
     "kidFriendlyFeatures": [
       "Storytime",
@@ -6385,7 +6390,7 @@
   {
     "slug": "school-of-math-new-york",
     "organizationId": "ORG-0066",
-    "name": "School of Math New York",
+    "name": "SOMATH",
     "organizationType": "Business",
     "venueType": "School / Education Center",
     "description": "Small-group math instruction and exam preparation for grades 1–12.",
@@ -6713,7 +6718,7 @@
     "organizationId": "ORG-0065",
     "name": "Teddy’s Tutoring",
     "organizationType": "Business",
-    "venueType": null,
+    "venueType": "School / Education Center",
     "description": "Private academic tutoring, test preparation and STEM enrichment across math, science and coding.",
     "categories": [
       "Learning & Enrichment",
@@ -6734,12 +6739,12 @@
     "locationName": null,
     "address": "471 Central Park West",
     "crossStreets": "107th & Central Park West",
-    "neighborhood": null,
+    "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "zipCode": null,
     "latitude": null,
     "longitude": null,
-    "setting": null,
+    "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": null,
     "hoursNotes": "By appointment; instructional location unconfirmed.",
@@ -7549,15 +7554,15 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
+    "locationName": "Little Engine Playground",
+    "address": "67th To 68th Sts Along Riverside Dr",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
     "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7576,14 +7581,15 @@
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
       "Seating",
-      "Stroller Accessible"
+      "Stroller Accessible",
+      "Wheelchair Accessible"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Toddler-Friendly"
     ],
     "seasonalTags": [],
-    "website": "https://riversideparknyc.org/map/",
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/489",
     "contactEmail": null,
     "phone": null,
     "instagramUrl": null,
@@ -7602,7 +7608,7 @@
     "name": "Little Engine Playground",
     "description": "Train-themed play area with rubber surfacing and sensory features for toddlers.",
     "locationId": "LOC-0242",
-    "crossStreets": "67th–68th & Riverside",
+    "crossStreets": "68th & Riverside",
     "zipCode": "10023",
     "locationNotes": "Riverside Park South.",
     "featuredImage": "/images/organizations/little-engine-playground.jpg",
@@ -7622,15 +7628,15 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
+    "locationName": "Classic Playground",
+    "address": "Hudson River Greenway, near W. 74 St",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
     "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7649,13 +7655,15 @@
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
       "Seating",
-      "Stroller Accessible"
+      "Stroller Accessible",
+      "Wheelchair Accessible",
+      "Restrooms"
     ],
     "kidFriendlyFeatures": [
       "Play Area"
     ],
     "seasonalTags": [],
-    "website": "https://riversideparknyc.org/map/",
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/355",
     "contactEmail": null,
     "phone": null,
     "instagramUrl": null,
@@ -7674,9 +7682,9 @@
     "name": "Classic Playground",
     "description": "Playground near the Hudson River Greenway.",
     "locationId": "LOC-0243",
-    "crossStreets": "74th & Hudson River Greenway",
+    "crossStreets": "74th & Riverside",
     "zipCode": "10023",
-    "locationNotes": "Hudson River Greenway.",
+    "locationNotes": "Hudson River Greenway. Public restroom hours: 8 AM–4 PM.",
     "featuredImage": "/images/organizations/classic-playground.jpg",
     "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground"
   },
@@ -7694,15 +7702,15 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
+    "locationName": "Neufeld Playground",
+    "address": "W 76 St & Riverside Dr",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
     "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7722,14 +7730,15 @@
     "amenities": [
       "Restrooms",
       "Seating",
-      "Stroller Accessible"
+      "Stroller Accessible",
+      "Wheelchair Accessible"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Toddler-Friendly"
     ],
     "seasonalTags": [],
-    "website": "https://riversideparknyc.org/map/",
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/361",
     "contactEmail": null,
     "phone": null,
     "instagramUrl": null,
@@ -7745,7 +7754,7 @@
     "notes": null,
     "slug": "elephant-playground",
     "organizationId": "ORG-0265",
-    "name": "Neufeld (Elephant) Playground",
+    "name": "Neufeld Playground",
     "description": "Sandpit, swings, slides and seasonal water play.",
     "locationId": "LOC-0244",
     "crossStreets": "76th & Riverside",
@@ -7768,15 +7777,15 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
+    "locationName": "105th Street Tot Lot",
+    "address": "W 105-106 Sts, Riverside Dr",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
     "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7795,14 +7804,15 @@
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
       "Seating",
-      "Stroller Accessible"
+      "Stroller Accessible",
+      "Wheelchair Accessible"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Toddler-Friendly"
     ],
     "seasonalTags": [],
-    "website": "https://riversideparknyc.org/map/",
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/365",
     "contactEmail": null,
     "phone": null,
     "instagramUrl": null,
@@ -7821,7 +7831,7 @@
     "name": "105th Street Tot Lot",
     "description": "Tot lot near West 105th Street.",
     "locationId": "LOC-0245",
-    "crossStreets": "105th–106th & Riverside",
+    "crossStreets": "105th & Riverside",
     "zipCode": "10025",
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/images/organizations/105th-street-tot-lot.jpg",
@@ -7841,15 +7851,15 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
+    "locationName": "110th Street Tot Lot",
+    "address": "W 110-111 Sts, Riverside Dr",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
     "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -7868,14 +7878,15 @@
     "reservationRequired": "Walk-ins Welcome",
     "amenities": [
       "Seating",
-      "Stroller Accessible"
+      "Stroller Accessible",
+      "Wheelchair Accessible"
     ],
     "kidFriendlyFeatures": [
       "Play Area",
       "Toddler-Friendly"
     ],
     "seasonalTags": [],
-    "website": "https://riversideparknyc.org/map/",
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/363",
     "contactEmail": null,
     "phone": null,
     "instagramUrl": null,
@@ -7894,7 +7905,7 @@
     "name": "110th Street Tot Lot",
     "description": "Tot lot near West 110th Street.",
     "locationId": "LOC-0246",
-    "crossStreets": "110th–111th & Riverside",
+    "crossStreets": "110th & Riverside",
     "zipCode": "10025",
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/images/organizations/110th-street-tot-lot.jpg",
@@ -8049,9 +8060,9 @@
     "slug": "st-agnes-library",
     "organizationId": "ORG-0202",
     "name": "St. Agnes Library",
-    "organizationType": "Government/Public",
+    "organizationType": "Nonprofit",
     "venueType": "Library",
-    "description": "NYPL branch library with free kids and teen programs.",
+    "description": "Children's books, storytimes and free library programming",
     "categories": [
       "Learning & Enrichment"
     ],
@@ -8064,15 +8075,15 @@
     ],
     "locationId": null,
     "locationName": "St. Agnes Library",
-    "address": "444 Amsterdam Avenue",
+    "address": "444 Amsterdam Ave",
     "crossStreets": "81st & Amsterdam",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
-    "zipCode": null,
+    "zipCode": "10024",
     "latitude": null,
     "longitude": null,
     "setting": "Indoor",
-    "locationNotes": null,
+    "locationNotes": "Public restroom hours: During library hours.",
     "hoursOfOperation": null,
     "hoursNotes": "See the library calendar for program times.",
     "daysOpen": [],
@@ -8083,7 +8094,9 @@
     "minimumAge": null,
     "maximumAge": null,
     "reservationRequired": "Walk-ins Welcome",
-    "amenities": [],
+    "amenities": [
+      "Restrooms"
+    ],
     "kidFriendlyFeatures": [
       "Family Programming"
     ],
@@ -8105,5 +8118,2636 @@
     ],
     "lastVerified": "2026-12-20",
     "notes": null
+  },
+  {
+    "slug": "swimjim",
+    "organizationId": "ORG-0128",
+    "name": "SwimJim",
+    "organizationType": "Business",
+    "venueType": "Pool / Aquatic Center",
+    "description": "Indoor swimming instruction for infants, toddlers, children and adults, with group and private lessons focused on water safety and swimming skills.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Swimming"
+    ],
+    "activityTypes": [
+      "Weekly Class",
+      "Private Lesson"
+    ],
+    "locationId": "LOC-0128",
+    "locationName": "Upper West Side – Columbus Avenue",
+    "address": "808 Columbus Ave",
+    "crossStreets": "98th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10025",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon, Fri 10 AM–12 PM, 3–6 PM; Tue–Thu 3–6 PM; Sat–Sun 9 AM–1 PM",
+    "hoursNotes": "Closed Dec 24–26, 2026; closes at 2 PM on New Year’s Eve and Halloween; other holiday closures apply.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.swimjim.com/locations/new-york/nyc/upper-west-side-808-columbus-ave-swim-school",
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class / Semester",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Advance Registration Required",
+    "amenities": [
+      "Elevator",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Kids' Classes",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.swimjim.com/",
+    "contactEmail": null,
+    "phone": "718-587-0115",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.swimjim.com/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "take-me-to-the-water-swim-school",
+    "organizationId": "ORG-0139",
+    "name": "Take Me To The Water Swim School",
+    "organizationType": "Business",
+    "venueType": "Pool / Aquatic Center",
+    "description": "Baby swimming, group and private swimming lessons",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Swimming"
+    ],
+    "activityTypes": [
+      "Weekly Class",
+      "Private Lesson"
+    ],
+    "locationId": "LOC-0139",
+    "locationName": "The Montana",
+    "address": "247 W 87th St",
+    "crossStreets": "87th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Monday 3 PM–7 PM; Saturday–Sunday 8:30 AM–11 AM",
+    "hoursNotes": "Scheduled lesson hours only; holiday closures.",
+    "daysOpen": [
+      "Monday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://takemetothewater.com/the-montana/",
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class / Semester",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Advance Registration Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://takemetothewater.com/the-montana/",
+    "contactEmail": "Swim@takemetothewater.com",
+    "phone": "212-371-9500",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://takemetothewater.com/the-montana/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "amc-84th-street-6",
+    "organizationId": "ORG-0141",
+    "name": "AMC 84th Street 6",
+    "organizationType": "Business",
+    "venueType": "Movie Theater",
+    "description": "Six-screen neighborhood movie theater with reclining seats, reserved seating, and new releases, including family films.",
+    "categories": [
+      "Performing Arts"
+    ],
+    "subcategories": [
+      "Movies & Film"
+    ],
+    "activityTypes": [
+      "Movie Screening"
+    ],
+    "locationId": "LOC-0141",
+    "locationName": "AMC 84th Street 6",
+    "address": "2310 Broadway",
+    "crossStreets": "84th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary by day and showtime. Check showtimes before you go.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.amctheatres.com/movie-theatres/new-york-city/amc-84th-street-6",
+    "admission": "Paid Ticket",
+    "admissionNotes": null,
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Food Available",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.amctheatres.com/movie-theatres/new-york-city/amc-84th-street-6",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.amctheatres.com/movie-theatres/new-york-city/amc-84th-street-6"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "paris-to-nyc-tutoring",
+    "organizationId": "ORG-0213",
+    "name": "Paris to NYC Tutoring",
+    "organizationType": "Nonprofit",
+    "venueType": "School / Education Center",
+    "description": "French language instruction and children’s enrichment.",
+    "categories": [
+      "Learning & Enrichment"
+    ],
+    "subcategories": [
+      "French",
+      "Tutoring"
+    ],
+    "activityTypes": [
+      "Weekly Class",
+      "Private Lesson"
+    ],
+    "locationId": "LOC-0216",
+    "locationName": null,
+    "address": "150 West 100th Street",
+    "crossStreets": "100th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class / Semester",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Advance Registration Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": null,
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "wollman-rink",
+    "organizationId": "ORG-0214",
+    "name": "Wollman Rink",
+    "organizationType": "Business",
+    "venueType": "Recreation Center",
+    "description": "Outdoor ice skating rink in Central Park with public skating, skate rentals, lessons for ages 3 and up, and family events. Becomes CityPickle pickleball courts in summer.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Ice Skating",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Weekly Class"
+    ],
+    "locationId": "LOC-0217",
+    "locationName": "Wollman Rink",
+    "address": "830 5th Ave",
+    "crossStreets": "59th & 6th",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10065",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "9am–10pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": null,
+    "admission": "Paid Ticket",
+    "admissionNotes": null,
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Food Available",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Family Programming",
+      "Kids' Classes"
+    ],
+    "seasonalTags": [],
+    "website": "https://wollmanrinknyc.com/",
+    "contactEmail": "hello@wollmanrinknyc.com",
+    "phone": "833-615-3500",
+    "instagramUrl": "https://www.instagram.com/wollmanrinknyc",
+    "facebookUrl": "https://www.facebook.com/WollmanRinkNYC/",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://wollmanrinknyc.com/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "central-park-zoo",
+    "organizationId": "ORG-0215",
+    "name": "Central Park Zoo",
+    "organizationType": "Nonprofit",
+    "venueType": "Other",
+    "description": "Wildlife exhibits, educational experiences and Tisch Children’s Zoo with interactive animal experiences.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Animals & Nature",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Exhibit"
+    ],
+    "locationId": "LOC-0218",
+    "locationName": null,
+    "address": "Central Park",
+    "crossStreets": "64th & Fifth",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10021",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Both",
+    "locationNotes": null,
+    "hoursOfOperation": "Daily 10 AM–4:30 PM (winter)",
+    "hoursNotes": "Mar 26–Nov 6, 2027: weekdays until 5 PM; weekends and federal holidays until 5:30 PM. Last entry one hour before closing.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://centralparkzoo.com/shop/ticket-options?cid=1042&vid=2",
+    "admission": "Paid Ticket",
+    "admissionNotes": null,
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Food Available"
+    ],
+    "kidFriendlyFeatures": [
+      "Hands-On Activities",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://centralparkzoo.com/",
+    "contactEmail": null,
+    "phone": "212-439-6500",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://centralparkzoo.com/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "crossbar-coffee-food-soccer",
+    "organizationId": "ORG-0249",
+    "name": "Crossbar - Coffee, Food, Soccer",
+    "organizationType": "Business",
+    "venueType": "Restaurant / Café",
+    "description": "Indoor soccer parties, food and private celebrations",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Soccer"
+    ],
+    "activityTypes": [
+      "Birthday Party",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0252",
+    "locationName": null,
+    "address": "250 W 86th St",
+    "crossStreets": "86th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "7:30 AM–9:00 PM",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.crossbar.nyc/contact",
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Food Available",
+      "Restrooms",
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.crossbar.nyc/soccer-birthday-parties",
+    "contactEmail": "events@crossbar.nyc",
+    "phone": "212-652-2238",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.crossbar.nyc/soccer-birthday-parties"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "stryckers-bay-neighborhood-council",
+    "organizationId": "ORG-0002",
+    "name": "Strycker’s Bay Neighborhood Council",
+    "organizationType": "Nonprofit",
+    "venueType": "Community Center",
+    "description": "Nonprofit that supports local children, families and residents through affordable afterschool programs, summer camps, youth development initiatives and community services. Its programs promote academic, social and emotional growth.",
+    "categories": [
+      "Learning & Enrichment"
+    ],
+    "subcategories": [
+      "Afterschool & Enrichment"
+    ],
+    "activityTypes": [
+      "Afterschool Program",
+      "Summer Camp",
+      "Event"
+    ],
+    "locationId": null,
+    "locationName": null,
+    "address": "696 Amsterdam Ave, 93rd St",
+    "crossStreets": "93rd & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": null,
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Advance Registration Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://robhen.com/new-york/manhattan/dehostos-community-center/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://robhen.com/new-york/manhattan/dehostos-community-center/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "gertrude-ederle-playground",
+    "organizationId": "ORG-0256",
+    "name": "Gertrude Ederle Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Gertrude Ederle Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Gertrude Ederle Playground",
+    "address": "W. 59th St between Amsterdam Ave & West End Ave",
+    "crossStreets": "59th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Sensory-Friendly Options"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/349",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/349"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "samuel-n-bennerson-2nd-playground",
+    "organizationId": "ORG-0257",
+    "name": "Samuel N. Bennerson 2nd Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Samuel N. Bennerson 2nd Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Samuel N. Bennerson 2nd Playground",
+    "address": "W. 64 St, between Amsterdam Ave and West End Ave",
+    "crossStreets": "64th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/413",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/413"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "matthew-p-sapolin-playground",
+    "organizationId": "ORG-0258",
+    "name": "Matthew P. Sapolin Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Matthew P. Sapolin Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Matthew P. Sapolin Playground",
+    "address": "W. 70 St between W. End Ave and Amsterdam Ave",
+    "crossStreets": "70th & West End",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/452",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/452"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "tecumseh-playground",
+    "organizationId": "ORG-0259",
+    "name": "Tecumseh Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Tecumseh Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Tecumseh Playground",
+    "address": "W. 78 St and Amsterdam Ave",
+    "crossStreets": "78th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/443",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/443"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "playground-89-lxxxix",
+    "organizationId": "ORG-0260",
+    "name": "Playground 89 LXXXIX",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Playground 89 LXXXIX is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Playground 89 LXXXIX",
+    "address": "W. 89 St, Amsterdam Ave and Columbus Ave",
+    "crossStreets": "89th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/470",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/470"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "st-gregorys-playground",
+    "organizationId": "ORG-0261",
+    "name": "St. Gregory's Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "St. Gregory's Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "St. Gregory's Playground",
+    "address": "W. 90 St between Amsterdam Ave and Columbus Ave",
+    "crossStreets": "90th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/485",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/485"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "sol-bloom-playground",
+    "organizationId": "ORG-0262",
+    "name": "Sol Bloom Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Sol Bloom Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Sol Bloom Playground",
+    "address": "Columbus Ave, W. 91 St To W. 92 St, Central Park W.",
+    "crossStreets": "91st & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/461",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/461"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "happy-warrior-playground",
+    "organizationId": "ORG-0263",
+    "name": "Happy Warrior Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Happy Warrior Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Happy Warrior Playground",
+    "address": "W. 97 St and Amsterdam Ave",
+    "crossStreets": "97th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/450",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/450"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "frederick-douglass-playground",
+    "organizationId": "ORG-0264",
+    "name": "Frederick Douglass Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Frederick Douglass Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Frederick Douglass Playground",
+    "address": "Amsterdam Ave between W. 100 St and W. 102 St",
+    "crossStreets": "100th & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/444",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/444"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "anibal-aviles-playground",
+    "organizationId": "ORG-0265",
+    "name": "Anibal Aviles Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Anibal Aviles Playground is a public outdoor playground on Manhattan’s Upper West Side.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Anibal Aviles Playground",
+    "address": "W. 108 St to W. 109 St, Columbus Ave and Amsterdam Ave",
+    "crossStreets": "108th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Public restroom hours: 8 AM–4 PM.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/425",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/425"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "heckscher-playground",
+    "organizationId": "ORG-0266",
+    "name": "Heckscher Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Heckscher Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Heckscher Playground",
+    "address": "62 St, Bet West & Center Drs",
+    "crossStreets": "63rd & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible",
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/296",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/296"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "tarr-coyne-tots-playground",
+    "organizationId": "ORG-0267",
+    "name": "Tarr-Coyne Tots Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Tarr-Coyne Tots Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Tarr-Coyne Tots Playground",
+    "address": "68 St & Central Park West (E)",
+    "crossStreets": "68th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/307",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/307"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "diana-ross-playground",
+    "organizationId": "ORG-0268",
+    "name": "Diana Ross Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Diana Ross Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Diana Ross Playground",
+    "address": "81 St & Central Park West",
+    "crossStreets": "81st & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/302",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/302"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "toll-family-playground",
+    "organizationId": "ORG-0269",
+    "name": "Toll Family Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Toll Family Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Toll Family Playground",
+    "address": "84 St & Central Park West",
+    "crossStreets": "84th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/292",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/292"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "abraham-and-joseph-spector-playground",
+    "organizationId": "ORG-0270",
+    "name": "Abraham and Joseph Spector Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Abraham and Joseph Spector Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Abraham and Joseph Spector Playground",
+    "address": "86 St, West of West Drive",
+    "crossStreets": "85th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/311",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/311"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "ross-pinetum-playground",
+    "organizationId": "ORG-0271",
+    "name": "Ross Pinetum Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Ross Pinetum Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Ross Pinetum Playground",
+    "address": "86 St, west of West Drive",
+    "crossStreets": "85th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/1028",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/1028"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "safari-playground",
+    "organizationId": "ORG-0272",
+    "name": "Safari Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Safari Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Safari Playground",
+    "address": "91 St & Central Park West",
+    "crossStreets": "91st & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/299",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/299"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "rudin-family-playground",
+    "organizationId": "ORG-0273",
+    "name": "Rudin Family Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Rudin Family Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Rudin Family Playground",
+    "address": "97 St & Central Park West",
+    "crossStreets": "96th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/308",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/308"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "tarr-family-playground",
+    "organizationId": "ORG-0274",
+    "name": "Tarr Family Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Tarr Family Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Tarr Family Playground",
+    "address": "100 St & Central Park West",
+    "crossStreets": "100th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/297",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/297"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "west-110th-street-playground",
+    "organizationId": "ORG-0275",
+    "name": "West 110th Street Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "West 110th Street Playground is a public outdoor playground in Central Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "West 110th Street Playground",
+    "address": "West Side at West 110th St",
+    "crossStreets": "110th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:00 AM – sunset",
+    "hoursNotes": "Weather permitting; check seasonal maintenance and closures",
+    "daysOpen": [],
+    "hoursUrl": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [
+      "Play Area",
+      "Toddler-Friendly"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/304",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/304"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "big-river-playground",
+    "organizationId": "ORG-0276",
+    "name": "Big River Playground",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Big River Playground is a public outdoor playground in Riverside Park South.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Big River Playground",
+    "address": "Riverside Blvd between W 66th St and W 67th St",
+    "crossStreets": "67th & Riverside Boulevard",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/1032",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/1032"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "big-river-playground-swing-area",
+    "organizationId": "ORG-0277",
+    "name": "Big River Playground (Swing Area)",
+    "organizationType": "Government/Public",
+    "venueType": "Playground",
+    "description": "Big River Playground (Swing Area) is a public outdoor playground in Riverside Park South.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Parks & Playgrounds",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Open Play",
+      "Ongoing Attraction"
+    ],
+    "locationId": null,
+    "locationName": "Big River Playground (Swing Area)",
+    "address": "Between W 66th St and W 67th St near Henry Hudson Parkway",
+    "crossStreets": "67th & Riverside Boulevard",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": "Hours vary; check posted signs or the facility page",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Play Area"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.nycgovparks.org/facilities/playgrounds/1066",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/1066"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "stellar-soccer",
+    "organizationId": "ORG-0134",
+    "name": "Stellar Soccer",
+    "organizationType": "Business",
+    "venueType": "Other",
+    "description": "Soccer, multisport classes and vacation camps.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Soccer",
+      "Multi-sport"
+    ],
+    "activityTypes": [
+      "Weekly Class",
+      "Team / League",
+      "School Break Camp"
+    ],
+    "locationId": "LOC-0237",
+    "locationName": null,
+    "address": "1047 Amsterdam Ave",
+    "crossStreets": "110th & Morningside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Class / Semester",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Advance Registration Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.stellarsoccer.org/",
+    "contactEmail": null,
+    "phone": "917-519-7982",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.stellarsoccer.org/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": null
+  },
+  {
+    "slug": "gertrude-ederle-recreation-center",
+    "organizationId": "ORG-0211",
+    "name": "Gertrude Ederle Recreation Center",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at Gertrude Ederle Recreation Center.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "Gertrude Ederle Recreation Center",
+    "address": "232 W 60th St",
+    "crossStreets": "60th & West End",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8 AM–4 PM",
+    "hoursNotes": "NYC Parks generally lists restrooms as open 8 AM–4 PM daily, with longer seasonal hours possible. Site-specific hours may vary.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://nycgovparks.org/facilities/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://nycgovparks.org/facilities/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://nycgovparks.org/facilities/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "Existing organization ID; restroom-specific record. Confirm public entrance via playground and recreation center access. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "west-61st-street-public-restroom",
+    "organizationId": "ORG-0283",
+    "name": "West 61st Street Public Restroom",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at West 61st Street Public Restroom.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "West 61st Street Public Restroom",
+    "address": "Central Park, West 61st Street",
+    "crossStreets": "61st & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "6:30 AM–9 PM",
+    "hoursNotes": "Year-round, subject to temporary closures.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.centralparknyc.org/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.centralparknyc.org/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Separate from Heckscher Playground. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "damrosch-park",
+    "organizationId": "ORG-0284",
+    "name": "Damrosch Park",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at Damrosch Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "Damrosch Park",
+    "address": "Damrosch Park, West 62nd Street",
+    "crossStreets": "62nd & Amsterdam",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8 AM–4 PM",
+    "hoursNotes": "NYC Parks generally lists restrooms as open 8 AM–4 PM daily, with longer seasonal hours possible. Site-specific hours may vary.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://nycgovparks.org/facilities/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://nycgovparks.org/facilities/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://nycgovparks.org/facilities/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Restroom at Guggenheim Bandshell. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "lincoln-center-for-the-performing-arts",
+    "organizationId": "ORG-0144",
+    "name": "Lincoln Center for the Performing Arts",
+    "organizationType": "Nonprofit",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at David Rubenstein Atrium (61 West 62nd Street POPS).",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "David Rubenstein Atrium (61 West 62nd Street POPS)",
+    "address": "61 W 62nd St",
+    "crossStreets": "62nd & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon–Fri 8 AM–10 PM; Sat–Sun 9 AM–10 PM",
+    "hoursNotes": "Reported by public restroom directory; confirm current atrium hours.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://publicrestroomslist.com/new-york/new-york/61-west-62nd-street-pops/",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Wheelchair Accessible",
+      "Changing Table"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.lincolncenter.org/venue/atrium/v/visit",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://publicrestroomslist.com/new-york/new-york/61-west-62nd-street-pops/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "Existing organization ID; restroom-specific record. Privately owned public space (POPS), hosted at Lincoln Center. Existing organization ID, separate location; entrance address also listed as 1887 Broadway. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "american-folk-art-museum",
+    "organizationId": "ORG-0152",
+    "name": "American Folk Art Museum",
+    "organizationType": "Nonprofit",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at 2 Lincoln Square POPS (American Folk Art Museum).",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "2 Lincoln Square POPS (American Folk Art Museum)",
+    "address": "2 Lincoln Square",
+    "crossStreets": "66th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Wed–Sun 11:30 AM–6 PM",
+    "hoursNotes": "Published museum hours in existing database; confirm restroom access and holiday hours.",
+    "daysOpen": [
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://folkartmuseum.org/news/visitor-guidelines/",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://folkartmuseum.org/",
+    "contactEmail": "info@folkartmuseum.org",
+    "phone": "212-595-9533",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://folkartmuseum.org/news/visitor-guidelines/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "Existing organization ID; restroom-specific record. POPS at American Folk Art Museum. 2024 report described a wheelchair-accessible, gender-neutral single-stall restroom. Confirm current access. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "new-york-public-library-for-the-performing-arts",
+    "organizationId": "ORG-0209",
+    "name": "New York Public Library for the Performing Arts",
+    "organizationType": "Nonprofit",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at New York Public Library for the Performing Arts.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "New York Public Library for the Performing Arts",
+    "address": "40 Lincoln Center Plaza",
+    "crossStreets": "65th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "During library hours",
+    "hoursNotes": "Check current branch schedule, including holidays.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.nypl.org/locations/lpa",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.nypl.org/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.nypl.org/locations/lpa"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "Existing organization ID; restroom-specific record. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "tavern-on-the-green",
+    "organizationId": "ORG-0285",
+    "name": "Tavern on the Green",
+    "organizationType": "Business",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at Tavern on the Green.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "Tavern on the Green",
+    "address": "Central Park, West 67th Street",
+    "crossStreets": "67th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "7 AM–dusk",
+    "hoursNotes": "Seasonal: late March–early November; subject to closure.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.centralparknyc.org/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.centralparknyc.org/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Public restroom accessed from the bridle path outside the restaurant; not restaurant dining admission. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "north-riverside-boulevard-and-slopes",
+    "organizationId": "ORG-0286",
+    "name": "North Riverside Boulevard and Slopes",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at North Riverside Boulevard and Slopes.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "North Riverside Boulevard and Slopes",
+    "address": "Riverside Park South, near West 69th Street",
+    "crossStreets": "69th & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8:30 AM–10 PM",
+    "hoursNotes": "Secondary directory reports year-round hours; older map lists shorter hours. Confirm before publishing.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://publicrestroomslist.com/new-york/new-york/north-riverside-blvd-and-slopes/",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Changing Table"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://publicrestroomslist.com/new-york/new-york/north-riverside-blvd-and-slopes/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://publicrestroomslist.com/new-york/new-york/north-riverside-blvd-and-slopes/"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Secondary directory reports partial wheelchair accessibility; cross street is an approximate access point. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "101st-street-soccer-field-restroom",
+    "organizationId": "ORG-0287",
+    "name": "101st Street Soccer Field Restroom",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at 101st Street Soccer Field Restroom.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "101st Street Soccer Field Restroom",
+    "address": "Riverside Park, north of W 102nd Street soccer field stairs",
+    "crossStreets": "102nd & Riverside",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "8 AM–4 PM",
+    "hoursNotes": "NYC Parks generally lists restrooms as open 8 AM–4 PM daily, with longer seasonal hours possible. Site-specific hours may vary.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://nycgovparks.org/parks/riverside-park/facilities/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://nycgovparks.org/parks/riverside-park/facilities/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/riverside-park-conservancy.png",
+    "logoAlt": "Riverside Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://nycgovparks.org/parks/riverside-park/facilities/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Current parks directory identifies restroom north of West 102nd Street soccer field stairs; supplied list calls it 101st Street Soccer Field. 2024 West Side Rag map reported this restroom as not wheelchair accessible; current accessibility needs confirmation. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+  },
+  {
+    "slug": "great-hill",
+    "organizationId": "ORG-0288",
+    "name": "Great Hill",
+    "organizationType": "Government/Public",
+    "venueType": "Public Restroom",
+    "description": "Public restroom at Great Hill.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Public Restrooms"
+    ],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": "Great Hill",
+    "address": "Central Park, Great Hill",
+    "crossStreets": "105th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "6:30 AM–9 PM",
+    "hoursNotes": "Restroom listed year-round; lawn closes seasonally. Confirm access after weather closures.",
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.centralparknyc.org/restrooms",
+    "admission": "Free",
+    "admissionNotes": null,
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Walk-ins Welcome",
+    "amenities": [
+      "Restrooms",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.centralparknyc.org/restrooms",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/logos/central-park-conservancy.png",
+    "logoAlt": "Central Park Conservancy logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.centralparknyc.org/restrooms"
+    ],
+    "lastVerified": "2026-12-26",
+    "notes": "New organization ID. Updated Central Park Conservancy details differ from 2024 map. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
   }
 ]
