@@ -39,7 +39,8 @@ export default async function WeekPage({ searchParams }: Props) {
           events={events}
           showAll
           initialSortKey={sortKey}
-          showCalendarLink={false}
+          showCalendarLink
+          calendarLinkHref="/calendar"
         />
       ) : (
         <p className="mx-auto max-w-6xl px-5 text-sm text-[#5A5466] md:px-6">

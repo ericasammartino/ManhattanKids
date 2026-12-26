@@ -285,7 +285,8 @@ export function resolveActivityFilters(
   options: { defaultType?: string; defaultNeighborhood?: string } = {}
 ): ActivityFilters {
   const defaultType = options.defaultType ?? "all";
-  const search = first(searchParams.search)?.trim() ?? "";
+  const search =
+    first(searchParams.search)?.trim() ?? first(searchParams.q)?.trim() ?? "";
   const fromUrlNeighborhood = first(searchParams.neighborhood);
   const neighborhood =
     fromUrlNeighborhood ??
