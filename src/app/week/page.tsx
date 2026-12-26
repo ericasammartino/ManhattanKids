@@ -6,7 +6,7 @@ import { getDailyActivityListings } from "@/lib/upcoming-events";
 export const metadata: Metadata = {
   title: "This week on the Upper West Side | Little City Life",
   description:
-    "This week’s Upper West Side activities with no registration required, drop-in optional, or advance registration recommended.",
+    "This week’s drop-in classes, open play, events, exhibits, workshops, performances, tours, screenings, and rentals on the Upper West Side.",
 };
 
 type Props = {

@@ -1,6 +1,5 @@
 import { parseStartTimeMinutes } from "@/lib/activity-filters";
 import { getEnrichedActivities } from "@/lib/data";
-import { isDailyListingRegistration } from "@/lib/registration";
 import {
   formatCompactStartTime,
   resolveSessionOccurrenceDay,
@@ -593,18 +592,52 @@ export function getThingsToDo(now = new Date()): UpcomingEventItem[] {
   return collectTypedUpcoming(isThingsToDoActivityType, now);
 }
 
+/** Formats shown in the daily home and week schedule ("This week on the UWS"). */
+export const DAILY_ACTIVITY_TYPES = [
+  "Drop-in Class",
+  "Event",
+  "Exhibit",
+  "Facility Rental",
+  "Movie Screening",
+  "Ongoing Attraction",
+  "Open Play",
+  "Performance",
+  "Tour",
+  "Workshop",
+] as const;
+
+/** True when an activity format belongs in Today / This week on the UWS. */
+export function isDailyActivityType(
+  activityType: string | null | undefined
+): boolean {
+  const tokens = weekendActivityTypeTokens(activityType);
+  if (tokens.length === 0) return false;
+  return DAILY_ACTIVITY_TYPES.some((allowed) => {
+    const needle = allowed.toLowerCase();
+    return tokens.some((token) => {
+      if (token === needle) return true;
+      if (needle === "drop-in class") {
+        return token === "drop in class" || token === "drop-in";
+      }
+      if (needle === "event") return token === "events";
+      return false;
+    });
+  });
+}
+
 /**
- * Daily home and week listings: every activity marked no registration
- * required, drop-in optional, or advance registration recommended.
+ * Daily home and week listings: active sessions across the next 7 days for
+ * drop-in, event, exhibit, screening, attraction, open play, performance,
+ * tour, workshop, and facility rental formats.
  */
 export function getDailyActivityListings(
   now = new Date()
 ): UpcomingEventItem[] {
   return dedupeSameTimeListings(
-    collectUpcoming(
-      (activity) =>
-        isDailyListingRegistration(activity["Registration Requirement"]),
-      now
+    getUpcomingListings(
+      (activity) => isDailyActivityType(activity["Activity Type"]),
+      now,
+      7
     )
   );
 }

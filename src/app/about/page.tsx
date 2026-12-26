@@ -18,14 +18,14 @@ export default function AboutPage() {
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B86E08] sm:text-xs">
         About
       </p>
-      <h1 className="mt-2 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl">
-        Made by an Upper West Side mom
+      <h1
+        id="my-story"
+        className="mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl"
+      >
+        My story
       </h1>
 
-      <section id="my-story" className="mt-8 scroll-mt-24 space-y-4">
-        <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#1D2B4B]">
-          My story
-        </h2>
+      <section className="mt-6 space-y-4">
         <div className="space-y-4 text-[16px] leading-relaxed text-[#292336]/80">
           <p>Hi, I&apos;m Erica, an Upper West Side mom.</p>
           <p>
@@ -72,11 +72,6 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-
-      <p className="mt-10 text-[17px] leading-relaxed text-[#292336]/80">
-        Made by an Upper West Side mom who loves how much there is to do here,
-        and was overwhelmed trying to keep track of it all.
-      </p>
 
       <p className="mt-10 text-sm text-[#5A5466]">
         <Link
