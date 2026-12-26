@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, ChevronDown, ChevronRight, Users } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
@@ -257,7 +258,7 @@ export default function HomeWeekList({
             className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
           >
             View full calendar
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
           </Link>
         ) : null}
       </div>
@@ -368,7 +369,7 @@ export default function HomeWeekList({
             See all {dayGroups.length}{" "}
             {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
             {seeAllDayLabel}
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
           </Link>
         </div>
       )}
@@ -466,7 +467,7 @@ function WeekGroupSection({
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
                     {ageLabel !== "All ages" && (
                       <span className="inline-flex items-center gap-1">
-                        <Users className="h-3 w-3" aria-hidden />
+                        <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
                         {ageLabel}
                       </span>
                     )}

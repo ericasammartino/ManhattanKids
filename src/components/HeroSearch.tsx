@@ -9,7 +9,8 @@ import {
   useTransition,
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Search, X } from "lucide-react";
+import { X } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 
 const ARROW_FILL = "#F6B346";
 
@@ -89,7 +90,10 @@ export default function HeroSearch({ resultsPath = "/" }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="relative w-full max-w-xl" role="search">
-      <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-foreground/55" />
+      <HandDrawnIcon
+        name="search"
+        className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2"
+      />
       <input
         type="text"
         name="search"
@@ -117,7 +121,7 @@ export default function HeroSearch({ resultsPath = "/" }: Props) {
           style={{ backgroundColor: ARROW_FILL }}
           aria-label="Search"
         >
-          <ArrowRight className="h-[18px] w-[18px]" />
+          <HandDrawnIcon name="arrow-right" className="h-[18px] w-[18px]" inverted />
         </button>
       )}
     </form>

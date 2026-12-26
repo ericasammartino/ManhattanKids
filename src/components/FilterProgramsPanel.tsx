@@ -2,14 +2,8 @@
 
 import { useCallback, useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  Calendar,
-  Layers,
-  MapPin,
-  SlidersHorizontal,
-  Tag,
-  Users,
-} from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -202,7 +196,7 @@ export default function FilterProgramsPanel({
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <MultiSelectMenu
             label="Category"
-            icon={<Layers className="h-4 w-4 text-[#C45A7A]" aria-hidden />}
+            icon={<HandDrawnIcon name="star" className="h-4 w-4 shrink-0" />}
             iconBg="#FCE7EF"
             options={CATEGORIES.map((c) => ({ value: c, label: c }))}
             selected={categories}
@@ -211,7 +205,7 @@ export default function FilterProgramsPanel({
           />
           <MultiSelectMenu
             label="Subcategory"
-            icon={<Tag className="h-4 w-4 text-[#D4833A]" aria-hidden />}
+            icon={<HandDrawnIcon name="flag" className="h-4 w-4 shrink-0" />}
             iconBg="#FFEDD5"
             options={subcategoryOptions}
             selected={subcategories}
@@ -220,7 +214,7 @@ export default function FilterProgramsPanel({
           />
           <MultiSelectMenu
             label="Day"
-            icon={<Calendar className="h-4 w-4 text-[#3B82F6]" aria-hidden />}
+            icon={<HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />}
             iconBg="#DBEAFE"
             options={DAY_OPTIONS.map((d) => ({ value: d, label: d }))}
             selected={days}
@@ -229,7 +223,7 @@ export default function FilterProgramsPanel({
           />
           <MultiSelectMenu
             label="Location"
-            icon={<MapPin className="h-4 w-4 text-[#C9A227]" aria-hidden />}
+            icon={<HandDrawnIcon name="pin" className="h-4 w-4 shrink-0" />}
             iconBg="#FEF3C7"
             options={LOCATION_BANDS.map((b) => ({
               value: b.id,
@@ -241,7 +235,7 @@ export default function FilterProgramsPanel({
           />
           <MultiSelectMenu
             label="Age"
-            icon={<Users className="h-4 w-4 text-[#7C6BC4]" aria-hidden />}
+            icon={<HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />}
             iconBg="#EDE9FE"
             options={AGE_OPTIONS}
             selected={ages}
@@ -250,7 +244,7 @@ export default function FilterProgramsPanel({
           />
           <MultiSelectMenu
             label="Month"
-            icon={<Calendar className="h-4 w-4 text-[#059669]" aria-hidden />}
+            icon={<HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />}
             iconBg="#DCFCE7"
             options={MONTH_OPTIONS.map((m) => ({ value: m, label: m }))}
             selected={months}

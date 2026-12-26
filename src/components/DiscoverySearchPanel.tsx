@@ -11,15 +11,11 @@ import {
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
-  Calendar,
   ChevronDown,
-  Clock,
-  Layers,
-  MapPin,
   SlidersHorizontal,
-  Users,
   X,
 } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { CATEGORIES } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -349,19 +345,19 @@ export default function DiscoverySearchPanel({
       key: "age",
       label: "Age",
       value: summaryLabel(agesSelected, "All ages"),
-      icon: <Users className="h-3.5 w-3.5" aria-hidden />,
+      icon: <HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />,
     },
     {
       key: "when",
       label: "Date",
       value: whenLabel,
-      icon: <Calendar className="h-3.5 w-3.5" aria-hidden />,
+      icon: <HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />,
     },
     {
       key: "time",
       label: "Time",
       value: timeLabel,
-      icon: <Clock className="h-3.5 w-3.5" aria-hidden />,
+      icon: <HandDrawnIcon name="clock" className="h-4 w-4 shrink-0" />,
     },
     {
       key: "location",
@@ -371,13 +367,13 @@ export default function DiscoverySearchPanel({
         "Anywhere",
         (id) => LOCATION_BANDS.find((b) => b.id === id)?.label ?? id
       ),
-      icon: <MapPin className="h-3.5 w-3.5" aria-hidden />,
+      icon: <HandDrawnIcon name="pin" className="h-4 w-4 shrink-0" />,
     },
     {
       key: "category",
       label: "Category",
       value: summaryLabel(draft.categories, "All categories"),
-      icon: <Layers className="h-3.5 w-3.5" aria-hidden />,
+      icon: <HandDrawnIcon name="star" className="h-4 w-4 shrink-0" />,
     },
     {
       key: "more",

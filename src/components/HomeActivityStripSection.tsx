@@ -1,11 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Calendar,
-  ChevronDown,
-  MapPin,
-  Users,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import { formatAgeRange, resolveActivityImage } from "@/lib/data";
@@ -184,7 +179,7 @@ export default function HomeActivityStripSection({
           className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
         >
           <span>{seeAllLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
         </Link>
       </div>
 
@@ -277,10 +272,7 @@ export default function HomeActivityStripSection({
                       </p>
                       {location && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#6B6578]">
-                          <MapPin
-                            className="h-3.5 w-3.5 shrink-0"
-                            aria-hidden
-                          />
+                          <HandDrawnIcon name="pin" className="h-4 w-4" />
                           <span className="truncate">{location}</span>
                         </p>
                       )}
@@ -345,28 +337,19 @@ export default function HomeActivityStripSection({
                     <div className="mb-3.5 mt-3 flex flex-col gap-1.5 text-[12px] text-[#4B5563]">
                       {ageLabel && (
                         <p className="inline-flex items-center gap-1.5">
-                          <Users
-                            className="h-3.5 w-3.5 shrink-0 text-[#6B6578]"
-                            aria-hidden
-                          />
+                          <HandDrawnIcon name="person" className="h-4 w-4" />
                           <span className="truncate">{ageLabel}</span>
                         </p>
                       )}
                       {schedule && (
                         <p className="inline-flex items-center gap-1.5">
-                          <Calendar
-                            className="h-3.5 w-3.5 shrink-0 text-[#6B6578]"
-                            aria-hidden
-                          />
+                          <HandDrawnIcon name="calendar" className="h-4 w-4" />
                           <span className="truncate">{schedule}</span>
                         </p>
                       )}
                       {location && (
                         <p className="inline-flex items-center gap-1.5">
-                          <MapPin
-                            className="h-3.5 w-3.5 shrink-0 text-[#6B6578]"
-                            aria-hidden
-                          />
+                          <HandDrawnIcon name="pin" className="h-4 w-4" />
                           <span className="truncate">{location}</span>
                         </p>
                       )}

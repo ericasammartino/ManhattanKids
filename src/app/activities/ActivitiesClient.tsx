@@ -44,14 +44,12 @@ import {
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import PlaceResultCard from "@/components/PlaceResultCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
 import {
-  ArrowRight,
   ArrowUpDown,
   ChevronDown,
-  Info,
-  Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -925,7 +923,10 @@ export default function ActivitiesClient({
           role="search"
         >
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/65" />
+            <HandDrawnIcon
+              name="search"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+            />
             <input
               type="search"
               name="search"
@@ -1107,7 +1108,10 @@ export default function ActivitiesClient({
         role="search"
       >
         <div className="relative min-w-56 flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+          <HandDrawnIcon
+            name="search"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+          />
           <input
             type="search"
             name="search"
@@ -1339,9 +1343,9 @@ export default function ActivitiesClient({
       )}
 
       <div className="mb-3.5 flex items-start gap-2 rounded-xl border border-[#EBE4D8]/90 bg-[#FAF7F2] px-3 py-2 text-[12px] leading-snug text-[#6B6578] sm:mb-4 sm:inline-flex sm:items-center sm:px-3.5 sm:py-1.5 sm:text-[12.5px]">
-        <Info
-          className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094] sm:mt-0"
-          aria-hidden
+        <HandDrawnIcon
+          name="question"
+          className="mt-0.5 h-4 w-4 flex-shrink-0 sm:mt-0"
         />
         <p>
           Details may change. Always check the program’s website for the latest
@@ -1361,7 +1365,7 @@ export default function ActivitiesClient({
                 className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
               >
                 <span>See all</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
               </Link>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -1458,7 +1462,7 @@ export default function ActivitiesClient({
 
             {totalResultCount === 0 ? (
               <div className="text-center py-16">
-                <div className="text-5xl mb-3">🔍</div>
+                <HandDrawnIcon name="search" className="mx-auto mb-3 h-12 w-12" />
                 <h3 className="text-lg font-semibold text-gray-700 mb-1">
                   {resultsCopy.title}
                 </h3>

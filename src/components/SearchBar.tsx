@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
   CATEGORIES,
   SUBCATEGORY_OPTIONS,
@@ -87,7 +88,10 @@ export default function SearchBar({
         role="search"
       >
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/70" />
+          <HandDrawnIcon
+            name="search"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+          />
           <input
             type="search"
             name="search"
@@ -114,7 +118,7 @@ export default function SearchBar({
               style={{ backgroundColor: ARROW_FILL }}
               aria-label="Search"
             >
-              <ArrowRight className="h-4 w-4" />
+              <HandDrawnIcon name="arrow-right" className="h-4 w-4" inverted />
             </button>
           )}
         </div>
@@ -131,7 +135,10 @@ export default function SearchBar({
         className="relative"
         role="search"
       >
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-foreground/70" />
+        <HandDrawnIcon
+          name="search"
+          className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2"
+        />
         <input
           type="search"
           name="search"
@@ -170,7 +177,7 @@ export default function SearchBar({
             style={{ backgroundColor: ARROW_FILL }}
             aria-label="Search"
           >
-            <ArrowRight className="h-[18px] w-[18px]" />
+            <HandDrawnIcon name="arrow-right" className="h-[18px] w-[18px]" inverted />
           </button>
         )}
       </form>

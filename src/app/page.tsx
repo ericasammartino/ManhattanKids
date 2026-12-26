@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { getEnrichedActivities } from "@/lib/data";
 import {
   resolveActivityFilters,
@@ -312,7 +312,7 @@ export default async function Home({ searchParams }: Props) {
               className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] underline decoration-[#F6B346] underline-offset-4 transition-colors hover:text-[#B85B2D]"
             >
               Read my story
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
             </Link>
           </p>
         </div>

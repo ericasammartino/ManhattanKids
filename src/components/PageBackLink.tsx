@@ -1,5 +1,5 @@
-import { ArrowLeft } from "lucide-react";
 import BackNavLink from "@/components/BackNavLink";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 
 type Props = {
   href?: string;
@@ -16,7 +16,7 @@ export default function PageBackLink({
       href={href}
       className={`inline-flex items-center gap-1.5 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D] ${className}`}
     >
-      <ArrowLeft className="h-4 w-4" aria-hidden />
+      <HandDrawnIcon name="arrow-left" className="h-4 w-4 shrink-0" />
       Back
     </BackNavLink>
   );

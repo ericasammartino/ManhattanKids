@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Building2, Clock, MapPin, Sun, Ticket, Users } from "lucide-react";
 import {
   formatDaysOpenSummary,
   formatOrganizationAgeRange,
@@ -10,6 +9,7 @@ import {
 } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -22,7 +22,6 @@ type Props = {
 export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
   const ageRange = formatOrganizationAgeRange(org.minimumAge, org.maximumAge);
   const daysSummary = formatDaysOpenSummary(org.daysOpen);
-  const isOutdoor = org.setting?.toLowerCase() === "outdoor";
   const [photoFailed, setPhotoFailed] = useState(false);
   const hasPhoto = Boolean(org.featuredImage) && !photoFailed;
   const showRating =
@@ -66,7 +65,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
               />
             </div>
           ) : (
-            <Building2 className="mt-4 h-8 w-8 text-[#B86E08]" aria-hidden />
+            <HandDrawnIcon name="arch" className="mt-4 h-8 w-8 opacity-75" />
           )}
         </div>
       )}
@@ -115,14 +114,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
         <div className="mt-3 space-y-1 text-xs text-[#5A5466]">
           {(org.crossStreets || org.venueType) && (
             <div className="flex items-center gap-1.5">
-              {isOutdoor ? (
-                <Sun className="h-3.5 w-3.5 shrink-0 text-[#D9820B]" aria-hidden />
-              ) : (
-                <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-[#B86E08]"
-                  aria-hidden
-                />
-              )}
+              <HandDrawnIcon name="pin" className="h-4 w-4" />
               <span className="truncate font-medium text-[#1D2B4B]">
                 {org.crossStreets || org.venueType}
               </span>
@@ -130,25 +122,19 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           )}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1">
-              <Users className="h-3.5 w-3.5 shrink-0 text-[#8A8494]" aria-hidden />
+              <HandDrawnIcon name="person" className="h-4 w-4" />
               {ageRange}
             </span>
             {daysSummary && (
               <span className="inline-flex items-center gap-1">
-                <Clock
-                  className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
-                  aria-hidden
-                />
+                <HandDrawnIcon name="clock" className="h-4 w-4" />
                 <span>{daysSummary}</span>
               </span>
             )}
           </div>
           {costLabel && (
             <div className="flex items-center gap-1.5">
-              <Ticket
-                className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
-                aria-hidden
-              />
+              <HandDrawnIcon name="ticket" className="h-4 w-4" />
               <span className="truncate">{costLabel}</span>
             </div>
           )}

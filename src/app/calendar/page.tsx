@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import MonthlyCalendarView from "@/components/MonthlyCalendarView";
 import PageBackLink from "@/components/PageBackLink";
 import { buildCalendarMonthData } from "@/lib/calendar-month";
@@ -103,7 +103,7 @@ export default async function FullCalendarPage({ searchParams }: Props) {
           className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
         >
           <span>This week view</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
         </Link>
       </header>
 
