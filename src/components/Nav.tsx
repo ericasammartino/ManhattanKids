@@ -1,9 +1,9 @@
 "use client";
+import { useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { MouseEvent } from "react";
+import { Search } from "lucide-react";
 import { FEEDBACK_FORM_URL, LIST_ACTIVITY_URL } from "@/lib/constants";
-import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
 
 const NAV_LINK =
@@ -13,14 +13,55 @@ const NAV_LINK_ACTIVE = "text-[#B85B2D]";
 export default function Nav() {
   const pathname = usePathname();
   const router = useRouter();
-  const isCalendarActive = pathname === "/week" || pathname.startsWith("/week/");
+  const [navQuery, setNavQuery] = useState("");
+  const isHome = pathname === "/";
+  const isCalendarActive =
+    pathname === "/week" ||
+    pathname.startsWith("/week/") ||
+    pathname === "/calendar" ||
+    pathname.startsWith("/calendar/");
   const isAboutActive = pathname === "/about" || pathname.startsWith("/about/");
-  const isPlacesActive =
-    pathname === "/organizations" || pathname.startsWith("/organizations/");
+  const isBrowseActive =
+    pathname === "/afterschool" ||
+    pathname === "/summer-camps" ||
+    pathname === "/holiday-camps" ||
+    pathname === "/organizations" ||
+    pathname.startsWith("/organizations/") ||
+    pathname === "/classes" ||
+    pathname.startsWith("/classes/");
+
+  const handleSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = navQuery.trim();
+    const params = new URLSearchParams();
+    if (trimmed) params.set("search", trimmed);
+    params.set("searched", "1");
+    router.push(`/?${params.toString()}`);
+  };
+
+  const handleBrowseClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    if (isHome) {
+      const target = document.getElementById("browse");
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.replaceState(null, "", "/#browse");
+      }
+    }
+  };
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-5 md:px-6 md:py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:gap-x-4 sm:px-5 md:flex-nowrap md:px-6 md:py-3">
         <Link
           href="/"
           className="inline-flex flex-shrink-0 items-center"
@@ -35,11 +76,10 @@ export default function Nav() {
             ) {
               return;
             }
-            const onHome = pathname === "/";
             const hasHomeState =
               window.location.search.length > 0 ||
               window.location.hash.length > 0;
-            if (onHome) {
+            if (isHome) {
               event.preventDefault();
               if (hasHomeState) router.push("/");
               window.scrollTo({ top: 0, left: 0 });
@@ -58,7 +98,41 @@ export default function Nav() {
           />
         </Link>
 
-        <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:gap-x-4">
+        {!isHome && (
+          <form
+            role="search"
+            aria-label="Search Little City Life"
+            onSubmit={handleSearchSubmit}
+            className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
+          >
+            <div className="flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-[#FEFDFB] py-1 pl-3.5 pr-1 shadow-[0_2px_8px_rgba(41,35,54,0.04)] focus-within:border-[#1D2B4B]">
+              <Search
+                className="h-3.5 w-3.5 shrink-0 text-[#6B6578]"
+                aria-hidden
+              />
+              <label htmlFor="nav-site-search" className="sr-only">
+                Search activities or places
+              </label>
+              <input
+                id="nav-site-search"
+                type="search"
+                value={navQuery}
+                onChange={(event) => setNavQuery(event.target.value)}
+                placeholder="Search activities, places..."
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent py-1 text-[13px] text-[#292336] placeholder:text-[#292336]/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-[#1D2B4B] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#2A3B63]"
+              >
+                Search
+              </button>
+            </div>
+          </form>
+        )}
+
+        <div className="order-2 flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:gap-x-4 md:order-3 md:flex-nowrap">
           <Link
             href="/week"
             aria-current={isCalendarActive ? "page" : undefined}
@@ -73,15 +147,14 @@ export default function Nav() {
           >
             About
           </Link>
-          {ORGANIZATION_PAGES_ENABLED && (
-            <Link
-              href="/organizations"
-              aria-current={isPlacesActive ? "page" : undefined}
-              className={`${NAV_LINK} ${isPlacesActive ? NAV_LINK_ACTIVE : ""}`}
-            >
-              Browse Places
-            </Link>
-          )}
+          <Link
+            href="/#browse"
+            onClick={handleBrowseClick}
+            aria-current={isBrowseActive ? "page" : undefined}
+            className={`${NAV_LINK} ${isBrowseActive ? NAV_LINK_ACTIVE : ""}`}
+          >
+            Browse
+          </Link>
           <a
             href={FEEDBACK_FORM_URL}
             target="_blank"

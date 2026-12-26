@@ -216,7 +216,7 @@ function todayIso(now: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-function calendarDayToSortKey(day: CalendarDay): number {
+export function calendarDayToSortKey(day: CalendarDay): number {
   return day.year * 10000 + (day.month + 1) * 100 + day.day;
 }
 
@@ -640,6 +640,36 @@ export function getDailyActivityListings(
       7
     )
   );
+}
+
+/**
+ * Daily listings across every day of a given calendar month (0-indexed month).
+ * Powers the interactive full monthly calendar page.
+ */
+export function getDailyActivityListingsForMonth(
+  year: number,
+  monthIndex0: number
+): UpcomingEventItem[] {
+  const daysInMonth = new Date(year, monthIndex0 + 1, 0).getDate();
+  const days: CalendarDay[] = [];
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    days.push({ year, month: monthIndex0, day });
+  }
+
+  const items: UpcomingEventItem[] = [];
+  for (const activity of getEnrichedActivities()) {
+    if (!isActiveActivity(activity)) continue;
+    if (!isDailyActivityType(activity["Activity Type"])) continue;
+    for (const session of activity.sessions ?? []) {
+      for (const day of days) {
+        if (!sessionOccursOnCalendarDay(session, day)) continue;
+        items.push(listingFromSession(activity, session, day));
+      }
+    }
+  }
+
+  items.sort(compareUpcomingItems);
+  return dedupeSameTimeListings(items);
 }
 
 function normalizeListingName(value: string | null | undefined): string {

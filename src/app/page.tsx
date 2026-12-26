@@ -16,6 +16,7 @@ import { getOrganizationReviewSummaries } from "@/lib/reviews";
 import {
   getHomeAfterschoolActivities,
   getHomeHolidayCamps,
+  getHomeSummerCamps,
 } from "@/lib/home-activity-sections";
 import {
   getDailyActivityListings,
@@ -92,6 +93,29 @@ export default async function Home({ searchParams }: Props) {
   const holidayCamps = getHomeHolidayCamps();
   const afterschoolActivities = getHomeAfterschoolActivities();
   const dayKey = calendarDayKey();
+  const shuffledSummerCamps = shuffleForDay(
+    getHomeSummerCamps(),
+    `${dayKey}:summer-camps`
+  );
+  const seenCampOrgs = new Set<string>();
+  const diverseSummerCamps: typeof shuffledSummerCamps = [];
+  const restSummerCamps: typeof shuffledSummerCamps = [];
+  for (const camp of shuffledSummerCamps) {
+    const orgKey = (
+      camp.organization?.["Organization Name"] ??
+      camp["Default Location Name"] ??
+      camp["Activity ID"]
+    )
+      .trim()
+      .toLowerCase();
+    if (!seenCampOrgs.has(orgKey)) {
+      seenCampOrgs.add(orgKey);
+      diverseSummerCamps.push(camp);
+    } else {
+      restSummerCamps.push(camp);
+    }
+  }
+  const homeSummerCamps = [...diverseSummerCamps, ...restSummerCamps];
   const homePlaces = shuffleForDay(getVisitablePlaces(), dayKey);
   const previewPlaceSlugs = new Set(homePlaces.slice(0, 3).map((p) => p.slug));
   const shuffledClasses = shuffleForDay(
@@ -183,65 +207,87 @@ export default async function Home({ searchParams }: Props) {
 
           {homeCalendarEvents.length > 0 && (
             <div className="pb-8 md:pb-10">
-              <HomeWeekList events={homeCalendarEvents} previewCount={6} hidePast />
-            </div>
-          )}
-
-          {holidayCamps.length > 0 && (
-            <div className="pb-8 md:pb-10">
-              <HomeActivityStripSection
-                title="School Break Camps"
-                headingId="home-holiday-camps-heading"
-                seeAllHref="/holiday-camps"
-                seeAllLabel="See all"
-                activities={holidayCamps}
-                emptyLabel="No school break camps listed yet."
-                previewCount={3}
-                variant="photo"
+              <HomeWeekList
+                events={homeCalendarEvents}
+                previewCount={6}
+                hidePast
+                calendarLinkHref="/calendar"
               />
             </div>
           )}
 
-          {afterschoolActivities.length > 0 && (
-            <div className="pb-8 md:pb-10">
-              <HomeActivityStripSection
-                title="Afterschool Activities"
-                headingId="home-afterschool-heading"
-                seeAllHref="/afterschool"
-                seeAllLabel="See all"
-                activities={afterschoolActivities}
-                emptyLabel="No afterschool programs listed yet."
-                previewCount={3}
-                variant="photo"
-              />
-            </div>
-          )}
+          <div id="browse" className="scroll-mt-24">
+            {afterschoolActivities.length > 0 && (
+              <div className="pb-8 md:pb-10">
+                <HomeActivityStripSection
+                  title="Afterschool Activities"
+                  headingId="home-afterschool-heading"
+                  seeAllHref="/afterschool"
+                  seeAllLabel="See all"
+                  activities={afterschoolActivities}
+                  emptyLabel="No afterschool programs listed yet."
+                  previewCount={3}
+                  variant="photo"
+                />
+              </div>
+            )}
 
-          {homePlaces.length > 0 && (
-            <div id="programs" className="scroll-mt-20 pb-8 md:pb-10">
-              <HomePlacesStripSection
-                title="Explore places to visit on the UWS"
-                headingId="home-places-heading"
-                seeAllHref="/organizations"
-                seeAllLabel="See all"
-                places={homePlaces}
-                previewCount={3}
-              />
-            </div>
-          )}
+            {homeSummerCamps.length > 0 && (
+              <div className="pb-8 md:pb-10">
+                <HomeActivityStripSection
+                  title="Summer Camps"
+                  headingId="home-summer-camps-heading"
+                  seeAllHref="/summer-camps"
+                  seeAllLabel="See all"
+                  activities={homeSummerCamps}
+                  emptyLabel="No summer camps listed yet."
+                  previewCount={3}
+                  variant="photo"
+                />
+              </div>
+            )}
 
-          {homeClasses.length > 0 && (
-            <div id="classes" className="scroll-mt-20 pb-8 md:pb-10">
-              <HomePlacesStripSection
-                title="Explore classes on the UWS"
-                headingId="home-classes-heading"
-                seeAllHref="/classes"
-                seeAllLabel="See all"
-                places={homeClasses}
-                previewCount={3}
-              />
-            </div>
-          )}
+            {holidayCamps.length > 0 && (
+              <div className="pb-8 md:pb-10">
+                <HomeActivityStripSection
+                  title="School Break Camps"
+                  headingId="home-holiday-camps-heading"
+                  seeAllHref="/holiday-camps"
+                  seeAllLabel="See all"
+                  activities={holidayCamps}
+                  emptyLabel="No school break camps listed yet."
+                  previewCount={3}
+                  variant="photo"
+                />
+              </div>
+            )}
+
+            {homePlaces.length > 0 && (
+              <div id="programs" className="scroll-mt-20 pb-8 md:pb-10">
+                <HomePlacesStripSection
+                  title="Explore places to visit on the UWS"
+                  headingId="home-places-heading"
+                  seeAllHref="/organizations"
+                  seeAllLabel="See all"
+                  places={homePlaces}
+                  previewCount={3}
+                />
+              </div>
+            )}
+
+            {homeClasses.length > 0 && (
+              <div id="classes" className="scroll-mt-20 pb-8 md:pb-10">
+                <HomePlacesStripSection
+                  title="Explore classes on the UWS"
+                  headingId="home-classes-heading"
+                  seeAllHref="/classes"
+                  seeAllLabel="See all"
+                  places={homeClasses}
+                  previewCount={3}
+                />
+              </div>
+            )}
+          </div>
         </>
       )}
 

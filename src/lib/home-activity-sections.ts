@@ -3,6 +3,7 @@ import {
   isAfterschoolSearchActivity,
 } from "@/lib/data";
 import { sortActivities } from "@/lib/activity-filters";
+import { isSummerCampActivity } from "@/lib/summer-camps";
 import type { EnrichedActivity } from "@/types";
 
 const HOLIDAY_NAME_RE =
@@ -106,6 +107,14 @@ export function getHomeHolidayCamps(): EnrichedActivity[] {
     getEnrichedActivities().filter(
       (activity) => isActive(activity) && isHolidayCamp(activity)
     ),
+    "name-asc"
+  );
+}
+
+/** Active summer camp listings for the home Summer Camps strip. */
+export function getHomeSummerCamps(): EnrichedActivity[] {
+  return sortActivities(
+    getEnrichedActivities().filter((activity) => isSummerCampActivity(activity)),
     "name-asc"
   );
 }
