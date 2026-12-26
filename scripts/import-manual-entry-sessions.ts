@@ -153,6 +153,7 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "ramblin dan music": "Ramblin' Dan",
   "ramblin' dan's freewheelin' band": "Ramblin' Dan",
   "ramblin dans freewheelin band": "Ramblin' Dan",
+  "nyc elite": "NYC Elite Gymnastics",
   "nyc elite gymnastics – uws": "NYC Elite Gymnastics",
   "nyc elite gymnastics - uws": "NYC Elite Gymnastics",
   "nyc elite – upper west side": "NYC Elite Gymnastics",
@@ -764,7 +765,7 @@ async function main() {
   }
 
   console.log(`📂 Reading: ${inputPath}`);
-  const workbook = XLSX.readFile(inputPath);
+  const workbook = XLSX.readFile(inputPath, { codepage: 65001 });
   const sheetName = resolveManualEntrySheet(workbook.SheetNames, sheetArg);
   if (!workbook.Sheets[sheetName]) {
     console.error(`Sheet "${sheetName}" not found. Available: ${workbook.SheetNames.join(", ")}`);
@@ -912,6 +913,10 @@ async function main() {
   const reusableOrgIdsByName = new Map<string, string>();
   /** Prefer existing Location IDs for the same org + address (stable profile links). */
   const reusableLocIdsByOrgAddress = new Map<string, string>();
+  /** Prefer existing Activity IDs so /activities/[id] links stay stable on re-import. */
+  const reusableActIdsByKey = new Map<string, string>();
+  /** Prefer existing Session IDs for matching slots on re-import. */
+  const reusableSessIdsBySlot = new Map<string, string>();
 
   if (merge) {
     // Continue ID sequences past existing site JSON so merges don't collide.
@@ -941,6 +946,31 @@ async function main() {
       const key = `${orgId}|${address}`;
       if (!reusableLocIdsByOrgAddress.has(key)) {
         reusableLocIdsByOrgAddress.set(key, id);
+      }
+    }
+    for (const act of existingActs) {
+      const orgId = text(act["Organization ID"]);
+      const name = text(act["Activity Name"]);
+      const type = text(act["Activity Type"]);
+      const id = text(act["Activity ID"]);
+      if (!orgId || !name || !type || !id) continue;
+      const key = [orgId, name.toLowerCase(), type.toLowerCase()].join("|");
+      if (!reusableActIdsByKey.has(key)) {
+        reusableActIdsByKey.set(key, id);
+      }
+    }
+    for (const sess of existingSess) {
+      const actId = text(sess["Activity ID"]);
+      const locId = text(sess["Location ID"]) ?? "";
+      const day = text(sess["Days of the Week"]) ?? "";
+      const start = text(sess["Start Time"]) ?? "";
+      const end = text(sess["End Time"]) ?? "";
+      const dates = text(sess["Price Notes"]) ?? "";
+      const id = text(sess["Session ID"]);
+      if (!actId || !id) continue;
+      const key = [actId, locId, day, start, end, dates].join("|");
+      if (!reusableSessIdsBySlot.has(key)) {
+        reusableSessIdsBySlot.set(key, id);
       }
     }
   }
@@ -1085,7 +1115,14 @@ async function main() {
         ].join("|");
 
     if (!activityIds.has(actKey)) {
-      const id = `ACT-${pad(actSeq++)}`;
+      const stableKey = [
+        orgId,
+        className.toLowerCase(),
+        activityType.toLowerCase(),
+      ].join("|");
+      const reusedActId = reusableActIdsByKey.get(stableKey);
+      if (reusedActId) reusableActIdsByKey.delete(stableKey);
+      const id = reusedActId ?? `ACT-${pad(actSeq++)}`;
       activityIds.set(actKey, id);
       const initialNotes = notes ? [notes] : [];
       activityNotesById.set(id, initialNotes);
@@ -1254,8 +1291,10 @@ async function main() {
         continue;
       }
 
+      const reusedSessId = reusableSessIdsBySlot.get(slotKey);
+      if (reusedSessId) reusableSessIdsBySlot.delete(slotKey);
       const session: Row = {
-        "Session ID": `SES-${pad(sessSeq++)}`,
+        "Session ID": reusedSessId ?? `SES-${pad(sessSeq++)}`,
         "Activity ID": actId,
         "Location ID": locId,
         "Session Name":
