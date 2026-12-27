@@ -232,7 +232,7 @@ export default function MonthlyCalendarView({
                   selected
                     ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.2)]"
                     : isToday
-                      ? "border border-[#F6B346] bg-[#FFF8EA] text-[#1D2B4B] hover:bg-[#FFF1D6]"
+                      ? "border border-[#F5A92E] bg-[#FEF3CA]/60 text-[#1D2B4B] hover:bg-[#FEF3CA]"
                       : count > 0
                         ? "bg-[#FAF7F2]/70 text-[#1D2B4B] hover:bg-[#F3ECE0]"
                         : "text-[#9B95A6] hover:bg-[#FAF7F2]"
@@ -242,7 +242,7 @@ export default function MonthlyCalendarView({
                 {count > 0 && (
                   <span
                     className={`mt-1 h-1.5 w-1.5 rounded-full ${
-                      selected ? "bg-[#F6B346]" : "bg-[#B85B2D]"
+                      selected ? "bg-[#F5A92E]" : "bg-[#A84A24]"
                     }`}
                     aria-hidden
                   />
@@ -254,12 +254,12 @@ export default function MonthlyCalendarView({
 
         <div className="mt-4 flex items-center justify-between sketch-border-t pt-3 text-[11.5px] font-semibold text-[#6B6578]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#B85B2D]" aria-hidden />
+            <span className="h-2 w-2 rounded-full bg-[#A84A24]" aria-hidden />
             Options available
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="h-2.5 w-2.5 rounded-full border border-[#F6B346] bg-[#FFF8EA]"
+              className="h-2.5 w-2.5 rounded-full border border-[#F5A92E] bg-[#FEF3CA]/60"
               aria-hidden
             />
             Today

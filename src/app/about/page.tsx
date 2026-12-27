@@ -15,7 +15,7 @@ export default function AboutPage() {
       <div className="mb-4">
         <PageBackLink />
       </div>
-      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B86E08] sm:text-xs">
+      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#9B6512] sm:text-xs">
         About
       </p>
       <h1
@@ -61,7 +61,7 @@ export default function AboutPage() {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#1D2B4B] underline decoration-[#F6B346] underline-offset-4 hover:text-[#B85B2D]"
+              className="font-semibold text-[#1D2B4B] underline decoration-[#F5A92E] underline-offset-4 hover:text-[#A84A24]"
             >
               tell me
             </a>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <p className="mt-10 text-sm text-[#5A5466]">
         <Link
           href="/"
-          className="font-semibold text-[#1D2B4B] underline underline-offset-4 hover:text-[#B85B2D]"
+          className="font-semibold text-[#1D2B4B] underline underline-offset-4 hover:text-[#A84A24]"
         >
           Back to search
         </Link>

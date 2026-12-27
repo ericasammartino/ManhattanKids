@@ -5,15 +5,15 @@
   --foreground: #2d293e;
   --muted: #6b6578;
   --border: #eae1d4;
-  --accent: #f6b346;
-  --accent-soft: #f3e2c4;
+  --accent: #f5a92e;
+  --accent-soft: #fef3ca;
   --surface: #ffffff;
   --brand: #2d293e;
   --sketch-ink: #eae1d4;
   --sketch-ink-hover: #d6c8b4;
   --sketch-ink-muted: #eae1d4;
   --sketch-ink-strong: #d6c8b4;
-  --sketch-ink-gold: rgba(226, 158, 42, 0.55);
+  --sketch-ink-gold: rgba(245, 169, 46, 0.55);
 }
 
 @theme inline {
@@ -101,10 +101,10 @@ h6,
 }
 
 .hero-search {
-  border: 1px solid rgba(246, 179, 70, 0.45);
+  border: 1px solid rgba(245, 169, 46, 0.45);
   border-radius: 26px 23px 25px 22px / 23px 25px 22px 26px;
   background-color: #fff;
-  box-shadow: 0 0 0 4px rgba(246, 179, 70, 0.1);
+  box-shadow: 0 0 0 4px rgba(245, 169, 46, 0.1);
   color: var(--foreground);
 }
 
@@ -122,7 +122,7 @@ h6,
 
 .hero-search:focus-within,
 .hero-search:focus {
-  box-shadow: 0 0 0 5px rgba(246, 179, 70, 0.22);
+  box-shadow: 0 0 0 5px rgba(245, 169, 46, 0.22);
   outline: none;
 }
 
@@ -134,8 +134,8 @@ h6,
   height: 88px;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 90% at 85% 20%, rgba(246, 179, 70, 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 80% at 12% 0%, rgba(255, 246, 240, 0.9), transparent 50%);
+    radial-gradient(ellipse 80% 90% at 85% 20%, rgba(245, 169, 46, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 80% at 12% 0%, rgba(255, 199, 164, 0.22), transparent 50%);
   border-radius: 1.35rem 1.35rem 0 0;
 }
 
@@ -429,7 +429,7 @@ h6,
 
   .sketch-pill-gold {
     border-radius: 26px 23px 25px 22px / 23px 25px 22px 26px;
-    border: 1px solid rgba(226, 158, 42, 0.45);
+    border: 1px solid rgba(245, 169, 46, 0.48);
   }
 
   /* Organic hand-cut rounded square (logo boxes, day tiles) */
@@ -507,7 +507,7 @@ h6,
     bottom: 0;
     height: 5px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 8' preserveAspectRatio='none'%3E%3Cpath d='M 2 4.6 C 52 3.3 108 5.4 178 3.9' fill='none' stroke='%23F6B346' stroke-opacity='0.6' stroke-width='1.15' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 8' preserveAspectRatio='none'%3E%3Cpath d='M 2 4.6 C 52 3.3 108 5.4 178 3.9' fill='none' stroke='%23F5A92E' stroke-opacity='0.6' stroke-width='1.15' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-size: 100% 100%;
   }

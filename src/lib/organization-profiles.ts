@@ -599,16 +599,43 @@ export function buildWeeklyHoursRows(
   let parsedAnyDayPrefix = false;
 
   if (raw) {
-    const segments = raw
+    const semiSegments = raw
       .split(/\s*;\s*/)
       .map((part) => part.trim())
       .filter(Boolean);
+
+    // Also split comma-separated day-time segments (e.g.
+    // "Mon, Tue, Thu 9AM-6PM, Wed 9AM-5PM, Fri 9AM-2PM") only after an
+    // hours token so day lists like "Mon, Tue, Thu" stay intact.
+    const nextDayRe = new RegExp(`^(${DAY_TOKEN_PATTERN})\\b`, "i");
+    const hasHoursTokenRe =
+      /\b(?:closed|open|noon|midnight|dusk|sunset|\d{1,2}(?::\d{2})?(?:\s*[AaPp][Mm])?)\b/i;
+
+    const segments: string[] = [];
+    for (const seg of semiSegments) {
+      const commaParts = seg.split(/\s*,\s*/);
+      let current = "";
+      for (const part of commaParts) {
+        if (!current) {
+          current = part;
+        } else if (hasHoursTokenRe.test(current) && nextDayRe.test(part)) {
+          segments.push(current.trim());
+          current = part;
+        } else {
+          current = `${current}, ${part}`;
+        }
+      }
+      if (current.trim()) segments.push(current.trim());
+    }
 
     for (const segment of segments) {
       const { days, hoursText } = splitHoursSegment(segment);
       if (!days || days.length === 0) continue;
       parsedAnyDayPrefix = true;
-      const normalized = hoursText.replace(/\s+/g, " ").trim();
+      const normalized = hoursText
+        .replace(/\s+/g, " ")
+        .replace(/(\d(?:\s*[AaPp][Mm])?)\s*[-–—]\s*(\d)/g, "$1–$2")
+        .trim();
       const closed = /^closed\.?$/i.test(normalized);
       for (const day of days) {
         byDay.set(day, closed ? "Closed" : normalized || raw);

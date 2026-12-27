@@ -463,32 +463,32 @@ export function normalizePrimaryCategory(
   return CATEGORY_ALIASES[lower] ?? trimmed;
 }
 
-/** Soft lavender fallback used on closed/open cards before the color map. */
+/** Soft dusty mauve fallback used on closed/open cards before the color map. */
 export const CATEGORY_PILL_FALLBACK = {
-  background: "#EDE4F5",
-  color: "#6B4C8A",
+  background: "#E9DEDD",
+  color: "#65424A",
 } as const;
 
 /**
- * Primary-category wash + readable text (darker same-hue / near-navy).
- * Backgrounds locked to the brand palette; text chosen for contrast.
+ * Primary-category wash + readable text (muted shades derived from Erica's
+ * brand color palette, checked for WCAG AA text contrast).
  */
 export const CATEGORY_PILL_COLORS: Record<
   string,
   { background: string; color: string }
 > = {
-  "Arts & Crafts": { background: "#FED8E4", color: "#9B3D5A" },
-  "Arts & Creativity": { background: "#FED8E4", color: "#9B3D5A" },
-  "Performing Arts": { background: "#F5D0E8", color: "#8A3A6A" },
-  "Games & Strategy": { background: "#D7E8F5", color: "#2F5A7A" },
-  Dining: { background: "#F8E0C8", color: "#8A4A28" },
-  "Sports & Movement": { background: "#FFF4C2", color: "#7A5C10" },
-  STEM: { background: "#F0DFF1", color: "#6B3D7A" },
-  "Play & Exploration": { background: "#DAEAAE", color: "#3F5A1F" },
-  "Learning & Enrichment": { background: "#FDD9B5", color: "#8B4A28" },
-  "Museums & Culture": { background: "#EDE4F5", color: "#6B4C8A" },
-  "Afterschool Care": { background: "#CDEAE7", color: "#2F6B66" },
-  Entertainment: { background: "#EDE4F5", color: "#6B4C8A" },
+  "Arts & Crafts": { background: "#F4D5D4", color: "#964043" },
+  "Arts & Creativity": { background: "#F4D5D4", color: "#964043" },
+  "Performing Arts": { background: "#FDD8E3", color: "#961549" },
+  "Games & Strategy": { background: "#D6E8E8", color: "#26606B" },
+  Dining: { background: "#FDE0D4", color: "#953F21" },
+  "Sports & Movement": { background: "#FEF3C8", color: "#885A13" },
+  STEM: { background: "#E8DBE4", color: "#632668" },
+  "Play & Exploration": { background: "#DFE8C9", color: "#496421" },
+  "Learning & Enrichment": { background: "#FEE0CC", color: "#973600" },
+  "Museums & Culture": { background: "#E9DEDD", color: "#65424A" },
+  "Afterschool Care": { background: "#D5EFE8", color: "#216B61" },
+  Entertainment: { background: "#E9DEDD", color: "#65424A" },
 };
 
 /** Resolve pill wash/text for any raw Primary Category label (aliases OK). */

@@ -530,12 +530,12 @@ export default function OrganizationsDirectory({
                     className="relative flex h-48 w-full flex-col items-center justify-center border-b border-[#EFE9DF] bg-[#FAF7F2] px-6 py-5"
                     style={{
                       backgroundImage:
-                        "radial-gradient(ellipse 70% 80% at 92% 8%, rgba(246, 179, 70, 0.2), transparent 60%)",
+                        "radial-gradient(ellipse 70% 80% at 92% 8%, rgba(245, 169, 46, 0.2), transparent 60%)",
                     }}
                   >
                     <div
                       aria-hidden
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F6B346] via-[#F6B346]/70 to-[#1D2B4B]/20"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F5A92E] via-[#F5A92E]/70 to-[#1D2B4B]/20"
                     />
                     <div className="absolute left-3.5 top-3.5">
                       {org.venueType && (
@@ -585,7 +585,7 @@ export default function OrganizationsDirectory({
                     )}
                   </div>
 
-                  <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
+                  <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
                     {org.name}
                   </h2>
 

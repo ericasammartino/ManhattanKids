@@ -180,7 +180,7 @@ export default function UpcomingEventsSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {eyebrow && (
-            <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#B85B2D]">
+            <p className="mb-1.5 text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#A84A24]">
               {eyebrow}
             </p>
           )}
@@ -254,7 +254,7 @@ export default function UpcomingEventsSection({
             >
                 <span
                   className={`text-[9px] font-bold uppercase tracking-[0.1em] sm:text-[10px] ${
-                    active ? "text-[#F3C9A8]" : "text-[#B85B2D]"
+                    active ? "text-[#FFC7A4]" : "text-[#A84A24]"
                   }`}
                 >
                   {chip.weekday}
@@ -342,7 +342,7 @@ export default function UpcomingEventsSection({
                     <h3 className="font-heading line-clamp-3 text-[12.5px] font-extrabold leading-snug text-[#1D2B4B] sm:text-[13px]">
                       <Link
                         href={href}
-                        className="transition-colors hover:text-[#B85B2D]"
+                        className="transition-colors hover:text-[#A84A24]"
                         title={activity["Activity Name"] ?? undefined}
                       >
                         {activity["Activity Name"]}
