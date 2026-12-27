@@ -1,4 +1,5 @@
 import { formatAgeRange, formatTime } from "@/lib/data";
+import { safeExternalUrl } from "@/lib/url";
 import {
   formatSignUpWording,
   normalizeRegistrationLabel,
@@ -82,6 +83,7 @@ export type WhenToGoRow = {
   daysLabel: string;
   times: { timeLabel: string; ageLabel: string | null }[];
   closed: boolean;
+  signUpUrl: string | null;
 };
 
 export type ClassDateRow = {
@@ -100,6 +102,8 @@ export type ClassScheduleRow = {
   timeLabel: string | null;
   durationLabel: string | null;
   ageLabel: string | null;
+  signUpUrl: string | null;
+  statusLabel: string | null;
 };
 
 export type ActivityDetailModel = {
@@ -815,7 +819,8 @@ function addTimeSlot(
 
 function buildWhenToGo(
   activity: EnrichedActivity,
-  sessions: Session[]
+  sessions: Session[],
+  signUpUrl: string | null
 ): { rows: WhenToGoRow[]; note: string | null } {
   type TimeSlot = {
     timeLabel: string;
@@ -824,11 +829,14 @@ function buildWhenToGo(
   };
 
   const byDay = new Map<string, TimeSlot[]>();
+  const byDayUrl = new Map<string, string | null>();
   const dateRows: WhenToGoRow[] = [];
   const undated: TimeSlot[] = [];
+  let undatedUrl: string | null = null;
 
   for (const session of sessions) {
     const days = parseDaysOfWeek(session["Days of the Week"]);
+    const sessionUrl = safeExternalUrl(session["Registration URL"]);
     const slot: TimeSlot = {
       timeLabel: sessionTimeLabel(session) ?? "Time TBA",
       ageLabel: sessionAgeLabel(activity, session),
@@ -842,6 +850,9 @@ function buildWhenToGo(
         const list = byDay.get(day) ?? [];
         addTimeSlot(list, slot);
         byDay.set(day, list);
+        if (sessionUrl && !byDayUrl.get(day)) {
+          byDayUrl.set(day, sessionUrl);
+        }
       }
       continue;
     }
@@ -852,11 +863,13 @@ function buildWhenToGo(
         daysLabel: formatLongDate(calendarDay),
         times: [{ timeLabel: slot.timeLabel, ageLabel: slot.ageLabel }],
         closed: false,
+        signUpUrl: sessionUrl ?? signUpUrl,
       });
       continue;
     }
 
     addTimeSlot(undated, slot);
+    if (sessionUrl && !undatedUrl) undatedUrl = sessionUrl;
   }
 
   const rows: WhenToGoRow[] = [];
@@ -873,6 +886,7 @@ function buildWhenToGo(
           ageLabel: item.ageLabel,
         })),
       closed: false,
+      signUpUrl: byDayUrl.get(day) ?? signUpUrl,
     });
   }
 
@@ -889,6 +903,7 @@ function buildWhenToGo(
           ageLabel: item.ageLabel,
         })),
       closed: false,
+      signUpUrl: undatedUrl ?? signUpUrl,
     });
   }
 
@@ -900,6 +915,7 @@ function buildWhenToGo(
       daysLabel: day,
       times: [{ timeLabel: "Closed", ageLabel: null }],
       closed: true,
+      signUpUrl: null,
     });
   }
 
@@ -974,7 +990,8 @@ function classDurationLabel(session: Session): string | null {
 
 function buildOngoingClassSchedule(
   activity: EnrichedActivity,
-  sessions: Session[]
+  sessions: Session[],
+  signUpUrl: string | null
 ): ClassScheduleRow[] {
   const groups = new Map<
     string,
@@ -986,6 +1003,9 @@ function buildOngoingClassSchedule(
       startMinutes: number;
       fallbackLabel: string | null;
       id: string;
+      signUpUrl: string | null;
+      hasOpenSession: boolean;
+      statusLabel: string | null;
     }
   >();
 
@@ -994,7 +1014,10 @@ function buildOngoingClassSchedule(
     const timeLabel = sessionTimeLabel(session);
     const durationLabel = classDurationLabel(session);
     const ageLabel = sessionAgeLabel(activity, session);
-    const key = `${timeLabel ?? ""}|${durationLabel}|${ageLabel ?? ""}`;
+    const sessionUrl = safeExternalUrl(session["Registration URL"]);
+    const resolvedUrl = sessionUrl ?? signUpUrl;
+    const sessionStatus = availabilityLabel(session);
+    const key = `${timeLabel ?? ""}|${durationLabel}|${ageLabel ?? ""}|${resolvedUrl ?? ""}`;
     const existing = groups.get(key) ?? {
       days: new Set<string>(),
       timeLabel,
@@ -1004,8 +1027,19 @@ function buildOngoingClassSchedule(
         sessionStartTimeMinutes(session["Start Time"]) ?? 24 * 60,
       fallbackLabel: nonempty(session["Session Name"]),
       id: session["Session ID"],
+      signUpUrl: resolvedUrl,
+      hasOpenSession: false,
+      statusLabel: null,
     };
     for (const day of days) existing.days.add(day);
+    if (sessionUrl && !existing.signUpUrl) {
+      existing.signUpUrl = sessionUrl;
+    }
+    if (!sessionStatus) {
+      existing.hasOpenSession = true;
+    } else if (!existing.statusLabel) {
+      existing.statusLabel = sessionStatus;
+    }
     groups.set(key, existing);
   }
 
@@ -1030,6 +1064,8 @@ function buildOngoingClassSchedule(
         timeLabel: group.timeLabel,
         durationLabel: group.durationLabel,
         ageLabel: group.ageLabel,
+        signUpUrl: group.signUpUrl,
+        statusLabel: group.hasOpenSession ? null : group.statusLabel,
       };
     });
 }
@@ -1066,7 +1102,7 @@ function buildClassDates(
         ageLabel: sessionAgeLabel(activity, session),
         monthLabel: "",
         signUpUrl:
-          nonempty(session["Registration URL"]) ?? signUpUrl,
+          safeExternalUrl(session["Registration URL"]) ?? signUpUrl,
         statusLabel: availabilityLabel(session),
       });
     }
@@ -1095,7 +1131,7 @@ function buildClassDates(
         ageLabel,
         monthLabel: monthName(day),
         signUpUrl:
-          nonempty(session["Registration URL"]) ?? signUpUrl,
+          safeExternalUrl(session["Registration URL"]) ?? signUpUrl,
         statusLabel: availabilityLabel(session),
       });
     }
@@ -1268,13 +1304,15 @@ export function buildActivityDetailModel(
   const sessions = upcomingSessions(activity, today);
   const visitUrl =
     urls.registrationUrl ?? urls.sourceUrl ?? urls.organizationWebsite;
-  const signUpUrl = urls.registrationUrl ?? urls.sourceUrl;
+  const signUpUrl =
+    urls.registrationUrl ?? urls.sourceUrl ?? urls.organizationWebsite;
   const facts = buildFacts(activity, sessions, today);
   const price = priceTile(activity, sessions);
-  const when = layout === "drop-in" ? buildWhenToGo(activity, sessions) : null;
+  const when =
+    layout === "drop-in" ? buildWhenToGo(activity, sessions, signUpUrl) : null;
   const ongoingClass = isOngoingClass(activity, sessions);
   const classSchedule = ongoingClass
-    ? buildOngoingClassSchedule(activity, sessions)
+    ? buildOngoingClassSchedule(activity, sessions, signUpUrl)
     : [];
   const classDates =
     layout === "class" && !ongoingClass

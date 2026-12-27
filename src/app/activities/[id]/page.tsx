@@ -111,9 +111,9 @@ export default async function ActivityDetailPage({ params }: Props) {
   const showPhoto = Boolean(photoSrc);
   const registrationUrl = safeExternalUrl(activity["Registration URL"]);
   const sourceUrl = safeExternalUrl(activity["Source URL"]);
-  const organizationWebsite = safeExternalUrl(
-    activity.organization?.["Website"]
-  );
+  const organizationWebsite =
+    safeExternalUrl(activity.organization?.["Website"]) ??
+    safeExternalUrl(organizationProfile?.website);
   const locationWebsite = safeExternalUrl(activity.location?.["Website"]);
   const model = buildActivityDetailModel(activity, {
     registrationUrl,
@@ -148,6 +148,10 @@ export default async function ActivityDetailPage({ params }: Props) {
   });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
+  const requiresSignUp = model.facts.some(
+    (fact) => fact.label === "Sign-up" && !/just show up/i.test(fact.value)
+  );
+  const whenToGoSignUpUrl = model.signUpUrl ?? visitUrl;
   const orgLogoUrl =
     safeImageUrl(organizationProfile?.logoUrl) ??
     safeImageUrl(activity.organization?.["Logo URL"]) ??
@@ -255,16 +259,6 @@ export default async function ActivityDetailPage({ params }: Props) {
               <p className="mt-4 text-[15px] leading-relaxed text-[#4C4658]">
                 {description}
               </p>
-            )}
-            {orgHref && (
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link
-                  href={orgHref}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
-                >
-                  View organization
-                </Link>
-              </div>
             )}
           </div>
 
@@ -380,30 +374,44 @@ export default async function ActivityDetailPage({ params }: Props) {
                   {model.whenToGo.map((row) => (
                     <div
                       key={row.id}
-                      className="grid gap-2 py-3.5 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-start"
+                      className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div
-                        className={`text-[15px] font-semibold ${
-                          row.closed ? "text-[#6B6578]" : "text-[#292336]"
-                        }`}
-                      >
-                        {row.daysLabel}
+                      <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-start">
+                        <div
+                          className={`text-[15px] font-semibold ${
+                            row.closed ? "text-[#6B6578]" : "text-[#292336]"
+                          }`}
+                        >
+                          {row.daysLabel}
+                        </div>
+                        <div className="space-y-1">
+                          {row.times.map((slot) => (
+                            <div
+                              key={`${slot.timeLabel}-${slot.ageLabel ?? ""}`}
+                              className="flex flex-wrap items-baseline gap-2 text-[15px] text-[#292336]"
+                            >
+                              <span>{slot.timeLabel}</span>
+                              {slot.ageLabel && (
+                                <span className="rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
+                                  {slot.ageLabel}
+                                </span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <div className="space-y-1">
-                        {row.times.map((slot) => (
-                          <div
-                            key={`${slot.timeLabel}-${slot.ageLabel ?? ""}`}
-                            className="flex flex-wrap items-baseline gap-2 text-[15px] text-[#292336]"
+                      {requiresSignUp &&
+                        !row.closed &&
+                        (row.signUpUrl ?? whenToGoSignUpUrl) && (
+                          <a
+                            href={row.signUpUrl ?? whenToGoSignUpUrl ?? undefined}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
                           >
-                            <span>{slot.timeLabel}</span>
-                            {slot.ageLabel && (
-                              <span className="rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
-                                {slot.ageLabel}
-                              </span>
-                            )}
-                          </div>
-                        ))}
-                      </div>
+                            Sign up
+                          </a>
+                        )}
                     </div>
                   ))}
                 </div>
@@ -423,28 +431,44 @@ export default async function ActivityDetailPage({ params }: Props) {
                 {model.classSchedule.map((row) => (
                   <div
                     key={row.id}
-                    className="grid gap-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start"
+                    className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="text-[15px] font-semibold text-[#292336]">
-                      {row.dayLabel}
+                    <div className="grid min-w-0 flex-1 gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start">
+                      <div className="text-[15px] font-semibold text-[#292336]">
+                        {row.dayLabel}
+                      </div>
+                      <div>
+                        {row.timeLabel && (
+                          <div className="text-[15px] text-[#292336]">
+                            {row.timeLabel}
+                          </div>
+                        )}
+                        {row.durationLabel && (
+                          <div className="mt-0.5 text-sm text-[#6B6578]">
+                            {row.durationLabel}
+                          </div>
+                        )}
+                        {row.ageLabel && (
+                          <span className="mt-1 inline-flex rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
+                            {row.ageLabel}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      {row.timeLabel && (
-                        <div className="text-[15px] text-[#292336]">
-                          {row.timeLabel}
-                        </div>
-                      )}
-                      {row.durationLabel && (
-                        <div className="mt-0.5 text-sm text-[#6B6578]">
-                          {row.durationLabel}
-                        </div>
-                      )}
-                      {row.ageLabel && (
-                        <span className="mt-1 inline-flex rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
-                          {row.ageLabel}
-                        </span>
-                      )}
-                    </div>
+                    {row.statusLabel ? (
+                      <span className="shrink-0 text-sm font-semibold text-[#292336]">
+                        {row.statusLabel}
+                      </span>
+                    ) : row.signUpUrl ? (
+                      <a
+                        href={row.signUpUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
+                      >
+                        Sign up
+                      </a>
+                    ) : null}
                   </div>
                 ))}
               </div>
