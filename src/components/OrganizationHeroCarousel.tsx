@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
+import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
 import SafeFillImage from "@/components/SafeFillImage";
 
 export interface HeroCarouselImage {
@@ -29,9 +29,9 @@ export default function OrganizationHeroCarousel({
 
   const safeIndex = ((index % total) + total) % total;
   const current = visible[safeIndex];
-  // Setting (Indoor/Outdoor) is intentionally omitted on org pages.
-  void setting;
+  // Setting text (Indoor/Outdoor) is intentionally omitted on org pages; it only selects the icon.
   const badgeParts = [venueType].filter(Boolean);
+  const venueIcon = venueTypeIconName(setting, venueType);
   const canNavigate = total > 1;
 
   function go(delta: number) {
@@ -74,7 +74,7 @@ export default function OrganizationHeroCarousel({
 
       {badgeParts.length > 0 && (
         <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#1D2B4B] backdrop-blur-sm sm:text-xs">
-          <HandDrawnIcon name="arch" className="h-4 w-4" />
+          <HandDrawnIcon name={venueIcon} className="h-4 w-4" />
           <span className="truncate">{badgeParts.join(" · ")}</span>
         </span>
       )}

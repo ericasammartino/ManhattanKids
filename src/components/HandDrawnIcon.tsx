@@ -4,6 +4,7 @@ export type HandDrawnIconName =
   | "arch"
   | "arrow-left"
   | "arrow-right"
+  | "building"
   | "cake"
   | "calendar"
   | "cash"
@@ -24,8 +25,28 @@ export type HandDrawnIconName =
   | "smiley"
   | "speech-bubble"
   | "star"
+  | "sun"
   | "ticket"
   | "wand";
+
+export function venueTypeIconName(
+  setting?: string | null,
+  venueType?: string | null
+): HandDrawnIconName {
+  const s = (setting ?? "").trim().toLowerCase();
+  if (s === "outdoor" || s === "outdoors") return "sun";
+  if (s === "indoor" || s === "indoors") return "building";
+  const v = (venueType ?? "").trim().toLowerCase();
+  if (
+    v.includes("park") ||
+    v.includes("playground") ||
+    v.includes("garden") ||
+    v.includes("outdoor")
+  ) {
+    return "sun";
+  }
+  return "building";
+}
 
 export default function HandDrawnIcon({
   name,

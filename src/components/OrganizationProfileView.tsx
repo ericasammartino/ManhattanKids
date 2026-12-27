@@ -19,6 +19,7 @@ import { safeImageUrl } from "@/lib/url";
 import ActivityCategoryArt from "@/components/ActivityCategoryArt";
 import BackNavLink from "@/components/BackNavLink";
 import HandDrawnIcon, {
+  venueTypeIconName,
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
 import OrganizationActivitiesSection from "@/components/OrganizationActivitiesSection";
@@ -396,7 +397,7 @@ function buildAtAGlanceFacts(
       value: venueLabel,
       hint,
       wash: "#F3EDE4",
-      icon: "arch",
+      icon: venueTypeIconName(profile.setting, profile.venueType),
     });
   }
 
@@ -643,7 +644,7 @@ export default function OrganizationProfileView({
           {heroImages.length > 0 ? (
             <OrganizationHeroCarousel
               images={heroImages}
-              setting={null}
+              setting={profile.setting}
               venueType={profile.venueType}
             />
           ) : (
@@ -1087,7 +1088,10 @@ export default function OrganizationProfileView({
                           className="max-h-full w-auto max-w-[140px] object-contain"
                         />
                       ) : (
-                        <HandDrawnIcon name="arch" className="h-5 w-5 opacity-70" />
+                        <HandDrawnIcon
+                          name={venueTypeIconName(org.setting, org.venueType)}
+                          className="h-5 w-5 opacity-70"
+                        />
                       )}
                     </div>
                     <h3 className="mt-3 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] group-hover:underline">
