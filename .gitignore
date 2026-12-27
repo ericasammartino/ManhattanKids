@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# exported master workbook (regenerate with `npm run export-master`)
+data/master-database.xlsx
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
