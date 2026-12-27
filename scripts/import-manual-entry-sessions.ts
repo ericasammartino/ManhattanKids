@@ -1161,7 +1161,13 @@ async function main() {
     } else {
       const existing = activityById.get(activityIds.get(actKey)!)!;
       // Later rows may carry the blurb, URL, or notes when the first row was empty.
-      if (classDescription && !text(existing.Description)) {
+      const currentDesc = text(existing.Description);
+      if (
+        classDescription &&
+        (!currentDesc ||
+          /sawyer-listed/i.test(currentDesc) ||
+          classDescription.length > currentDesc.length)
+      ) {
         existing.Description = classDescription;
       }
       if (sourceUrl && !text(existing["Registration URL"])) {

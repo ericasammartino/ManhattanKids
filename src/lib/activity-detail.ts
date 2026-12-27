@@ -1116,8 +1116,6 @@ export function buildActivityDetailModel(
     [
       activity["Activity Name"],
       activity["Description"],
-      invite,
-      sticker,
       when?.note,
       activity.location?.["Street Address"],
       activity.location?.["Cross Streets"],
