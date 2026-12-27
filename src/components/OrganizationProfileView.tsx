@@ -868,14 +868,10 @@ export default function OrganizationProfileView({
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336] bg-transparent px-5 py-2 text-sm font-bold text-[#292336] transition-colors hover:bg-[#292336]/5"
               >
                 <span>Visit website</span>
-                <HandDrawnIcon
-                  name="external-link"
-                  className="h-4 w-4"
-                  inverted
-                />
+                <HandDrawnIcon name="external-link" className="h-4 w-4" />
               </a>
             </div>
           )}
@@ -1042,113 +1038,110 @@ export default function OrganizationProfileView({
         </div>
 
         {/* Sticky Sidebar: Location (with 7-day Hours) + Contact */}
-        <aside className="space-y-6 lg:sticky lg:top-24">
+        <aside className="space-y-8 lg:sticky lg:top-24">
           {showLocationCard && (
-            <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
-              <div className="px-4 pb-2.5 pt-3.5">
-                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
-                  Location
-                </h2>
-              </div>
-
-              {mapsEmbedUrl && (
-                <div className="h-44 w-full bg-[#EFE9DF]">
-                  <iframe
-                    title={`${profile.name} map`}
-                    src={mapsEmbedUrl}
-                    className="h-full w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              )}
-
-              <div className="space-y-3.5 p-4">
-                {hasAddressLine && (
-                  <div>
-                    {addressParts.street && (
-                      <div className="text-sm font-bold text-[#292336]">
-                        {addressParts.street}
-                        {profile.zipCode?.trim()
-                          ? `, ${profile.zipCode.trim()}`
-                          : ""}
-                      </div>
-                    )}
-                    {(addressParts.cross || addressParts.neighborhood) && (
-                      <div className="text-sm text-[#6B6578]">
-                        {[
-                          addressParts.cross ? `@ ${addressParts.cross}` : null,
-                          addressParts.neighborhood,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {hasWeeklyHours && (
-                  <div className={hasAddressLine ? "sketch-border-t pt-3.5" : ""}>
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#6B6578]">
-                      <HandDrawnIcon name="clock" className="h-3.5 w-3.5" />
-                      <span>Hours</span>
-                    </div>
-                    <dl className="space-y-1.5 text-[13px]">
-                      {weeklyHoursRows.map((row) => (
-                        <div
-                          key={row.day}
-                          className="flex items-baseline justify-between gap-3"
-                        >
-                          <dt
-                            className={`shrink-0 font-semibold ${
-                              row.isClosed ? "text-[#8A8494]" : "text-[#292336]"
-                            }`}
-                          >
-                            {row.day}
-                          </dt>
-                          <dd
-                            className={`text-right ${
-                              row.isClosed
-                                ? "font-medium text-[#8A8494]"
-                                : "text-[#4C4658]"
-                            }`}
-                          >
-                            {row.label}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-
-                {primaryActionUrl && (
-                  <a
-                    href={primaryActionUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
-                  >
-                    <span>{primaryActionLabel}</span>
-                    <HandDrawnIcon
-                      name="external-link"
-                      className="h-4 w-4"
-                      inverted
+            <section>
+              <SectionHeading title="Location" />
+              <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+                {mapsEmbedUrl && (
+                  <div className="h-44 w-full bg-[#EFE9DF]">
+                    <iframe
+                      title={`${profile.name} map`}
+                      src={mapsEmbedUrl}
+                      className="h-full w-full border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
                     />
-                  </a>
+                  </div>
                 )}
+
+                <div className="space-y-3.5 p-4">
+                  {hasAddressLine && (
+                    <div>
+                      {addressParts.street && (
+                        <div className="text-sm font-bold text-[#292336]">
+                          {addressParts.street}
+                          {profile.zipCode?.trim()
+                            ? `, ${profile.zipCode.trim()}`
+                            : ""}
+                        </div>
+                      )}
+                      {(addressParts.cross || addressParts.neighborhood) && (
+                        <div className="text-sm text-[#6B6578]">
+                          {[
+                            addressParts.cross ? `@ ${addressParts.cross}` : null,
+                            addressParts.neighborhood,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {hasWeeklyHours && (
+                    <div className={hasAddressLine ? "sketch-border-t pt-3.5" : ""}>
+                      <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#6B6578]">
+                        <HandDrawnIcon name="clock" className="h-3.5 w-3.5" />
+                        <span>Hours</span>
+                      </div>
+                      <dl className="space-y-1.5 text-[13px]">
+                        {weeklyHoursRows.map((row) => (
+                          <div
+                            key={row.day}
+                            className="flex items-baseline justify-between gap-3"
+                          >
+                            <dt
+                              className={`shrink-0 font-semibold ${
+                                row.isClosed ? "text-[#8A8494]" : "text-[#292336]"
+                              }`}
+                            >
+                              {row.day}
+                            </dt>
+                            <dd
+                              className={`text-right ${
+                                row.isClosed
+                                  ? "font-medium text-[#8A8494]"
+                                  : "text-[#4C4658]"
+                              }`}
+                            >
+                              {row.label}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  )}
+
+                  {primaryActionUrl && (
+                    <a
+                      href={primaryActionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        showReservationCta
+                          ? "flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
+                          : "flex w-full items-center justify-center gap-1.5 rounded-full border border-[#292336] bg-transparent px-4 py-2 text-sm font-bold text-[#292336] transition-colors hover:bg-[#292336]/5"
+                      }
+                    >
+                      <span>{primaryActionLabel}</span>
+                      <HandDrawnIcon
+                        name="external-link"
+                        className="h-4 w-4"
+                        inverted={showReservationCta}
+                      />
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            </section>
           )}
 
           {hasContactDetails && (
-            <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
-              <div className="px-4 pb-1 pt-3.5">
-                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
-                  Contact
-                </h2>
-              </div>
-
-              <div className="p-4">
+            <section>
+              <SectionHeading title="Contact" />
+              <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+                <div className="p-4">
                 <ul className="space-y-2.5">
                   {profile.phone && (
                     <li>
@@ -1214,7 +1207,8 @@ export default function OrganizationProfileView({
                   </div>
                 )}
               </div>
-            </div>
+              </div>
+            </section>
           )}
 
           <div className="px-1 text-xs text-[#6B6578]">
