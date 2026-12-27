@@ -756,12 +756,8 @@ export default function OrganizationProfileView({
 
   const hasAmenities = profile.amenities.length > 0;
   const hasKidFeatures = profile.kidFriendlyFeatures.length > 0;
-  const hoursNotes = profile.hoursNotes?.trim() || null;
-  const admissionNotes = profile.admissionNotes?.trim() || null;
 
-  const hasGoodToKnow = Boolean(
-    hasAmenities || hasKidFeatures || hoursNotes || admissionNotes
-  );
+  const hasGoodToKnow = Boolean(hasAmenities || hasKidFeatures);
 
   const lastCheckedLabel = formatLastVerified(profile.lastVerified);
   const primaryActionUrl = showReservationCta
@@ -946,7 +942,7 @@ export default function OrganizationProfileView({
             />
           )}
 
-          {/* Good to know: Amenities & accessibility, Kid-friendly features, Hours notes, Admission notes */}
+          {/* Good to know: Amenities & accessibility, Kid-friendly features */}
           {hasGoodToKnow && (
             <section>
               <SectionHeading title="Good to know" />
@@ -998,32 +994,6 @@ export default function OrganizationProfileView({
                       ))}
                     </ul>
                   </article>
-                )}
-
-                {(hoursNotes || admissionNotes) && (
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                    {hoursNotes && (
-                      <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5">
-                        <h3 className="text-sm font-extrabold text-[#292336]">
-                          Hours notes
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
-                          {hoursNotes}
-                        </p>
-                      </article>
-                    )}
-
-                    {admissionNotes && (
-                      <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5">
-                        <h3 className="text-sm font-extrabold text-[#292336]">
-                          Admission &amp; pricing notes
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
-                          {admissionNotes}
-                        </p>
-                      </article>
-                    )}
-                  </div>
                 )}
               </div>
             </section>

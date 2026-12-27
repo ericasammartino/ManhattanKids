@@ -77,11 +77,6 @@ export type WeekDayStatus = {
   status: "open" | "closed" | "none";
 };
 
-export type GoodToKnowCard = {
-  title: string;
-  body: string;
-};
-
 export type WhenToGoRow = {
   id: string;
   daysLabel: string;
@@ -117,7 +112,6 @@ export type ActivityDetailModel = {
   scheduleNote: string | null;
   classDates: ClassDateRow[];
   classSchedule: ClassScheduleRow[];
-  goodToKnow: GoodToKnowCard[];
   visitSticker: string | null;
   priceHeadline: string | null;
   nextClassLabel: string | null;
@@ -1110,126 +1104,6 @@ function buildClassDates(
   return rows;
 }
 
-function normalizeFactText(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/\bpick[\s-]?ups?\b/g, "pickup")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-const FACT_STOP_WORDS = new Set([
-  "the",
-  "and",
-  "for",
-  "from",
-  "with",
-  "that",
-  "this",
-  "are",
-  "was",
-  "available",
-  "only",
-]);
-
-function factTokens(value: string): string[] {
-  return normalizeFactText(value)
-    .split(" ")
-    .filter((token) => token.length > 2 && !FACT_STOP_WORDS.has(token));
-}
-
-function isInternalNote(text: string): boolean {
-  return (
-    text.trim().startsWith("|") ||
-    /master database/i.test(text) ||
-    /not verified against/i.test(text)
-  );
-}
-
-function goodToKnowAlreadyShown(
-  card: GoodToKnowCard,
-  shownText: string,
-  closedDays: Set<string>
-): boolean {
-  const text = normalizeFactText(
-    [card.title, card.body].filter(Boolean).join(" ")
-  );
-  if (!text) return true;
-  if (shownText.includes(text)) return true;
-  const tokens = factTokens(text);
-  if (
-    tokens.length >= 3 &&
-    tokens.every((token) => shownText.includes(token))
-  ) {
-    return true;
-  }
-
-  const closed = text.match(
-    /^closed (?:on )?(mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?)$/
-  );
-  if (closed) {
-    const day =
-      closed[1].replace(/s$/, "").replace(/^./, (letter) => letter.toUpperCase());
-    if (closedDays.has(day)) return true;
-  }
-
-  const floor = text.match(/^floor (\d+)$/);
-  if (floor && shownText.includes(`floor ${floor[1]}`)) return true;
-
-  if (
-    /^(adult|caregiver) required$/.test(text) &&
-    /\b(adult|grown up|caregiver)\b/.test(shownText)
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-function splitGoodToKnow(
-  activity: EnrichedActivity,
-  sessions: Session[],
-  shownText: string,
-  closedDays: Set<string>
-): GoodToKnowCard[] {
-  const cards: GoodToKnowCard[] = [];
-  const seen = new Set<string>();
-  for (const chunk of collectNoteChunks(activity, sessions)) {
-    if (isInternalNote(chunk)) continue;
-    const sentences = chunk
-      .split(/(?<=\.)\s+/)
-      .map((part) => part.replace(/\s+/g, " ").trim())
-      .filter(Boolean);
-    const pieces = sentences.length > 1 ? sentences : [chunk.replace(/\s+/g, " ").trim()];
-    for (const piece of pieces) {
-      if (!piece || isInternalNote(piece)) continue;
-      const key = piece.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const clean = piece.replace(/\.$/, "");
-      let card: GoodToKnowCard;
-      if (clean.length <= 48) {
-        card = { title: clean, body: "" };
-      } else {
-        const title = /^pick up\b/i.test(clean) && /\bpass\b/i.test(clean)
-          ? "Pick up a pass"
-          : /^pick up\b/i.test(clean) || /^school pick/i.test(clean)
-            ? "School pickup"
-            : /^also applies\b/i.test(clean)
-              ? "School holidays"
-              : /^floor\b/i.test(clean)
-                ? clean
-                : null;
-        card = title ? { title, body: piece } : { title: clean, body: "" };
-      }
-      if (goodToKnowAlreadyShown(card, shownText, closedDays)) continue;
-      cards.push(card);
-    }
-  }
-  return cards.slice(0, 8);
-}
-
 function inviteLine(
   activity: EnrichedActivity,
   sessions: Session[],
@@ -1415,38 +1289,6 @@ export function buildActivityDetailModel(
   const whenRows = when?.rows ?? [];
   const invite = inviteLine(activity, sessions, layout);
   const sticker = visitSticker(activity, sessions);
-  const closedDays = new Set(
-    whenRows.filter((row) => row.closed).map((row) => row.daysLabel)
-  );
-  const shownText = normalizeFactText(
-    [
-      activity["Activity Name"],
-      activity["Description"],
-      when?.note,
-      activity.location?.["Street Address"],
-      activity.location?.["Cross Streets"],
-      activity.location?.["Location Name"],
-      ...facts.flatMap((fact) => [fact.label, fact.value, fact.hint]),
-      ...whenRows.flatMap((row) => [
-        row.daysLabel,
-        row.closed ? "Closed" : null,
-        ...row.times.flatMap((slot) => [slot.timeLabel, slot.ageLabel]),
-      ]),
-      ...classDates.flatMap((row) => [
-        row.dateLabel,
-        row.timeLabel,
-        row.ageLabel,
-      ]),
-      ...classSchedule.flatMap((row) => [
-        row.dayLabel,
-        row.timeLabel,
-        row.durationLabel,
-        row.ageLabel,
-      ]),
-    ]
-      .filter((part): part is string => Boolean(part))
-      .join(" ")
-  );
   return {
     layout,
     ongoingClass,
@@ -1457,7 +1299,6 @@ export function buildActivityDetailModel(
     scheduleNote: when?.note ?? null,
     classDates,
     classSchedule,
-    goodToKnow: splitGoodToKnow(activity, sessions, shownText, closedDays),
     visitSticker: sticker,
     priceHeadline: price?.value ?? null,
     nextClassLabel: next
