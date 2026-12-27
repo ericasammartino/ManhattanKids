@@ -5,6 +5,7 @@ import {
   resolveSessionOccurrenceDay,
   sessionOccursOnCalendarDay,
   todayCalendarDay,
+  withoutPastActivitySessions,
   type CalendarDay,
 } from "@/lib/session-display";
 import { resolveWhenPreset } from "@/lib/when-presets";
@@ -541,16 +542,18 @@ export function withoutPastDatedEvents(
   activity: EnrichedActivity,
   now = new Date()
 ): EnrichedActivity | null {
-  if (!isUpcomingEventsActivityType(activity["Activity Type"])) {
-    return activity;
-  }
   const today = todayCalendarDay(now);
-  const sessions = (activity.sessions ?? []).filter(
+  const pruned = withoutPastActivitySessions(activity, today);
+  if (!pruned) return null;
+  if (!isUpcomingEventsActivityType(pruned["Activity Type"])) {
+    return pruned;
+  }
+  const sessions = (pruned.sessions ?? []).filter(
     (session) => resolveSessionOccurrenceDay(session, today) != null
   );
   if (sessions.length === 0) return null;
-  if (sessions.length === (activity.sessions ?? []).length) return activity;
-  return { ...activity, sessions };
+  if (sessions.length === (pruned.sessions ?? []).length) return pruned;
+  return { ...pruned, sessions };
 }
 
 /** Filter a list with {@link withoutPastDatedEvents}. */

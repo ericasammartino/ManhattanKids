@@ -4,6 +4,8 @@ import {
   normalizeRegistrationLabel,
 } from "@/lib/registration";
 import {
+  compareCalendarDays,
+  formatCompactStartTime,
   formatFrequencyLabel,
   isIncludedWithAdmissionLabel,
   isIncludedWithMembershipLabel,
@@ -12,6 +14,8 @@ import {
   sessionCalendarDay,
   sessionOccursOnCalendarDay,
   sessionRepeatsWeekly,
+  sessionScheduleBounds,
+  sessionSeasonMeta,
   sessionStartTimeMinutes,
   todayCalendarDay,
   type CalendarDay,
@@ -298,9 +302,9 @@ function priceTile(
     )
   ) {
     return {
-      label: "With admission",
+      label: "Cost",
       value: "Free with admission",
-      hint: "Included with museum or venue admission",
+      hint: "Included with admission",
     };
   }
   if (
@@ -309,13 +313,13 @@ function priceTile(
     )
   ) {
     return {
-      label: "With membership",
+      label: "Cost",
       value: "With membership",
       hint: "Included with membership",
     };
   }
   if (sessions.some((session) => formatFrequencyLabel(session.Frequency) === "free")) {
-    return { label: "Price", value: "Free", hint: null };
+    return { label: "Cost", value: "Free", hint: null };
   }
 
   const amounts = sessionPriceAmounts(sessions);
@@ -334,7 +338,7 @@ function priceTile(
 
   if (min == null && max == null) return null;
   if (min === 0 && (max == null || max === 0)) {
-    return { label: "Price", value: "Free", hint: null };
+    return { label: "Cost", value: "Free", hint: null };
   }
 
   const frequency =
@@ -343,12 +347,16 @@ function priceTile(
       .find((label) => label && label !== "flat rate") ?? null;
   const unit =
     frequency === "class"
-      ? "per class"
+      ? "Per class"
       : frequency === "session"
-        ? "per session"
-        : frequency
-          ? `per ${frequency}`
-          : null;
+        ? "Per session"
+        : frequency === "extra ticket"
+          ? "Extra ticket"
+          : frequency === "first hour"
+            ? "First hour"
+            : frequency
+              ? `Per ${frequency}`
+              : null;
 
   let value: string;
   if (min != null && max != null && min !== max) {
@@ -358,20 +366,42 @@ function priceTile(
   } else {
     value = `Up to $${formatMoney(max!)}`;
   }
-  if (unit && min === max) value = `${value} ${unit}`;
 
   return {
-    label: "Price",
+    label: "Cost",
     value,
-    hint: unit && min !== max ? unit : null,
+    hint: unit,
   };
+}
+
+function caregiverSmallLine(activity: EnrichedActivity): string | null {
+  const dropOff = nonempty(activity["Drop-Off Allowed"]);
+  if (dropOff) {
+    const allowed = /^(yes|y|true|allowed|drop-?off)/i.test(dropOff);
+    return allowed ? "Drop-off" : dropOff;
+  }
+  const adult = nonempty(activity["Adult Required"]);
+  if (adult) {
+    const required = !/^(no|n|false|not required)$/i.test(adult);
+    return required ? "Grown-up stays" : "Drop-off";
+  }
+  if (notesMentionAdultRequired(activity)) {
+    return "Grown-up stays";
+  }
+  return null;
+}
+
+function stripAgesPrefix(label: string): string {
+  return label.replace(/^Ages?\s+/i, "").trim();
 }
 
 function ageTile(activity: EnrichedActivity): ActivityFactTile {
   const min = activity["Age Minimum"];
   const max = activity["Age Maximum"];
-  const value =
+  const rawRange =
     min === 0 && max == null ? "All ages" : formatAgeRange(min, max);
+  const compactRange = stripAgesPrefix(rawRange);
+  const caregiver = caregiverSmallLine(activity);
   const designedFor = nonempty(activity["Description"])?.match(
     /designed for ages?\s+([0-9]+(?:\s*[–-]\s*[0-9]+)?)/i
   );
@@ -379,13 +409,19 @@ function ageTile(activity: EnrichedActivity): ActivityFactTile {
     return {
       label: "Ages",
       value: `Best for ${designedFor[1].replace(/\s+/g, "")}`,
-      hint: value === "All ages" ? "All ages welcome" : value,
+      hint:
+        caregiver ??
+        (rawRange === "All ages" ? "All ages welcome" : rawRange),
     };
   }
   return {
     label: "Ages",
-    value,
-    hint: null,
+    value: compactRange,
+    hint:
+      caregiver ??
+      (/preschool/i.test(activity["Description"] ?? "")
+        ? "Preschool session"
+        : null),
   };
 }
 
@@ -406,95 +442,365 @@ function signupTile(activity: EnrichedActivity): ActivityFactTile | null {
         hint: "No sign-up needed",
       };
     }
-    return null;
+    const fallback = formatSignUpWording(
+      "Advance Registration Required",
+      contextText
+    );
+    return fallback
+      ? {
+          label: "Sign-up",
+          value: fallback.main,
+          hint: fallback.small ?? "You\u2019ll need a spot before you go",
+        }
+      : null;
   }
 
   const wording = formatSignUpWording(raw, contextText);
   if (!wording) return null;
+  const hint =
+    wording.small ??
+    (wording.main === "Sign up first"
+      ? "You\u2019ll need a spot before you go"
+      : null);
   return {
     label: "Sign-up",
     value: wording.main,
-    hint: wording.small,
+    hint,
   };
 }
 
-function caregiverTile(activity: EnrichedActivity): ActivityFactTile | null {
-  const dropOff = nonempty(activity["Drop-Off Allowed"]);
-  if (dropOff) {
-    const allowed = /^(yes|y|true|allowed|drop-?off)/i.test(dropOff);
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+const SHORT_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
+
+function formatShortMonthDay(day: CalendarDay): string {
+  return `${SHORT_MONTHS[day.month]} ${day.day}`;
+}
+
+function formatShortWeekdayMonthDay(day: CalendarDay): string {
+  const wd = new Date(day.year, day.month, day.day).getDay();
+  return `${SHORT_WEEKDAYS[wd]}, ${formatShortMonthDay(day)}`;
+}
+
+function formatCompactWeekdays(days: readonly string[]): string {
+  const indices = DAYS_OF_WEEK.map((d, i) => (days.includes(d) ? i : -1)).filter(
+    (i) => i >= 0
+  );
+  if (indices.length === 0) return "";
+  const short = (idx: number) => DAY_SHORT[DAYS_OF_WEEK[idx]];
+  const runs: string[] = [];
+  let start = indices[0];
+  let prev = indices[0];
+  for (let i = 1; i <= indices.length; i += 1) {
+    const cur = indices[i];
+    if (cur === prev + 1) {
+      prev = cur;
+      continue;
+    }
+    if (prev - start >= 2) {
+      runs.push(`${short(start)}–${short(prev)}`);
+    } else if (prev === start + 1) {
+      runs.push(`${short(start)}, ${short(prev)}`);
+    } else {
+      runs.push(short(start));
+    }
+    if (cur !== undefined) {
+      start = cur;
+      prev = cur;
+    }
+  }
+  return runs.join(", ");
+}
+
+function formatCompactDateRange(start: CalendarDay, end: CalendarDay): string {
+  if (start.year === end.year && start.month === end.month) {
+    if (start.day === end.day) return formatShortMonthDay(start);
+    return `${SHORT_MONTHS[start.month]} ${start.day}–${end.day}`;
+  }
+  return `${formatShortMonthDay(start)}–${formatShortMonthDay(end)}`;
+}
+
+function formatCompactTimeRange(
+  start: string | null | undefined,
+  end: string | null | undefined
+): string | null {
+  const s = formatCompactStartTime(start);
+  const e = formatCompactStartTime(end);
+  if (!s && !e) return null;
+  if (!e) return s;
+  if (!s) return e;
+  const sMer = s.match(/(am|pm)$/i)?.[1]?.toLowerCase() ?? "";
+  const eMer = e.match(/(am|pm)$/i)?.[1]?.toLowerCase() ?? "";
+  if (sMer && eMer && sMer === eMer) {
+    return `${s.replace(/(am|pm)$/i, "")}–${e}`;
+  }
+  return `${s}–${e}`;
+}
+
+function extractMonthlyPhrase(activity: EnrichedActivity, sessions: Session[]): string | null {
+  const blob = [
+    activity["Activity Name"],
+    activity["Description"],
+    ...collectNoteChunks(activity, sessions),
+    ...sessions.map((s) => s["Price Notes"]),
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const match = blob.match(
+    /\b(first|second|third|fourth|last|1st|2nd|3rd|4th)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+of\s+(?:the|every|each)\s+month\b/i
+  );
+  if (!match) return null;
+  const ordMap: Record<string, string> = {
+    "1st": "First",
+    "2nd": "Second",
+    "3rd": "Third",
+    "4th": "Fourth",
+  };
+  const rawOrd = match[1].toLowerCase();
+  const ord = ordMap[rawOrd] ?? rawOrd.charAt(0).toUpperCase() + rawOrd.slice(1);
+  const day =
+    match[2].charAt(0).toUpperCase() + match[2].slice(1).toLowerCase();
+  return `${ord} ${day} of the month`;
+}
+
+function overallTermDateRange(
+  sessions: Session[],
+  today: CalendarDay
+): string | null {
+  let minStart: CalendarDay | null = null;
+  let maxEnd: CalendarDay | null = null;
+  for (const session of sessions) {
+    const notes = String(session["Price Notes"] ?? "").trim();
+    if (/labor\s*day/i.test(notes)) continue;
+    const bounds = sessionScheduleBounds(session, today);
+    if (!bounds) continue;
+    if (compareCalendarDays(bounds.start, bounds.end) === 0) continue;
+    if (!minStart || compareCalendarDays(bounds.start, minStart) < 0) {
+      minStart = bounds.start;
+    }
+    if (!maxEnd || compareCalendarDays(bounds.end, maxEnd) > 0) {
+      maxEnd = bounds.end;
+    }
+  }
+  if (minStart && maxEnd) {
+    return formatCompactDateRange(minStart, maxEnd);
+  }
+  const meta = sessionSeasonMeta(sessions);
+  if (meta.dateRange) {
+    return meta.dateRange
+      .replace(
+        /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g,
+        (m) => m.slice(0, 3)
+      )
+      .replace(/\s*[–—-]\s*/g, "–");
+  }
+  return null;
+}
+
+function buildWhenTile(
+  activity: EnrichedActivity,
+  sessions: Session[],
+  today: CalendarDay
+): ActivityFactTile | null {
+  const pattern = (activity["Schedule Pattern"] ?? "").trim().toLowerCase();
+  const layout = activityDetailLayout(activity);
+  const weekdays = DAYS_OF_WEEK.filter((day) =>
+    sessions.some((session) =>
+      parseDaysOfWeek(session["Days of the Week"]).includes(day)
+    )
+  );
+  const repeatsWeekly = sessions.some((session) =>
+    sessionRepeatsWeekly(session, today)
+  );
+
+  const timeRanges = [
+    ...new Set(
+      sessions
+        .map((s) => formatCompactTimeRange(s["Start Time"], s["End Time"]))
+        .filter((t): t is string => Boolean(t))
+    ),
+  ];
+  const singleTimeRange = timeRanges.length === 1 ? timeRanges[0] : null;
+
+  const concreteDayMap = new Map<string, CalendarDay>();
+  for (const session of sessions) {
+    const day = sessionCalendarDay(session);
+    if (!day || compareCalendarDays(day, today) < 0) continue;
+    concreteDayMap.set(calendarKey(day), day);
+  }
+  const concreteDays = [...concreteDayMap.values()].sort(compareCalendarDays);
+
+  const nextOccurrence = (() => {
+    let best: CalendarDay | null = null;
+    for (const session of sessions) {
+      const day = resolveSessionOccurrenceDay(session, today);
+      if (!day) continue;
+      if (!best || compareCalendarDays(day, best) < 0) best = day;
+    }
+    return best;
+  })();
+
+  const monthlyPhrase = extractMonthlyPhrase(activity, sessions);
+  if (pattern === "recurring monthly" || monthlyPhrase) {
     return {
-      label: "Drop-off",
-      value: allowed ? "Drop-off" : dropOff,
-      hint: allowed ? "Grown-ups can leave" : null,
+      label: "When",
+      value: monthlyPhrase ?? "Monthly",
+      hint: nextOccurrence
+        ? `Next one: ${formatShortMonthDay(nextOccurrence)}`
+        : singleTimeRange,
     };
   }
-  const adult = nonempty(activity["Adult Required"]);
-  if (adult) {
-    const required = !/^(no|n|false|not required)$/i.test(adult);
-    return required
-      ? {
-          label: "Grown-up stays",
-          value: "Grown-up stays",
-          hint: "Kids need an adult with them",
-        }
-      : {
-          label: "Drop-off",
-          value: "Drop-off",
-          hint: "Grown-ups can leave",
-        };
+
+  if (
+    pattern === "one-time" ||
+    (!repeatsWeekly && concreteDays.length === 1)
+  ) {
+    const day = concreteDays[0] ?? nextOccurrence;
+    if (day) {
+      return {
+        label: "When",
+        value: formatShortWeekdayMonthDay(day),
+        hint: singleTimeRange ?? timeRanges[0] ?? null,
+      };
+    }
   }
-  if (notesMentionAdultRequired(activity)) {
+
+  if (
+    pattern === "multiple dates" ||
+    (!repeatsWeekly && concreteDays.length >= 2)
+  ) {
+    if (concreteDays.length >= 2) {
+      const first = concreteDays[0];
+      const last = concreteDays[concreteDays.length - 1];
+      return {
+        label: "When",
+        value: `${concreteDays.length} dates, ${formatCompactDateRange(first, last)}`,
+        hint: `Next one: ${formatShortWeekdayMonthDay(first)}`,
+      };
+    }
+  }
+
+  const termRange = overallTermDateRange(sessions, today);
+  const notesJoined = [
+    ...collectNoteChunks(activity, sessions),
+    ...sessions.map((s) => s["Price Notes"] ?? ""),
+  ].join(" ");
+
+  if (pattern === "ongoing" || (layout === "drop-in" && weekdays.length > 0)) {
+    const value =
+      weekdays.length === 7
+        ? "Open daily"
+        : weekdays.length > 0
+          ? `Open ${formatCompactWeekdays(weekdays)}`
+          : termRange
+            ? termRange
+            : "Ongoing";
+    const hint =
+      singleTimeRange ??
+      (timeRanges.length > 1 ? "Hours vary by day" : termRange);
+    return { label: "When", value, hint };
+  }
+
+  if (weekdays.length > 0) {
+    let value: string;
+    if (weekdays.length === 7) {
+      value = "Daily";
+    } else if (weekdays.length === 1) {
+      value = `${weekdays[0]}s`;
+    } else if (weekdays.length === 2) {
+      const bothDays =
+        /afterschool/i.test(activity["Activity Type"] ?? "") ||
+        /\bboth\s+(?:class\s+)?days\b/i.test(
+          `${activity["Description"] ?? ""} ${notesJoined}`
+        );
+      value = bothDays
+        ? `${weekdays[0]}s & ${weekdays[1]}s`
+        : `${weekdays[0]}s or ${weekdays[1]}s`;
+    } else {
+      value = formatCompactWeekdays(weekdays);
+    }
+
+    const isClassType = /class|afterschool|lesson|preschool/i.test(
+      activity["Activity Type"] ?? ""
+    );
+    let hint: string | null;
+    if (termRange) {
+      hint = `${isClassType ? "Weekly class" : "Weekly"}, ${termRange}`;
+    } else if (singleTimeRange) {
+      hint = `Weekly, ${singleTimeRange}`;
+    } else if (/\bschool\s*year\b/i.test(notesJoined)) {
+      hint = "Weekly, school year";
+    } else {
+      hint = isClassType ? "Weekly class" : "Weekly";
+    }
+
+    return { label: "When", value, hint };
+  }
+
+  const openedNote = sessions
+    .map((s) => nonempty(s["Price Notes"]))
+    .find((n) => n && /^opened\b/i.test(n));
+  if (openedNote) {
     return {
-      label: "Grown-up stays",
-      value: "Grown-up stays",
-      hint: "Kids need an adult with them",
+      label: "When",
+      value: "Open now",
+      hint: singleTimeRange ?? "Ongoing exhibit",
     };
   }
-  const setting = nonempty(activity["Setting"]);
-  if (setting) {
-    return { label: "Setting", value: setting, hint: null };
+
+  if (termRange) {
+    return {
+      label: "When",
+      value: termRange,
+      hint: singleTimeRange ?? nonempty(activity["Activity Type"]),
+    };
   }
-  const type = nonempty(activity["Activity Type"]);
-  if (type) {
-    return { label: "Type", value: type, hint: null };
+
+  const monthOnlyNote = sessions
+    .map((s) => nonempty(s["Price Notes"]))
+    .find(
+      (n) =>
+        n &&
+        /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*[–—-]/i.test(
+          n
+        )
+    );
+  if (monthOnlyNote) {
+    return {
+      label: "When",
+      value: monthOnlyNote.replace(/\s*[–—-]\s*/g, "–"),
+      hint: singleTimeRange,
+    };
   }
+
   return null;
 }
 
 function buildFacts(
   activity: EnrichedActivity,
-  sessions: Session[]
+  sessions: Session[],
+  today: CalendarDay
 ): ActivityFactTile[] {
-  const age = ageTile(activity);
-  if (
-    !age.hint &&
-    /preschool/i.test(activity["Description"] ?? "")
-  ) {
-    age.hint = "Preschool session";
-  }
-  const tiles: ActivityFactTile[] = [age];
+  const tiles: ActivityFactTile[] = [ageTile(activity)];
+  const when = buildWhenTile(activity, sessions, today);
+  if (when) tiles.push(when);
   const price = priceTile(activity, sessions);
   if (price) tiles.push(price);
   const signup = signupTile(activity);
   if (signup) tiles.push(signup);
-  const caregiver = caregiverTile(activity);
-  if (caregiver) {
-    if (caregiver.label === "Type" && !caregiver.hint) {
-      const days = [
-        ...new Set(
-          sessions.flatMap((session) =>
-            parseDaysOfWeek(session["Days of the Week"])
-          )
-        ),
-      ];
-      if (days.length > 0) {
-        caregiver.hint = DAYS_OF_WEEK.filter((day) => days.includes(day)).join(
-          ", "
-        );
-      }
-    }
-    tiles.push(caregiver);
-  }
   return tiles;
 }
 
@@ -1089,7 +1395,7 @@ export function buildActivityDetailModel(
   const visitUrl =
     urls.registrationUrl ?? urls.sourceUrl ?? urls.organizationWebsite;
   const signUpUrl = urls.registrationUrl ?? urls.sourceUrl;
-  const facts = buildFacts(activity, sessions);
+  const facts = buildFacts(activity, sessions, today);
   const price = priceTile(activity, sessions);
   const when = layout === "drop-in" ? buildWhenToGo(activity, sessions) : null;
   const ongoingClass = isOngoingClass(activity, sessions);

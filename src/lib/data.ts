@@ -42,8 +42,11 @@ import {
 } from "@/lib/filter-options";
 import { resolveWhenPreset } from "@/lib/when-presets";
 import {
+  calendarDayKey,
   formatFrequencyLabel,
+  omitPastActivities,
   sessionDurationMinutes,
+  todayCalendarDay,
 } from "@/lib/session-display";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
 export { safeExternalUrl, safeImageUrl };
@@ -222,7 +225,11 @@ function withOrgLogo(org: Organization): Organization {
 
 let organizationsCache: Organization[] | null = null;
 let locationsCache: Location[] | null = null;
-let enrichedActivitiesCache: EnrichedActivity[] | null = null;
+let rawEnrichedActivitiesCache: EnrichedActivity[] | null = null;
+let activeEnrichedActivitiesCache: {
+  dayKey: string;
+  list: EnrichedActivity[];
+} | null = null;
 
 export const getOrganizations = (): Organization[] => {
   if (!organizationsCache) {
@@ -599,8 +606,8 @@ export function isAfterschoolSearchActivity(
   );
 }
 
-export function getEnrichedActivities(): EnrichedActivity[] {
-  if (enrichedActivitiesCache) return enrichedActivitiesCache;
+function getRawEnrichedActivities(): EnrichedActivity[] {
+  if (rawEnrichedActivitiesCache) return rawEnrichedActivitiesCache;
 
   const orgs = getOrganizations();
   const locs = getLocations();
@@ -616,13 +623,27 @@ export function getEnrichedActivities(): EnrichedActivity[] {
     else sessionsByActivity.set(activityId, [session]);
   }
 
-  enrichedActivitiesCache = acts.map((activity) => ({
+  rawEnrichedActivitiesCache = acts.map((activity) => ({
     ...activity,
     organization: orgById.get(activity["Organization ID"]),
     location: locById.get(activity["Default Location ID"]),
     sessions: sessionsByActivity.get(activity["Activity ID"]) ?? [],
   }));
-  return enrichedActivitiesCache;
+  return rawEnrichedActivitiesCache;
+}
+
+export function getEnrichedActivities(): EnrichedActivity[] {
+  const now = new Date();
+  const dayKey = calendarDayKey(todayCalendarDay(now));
+  if (
+    activeEnrichedActivitiesCache &&
+    activeEnrichedActivitiesCache.dayKey === dayKey
+  ) {
+    return activeEnrichedActivitiesCache.list;
+  }
+  const list = omitPastActivities(getRawEnrichedActivities(), now);
+  activeEnrichedActivitiesCache = { dayKey, list };
+  return list;
 }
 
 /** Afterschool-only list for the dedicated Afterschool tab. */

@@ -1,4 +1,4 @@
-import type { Session } from "@/types";
+import type { EnrichedActivity, Session } from "@/types";
 import {
   formatDayRange,
   MONTHS_OF_YEAR,
@@ -561,11 +561,11 @@ function parseLooseDate(token: string): DateParts | null {
 /** Local calendar date (avoids UTC midnight shifting the day). */
 export type CalendarDay = { year: number; month: number; day: number };
 
-function calendarDayKey(d: CalendarDay): string {
+export function calendarDayKey(d: CalendarDay): string {
   return `${d.year}-${String(d.month + 1).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
 }
 
-function compareCalendarDays(a: CalendarDay, b: CalendarDay): number {
+export function compareCalendarDays(a: CalendarDay, b: CalendarDay): number {
   if (a.year !== b.year) return a.year - b.year;
   if (a.month !== b.month) return a.month - b.month;
   return a.day - b.day;
@@ -716,7 +716,7 @@ function laborDayScheduleBounds(
  * Inclusive schedule bounds from Start/End Date fields or a Price Notes range
  * like "Sep 15, 2026 - Jan 12, 2027".
  */
-function sessionScheduleBounds(
+export function sessionScheduleBounds(
   session: Session,
   ref: CalendarDay = todayCalendarDay()
 ): { start: CalendarDay; end: CalendarDay } | null {
@@ -884,6 +884,89 @@ export function sessionRepeatsWeekly(
   const bounds = sessionScheduleBounds(session, today);
   if (bounds) return compareCalendarDays(bounds.start, bounds.end) !== 0;
   return sessionCalendarDay(session) == null;
+}
+
+const MONTH_ONLY_YEAR_RANGE_RE = new RegExp(
+  `\\b(${MONTH_TOKEN_PATTERN})\\s*[–—-]\\s*(${MONTH_TOKEN_PATTERN}),?\\s*(20\\d{2})\\b`,
+  "i"
+);
+
+function monthOnlyRangeEnd(notes: string): CalendarDay | null {
+  const match = notes.match(MONTH_ONLY_YEAR_RANGE_RE);
+  if (!match) return null;
+  const endMonth = MONTHS[match[2].toLowerCase()];
+  const endYear = Number(match[3]);
+  if (endMonth === undefined || !Number.isFinite(endYear)) return null;
+  const lastDay = new Date(endYear, endMonth + 1, 0).getDate();
+  return { year: endYear, month: endMonth, day: lastDay };
+}
+
+/**
+ * True when a session has an explicit calendar date or date range (year >= 2025)
+ * that ended strictly before `today`. Ongoing exhibits ("Opened ..."),
+ * year-round schedules, annual seasonal bounds, yearless ranges, and undated
+ * sessions are never considered past.
+ */
+export function isSessionPast(
+  session: Session,
+  today: CalendarDay = todayCalendarDay()
+): boolean {
+  const notes = String(session["Price Notes"] ?? "").trim();
+  if (/^opened\b/i.test(notes) || isYearRoundNotes(notes)) return false;
+  if (laborDayScheduleBounds(notes, today)) return false;
+
+  const bounds = sessionScheduleBounds(session, today);
+  if (bounds) {
+    return (
+      bounds.end.year >= 2025 && compareCalendarDays(bounds.end, today) < 0
+    );
+  }
+
+  const monthEnd = monthOnlyRangeEnd(notes);
+  if (monthEnd) {
+    return monthEnd.year >= 2025 && compareCalendarDays(monthEnd, today) < 0;
+  }
+
+  const concrete = sessionCalendarDay(session);
+  if (concrete) {
+    return (
+      concrete.year >= 2025 && compareCalendarDays(concrete, today) < 0
+    );
+  }
+
+  return false;
+}
+
+/**
+ * Drop expired sessions from an activity; returns null when an activity had
+ * sessions and every single one of them is in the past.
+ */
+export function withoutPastActivitySessions(
+  activity: EnrichedActivity,
+  today: CalendarDay = todayCalendarDay()
+): EnrichedActivity | null {
+  const sessions = activity.sessions ?? [];
+  if (sessions.length === 0) return activity;
+  const activeSessions = sessions.filter(
+    (session) => !isSessionPast(session, today)
+  );
+  if (activeSessions.length === 0) return null;
+  if (activeSessions.length === sessions.length) return activity;
+  return { ...activity, sessions: activeSessions };
+}
+
+/** Filter out activities whose dated sessions have all passed. */
+export function omitPastActivities(
+  activities: EnrichedActivity[],
+  now = new Date()
+): EnrichedActivity[] {
+  const today = todayCalendarDay(now);
+  const out: EnrichedActivity[] = [];
+  for (const activity of activities) {
+    const next = withoutPastActivitySessions(activity, today);
+    if (next) out.push(next);
+  }
+  return out;
 }
 
 function formatCardDate(day: CalendarDay, opts?: { weekday?: boolean }): string {
