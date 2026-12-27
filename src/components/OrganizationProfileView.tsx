@@ -834,27 +834,7 @@ export default function OrganizationProfileView({
       {/* Open Hero */}
       <header className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
-          {displayCategories.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              {displayCategories.map((cat) => {
-                const style = getCategoryPillStyle(cat);
-                return (
-                  <span
-                    key={cat}
-                    className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
-                    style={{
-                      backgroundColor: style.background,
-                      color: style.color,
-                    }}
-                  >
-                    {cat}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="mt-3 flex items-center gap-3.5">
+          <div className="flex items-center gap-3.5">
             {profile.logoUrl && (
               <span className="sketch-logo-box inline-flex h-12 max-w-[116px] shrink-0 items-center justify-center bg-white px-2.5 py-1.5 sm:h-14 sm:max-w-[144px]">
                 <OrgLogoMark
