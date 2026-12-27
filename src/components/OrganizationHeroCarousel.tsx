@@ -57,7 +57,7 @@ export default function OrganizationHeroCarousel({
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#1D2B4B] shadow-md transition hover:bg-white"
+            className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#292336] shadow-md transition hover:bg-white"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden />
           </button>
@@ -65,7 +65,7 @@ export default function OrganizationHeroCarousel({
             type="button"
             onClick={() => go(1)}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#1D2B4B] shadow-md transition hover:bg-white"
+            className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#292336] shadow-md transition hover:bg-white"
           >
             <ChevronRight className="h-5 w-5" aria-hidden />
           </button>
@@ -73,14 +73,14 @@ export default function OrganizationHeroCarousel({
       )}
 
       {badgeParts.length > 0 && (
-        <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#1D2B4B] backdrop-blur-sm sm:text-xs">
+        <span className="absolute bottom-3 left-3 z-10 inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#292336] backdrop-blur-sm sm:text-xs">
           <HandDrawnIcon name={venueIcon} className="h-4 w-4" />
           <span className="truncate">{badgeParts.join(" · ")}</span>
         </span>
       )}
 
       {canNavigate && (
-        <span className="absolute bottom-3 right-3 z-10 rounded-full bg-[#1D2B4B]/65 px-2.5 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur-sm">
+        <span className="absolute bottom-3 right-3 z-10 rounded-full bg-[#292336]/65 px-2.5 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur-sm">
           {safeIndex + 1}/{total}
         </span>
       )}

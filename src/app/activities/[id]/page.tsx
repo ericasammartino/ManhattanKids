@@ -56,7 +56,7 @@ function factIconWash(label: string): string {
   const key = label.toLowerCase();
   if (key.includes("age") || key.includes("best")) return "#EBDFE6";
   if (key.includes("admission") || key.includes("price") || key.includes("member")) {
-    return "#FEF3CA";
+    return "#FFEEAE";
   }
   if (key.includes("sign")) return "#E6EDD4";
   if (key.includes("grown") || key.includes("drop")) return "#F6DEDC";
@@ -78,7 +78,7 @@ function SectionHeading({
       style={{ backgroundColor: wash }}
     >
       <HandDrawnIcon name={icon} className="h-5 w-5" />
-      <h2 className="text-lg font-extrabold text-[#1D2B4B]">{title}</h2>
+      <h2 className="text-lg font-extrabold text-[#292336]">{title}</h2>
     </div>
   );
 }
@@ -144,7 +144,7 @@ export default async function ActivityDetailPage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5 md:px-6 md:py-9">
       <BackNavLink
         href="/activities"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#1D2B4B]"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#292336]"
       >
         <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
         Back to results
@@ -163,7 +163,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               {category}
             </span>
           )}
-          <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
+          <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
             {activity["Activity Name"]}
           </h1>
           {(orgName || crossStreets) && (
@@ -171,7 +171,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               {orgHref ? (
                 <Link
                   href={orgHref}
-                  className="font-medium text-[#1D2B4B] hover:underline"
+                  className="font-medium text-[#292336] hover:underline"
                 >
                   {orgName}
                 </Link>
@@ -188,7 +188,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             </p>
           )}
           {model.inviteLine && (
-            <p className="mt-4 inline-flex rounded-full bg-[#FEF3CA] px-3.5 py-1.5 text-sm font-bold text-[#885A13]">
+            <p className="mt-4 inline-flex rounded-full bg-[#FFEEAE] px-3.5 py-1.5 text-sm font-bold text-[#292336]">
               {model.inviteLine}
             </p>
           )}
@@ -251,7 +251,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   >
                     <HandDrawnIcon name={iconName} className="h-5 w-5" />
                   </span>
-                  <div className="text-[15px] font-bold text-[#1D2B4B]">
+                  <div className="text-[15px] font-bold text-[#292336]">
                     {fact.value}
                   </div>
                   {fact.hint && (
@@ -277,7 +277,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   wash="#EBDFE6"
                 />
               ) : (
-                <h2 className="text-xl font-extrabold text-[#1D2B4B]">When to go</h2>
+                <h2 className="text-xl font-extrabold text-[#292336]">When to go</h2>
               )}
               {model.weekDays.length > 0 && (
                 <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2">
@@ -294,7 +294,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                         {day.short}
                       </div>
                       {day.status === "closed" && (
-                        <div className="mt-1 text-[11px] font-extrabold text-[#1D2B4B] sm:text-xs">
+                        <div className="mt-1 text-[11px] font-extrabold text-[#292336] sm:text-xs">
                           Closed
                         </div>
                       )}
@@ -311,7 +311,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                     >
                       <div
                         className={`text-[15px] font-semibold ${
-                          row.closed ? "text-[#6B6578]" : "text-[#1D2B4B]"
+                          row.closed ? "text-[#6B6578]" : "text-[#292336]"
                         }`}
                       >
                         {row.daysLabel}
@@ -320,11 +320,11 @@ export default async function ActivityDetailPage({ params }: Props) {
                         {row.times.map((slot) => (
                           <div
                             key={`${slot.timeLabel}-${slot.ageLabel ?? ""}`}
-                            className="flex flex-wrap items-baseline gap-2 text-[15px] text-[#1D2B4B]"
+                            className="flex flex-wrap items-baseline gap-2 text-[15px] text-[#292336]"
                           >
                             <span>{slot.timeLabel}</span>
                             {slot.ageLabel && (
-                              <span className="rounded-full bg-[#F3E2C4] px-2 py-0.5 text-[11px] font-semibold text-[#7A5C10]">
+                              <span className="rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
                                 {slot.ageLabel}
                               </span>
                             )}
@@ -356,12 +356,12 @@ export default async function ActivityDetailPage({ params }: Props) {
                     key={row.id}
                     className="grid gap-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start"
                   >
-                    <div className="text-[15px] font-semibold text-[#1D2B4B]">
+                    <div className="text-[15px] font-semibold text-[#292336]">
                       {row.dayLabel}
                     </div>
                     <div>
                       {row.timeLabel && (
-                        <div className="text-[15px] text-[#1D2B4B]">
+                        <div className="text-[15px] text-[#292336]">
                           {row.timeLabel}
                         </div>
                       )}
@@ -371,7 +371,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                         </div>
                       )}
                       {row.ageLabel && (
-                        <span className="mt-1 inline-flex rounded-full bg-[#F3E2C4] px-2 py-0.5 text-[11px] font-semibold text-[#7A5C10]">
+                        <span className="mt-1 inline-flex rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
                           {row.ageLabel}
                         </span>
                       )}
@@ -384,7 +384,7 @@ export default async function ActivityDetailPage({ params }: Props) {
 
           {!isDropIn && !model.ongoingClass && model.classDates.length > 0 && (
             <section>
-              <h2 className="text-xl font-extrabold text-[#1D2B4B]">
+              <h2 className="text-xl font-extrabold text-[#292336]">
                 Pick a date
               </h2>
               <div className="mt-3">
@@ -399,10 +399,10 @@ export default async function ActivityDetailPage({ params }: Props) {
                 <SectionHeading
                   title="Good to know"
                   icon="wand"
-                  wash="#FEF3CA"
+                  wash="#FFEEAE"
                 />
               ) : (
-                <h2 className="text-xl font-extrabold text-[#1D2B4B]">
+                <h2 className="text-xl font-extrabold text-[#292336]">
                   Good to know
                 </h2>
               )}
@@ -414,7 +414,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   >
                     {card.body ? (
                       <>
-                        <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                        <h3 className="text-sm font-extrabold text-[#292336]">
                           {card.title}
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
@@ -441,7 +441,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 style={{ backgroundColor: "#DCEDEB" }}
               >
                 <HandDrawnIcon name="pin" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+                <h2 className="text-lg font-extrabold text-[#292336]">
                   Location
                 </h2>
               </div>
@@ -460,7 +460,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             <div className="space-y-3 p-4">
               {address && (
                 <div>
-                  <div className="text-sm font-bold text-[#1D2B4B]">
+                  <div className="text-sm font-bold text-[#292336]">
                     {address}
                   </div>
                   <div className="text-sm text-[#6B6578]">
@@ -469,20 +469,20 @@ export default async function ActivityDetailPage({ params }: Props) {
                 </div>
               )}
               {!isDropIn && model.priceHeadline && (
-                <div className="text-2xl font-extrabold text-[#1D2B4B]">
+                <div className="text-2xl font-extrabold text-[#292336]">
                   {model.priceHeadline}
                 </div>
               )}
               {!isDropIn && model.nextClassLabel && (
                 <p className="text-sm leading-snug text-[#6B6578]">
                   Next class
-                  <span className="mt-0.5 block font-medium text-[#1D2B4B]">
+                  <span className="mt-0.5 block font-medium text-[#292336]">
                     {model.nextClassLabel}
                   </span>
                 </p>
               )}
               {model.visitSticker && (
-                <span className="inline-flex rounded-full bg-[#FEF3CA] px-2.5 py-1 text-xs font-bold text-[#885A13]">
+                <span className="inline-flex rounded-full bg-[#FFEEAE] px-2.5 py-1 text-xs font-bold text-[#292336]">
                   {model.visitSticker}
                 </span>
               )}
@@ -491,7 +491,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   href={visitUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3A324B]"
                 >
                   Plan your visit
                   <HandDrawnIcon
@@ -506,7 +506,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   href={model.signUpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#273A63]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3A324B]"
                 >
                   Sign up
                   <HandDrawnIcon
@@ -516,7 +516,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   />
                 </a>
               )}
-              <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
+              <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#292336]">
                 {directionsUrl && (
                   <a
                     href={directionsUrl}
@@ -542,7 +542,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#1D2B4B] hover:underline"
+              className="font-semibold text-[#292336] hover:underline"
             >
               Report a change
             </a>

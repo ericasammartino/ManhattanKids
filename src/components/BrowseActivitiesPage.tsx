@@ -38,7 +38,7 @@ export default function BrowseActivitiesPage({
       <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6">
         <PageBackLink />
         <header className="mt-4">
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
             {title}
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">

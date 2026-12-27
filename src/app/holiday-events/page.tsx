@@ -44,7 +44,7 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
         Upper West Side
       </p>
-      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
+      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
         Holiday events
       </h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
@@ -56,8 +56,8 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
           aria-current={!christmasOnly ? "page" : undefined}
           className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
             !christmasOnly
-              ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-              : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+              ? "border-[#292336] bg-[#292336] text-white"
+              : "border-[#E5E7EB] bg-white text-[#292336] hover:border-[#D6C8B4]/85"
           }`}
         >
           All holiday events
@@ -67,8 +67,8 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
           aria-current={christmasOnly ? "page" : undefined}
           className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
             christmasOnly
-              ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-              : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+              ? "border-[#292336] bg-[#292336] text-white"
+              : "border-[#E5E7EB] bg-white text-[#292336] hover:border-[#D6C8B4]/85"
           }`}
         >
           Open on Christmas

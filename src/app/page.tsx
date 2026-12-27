@@ -298,7 +298,7 @@ export default async function Home({ searchParams }: Props) {
         <div className="sketch-card-storybook bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
           <h2
             id="home-about-mom-heading"
-            className="sketch-underline font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl"
+            className="sketch-underline font-heading text-xl font-extrabold tracking-tight text-[#292336] sm:text-2xl"
           >
             Made by an Upper West Side mom
           </h2>
@@ -309,7 +309,7 @@ export default async function Home({ searchParams }: Props) {
           <p className="mt-3">
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] underline decoration-[#F6B346] underline-offset-4 transition-colors hover:text-[#B85B2D]"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] underline decoration-[#FFEEAE] decoration-2 underline-offset-4 transition-colors hover:text-[#3A324B]"
             >
               Read my story
               <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />

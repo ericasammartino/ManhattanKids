@@ -7,8 +7,8 @@ import HandDrawnIcon from "@/components/HandDrawnIcon";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
 
 const NAV_LINK =
-  "whitespace-nowrap text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#A84A24] sm:text-[13px]";
-const NAV_LINK_ACTIVE = "text-[#A84A24]";
+  "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors hover:bg-[#FFEEAE]/60 sm:text-[13px]";
+const NAV_LINK_ACTIVE = "bg-[#FFEEAE] text-[#292336]";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -105,7 +105,7 @@ export default function Nav() {
             onSubmit={handleSearchSubmit}
             className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
           >
-            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#1D2B4B]">
+            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#292336]">
               <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
               <label htmlFor="nav-site-search" className="sr-only">
                 Search activities or places
@@ -121,7 +121,7 @@ export default function Nav() {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-[#1D2B4B] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#2A3B63]"
+                className="shrink-0 rounded-full bg-[#292336] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#3A324B]"
               >
                 Search
               </button>

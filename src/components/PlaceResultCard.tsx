@@ -45,14 +45,14 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
             onFailed={() => setPhotoFailed(true)}
           />
           <div className="absolute left-3 top-3">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#292336] shadow-sm">
               Place
             </span>
           </div>
         </div>
       ) : (
         <div className="relative flex h-28 items-center justify-center sketch-border-b bg-[#FAF7F2] px-4">
-          <span className="sketch-pill absolute left-3 top-3 inline-flex items-center gap-1 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
+          <span className="sketch-pill absolute left-3 top-3 inline-flex items-center gap-1 bg-white px-2.5 py-1 text-[11px] font-bold text-[#292336]">
             Place
           </span>
           {org.logoUrl ? (
@@ -92,14 +92,14 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           })}
         </div>
 
-        <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
+        <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#292336] transition-colors group-hover:text-[#9B6512]">
           {org.name}
         </h3>
 
         {showRating && (
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <RatingStars value={reviewSummary.averageRating} size="xs" />
-            <span className="text-[11px] font-bold text-[#1D2B4B]">
+            <span className="text-[11px] font-bold text-[#292336]">
               {reviewSummary.averageRating.toFixed(1)}
             </span>
             <span className="text-[11px] font-semibold text-[#8A8494]">
@@ -118,7 +118,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           {(org.crossStreets || org.venueType) && (
             <div className="flex items-center gap-1.5">
               <HandDrawnIcon name="pin" className="h-4 w-4" />
-              <span className="truncate font-medium text-[#1D2B4B]">
+              <span className="truncate font-medium text-[#292336]">
                 {org.crossStreets || org.venueType}
               </span>
             </div>

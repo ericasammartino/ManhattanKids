@@ -186,7 +186,7 @@ export default function UpcomingEventsSection({
           )}
           <h2
             id={headingId}
-            className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+            className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.85rem]"
           >
             {title}
           </h2>
@@ -194,7 +194,7 @@ export default function UpcomingEventsSection({
         {!hideCalendarLink && (
           <Link
             href={calendarLinkHref}
-            className="sketch-pill inline-flex items-center gap-2 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:bg-white"
+            className="sketch-pill inline-flex items-center gap-2 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#292336] transition-colors hover:bg-white"
           >
             <HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />
             <span>{linkLabel}</span>
@@ -221,8 +221,8 @@ export default function UpcomingEventsSection({
                 }}
                 className={`px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                   active
-                    ? "sketch-pill-active bg-[#1D2B4B] text-white"
-                    : "sketch-pill bg-white text-[#1D2B4B] hover:bg-[#FAF7F2]"
+                    ? "sketch-pill-active bg-[#292336] text-white"
+                    : "sketch-pill bg-white text-[#292336] hover:bg-[#FAF7F2]"
                 }`}
               >
                 {option.label}
@@ -248,8 +248,8 @@ export default function UpcomingEventsSection({
               onClick={() => setSelectedSortKey(chip.sortKey)}
               className={`flex min-w-0 flex-col items-center px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
                 active
-                  ? "sketch-logo-box border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "sketch-logo-box bg-white text-[#1D2B4B] hover:border-[#D6C8B4]"
+                  ? "sketch-logo-box border-[#292336] bg-[#292336] text-white"
+                  : "sketch-logo-box bg-white text-[#292336] hover:border-[#D6C8B4]/85"
               }`}
             >
                 <span
@@ -261,14 +261,14 @@ export default function UpcomingEventsSection({
                 </span>
                 <span
                   className={`font-heading mt-1 text-[1.25rem] font-extrabold leading-none tracking-tight sm:text-[1.7rem] ${
-                    active ? "text-white" : "text-[#1D2B4B]"
+                    active ? "text-white" : "text-[#292336]"
                   }`}
                 >
                   {chip.day}
                 </span>
                 <span
                   className={`mt-1.5 text-[9.5px] font-semibold leading-none sm:text-[10.5px] ${
-                    active ? "text-white/85" : "text-[#1D2B4B]/75"
+                    active ? "text-white/85" : "text-[#292336]/75"
                   }`}
                 >
                   {eventCountLabel(chip.eventCount, emptyNoun)}
@@ -332,14 +332,14 @@ export default function UpcomingEventsSection({
                     <Link
                       href={href}
                       aria-label={`View ${activity["Activity Name"]}`}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#292336] text-white transition hover:bg-[#3A324B]"
                     >
                       <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" inverted />
                     </Link>
                   </div>
 
                   <div className="mt-2 flex min-h-0 flex-1 flex-col">
-                    <h3 className="font-heading line-clamp-3 text-[12.5px] font-extrabold leading-snug text-[#1D2B4B] sm:text-[13px]">
+                    <h3 className="font-heading line-clamp-3 text-[12.5px] font-extrabold leading-snug text-[#292336] sm:text-[13px]">
                       <Link
                         href={href}
                         className="transition-colors hover:text-[#A84A24]"
@@ -358,7 +358,7 @@ export default function UpcomingEventsSection({
                     )}
                     <div className="mt-auto flex min-w-0 flex-col gap-1 pt-2">
                       {item.timeLabel && (
-                        <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1D2B4B]">
+                        <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#292336]">
                           <HandDrawnIcon name="clock" className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{item.timeLabel}</span>
                         </p>
@@ -367,7 +367,7 @@ export default function UpcomingEventsSection({
                         {metaBits.join(" · ")}
                       </p>
                       {priceLabel && (
-                        <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-[#1D2B4B]">
+                        <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-[#292336]">
                           {priceLabel}
                         </span>
                       )}

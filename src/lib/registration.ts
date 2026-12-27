@@ -69,6 +69,89 @@ export function isDailyListingRegistration(
   );
 }
 
+export interface SignUpWording {
+  main: string;
+  small: string | null;
+}
+
+const SPOTS_LIMITED_RE =
+  /\b(?:limited\s+(?:spots?|space|capacity|seating|availability)|spots?\s+(?:are\s+)?limited|space\s+is\s+limited|fill(?:s)?\s+(?:up\s+)?fast)\b/i;
+
+/**
+ * Map sheet registration values onto friendly main + small lines for
+ * organization "At a glance" cards and activity detail pages.
+ * Only mentions "Spots are limited" when `contextText` confirms it.
+ */
+export function formatSignUpWording(
+  raw: string | null | undefined,
+  contextText?: string | null
+): SignUpWording | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  const key = normalizeKey(trimmed);
+  if (!key) return null;
+
+  if (key.includes("timed ticket")) {
+    return { main: "Get a timed ticket", small: "Choose your entry time" };
+  }
+
+  if (key.includes("recommended") && (key.includes("walk in") || key.includes("drop in"))) {
+    return { main: "Book ahead", small: "Walk-ins if there\u2019s room" };
+  }
+
+  if (
+    key === "drop ins welcome" ||
+    key === "drop in welcome" ||
+    key === "walk ins welcome" ||
+    key === "walk in welcome" ||
+    key === "drop in" ||
+    key === "drop in optional" ||
+    key === "drop in option"
+  ) {
+    return {
+      main: "Just show up",
+      small: "Drop in anytime during open hours",
+    };
+  }
+
+  if (
+    key === "no" ||
+    key === "none" ||
+    key === "no registration" ||
+    key === "no registration needed" ||
+    key === "no registration required"
+  ) {
+    return { main: "Just show up", small: "No sign-up needed" };
+  }
+
+  if (key.includes("recommended")) {
+    return { main: "Book ahead", small: "Recommended, not required" };
+  }
+
+  if (
+    key === "required" ||
+    key === "yes" ||
+    key.includes("registration required") ||
+    key.includes("advance")
+  ) {
+    const spotsLimited = Boolean(contextText && SPOTS_LIMITED_RE.test(contextText));
+    return {
+      main: "Sign up first",
+      small: spotsLimited ? "Spots are limited" : null,
+    };
+  }
+
+  if (key === "ongoing enrollment") {
+    return { main: "Sign up first", small: "Ongoing enrollment" };
+  }
+
+  if (key.includes("varies")) {
+    return { main: "Varies by program", small: null };
+  }
+
+  return { main: trimmed, small: null };
+}
+
 /**
  * Prefer a daily-list label when consolidated rows disagree, otherwise keep
  * the first known label.

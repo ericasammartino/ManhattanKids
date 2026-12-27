@@ -468,7 +468,7 @@ export default function OrganizationsDirectory({
       </p>
 
       {filtered.length === 0 ? (
-        <p className="mt-7 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+        <p className="mt-7 rounded-2xl border border-dashed border-[#EAE1D4]/70 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No {pluralLabel} match those filters. Try a different search.
         </p>
       ) : (
@@ -501,11 +501,11 @@ export default function OrganizationsDirectory({
                     />
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1D2B4B]/45 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#292336]/45 to-transparent"
                     />
                     <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
                       {org.venueType && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#292336] shadow-sm backdrop-blur-sm">
                           <HandDrawnIcon
                             name={venueIcon}
                             className="h-3.5 w-3.5 shrink-0"
@@ -530,16 +530,16 @@ export default function OrganizationsDirectory({
                     className="relative flex h-48 w-full flex-col items-center justify-center border-b border-[#EFE9DF] bg-[#FAF7F2] px-6 py-5"
                     style={{
                       backgroundImage:
-                        "radial-gradient(ellipse 70% 80% at 92% 8%, rgba(245, 169, 46, 0.2), transparent 60%)",
+                        "radial-gradient(ellipse 70% 80% at 92% 8%, rgba(255, 238, 174, 0.55), transparent 62%)",
                     }}
                   >
                     <div
                       aria-hidden
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F5A92E] via-[#F5A92E]/70 to-[#1D2B4B]/20"
+                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFEEAE] via-[#FFEEAE] to-[#292336]/15"
                     />
                     <div className="absolute left-3.5 top-3.5">
                       {org.venueType && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#EAE1D4]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#292336]">
                           <HandDrawnIcon
                             name={venueIcon}
                             className="h-3.5 w-3.5 shrink-0"
@@ -549,7 +549,7 @@ export default function OrganizationsDirectory({
                       )}
                     </div>
                     {org.logoUrl && (
-                      <div className="mt-4 flex h-24 w-full max-w-[240px] items-center justify-center rounded-2xl border border-[#E8E1D5] bg-white px-5 py-3.5 shadow-[0_6px_18px_rgba(29,43,75,0.06)] transition-transform duration-300 group-hover:scale-[1.02]">
+                      <div className="mt-4 flex h-24 w-full max-w-[240px] items-center justify-center rounded-2xl border border-[#EAE1D4]/70 bg-white px-5 py-3.5 shadow-[0_6px_18px_rgba(41,35,54,0.06)] transition-transform duration-300 group-hover:scale-[1.02]">
                         <OrgLogoMark
                           src={org.logoUrl}
                           alt={org.logoAlt ?? `${org.name} logo`}
@@ -579,13 +579,13 @@ export default function OrganizationsDirectory({
                       );
                     })}
                     {org.categories.length > 2 && (
-                      <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2 py-0.5 text-[10.5px] font-semibold text-[#5A5466]">
+                      <span className="inline-flex rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-2 py-0.5 text-[10.5px] font-semibold text-[#5A5466]">
                         +{org.categories.length - 2} more
                       </span>
                     )}
                   </div>
 
-                  <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
+                  <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#292336] transition-colors group-hover:text-[#9B6512]">
                     {org.name}
                   </h2>
 
@@ -595,7 +595,7 @@ export default function OrganizationsDirectory({
                         value={reviewSummary.averageRating}
                         size="xs"
                       />
-                      <span className="text-[11px] font-bold text-[#1D2B4B]">
+                      <span className="text-[11px] font-bold text-[#292336]">
                         {reviewSummary.averageRating.toFixed(1)}
                       </span>
                       <span className="text-[11px] font-semibold text-[#8A8494]">
@@ -618,7 +618,7 @@ export default function OrganizationsDirectory({
                           name="pin"
                           className="h-4 w-4 shrink-0"
                         />
-                        <span className="truncate font-medium text-[#1D2B4B]">
+                        <span className="truncate font-medium text-[#292336]">
                           {org.crossStreets}
                         </span>
                       </div>
@@ -657,7 +657,7 @@ export default function OrganizationsDirectory({
                   </div>
 
                   <div className="mt-auto pt-4">
-                    <div className="flex items-center justify-between sketch-border-t pt-3 text-xs font-bold text-[#1D2B4B]">
+                    <div className="flex items-center justify-between sketch-border-t pt-3 text-xs font-bold text-[#292336]">
                       <span>View full profile</span>
                       <HandDrawnIcon
                         name="arrow-right"

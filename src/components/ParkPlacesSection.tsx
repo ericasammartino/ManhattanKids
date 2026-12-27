@@ -27,7 +27,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
       >
         <div className="flex items-center gap-2">
           <HandDrawnIcon name="pin" className="h-5 w-5" />
-          <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+          <h2 className="text-lg font-extrabold text-[#292336]">
             Places to visit
           </h2>
         </div>
@@ -71,7 +71,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
               </div>
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <h3 className="font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
+                  <h3 className="font-heading text-sm font-extrabold leading-snug text-[#292336] transition-colors group-hover:text-[#9B6512]">
                     {place.name}
                   </h3>
                   <p className="mt-1 flex items-start gap-1 text-xs font-medium text-[#5A5466]">
@@ -83,7 +83,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
                     </span>
                   </p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] group-hover:underline">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#292336] group-hover:underline">
                   <span>View place</span>
                   <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
                 </span>

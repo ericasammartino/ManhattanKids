@@ -271,9 +271,9 @@ export default function MobileFilterSheet({
   }`;
 
   const pillIdle =
-    "border border-[#DFD8CC] bg-[#FFFEFC] text-[#1D2B4B] active:bg-[#F3EDE3]";
+    "border border-[#EAE1D4]/70 bg-[#FFFEFC] text-[#292336] active:bg-[#F3EDE3]";
   const pillActive =
-    "border border-[#1D2B4B] bg-[#1D2B4B] text-white shadow-[0_1px_3px_rgba(29,43,75,0.2)]";
+    "border border-[#292336] bg-[#292336] text-white shadow-[0_1px_3px_rgba(41,35,54,0.2)]";
 
   return (
     <div
@@ -283,20 +283,20 @@ export default function MobileFilterSheet({
       aria-labelledby="mobile-filter-sheet-title"
     >
       <div
-        className="animate-sheet-backdrop absolute inset-0 bg-[#1D2B4B]/45 backdrop-blur-[1.5px]"
+        className="animate-sheet-backdrop absolute inset-0 bg-[#292336]/45 backdrop-blur-[1.5px]"
         onClick={onClose}
         aria-hidden
       />
 
-      <div className="animate-sheet-up relative flex max-h-[90dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(29,43,75,0.2)]">
+      <div className="animate-sheet-up relative flex max-h-[90dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(41,35,54,0.2)]">
         <div className="flex justify-center pt-3 pb-1">
           <div className="h-1 w-10 rounded-full bg-[#D8D0C4]" aria-hidden />
         </div>
 
-        <div className="flex items-center justify-between border-b border-[#E9E2D7] px-5 pb-3.5 pt-1">
+        <div className="flex items-center justify-between border-b border-[#EAE1D4]/70 px-5 pb-3.5 pt-1">
           <h2
             id="mobile-filter-sheet-title"
-            className="font-heading text-[20px] font-extrabold tracking-tight text-[#1D2B4B]"
+            className="font-heading text-[20px] font-extrabold tracking-tight text-[#292336]"
           >
             Filter programs
           </h2>
@@ -304,7 +304,7 @@ export default function MobileFilterSheet({
             type="button"
             onClick={onClose}
             aria-label="Close filters"
-            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#1D2B4B]/75 transition-colors hover:bg-[#EFEAE0] hover:text-[#1D2B4B]"
+            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#EFEAE0] hover:text-[#292336]"
           >
             <X className="h-5 w-5" strokeWidth={2.25} />
           </button>
@@ -313,7 +313,7 @@ export default function MobileFilterSheet({
         <div className="flex-1 overflow-y-auto overscroll-contain px-5">
           {/* Looking for */}
           <section className="pt-4 pb-1" aria-label="Looking for">
-            <h3 className="mb-2.5 text-[15px] font-bold text-[#1D2B4B]">
+            <h3 className="mb-2.5 text-[15px] font-bold text-[#292336]">
               Looking for
             </h3>
             <div className="flex gap-2">
@@ -340,7 +340,7 @@ export default function MobileFilterSheet({
 
           {/* Days of the week */}
           <section className="pt-4 pb-1" aria-label="Days of the week">
-            <h3 className="mb-2.5 text-[15px] font-bold text-[#1D2B4B]">
+            <h3 className="mb-2.5 text-[15px] font-bold text-[#292336]">
               Days of the week
             </h3>
             <div className="grid grid-cols-7 gap-1.5">
@@ -365,7 +365,7 @@ export default function MobileFilterSheet({
 
           {/* Start time */}
           <section className="pt-4 pb-1" aria-label="Start time">
-            <h3 className="mb-2.5 text-[15px] font-bold text-[#1D2B4B]">
+            <h3 className="mb-2.5 text-[15px] font-bold text-[#292336]">
               Start time
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
@@ -399,11 +399,11 @@ export default function MobileFilterSheet({
 
           {/* Age */}
           <section
-            className="border-b border-[#E9E2D7] pt-4 pb-4"
+            className="border-b border-[#EAE1D4]/70 pt-4 pb-4"
             aria-label="Age"
           >
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-[#1D2B4B]">Age</h3>
+              <h3 className="text-[15px] font-bold text-[#292336]">Age</h3>
               <button
                 type="button"
                 onClick={() => setUnderFiveOpen((v) => !v)}
@@ -462,21 +462,21 @@ export default function MobileFilterSheet({
           </section>
 
           {/* Location accordion */}
-          <div className="border-b border-[#E9E2D7]">
+          <div className="border-b border-[#EAE1D4]/70">
             <button
               type="button"
               onClick={() => toggleAccordion("location")}
               aria-expanded={expanded === "location"}
               className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
-              <span className="text-[15px] font-bold text-[#1D2B4B]">
+              <span className="text-[15px] font-bold text-[#292336]">
                 Location
               </span>
               <span className="flex min-w-0 items-center gap-1.5">
                 <span
                   className={`truncate text-[14px] ${
                     filters.locationBands.length > 0
-                      ? "font-semibold text-[#1D2B4B]"
+                      ? "font-semibold text-[#292336]"
                       : "font-medium text-[#6B6578]"
                   }`}
                 >
@@ -484,7 +484,7 @@ export default function MobileFilterSheet({
                 </span>
                 <ChevronRight
                   className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
-                    expanded === "location" ? "rotate-90 text-[#1D2B4B]" : ""
+                    expanded === "location" ? "rotate-90 text-[#292336]" : ""
                   }`}
                   aria-hidden
                 />
@@ -526,21 +526,21 @@ export default function MobileFilterSheet({
           </div>
 
           {/* Category accordion */}
-          <div className="border-b border-[#E9E2D7]">
+          <div className="border-b border-[#EAE1D4]/70">
             <button
               type="button"
               onClick={() => toggleAccordion("category")}
               aria-expanded={expanded === "category"}
               className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
-              <span className="text-[15px] font-bold text-[#1D2B4B]">
+              <span className="text-[15px] font-bold text-[#292336]">
                 Category
               </span>
               <span className="flex min-w-0 items-center gap-1.5">
                 <span
                   className={`max-w-[180px] truncate text-[14px] ${
                     filters.categories.length > 0
-                      ? "font-semibold text-[#1D2B4B]"
+                      ? "font-semibold text-[#292336]"
                       : "font-medium text-[#6B6578]"
                   }`}
                 >
@@ -548,7 +548,7 @@ export default function MobileFilterSheet({
                 </span>
                 <ChevronRight
                   className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
-                    expanded === "category" ? "rotate-90 text-[#1D2B4B]" : ""
+                    expanded === "category" ? "rotate-90 text-[#292336]" : ""
                   }`}
                   aria-hidden
                 />
@@ -594,21 +594,21 @@ export default function MobileFilterSheet({
           </div>
 
           {/* Subcategory accordion */}
-          <div className="border-b border-[#E9E2D7]">
+          <div className="border-b border-[#EAE1D4]/70">
             <button
               type="button"
               onClick={() => toggleAccordion("subcategory")}
               aria-expanded={expanded === "subcategory"}
               className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
-              <span className="text-[15px] font-bold text-[#1D2B4B]">
+              <span className="text-[15px] font-bold text-[#292336]">
                 Subcategory
               </span>
               <span className="flex min-w-0 items-center gap-1.5">
                 <span
                   className={`max-w-[180px] truncate text-[14px] ${
                     filters.subcategories.length > 0
-                      ? "font-semibold text-[#1D2B4B]"
+                      ? "font-semibold text-[#292336]"
                       : "font-medium text-[#6B6578]"
                   }`}
                 >
@@ -617,7 +617,7 @@ export default function MobileFilterSheet({
                 <ChevronRight
                   className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
                     expanded === "subcategory"
-                      ? "rotate-90 text-[#1D2B4B]"
+                      ? "rotate-90 text-[#292336]"
                       : ""
                   }`}
                   aria-hidden
@@ -641,7 +641,7 @@ export default function MobileFilterSheet({
                         onClick={() =>
                           onUpdate({ subcategories: [], subcategory: "all" })
                         }
-                        className="flex-shrink-0 text-xs font-semibold text-[#1D2B4B] underline underline-offset-2"
+                        className="flex-shrink-0 text-xs font-semibold text-[#292336] underline underline-offset-2"
                       >
                         Clear
                       </button>
@@ -662,14 +662,14 @@ export default function MobileFilterSheet({
                       onChange={(e) => setSubQuery(e.target.value)}
                       placeholder="Filter subcategories…"
                       aria-label="Filter subcategories"
-                      className="w-full rounded-full border border-[#DFD8CC] bg-[#FFFEFC] py-1.5 pl-8 pr-8 text-[13px] text-[#1D2B4B] placeholder:text-[#8B8494] focus:border-[#1D2B4B] focus:outline-none"
+                      className="w-full rounded-full border border-[#EAE1D4]/70 bg-[#FFFEFC] py-1.5 pl-8 pr-8 text-[13px] text-[#292336] placeholder:text-[#8B8494] focus:border-[#292336] focus:outline-none"
                     />
                     {subQuery && (
                       <button
                         type="button"
                         onClick={() => setSubQuery("")}
                         aria-label="Clear subcategory filter"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#1D2B4B]"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#292336]"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -729,14 +729,14 @@ export default function MobileFilterSheet({
               aria-expanded={expanded === "month"}
               className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
             >
-              <span className="text-[15px] font-bold text-[#1D2B4B]">
+              <span className="text-[15px] font-bold text-[#292336]">
                 Month
               </span>
               <span className="flex min-w-0 items-center gap-1.5">
                 <span
                   className={`truncate text-[14px] ${
                     filters.months.length > 0
-                      ? "font-semibold text-[#1D2B4B]"
+                      ? "font-semibold text-[#292336]"
                       : "font-medium text-[#6B6578]"
                   }`}
                 >
@@ -744,7 +744,7 @@ export default function MobileFilterSheet({
                 </span>
                 <ChevronRight
                   className={`h-4 w-4 flex-shrink-0 text-[#8B8494] transition-transform ${
-                    expanded === "month" ? "rotate-90 text-[#1D2B4B]" : ""
+                    expanded === "month" ? "rotate-90 text-[#292336]" : ""
                   }`}
                   aria-hidden
                 />
@@ -775,19 +775,19 @@ export default function MobileFilterSheet({
         </div>
 
         {/* Sticky footer */}
-        <div className="flex items-center justify-between gap-4 border-t border-[#E9E2D7] bg-[#FAF7F2] px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between gap-4 border-t border-[#EAE1D4]/70 bg-[#FAF7F2] px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={handleClearAll}
             disabled={!hasAnyActive}
-            className="px-2 py-2.5 text-[15px] font-semibold text-[#1D2B4B] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
+            className="px-2 py-2.5 text-[15px] font-semibold text-[#292336] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
           >
             Clear all
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-full bg-[#1D2B4B] px-6 py-3.5 text-center text-[15px] font-bold text-white shadow-[0_2px_10px_rgba(29,43,75,0.22)] transition-transform active:scale-[0.99]"
+            className="flex-1 rounded-full bg-[#292336] px-6 py-3.5 text-center text-[15px] font-bold text-white shadow-[0_2px_10px_rgba(41,35,54,0.22)] transition-transform active:scale-[0.99]"
           >
             {showButtonLabel}
           </button>

@@ -1,5 +1,8 @@
 import { formatAgeRange, formatTime } from "@/lib/data";
-import { normalizeRegistrationLabel } from "@/lib/registration";
+import {
+  formatSignUpWording,
+  normalizeRegistrationLabel,
+} from "@/lib/registration";
 import {
   formatFrequencyLabel,
   isIncludedWithAdmissionLabel,
@@ -387,55 +390,32 @@ function ageTile(activity: EnrichedActivity): ActivityFactTile {
 }
 
 function signupTile(activity: EnrichedActivity): ActivityFactTile | null {
-  const label = normalizeRegistrationLabel(
-    activity["Registration Requirement"]
-  );
-  if (!label) {
+  const raw = nonempty(activity["Registration Requirement"]);
+  const contextText = [
+    activity["Description"],
+    ...collectNoteChunks(activity),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  if (!raw) {
     if (activityDetailLayout(activity) === "drop-in") {
       return {
         label: "Sign-up",
         value: "Just show up",
-        hint: "No registration required",
+        hint: "No sign-up needed",
       };
     }
     return null;
   }
-  if (label === "No Registration Required") {
-    return {
-      label: "Sign-up",
-      value: "Just show up",
-      hint: "No registration required",
-    };
-  }
-  if (label === "Drop-in Optional") {
-    return {
-      label: "Sign-up",
-      value: "Drop-in OK",
-      hint: "Sign-up optional",
-    };
-  }
-  if (label === "Advance Registration Recommended") {
-    return {
-      label: "Sign-up",
-      value: "Sign-up recommended",
-      hint: "Walk-ins may be possible",
-    };
-  }
-  if (label === "Advance Registration Required") {
-    return {
-      label: "Sign-up",
-      value: "Sign-up required",
-      hint: "Book before you go",
-    };
-  }
-  if (label === "Ongoing Enrollment") {
-    return {
-      label: "Sign-up",
-      value: "Ongoing enrollment",
-      hint: null,
-    };
-  }
-  return { label: "Sign-up", value: label, hint: null };
+
+  const wording = formatSignUpWording(raw, contextText);
+  if (!wording) return null;
+  return {
+    label: "Sign-up",
+    value: wording.main,
+    hint: wording.small,
+  };
 }
 
 function caregiverTile(activity: EnrichedActivity): ActivityFactTile | null {

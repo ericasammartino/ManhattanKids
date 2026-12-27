@@ -170,13 +170,13 @@ export default function HomeActivityStripSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.85rem]"
         >
           {title}
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
         >
           <span>{seeAllLabel}</span>
           <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
@@ -262,7 +262,7 @@ export default function HomeActivityStripSection({
                           {category}
                         </span>
                       )}
-                      <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+                      <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#292336]">
                         {activity["Activity Name"]}
                       </h3>
                       <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-[#6B6578]">
@@ -316,7 +316,7 @@ export default function HomeActivityStripSection({
                       )}
                     </div>
 
-                    <h3 className="mt-3 line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#1D2B4B]">
+                    <h3 className="mt-3 line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#292336]">
                       <Link
                         href={href}
                         className="transition-colors hover:text-[#B85B2D]"
@@ -358,13 +358,13 @@ export default function HomeActivityStripSection({
                     <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 sketch-border-t pt-3">
                       <p
                         title={price}
-                        className="min-w-0 flex-1 truncate text-[11.5px] font-bold leading-snug text-[#1D2B4B]"
+                        className="min-w-0 flex-1 truncate text-[11.5px] font-bold leading-snug text-[#292336]"
                       >
                         {price}
                       </p>
                       <Link
                         href={href}
-                        className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[12px] font-semibold leading-none text-[#3B6EA5] transition-colors hover:text-[#1D2B4B]"
+                        className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[12px] font-semibold leading-none text-[#3B6EA5] transition-colors hover:text-[#292336]"
                       >
                         View class times
                         <ChevronDown

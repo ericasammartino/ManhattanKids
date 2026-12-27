@@ -513,7 +513,7 @@ function programCardTheme(activityType: string | null | undefined): ProgramCardT
     return {
       label: trimmed || "Event",
       stripe: "#F5C76A",
-      pillBg: "#FEF3C8",
+      pillBg: "#FFEEAE",
       pillText: "#885A13",
       linkText: "#885A13",
       icon: "calendar",
@@ -600,7 +600,7 @@ function ProgramPriceLabel({ priceLabel }: { priceLabel: string }) {
   }
   const { main, unit } = splitPriceParts(priceLabel);
   return (
-    <span className="text-[14px] font-extrabold text-[#1D2B4B]">
+    <span className="text-[14px] font-extrabold text-[#292336]">
       {main}
       {unit && (
         <span className="ml-0.5 text-[12px] font-medium text-[#6B6578]">
@@ -671,7 +671,7 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
         </span>
       </div>
 
-      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#1D2B4B]">
+      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#292336]">
         <Link
           href={href}
           className="transition-colors hover:text-[#9B6512] hover:underline"
@@ -754,7 +754,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
         </span>
       </div>
 
-      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#1D2B4B]">
+      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#292336]">
         {group.typeName}
       </h3>
 
@@ -808,7 +808,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
               className="sketch-logo-box flex items-center gap-3 bg-[#FBF9F6] px-3 py-2.5"
             >
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-[#1D2B4B]">
+                <p className="text-[13px] font-semibold text-[#292336]">
                   {variant.label}
                 </p>
                 <p className="mt-0.5 text-[12px] font-medium text-[#5A5466]">
@@ -822,7 +822,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Register for ${group.typeName} ${variant.label}`}
-                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#E8E1D5] text-[#26606B] transition hover:border-[#C5BBA8] hover:bg-white"
+                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#EAE1D4]/70 text-[#26606B] transition hover:border-[#D6C8B4]/85 hover:bg-white"
                   >
                     <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
                   </a>
@@ -830,7 +830,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                 <Link
                   href={variant.href}
                   aria-label={`View ${group.typeName} ${variant.label}`}
-                  className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+                  className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#292336] text-white transition hover:bg-[#3A324B]"
                 >
                   <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" inverted />
                 </Link>
@@ -1010,8 +1010,8 @@ function ProgramFilterChip({
         onClick={onClick}
         className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] transition ${
           active || open
-            ? "border-[#1D2B4B] ring-1 ring-[#1D2B4B]/15"
-            : "border-[#E3DBCE] hover:border-[#C5BBA8]"
+            ? "border-[#292336] ring-1 ring-[#292336]/15"
+            : "border-[#EAE1D4]/70 hover:border-[#D6C8B4]/85"
         }`}
       >
         <span>{label}</span>
@@ -1025,7 +1025,7 @@ function ProgramFilterChip({
       {open && (
         <div
           id={id}
-          className={`absolute top-full z-30 mt-2 rounded-2xl border border-[#E8E1D5] bg-white p-3.5 shadow-[0_14px_34px_rgba(29,43,75,0.14)] ${
+          className={`absolute top-full z-30 mt-2 rounded-2xl border border-[#EAE1D4]/70 bg-white p-3.5 shadow-[0_14px_34px_rgba(41,35,54,0.14)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >
@@ -1170,7 +1170,7 @@ export default function OrganizationActivitiesSection({
       >
         <div className="flex items-center gap-2">
           <HandDrawnIcon name="calendar" className="h-5 w-5" />
-          <h2 className="text-lg font-extrabold text-[#1D2B4B]">Programs</h2>
+          <h2 className="text-lg font-extrabold text-[#292336]">Programs</h2>
         </div>
         <span className="text-xs font-bold text-[#5A5466]">
           {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
@@ -1193,8 +1193,8 @@ export default function OrganizationActivitiesSection({
               onClick={() => handleSelectTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold transition ${
                 selected
-                  ? "rounded-full bg-[#1D2B4B] text-white"
-                  : "sketch-pill bg-white text-[#1D2B4B] hover:bg-[#FAF7F2]"
+                  ? "rounded-full bg-[#292336] text-white"
+                  : "sketch-pill bg-white text-[#292336] hover:bg-[#FAF7F2]"
               }`}
             >
               <span>{tab.label}</span>
@@ -1209,7 +1209,7 @@ export default function OrganizationActivitiesSection({
               )}
               <span
                 className={`tabular-nums ${
-                  selected ? "text-[#F5A92E]" : "text-[#8A8494]"
+                  selected ? "text-[#FFEEAE]" : "text-[#8A8494]"
                 }`}
               >
                 {tab.cards.length}
@@ -1222,7 +1222,7 @@ export default function OrganizationActivitiesSection({
       <div className="mt-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-baseline gap-2">
-            <h3 className="font-heading text-sm font-bold text-[#1D2B4B]">
+            <h3 className="font-heading text-sm font-bold text-[#292336]">
               {activeTab.label}
             </h3>
             {showFilters && hasActiveFilters && (
@@ -1234,7 +1234,7 @@ export default function OrganizationActivitiesSection({
           {afterschool.length > 0 && activeTab.id === "afterschool" && (
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#9B6512]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] transition-colors hover:text-[#9B6512]"
             >
               <span>
                 View all {afterschool.length} afterschool program
@@ -1284,8 +1284,8 @@ export default function OrganizationActivitiesSection({
                         onClick={() => toggleAge(age)}
                         className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
                           checked
-                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                            ? "border-[#292336] bg-[#292336] text-white"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#D6C8B4]/85"
                         } ${age === 0 ? "col-span-2" : ""}`}
                       >
                         {formatAgeOption(age)}
@@ -1329,8 +1329,8 @@ export default function OrganizationActivitiesSection({
                         onClick={() => toggleDay(day)}
                         className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                           checked
-                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                            ? "border-[#292336] bg-[#292336] text-white"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#D6C8B4]/85"
                         }`}
                       >
                         {day}
@@ -1374,8 +1374,8 @@ export default function OrganizationActivitiesSection({
                         onClick={() => toggleTime(option.id)}
                         className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                           checked
-                            ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                            : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                            ? "border-[#292336] bg-[#292336] text-white"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#D6C8B4]/85"
                         }`}
                       >
                         <span>{option.label}</span>
@@ -1429,8 +1429,8 @@ export default function OrganizationActivitiesSection({
                           onClick={() => toggleCategory(option)}
                           className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                             checked
-                              ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                              : "border-[#E8E1D5] bg-white text-[#292336] hover:border-[#C5BBA8]"
+                              ? "border-[#292336] bg-[#292336] text-white"
+                              : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#D6C8B4]/85"
                           }`}
                         >
                           {option}
@@ -1446,7 +1446,7 @@ export default function OrganizationActivitiesSection({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-[#6F687B] transition hover:bg-white hover:text-[#1D2B4B]"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-[#6F687B] transition hover:bg-white hover:text-[#292336]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
                 <span>Clear filters</span>
@@ -1457,7 +1457,7 @@ export default function OrganizationActivitiesSection({
 
         {filteredCards.length === 0 ? (
           <div className="sketch-card-dashed bg-[#FAF7F2]/70 px-5 py-8 text-center">
-            <p className="font-heading text-sm font-bold text-[#1D2B4B]">
+            <p className="font-heading text-sm font-bold text-[#292336]">
               No programs match those filters
             </p>
             <p className="mt-1 text-xs text-[#6F687B]">
@@ -1466,7 +1466,7 @@ export default function OrganizationActivitiesSection({
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#273A63]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#292336] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#3A324B]"
             >
               Clear filters
             </button>
@@ -1493,7 +1493,7 @@ export default function OrganizationActivitiesSection({
           <div className="mt-4">
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#9B6512]"
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#292336] transition-colors hover:text-[#9B6512]"
             >
               <span>
                 View all {afterschool.length} afterschool program
