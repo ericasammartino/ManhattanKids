@@ -21,6 +21,7 @@ import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 import BackNavLink from "@/components/BackNavLink";
 import HandDrawnIcon, {
+  venueTypeIconName,
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
@@ -37,7 +38,7 @@ export async function generateStaticParams() {
   return activities.map((a) => ({ id: a["Activity ID"] }));
 }
 
-function factIconName(label: string): HandDrawnIconName {
+function factIconName(label: string, value?: string): HandDrawnIconName {
   const key = label.toLowerCase();
   if (key.includes("age") || key.includes("best")) return "person";
   if (key.includes("admission") || key.includes("price") || key.includes("member")) {
@@ -45,6 +46,9 @@ function factIconName(label: string): HandDrawnIconName {
   }
   if (key.includes("sign")) return "arrow-right";
   if (key.includes("grown") || key.includes("drop")) return "smiley";
+  if (key.includes("setting") || key.includes("venue")) {
+    return venueTypeIconName(value, value);
+  }
   return "calendar";
 }
 
@@ -235,7 +239,7 @@ export default async function ActivityDetailPage({ params }: Props) {
           )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {model.facts.map((fact) => {
-              const iconName = factIconName(fact.label);
+              const iconName = factIconName(fact.label, fact.value);
               return (
                 <div
                   key={`${fact.label}-${fact.value}`}

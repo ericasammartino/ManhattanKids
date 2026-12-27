@@ -10,7 +10,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
+import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -479,7 +479,7 @@ export default function OrganizationsDirectory({
               org.maximumAge
             );
             const daysSummary = formatDaysOpenSummary(org.daysOpen);
-            const isOutdoor = org.setting?.toLowerCase() === "outdoor";
+            const venueIcon = venueTypeIconName(org.setting, org.venueType);
             const hasPhoto = Boolean(org.featuredImage);
             const reviewSummary = reviewSummaries[org.slug];
             const showRating =
@@ -507,7 +507,7 @@ export default function OrganizationsDirectory({
                       {org.venueType && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm backdrop-blur-sm">
                           <HandDrawnIcon
-                            name={isOutdoor ? "pin" : "arch"}
+                            name={venueIcon}
                             className="h-3.5 w-3.5 shrink-0"
                           />
                           {org.venueType}
@@ -541,7 +541,7 @@ export default function OrganizationsDirectory({
                       {org.venueType && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
                           <HandDrawnIcon
-                            name="arch"
+                            name={venueIcon}
                             className="h-3.5 w-3.5 shrink-0"
                           />
                           {org.venueType}

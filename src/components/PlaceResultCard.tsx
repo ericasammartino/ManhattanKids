@@ -9,7 +9,7 @@ import {
 } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
+import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -65,7 +65,10 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
               />
             </div>
           ) : (
-            <HandDrawnIcon name="arch" className="mt-4 h-8 w-8 opacity-75" />
+            <HandDrawnIcon
+              name={venueTypeIconName(org.setting, org.venueType)}
+              className="mt-4 h-8 w-8 opacity-75"
+            />
           )}
         </div>
       )}
