@@ -105,7 +105,7 @@ export default function Nav() {
             onSubmit={handleSearchSubmit}
             className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
           >
-            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 shadow-[0_2px_8px_rgba(41,35,54,0.04)] focus-within:border-[#1D2B4B]">
+            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#1D2B4B]">
               <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
               <label htmlFor="nav-site-search" className="sr-only">
                 Search activities or places

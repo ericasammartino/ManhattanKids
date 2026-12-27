@@ -163,7 +163,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
     <div>
       <section ref={rootRef} aria-label="Search summer camps" className="mt-6">
         <form
-          className="sketch-card-storybook bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
+          className="sketch-card-storybook bg-[#FBF8F3] p-3 sm:p-4"
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
@@ -174,7 +174,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
           <label className="sr-only" htmlFor="summer-camps-search">
             Search summer camps
           </label>
-          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
+          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
             <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -503,7 +503,7 @@ function FilterChip({
           id={id}
           className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] ${
             menuClassName ?? "w-64"
-          } max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+          } max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_8px_20px_rgba(120,104,84,0.08)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >

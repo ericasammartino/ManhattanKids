@@ -195,7 +195,7 @@ export default function OrganizationsDirectory({
     <div>
       <section ref={rootRef} aria-label={searchAriaLabel} className="mt-6">
         <form
-          className="sketch-card-storybook bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
+          className="sketch-card-storybook bg-[#FBF8F3] p-3 sm:p-4"
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
@@ -206,7 +206,7 @@ export default function OrganizationsDirectory({
           <label className="sr-only" htmlFor={`${baseId}-search`}>
             {searchAriaLabel}
           </label>
-          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
+          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
             <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -489,7 +489,7 @@ export default function OrganizationsDirectory({
               <Link
                 key={org.slug}
                 href={`/organizations/${org.slug}`}
-                className="sketch-card sketch-card-hover group flex flex-col overflow-hidden bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
+                className="sketch-card sketch-card-hover group flex flex-col overflow-hidden bg-white transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(120,104,84,0.07)]"
               >
                 {hasPhoto ? (
                   <div className="relative h-48 w-full overflow-hidden bg-[#EFE9DF]">
@@ -709,7 +709,7 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_8px_20px_rgba(120,104,84,0.08)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >

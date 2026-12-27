@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="mt-16 sketch-border-t-storybook bg-[#FAF7F2] text-[#6B6578] md:mt-20">
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-12">
         <div
-          className="sketch-card-storybook overflow-hidden bg-white p-5 shadow-[0_8px_28px_rgba(29,43,75,0.06)] sm:p-6 md:px-8 md:py-7"
+          className="sketch-card-storybook overflow-hidden bg-white p-5 sm:p-6 md:px-8 md:py-7"
           style={{
             backgroundImage:
               "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(246, 179, 70, 0.16), transparent 62%)",
