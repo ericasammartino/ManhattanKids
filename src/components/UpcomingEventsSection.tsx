@@ -186,7 +186,7 @@ export default function UpcomingEventsSection({
           )}
           <h2
             id={headingId}
-            className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+            className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
           >
             {title}
           </h2>
@@ -194,7 +194,7 @@ export default function UpcomingEventsSection({
         {!hideCalendarLink && (
           <Link
             href={calendarLinkHref}
-            className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
+            className="sketch-pill inline-flex items-center gap-2 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:bg-white"
           >
             <HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />
             <span>{linkLabel}</span>
@@ -219,10 +219,10 @@ export default function UpcomingEventsSection({
                   setTypeId(option.id);
                   setSelectedSortKey(null);
                 }}
-                className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+                className={`px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                   active
-                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8] hover:bg-[#FAF7F2]"
+                    ? "sketch-pill-active bg-[#1D2B4B] text-white"
+                    : "sketch-pill bg-white text-[#1D2B4B] hover:bg-[#FAF7F2]"
                 }`}
               >
                 {option.label}
@@ -246,10 +246,10 @@ export default function UpcomingEventsSection({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedSortKey(chip.sortKey)}
-              className={`flex min-w-0 flex-col items-center rounded-[1.15rem] border px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
+              className={`flex min-w-0 flex-col items-center px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
                 active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+                  ? "sketch-logo-box border-[#1D2B4B] bg-[#1D2B4B] text-white"
+                  : "sketch-logo-box bg-white text-[#1D2B4B] hover:border-[#5D6A87]"
               }`}
             >
                 <span
@@ -279,7 +279,7 @@ export default function UpcomingEventsSection({
       </div>
 
       {dayEvents.length === 0 ? (
-        <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+        <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No upcoming listings on {activeDayAria}
           {typeId === "all" ? "" : " for this filter"}. Try another day or
           browse all activities.
@@ -313,9 +313,9 @@ export default function UpcomingEventsSection({
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
               >
-                <article className="group flex h-full min-h-[12.5rem] flex-col rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
+                <article className="sketch-card sketch-card-hover group flex h-full min-h-[12.5rem] flex-col bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#EFE9DF] bg-[#FAF7F2]">
+                    <div className="sketch-logo-box flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
                       <OrgLogoMark
                         src={logoSrc}
                         alt={

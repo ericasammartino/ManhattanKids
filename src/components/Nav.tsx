@@ -60,7 +60,7 @@ export default function Nav() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur">
+    <nav className="sticky top-0 z-50 sketch-border-b-storybook bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:gap-x-4 sm:px-5 md:flex-nowrap md:px-6 md:py-3">
         <Link
           href="/"
@@ -105,7 +105,7 @@ export default function Nav() {
             onSubmit={handleSearchSubmit}
             className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
           >
-            <div className="flex items-center gap-1.5 rounded-full border border-[#E5DDD0] bg-[#FEFDFB] py-1 pl-3.5 pr-1 shadow-[0_2px_8px_rgba(41,35,54,0.04)] focus-within:border-[#1D2B4B]">
+            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 shadow-[0_2px_8px_rgba(41,35,54,0.04)] focus-within:border-[#1D2B4B]">
               <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
               <label htmlFor="nav-site-search" className="sr-only">
                 Search activities or places

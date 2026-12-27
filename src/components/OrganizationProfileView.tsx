@@ -682,7 +682,7 @@ export default function OrganizationProfileView({
             {atAGlanceFacts.map((fact) => (
               <div
                 key={fact.id}
-                className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
+                className="sketch-card-storybook bg-white px-4 py-4"
               >
                 <span
                   className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
@@ -736,10 +736,10 @@ export default function OrganizationProfileView({
                     {weeklyHoursRows.map((day) => (
                       <div
                         key={day.day}
-                        className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-2xl border px-1 py-2.5 text-center ${
+                        className={`sketch-logo-box flex min-h-[3.25rem] flex-col items-center justify-center px-1 py-2.5 text-center ${
                           !day.isClosed
-                            ? "border-[#E0D2F0] bg-[#EFE6F8]"
-                            : "border-[#E8E1D5] bg-[#F6F3EE]"
+                            ? "bg-[#EFE6F8]"
+                            : "bg-[#F6F3EE]"
                         }`}
                       >
                         <div className="text-[11px] font-bold text-[#6B6578]">
@@ -754,7 +754,7 @@ export default function OrganizationProfileView({
                     ))}
                   </div>
 
-                  <div className="mt-4 divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
+                  <div className="mt-4 sketch-divide-y sketch-border-y">
                     {groupedHoursRows.map((row) => (
                       <div
                         key={row.id}
@@ -798,7 +798,7 @@ export default function OrganizationProfileView({
               />
 
               {profile.admissionNotes && (
-                <article className="mb-3 rounded-[18px] border border-[#E8E1D5] bg-white px-4 py-3.5">
+                <article className="sketch-card mb-3 bg-white px-4 py-3.5">
                   <h3 className="text-sm font-extrabold text-[#1D2B4B]">
                     Admission &amp; pricing notes
                   </h3>
@@ -813,7 +813,7 @@ export default function OrganizationProfileView({
                   {amenityItems.map((item) => (
                     <li
                       key={`${item.kind}-${item.label}`}
-                      className="flex items-center gap-3 rounded-[18px] border border-[#E8E1D5] bg-white px-4 py-3 text-sm font-semibold text-[#1D2B4B]"
+                      className="sketch-card flex items-center gap-3 bg-white px-4 py-3 text-sm font-semibold text-[#1D2B4B]"
                     >
                       <span
                         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
@@ -848,7 +848,7 @@ export default function OrganizationProfileView({
         {/* Sticky Sidebar (matches ActivityDetailPage Location card + clean pastel-headed cards) */}
         <aside className="space-y-4 lg:sticky lg:top-24">
           {(hasAddressLine || mapsEmbedUrl || primaryActionUrl) && (
-            <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
+            <div className="sketch-card-storybook overflow-hidden bg-white">
               <div
                 className="flex items-center gap-2 px-4 py-2.5"
                 style={{ backgroundColor: "#E4F1FA" }}
@@ -942,7 +942,7 @@ export default function OrganizationProfileView({
           )}
 
           {hasContactDetails && (
-            <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
+            <div className="sketch-card-storybook overflow-hidden bg-white">
               <div
                 className="flex items-center gap-2 px-4 py-2.5"
                 style={{ backgroundColor: "#FDE4EE" }}
@@ -993,14 +993,14 @@ export default function OrganizationProfileView({
                 </ul>
 
                 {(profile.instagramUrl || profile.facebookUrl) && (
-                  <div className="mt-4 flex items-center gap-2 border-t border-[#EFE9DF] pt-3">
+                  <div className="mt-4 flex items-center gap-2 sketch-border-t pt-3">
                     {profile.instagramUrl && (
                       <a
                         href={profile.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E1D5] text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
                       >
                         <InstagramIcon className="h-4 w-4" />
                       </a>
@@ -1011,7 +1011,7 @@ export default function OrganizationProfileView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Facebook"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8E1D5] text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
                       >
                         <FacebookIcon className="h-4 w-4" />
                       </a>
@@ -1075,10 +1075,10 @@ export default function OrganizationProfileView({
                 <Link
                   key={org.slug}
                   href={`/organizations/${org.slug}`}
-                  className="group flex flex-col justify-between rounded-[22px] border border-[#E8E1D5] bg-white p-4 transition hover:border-[#D5C8B3]"
+                  className="sketch-card sketch-card-hover group flex flex-col justify-between bg-white p-4 transition"
                 >
                   <div>
-                    <div className="flex h-12 w-full items-center justify-start rounded-xl border border-[#EFE9DF] bg-[#FAF7F2] px-3 py-2">
+                    <div className="sketch-logo-box flex h-12 w-full items-center justify-start bg-[#FAF7F2] px-3 py-2">
                       {org.logoUrl ? (
                         <OrgLogoMark
                           src={org.logoUrl}

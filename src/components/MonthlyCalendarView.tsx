@@ -163,7 +163,7 @@ export default function MonthlyCalendarView({
 
   return (
     <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
-      <div className="rounded-[1.5rem] border border-[#E8E1D5] bg-white p-4 shadow-[0_6px_22px_rgba(29,43,75,0.05)] sm:p-5 lg:sticky lg:top-[6.25rem]">
+      <div className="sketch-card-storybook bg-white p-4 shadow-[0_6px_22px_rgba(29,43,75,0.05)] sm:p-5 lg:sticky lg:top-[6.25rem]">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B]">
             {monthHeading(monthData.year, monthData.month)}
@@ -173,7 +173,7 @@ export default function MonthlyCalendarView({
               type="button"
               onClick={handleGoToday}
               disabled={isLoading}
-              className="rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] transition hover:border-[#D0C5B2] hover:bg-white disabled:opacity-50"
+              className="sketch-pill bg-[#FAF7F2] px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] transition hover:bg-white disabled:opacity-50"
             >
               Today
             </button>
@@ -182,7 +182,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(-1)}
               disabled={isLoading}
               aria-label="Previous month"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] bg-white text-[#1D2B4B] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#1D2B4B] transition hover:bg-[#FAF7F2] disabled:opacity-50"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </button>
@@ -191,7 +191,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(1)}
               disabled={isLoading}
               aria-label="Next month"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E1D5] bg-white text-[#1D2B4B] transition hover:border-[#C5BBA8] hover:bg-[#FAF7F2] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#1D2B4B] transition hover:bg-[#FAF7F2] disabled:opacity-50"
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
             </button>
@@ -252,7 +252,7 @@ export default function MonthlyCalendarView({
           })}
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#EFE9DF] pt-3 text-[11.5px] font-semibold text-[#6B6578]">
+        <div className="mt-4 flex items-center justify-between sketch-border-t pt-3 text-[11.5px] font-semibold text-[#6B6578]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[#B85B2D]" aria-hidden />
             Options available
@@ -274,7 +274,7 @@ export default function MonthlyCalendarView({
       </div>
 
       <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#EFE9DF] pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 sketch-border-b-storybook pb-3">
           <div>
             <h2 className="font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl">
               {activeDayHeading}
@@ -289,7 +289,7 @@ export default function MonthlyCalendarView({
         </div>
 
         {!activeDay || activeDay.totalGroups === 0 ? (
-          <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-8 text-center text-sm text-[#5A5466]">
+          <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-8 text-center text-sm text-[#5A5466]">
             No daily listings scheduled for {activeDayHeading}. Try selecting
             another day on the calendar.
           </p>
@@ -348,7 +348,7 @@ function CalendarGroupSection({
         {title}
       </h3>
       <ul
-        className="divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
+        className="sketch-card sketch-divide-y overflow-hidden bg-white"
         aria-label={`${title} listings on ${dayLabel}`}
       >
         {groups.map((group) => {
@@ -360,7 +360,7 @@ function CalendarGroupSection({
               <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5.25rem] sm:text-[13px]">
                 {group.timeLabel}
               </p>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
+              <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
                 <OrgLogoMark
                   src={group.logoSrc}
                   alt={

@@ -295,10 +295,10 @@ export default async function Home({ searchParams }: Props) {
         aria-labelledby="home-about-mom-heading"
         className="mx-auto max-w-6xl px-5 pt-4 md:px-6"
       >
-        <div className="rounded-[1.5rem] border border-[#E8E1D5] bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
+        <div className="sketch-card-storybook bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
           <h2
             id="home-about-mom-heading"
-            className="font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl"
+            className="sketch-underline font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl"
           >
             Made by an Upper West Side mom
           </h2>

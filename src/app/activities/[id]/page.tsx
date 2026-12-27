@@ -239,7 +239,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               return (
                 <div
                   key={`${fact.label}-${fact.value}`}
-                  className="rounded-[22px] border border-[#E8E1D5] bg-white px-4 py-4"
+                  className="sketch-card-storybook bg-white px-4 py-4"
                 >
                   <span
                     className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
@@ -280,10 +280,10 @@ export default async function ActivityDetailPage({ params }: Props) {
                   {model.weekDays.map((day) => (
                     <div
                       key={day.day}
-                      className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-2xl border px-1 py-2.5 text-center ${
+                      className={`sketch-logo-box flex min-h-[3.25rem] flex-col items-center justify-center px-1 py-2.5 text-center ${
                         day.status === "open"
-                          ? "border-[#E0D2F0] bg-[#EFE6F8]"
-                          : "border-[#E8E1D5] bg-[#F6F3EE]"
+                          ? "bg-[#EFE6F8]"
+                          : "bg-[#F6F3EE]"
                       }`}
                     >
                       <div className="text-[11px] font-bold text-[#6B6578]">
@@ -299,7 +299,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 </div>
               )}
               {model.whenToGo.length > 0 && (
-                <div className="mt-4 divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
+                <div className="mt-4 sketch-divide-y sketch-border-y">
                   {model.whenToGo.map((row) => (
                     <div
                       key={row.id}
@@ -346,7 +346,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 icon="calendar"
                 wash="#EFE6F8"
               />
-              <div className="divide-y divide-[#E8E1D5] border-y border-[#E8E1D5]">
+              <div className="sketch-divide-y sketch-border-y">
                 {model.classSchedule.map((row) => (
                   <div
                     key={row.id}
@@ -406,7 +406,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 {model.goodToKnow.map((card) => (
                   <article
                     key={`${card.title}-${card.body}`}
-                    className="rounded-[18px] border border-[#E8E1D5] bg-white px-4 py-3.5"
+                    className="sketch-card bg-white px-4 py-3.5"
                   >
                     {card.body ? (
                       <>
@@ -430,7 +430,7 @@ export default async function ActivityDetailPage({ params }: Props) {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24">
-          <div className="overflow-hidden rounded-[24px] border border-[#E8E1D5] bg-white">
+          <div className="sketch-card-storybook overflow-hidden bg-white">
             {showSectionHeadings && (
               <div
                 className="flex items-center gap-2 px-4 py-2.5"

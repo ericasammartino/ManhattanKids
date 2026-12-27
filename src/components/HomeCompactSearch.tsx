@@ -346,9 +346,9 @@ export default function HomeCompactSearch({
     <section ref={rootRef} aria-label="Search activities">
       <form
         onSubmit={onSubmit}
-        className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
+        className="sketch-card-storybook bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
       >
-        <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+        <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
           <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -391,7 +391,7 @@ export default function HomeCompactSearch({
           ) : (
             <button
               type="submit"
-              className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+              className="sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
             >
               Search
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -818,7 +818,7 @@ export default function HomeCompactSearch({
               </span>
             </label>
             {!isBrowsePage ? (
-              <div className="mt-1 border-t border-[#EFE9DF] px-1 pt-2">
+              <div className="mt-1 sketch-border-t px-1 pt-2">
                 <p className="px-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]">
                   Subcategories
                 </p>
@@ -916,10 +916,8 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
-          active || open
-            ? "border-[#292336]/35"
-            : "border-[#EAE1D4] hover:border-[#D3CBBE]"
+        className={`inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+          active || open ? "sketch-pill-active" : "sketch-pill"
         }`}
       >
         <span>{label}</span>
@@ -930,9 +928,9 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] ${
+          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] ${
             menuClassName ?? "w-64"
-          } max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+          } max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >
@@ -978,10 +976,10 @@ function ChoicePill({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+      className={`px-2.5 py-1 text-xs font-bold ${
         active
-          ? "border-[#292336] bg-[#292336] text-white"
-          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
+          ? "sketch-pill-active bg-[#292336] text-white"
+          : "sketch-pill bg-[#FBF8F3] text-[#292336]"
       }`}
     >
       {children}

@@ -38,7 +38,7 @@ export default function HomePlacesStripSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
         >
           {title}
         </h2>
@@ -83,7 +83,7 @@ export default function HomePlacesStripSection({
             >
               <Link
                 href={href}
-                className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
+                className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                   {org.featuredImage ? (

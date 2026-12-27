@@ -44,7 +44,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
           <li key={place.slug}>
             <Link
               href={`/organizations/${place.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E8E1D5] bg-white transition hover:border-[#D5C8B3]"
+              className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white transition"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                 {place.featuredImage ? (
