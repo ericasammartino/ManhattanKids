@@ -249,7 +249,7 @@ export default function UpcomingEventsSection({
               className={`flex min-w-0 flex-col items-center px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
                 active
                   ? "sketch-logo-box border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "sketch-logo-box bg-white text-[#1D2B4B] hover:border-[#5D6A87]"
+                  : "sketch-logo-box bg-white text-[#1D2B4B] hover:border-[#D6C8B4]"
               }`}
             >
                 <span
