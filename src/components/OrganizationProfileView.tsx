@@ -868,10 +868,10 @@ export default function OrganizationProfileView({
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336] bg-transparent px-5 py-2 text-sm font-bold text-[#292336] transition-colors hover:bg-[#292336]/5"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-5 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
               >
                 <span>Visit website</span>
-                <HandDrawnIcon name="external-link" className="h-4 w-4" />
+                <HandDrawnIcon name="external-link" className="h-4 w-4 opacity-75" />
               </a>
             </div>
           )}
@@ -1041,7 +1041,9 @@ export default function OrganizationProfileView({
         <aside className="space-y-8 lg:sticky lg:top-24">
           {showLocationCard && (
             <section>
-              <SectionHeading title="Location" />
+              <SectionHeading
+                title={hasWeeklyHours ? "Location & hours" : "Location"}
+              />
               <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
                 {mapsEmbedUrl && (
                   <div className="h-44 w-full bg-[#EFE9DF]">
@@ -1121,13 +1123,13 @@ export default function OrganizationProfileView({
                       className={
                         showReservationCta
                           ? "flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
-                          : "flex w-full items-center justify-center gap-1.5 rounded-full border border-[#292336] bg-transparent px-4 py-2 text-sm font-bold text-[#292336] transition-colors hover:bg-[#292336]/5"
+                          : "flex w-full items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
                       }
                     >
                       <span>{primaryActionLabel}</span>
                       <HandDrawnIcon
                         name="external-link"
-                        className="h-4 w-4"
+                        className={showReservationCta ? "h-4 w-4" : "h-4 w-4 opacity-75"}
                         inverted={showReservationCta}
                       />
                     </a>
