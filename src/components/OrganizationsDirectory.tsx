@@ -9,16 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Building2,
-  ChevronDown,
-  Clock,
-  MapPin,
-  Sun,
-  Ticket,
-  Users,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -514,17 +506,10 @@ export default function OrganizationsDirectory({
                     <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
                       {org.venueType && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] shadow-sm backdrop-blur-sm">
-                          {isOutdoor ? (
-                            <Sun
-                              className="h-3 w-3 text-[#D9820B]"
-                              aria-hidden
-                            />
-                          ) : (
-                            <Building2
-                              className="h-3 w-3 text-[#1D2B4B]"
-                              aria-hidden
-                            />
-                          )}
+                          <HandDrawnIcon
+                            name={isOutdoor ? "pin" : "arch"}
+                            className="h-3.5 w-3.5 shrink-0"
+                          />
                           {org.venueType}
                         </span>
                       )}
@@ -555,9 +540,9 @@ export default function OrganizationsDirectory({
                     <div className="absolute left-3.5 top-3.5">
                       {org.venueType && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
-                          <Building2
-                            className="h-3 w-3 text-[#B86E08]"
-                            aria-hidden
+                          <HandDrawnIcon
+                            name="arch"
+                            className="h-3.5 w-3.5 shrink-0"
                           />
                           {org.venueType}
                         </span>
@@ -629,9 +614,9 @@ export default function OrganizationsDirectory({
                   <div className="mt-4 space-y-1.5 text-xs text-[#5A5466]">
                     {org.crossStreets && (
                       <div className="flex items-center gap-1.5">
-                        <MapPin
-                          className="h-3.5 w-3.5 shrink-0 text-[#B86E08]"
-                          aria-hidden
+                        <HandDrawnIcon
+                          name="pin"
+                          className="h-4 w-4 shrink-0"
                         />
                         <span className="truncate font-medium text-[#1D2B4B]">
                           {org.crossStreets}
@@ -640,17 +625,17 @@ export default function OrganizationsDirectory({
                     )}
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className="inline-flex items-center gap-1">
-                        <Users
-                          className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
-                          aria-hidden
+                        <HandDrawnIcon
+                          name="person"
+                          className="h-4 w-4 shrink-0"
                         />
                         <span>{ageRange}</span>
                       </span>
                       {daysSummary && (
                         <span className="inline-flex items-center gap-1">
-                          <Clock
-                            className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
-                            aria-hidden
+                          <HandDrawnIcon
+                            name="clock"
+                            className="h-4 w-4 shrink-0"
                           />
                           <span>{daysSummary}</span>
                         </span>
@@ -658,9 +643,9 @@ export default function OrganizationsDirectory({
                     </div>
                     {(org.admission || org.costStructure) && (
                       <div className="flex items-center gap-1.5">
-                        <Ticket
-                          className="h-3.5 w-3.5 shrink-0 text-[#8A8494]"
-                          aria-hidden
+                        <HandDrawnIcon
+                          name="ticket"
+                          className="h-4 w-4 shrink-0"
                         />
                         <span className="truncate">
                           {[org.admission, org.costStructure]
@@ -674,9 +659,9 @@ export default function OrganizationsDirectory({
                   <div className="mt-auto pt-4">
                     <div className="flex items-center justify-between border-t border-[#EFE9DF] pt-3 text-xs font-bold text-[#1D2B4B]">
                       <span>View full profile</span>
-                      <ArrowRight
-                        className="h-4 w-4 text-[#B86E08] transition-transform group-hover:translate-x-0.5"
-                        aria-hidden
+                      <HandDrawnIcon
+                        name="arrow-right"
+                        className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                       />
                     </div>
                   </div>

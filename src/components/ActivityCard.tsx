@@ -10,7 +10,7 @@ import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
 } from "@/lib/taxonomy";
-import { MapPin, Clock, Calendar } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 
 interface Props {
@@ -63,7 +63,7 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
             </h3>
             {nextSession?.["Start Date"] && (
               <div className="flex items-center gap-1 text-xs text-gray-500 mb-1">
-                <Calendar className="w-3 h-3" />
+                <HandDrawnIcon name="calendar" className="h-3.5 w-3.5" />
                 <span>
                   {new Date(nextSession["Start Date"]).toLocaleDateString("en-US", {
                     weekday: "long",
@@ -76,7 +76,7 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
             )}
             {(locationName || neighborhood) && (
               <div className="flex items-center gap-1 text-xs text-gray-500">
-                <MapPin className="w-3 h-3" />
+                <HandDrawnIcon name="pin" className="h-3.5 w-3.5" />
                 <span>{neighborhood ?? locationName}</span>
               </div>
             )}
@@ -97,7 +97,7 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
             </p>
             {locationName && (
               <div className="flex items-center gap-1 text-xs text-gray-500">
-                <MapPin className="w-3 h-3 flex-shrink-0" />
+                <HandDrawnIcon name="pin" className="h-3.5 w-3.5" />
                 <span className="truncate">{locationName}</span>
               </div>
             )}
@@ -136,18 +136,19 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
           <div className="flex flex-wrap gap-y-1.5 gap-x-3 text-xs text-gray-500">
             {(locationName || neighborhood) && (
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5" />
+                <HandDrawnIcon name="pin" className="h-3.5 w-3.5" />
                 {neighborhood ?? locationName}
               </span>
             )}
             {ageRange && (
               <span className="flex items-center gap-1">
-                👦 {ageRange}
+                <HandDrawnIcon name="person" className="h-3.5 w-3.5" />
+                {ageRange}
               </span>
             )}
             {nextSession?.["Start Time"] && (
               <span className="flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
+                <HandDrawnIcon name="clock" className="h-3.5 w-3.5" />
                 {nextSession["Start Time"]}
               </span>
             )}

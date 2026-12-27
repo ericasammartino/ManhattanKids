@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronRight, Search, X } from "lucide-react";
+import { ChevronDown, ChevronRight, X } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
@@ -651,9 +652,9 @@ export default function MobileFilterSheet({
                 {(availableSubcategories.length > 12 ||
                   subQuery.trim().length > 0) && (
                   <div className="relative mb-2.5">
-                    <Search
-                      className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8B8494]"
-                      aria-hidden
+                    <HandDrawnIcon
+                      name="search"
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
                     />
                     <input
                       type="text"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import {
@@ -47,7 +47,7 @@ export default function HomePlacesStripSection({
           className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
         >
           <span>{seeAllLabel}</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
         </Link>
       </div>
 
@@ -128,7 +128,7 @@ export default function HomePlacesStripSection({
                   </p>
                   {location && (
                     <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#6B6578]">
-                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      <HandDrawnIcon name="pin" className="h-4 w-4" />
                       <span className="truncate">{location}</span>
                     </p>
                   )}

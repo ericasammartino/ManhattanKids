@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { KeyRound, MessageSquareText, Star, Trash2 } from "lucide-react";
+import { KeyRound, Star, Trash2 } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import RatingStars from "@/components/RatingStars";
 import {
   REVIEW_AUTHOR_MAX,
@@ -359,7 +360,7 @@ export default function OrganizationReviews({
           disabled={submitting}
           className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.16)] transition hover:bg-[#273A63] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <MessageSquareText className="h-4 w-4 text-[#F6B346]" aria-hidden />
+          <HandDrawnIcon name="speech-bubble" className="h-4 w-4 shrink-0" inverted />
           <span>{submitting ? "Posting…" : "Post review"}</span>
         </button>
       </form>

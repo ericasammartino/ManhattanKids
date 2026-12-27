@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Users } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import {
   groupListingCards,
@@ -102,7 +103,7 @@ export default function DayGroupedListings({
                         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
                           {item.ageLabel !== "All ages" && (
                             <span className="inline-flex items-center gap-1">
-                              <Users className="h-3 w-3" aria-hidden />
+                              <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
                               {item.ageLabel}
                             </span>
                           )}

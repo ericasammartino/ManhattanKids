@@ -32,17 +32,9 @@ import {
   sessionMatchesStartTime,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  ChevronDown,
-  Clock,
-  Info,
-  MapPin,
-  Users,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 interface Props {
   activity: EnrichedActivity;
@@ -277,7 +269,7 @@ export default function GroupedActivityCard({
           <div className="relative z-[1] flex flex-nowrap items-center gap-1.5 overflow-hidden sm:flex-wrap sm:gap-x-3.5 sm:gap-y-2.5 sm:overflow-visible">
             {ageRange && (
               <span className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#FFE8C2] px-2 py-0.5 text-[11.5px] font-bold text-[#7A4B2A] sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[14px]">
-                <Users className="h-3 w-3 flex-shrink-0 sm:h-4 sm:w-4" aria-hidden />
+                <HandDrawnIcon name="person" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {ageRange}
               </span>
             )}
@@ -290,7 +282,7 @@ export default function GroupedActivityCard({
                   />
                 )}
                 <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
-                  <Calendar className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-4 sm:w-4" aria-hidden />
+                  <HandDrawnIcon name="calendar" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span className="truncate sm:hidden">{mobileDateLabel}</span>
                   <span className="hidden truncate sm:inline">
                     {seasonLine || daySummary}
@@ -307,7 +299,7 @@ export default function GroupedActivityCard({
                   />
                 )}
                 <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
-                  <MapPin className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-4 sm:w-4" aria-hidden />
+                  <HandDrawnIcon name="pin" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span className="truncate">{locationLabel}</span>
                 </span>
               </>
@@ -324,7 +316,7 @@ export default function GroupedActivityCard({
                   className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
                 >
                   <span>Website</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden />
+                  <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
                 </a>
               )}
               {organizationProfile && (
@@ -333,7 +325,7 @@ export default function GroupedActivityCard({
                   className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08] hover:underline"
                 >
                   <span>View organization page</span>
-                  <ArrowRight className="h-3.5 w-3.5 flex-shrink-0 text-[#B86E08]" aria-hidden />
+                  <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
                 </Link>
               )}
             </div>
@@ -353,10 +345,7 @@ export default function GroupedActivityCard({
                   key={line}
                   className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-3 py-1.5 text-[12px] font-medium leading-snug text-[#5A5466]"
                 >
-                  <Info
-                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-[#8A8094]"
-                    aria-hidden
-                  />
+                  <HandDrawnIcon name="question" className="mt-0.5 h-3.5 w-3.5" />
                   <span className="break-words">{line}</span>
                 </span>
               ))}
@@ -488,10 +477,7 @@ export default function GroupedActivityCard({
           >
             {ageRange && (
               <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
-                <Users
-                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
-                  aria-hidden
-                />
+                <HandDrawnIcon name="person" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>{ageRange}</span>
               </p>
             )}
@@ -507,10 +493,7 @@ export default function GroupedActivityCard({
               )}
             {closedDaySummary ? (
               <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:min-w-0 sm:flex-shrink sm:gap-1.5">
-                <Calendar
-                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
-                  aria-hidden
-                />
+                <HandDrawnIcon name="calendar" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span className="truncate">
                   {closedDaySummary}
                   {singleStartTime && <span> · {singleStartTime}</span>}
@@ -518,10 +501,7 @@ export default function GroupedActivityCard({
               </p>
             ) : singleStartTime ? (
               <p className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
-                <Clock
-                  className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
-                  aria-hidden
-                />
+                <HandDrawnIcon name="clock" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 <span>{singleStartTime}</span>
               </p>
             ) : null}
@@ -538,9 +518,9 @@ export default function GroupedActivityCard({
                   onClick={toggleExpanded}
                   className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline sm:gap-1.5"
                 >
-                  <Clock
-                    className="hidden h-3.5 w-3.5 flex-shrink-0 sm:inline-block"
-                    aria-hidden
+                  <HandDrawnIcon
+                    name="clock"
+                    className="hidden h-4 w-4 sm:inline-block"
                   />
                   <span>View {validTimeSessionCount} class times</span>
                 </button>
@@ -568,10 +548,7 @@ export default function GroupedActivityCard({
                   : ""
               }`}
             >
-              <MapPin
-                className="h-3 w-3 flex-shrink-0 text-[#6B6578] sm:h-3.5 sm:w-3.5"
-                aria-hidden
-              />
+              <HandDrawnIcon name="pin" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               <span className="truncate">{locationLabel}</span>
             </p>
           )}

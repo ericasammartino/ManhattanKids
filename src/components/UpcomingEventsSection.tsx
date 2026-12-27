@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Clock } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import {
@@ -196,7 +196,7 @@ export default function UpcomingEventsSection({
             href={calendarLinkHref}
             className="inline-flex items-center gap-2 rounded-full border border-[#1D2B4B]/35 bg-transparent px-3.5 py-2 text-[12px] font-bold text-[#1D2B4B] transition-colors hover:border-[#1D2B4B] hover:bg-white"
           >
-            <CalendarDays className="h-3.5 w-3.5" aria-hidden />
+            <HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />
             <span>{linkLabel}</span>
           </Link>
         )}
@@ -334,7 +334,7 @@ export default function UpcomingEventsSection({
                       aria-label={`View ${activity["Activity Name"]}`}
                       className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
                     >
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" inverted />
                     </Link>
                   </div>
 
@@ -359,10 +359,7 @@ export default function UpcomingEventsSection({
                     <div className="mt-auto flex min-w-0 flex-col gap-1 pt-2">
                       {item.timeLabel && (
                         <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1D2B4B]">
-                          <Clock
-                            className="h-3 w-3 shrink-0 text-[#B85B2D]"
-                            aria-hidden
-                          />
+                          <HandDrawnIcon name="clock" className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{item.timeLabel}</span>
                         </p>
                       )}

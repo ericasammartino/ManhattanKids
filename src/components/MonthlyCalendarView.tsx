@@ -7,8 +7,8 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Users,
 } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import type {
   CalendarGroupSummary,
@@ -388,7 +388,7 @@ function CalendarGroupSection({
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
                   {group.ageLabel && (
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3 w-3" aria-hidden />
+                      <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
                       {group.ageLabel}
                     </span>
                   )}

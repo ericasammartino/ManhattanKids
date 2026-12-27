@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageSquare } from "lucide-react";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 
 export default function Footer() {
@@ -23,7 +23,7 @@ export default function Footer() {
                 aria-hidden
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#F6B346]/45 bg-[#FFF6E5] text-[#1D2B4B] sm:h-12 sm:w-12"
               >
-                <MessageSquare className="h-5 w-5 text-[#1D2B4B]" />
+                <HandDrawnIcon name="speech-bubble" className="h-5 w-5 shrink-0" />
               </div>
 
               <div className="min-w-0 max-w-xl">
@@ -48,12 +48,9 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1D2B4B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6B346] sm:w-auto sm:text-[15px]"
               >
-                <MessageSquare
-                  className="h-4 w-4 text-[#F6B346]"
-                  aria-hidden
-                />
+                <HandDrawnIcon name="speech-bubble" className="h-4 w-4 shrink-0" inverted />
                 <span>Share feedback</span>
-                <ArrowUpRight className="h-4 w-4 text-white/85" aria-hidden />
+                <HandDrawnIcon name="external-link" className="h-4 w-4 shrink-0" inverted />
               </a>
             </div>
           </div>
