@@ -15,7 +15,8 @@
     "import-manual-incoming": "tsx scripts/import-manual-entry-sessions.ts --sheet incoming --merge --consolidate-by-name --input",
     "sync-sheets": "tsx scripts/import-from-sheets.ts",
     "enrich-orgs": "tsx scripts/enrich-organizations.ts",
-    "export-orgs": "tsx scripts/export-organizations-csv.ts"
+    "export-orgs": "tsx scripts/export-organizations-csv.ts",
+    "export-master": "tsx scripts/export-master-database.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
