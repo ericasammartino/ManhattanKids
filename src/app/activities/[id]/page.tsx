@@ -148,12 +148,20 @@ export default async function ActivityDetailPage({ params }: Props) {
   });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
-  const heroPrimaryUrl = isDropIn ? visitUrl : model.signUpUrl;
-  const heroPrimaryLabel = isDropIn ? "Plan your visit" : "Sign up";
+  const orgLogoUrl =
+    safeImageUrl(organizationProfile?.logoUrl) ??
+    safeImageUrl(activity.organization?.["Logo URL"]) ??
+    null;
+  const orgLogoAlt =
+    organizationProfile?.logoAlt ?? (orgName ? `${orgName} logo` : `${activity["Activity Name"]} logo`);
   const orgHref =
     ORGANIZATION_PAGES_ENABLED && organizationProfile
       ? `/organizations/${organizationProfile.slug}`
       : null;
+  const hasMainSchedule =
+    (isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0)) ||
+    (!isDropIn && model.ongoingClass && model.classSchedule.length > 0) ||
+    (!isDropIn && !model.ongoingClass && model.classDates.length > 0);
   const categoryLeadWord = category.toLowerCase().split(/[\s&]+/)[0] ?? "";
   const firstSubcategory =
     splitSubcategories(activity["Subcategory"]).find((sub) => {
@@ -187,6 +195,33 @@ export default async function ActivityDetailPage({ params }: Props) {
       <header className="rounded-3xl border border-[#EAE1D4]/70 bg-white p-5 sm:p-7 lg:p-8">
         <div className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
           <div>
+            {orgLogoUrl && (
+              <div className="mb-4">
+                {orgHref ? (
+                  <Link
+                    href={orgHref}
+                    aria-label={orgName ?? undefined}
+                    className="sketch-logo-box inline-flex h-11 max-w-[132px] items-center justify-center bg-white px-2.5 py-1.5 transition hover:bg-[#FAF7F2] sm:h-12 sm:max-w-[148px]"
+                  >
+                    <OrgLogoMark
+                      src={orgLogoUrl}
+                      alt={orgLogoAlt}
+                      isLogo
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
+                  </Link>
+                ) : (
+                  <span className="sketch-logo-box inline-flex h-11 max-w-[132px] items-center justify-center bg-white px-2.5 py-1.5 sm:h-12 sm:max-w-[148px]">
+                    <OrgLogoMark
+                      src={orgLogoUrl}
+                      alt={orgLogoAlt}
+                      isLogo
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
+                  </span>
+                )}
+              </div>
+            )}
             {eyebrowParts.length > 0 && (
               <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-[#6B6578]">
                 {eyebrowParts.join(" · ")}
@@ -221,31 +256,14 @@ export default async function ActivityDetailPage({ params }: Props) {
                 {description}
               </p>
             )}
-            {(heroPrimaryUrl || orgHref) && (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {heroPrimaryUrl && (
-                  <a
-                    href={heroPrimaryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
-                  >
-                    <span>{heroPrimaryLabel}</span>
-                    <HandDrawnIcon
-                      name="external-link"
-                      className="h-4 w-4"
-                      inverted
-                    />
-                  </a>
-                )}
-                {orgHref && (
-                  <Link
-                    href={orgHref}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
-                  >
-                    View organization
-                  </Link>
-                )}
+            {orgHref && (
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link
+                  href={orgHref}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
+                >
+                  View organization
+                </Link>
               </div>
             )}
           </div>
@@ -267,7 +285,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   category={category}
                   className="h-full w-full"
                 />
-                {(imgSrc || textFallback) && (
+                {!orgLogoUrl && (imgSrc || textFallback) && (
                   <div className="absolute bottom-3 left-3 rounded-2xl bg-white/90 px-2.5 py-2">
                     <OrgLogoMark
                       src={imgSrc}
@@ -322,9 +340,16 @@ export default async function ActivityDetailPage({ params }: Props) {
         </section>
       )}
 
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
-        <div>
-          {isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0) && (
+      <div
+        className={
+          hasMainSchedule
+            ? "mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12"
+            : "mt-12 max-w-sm"
+        }
+      >
+        {hasMainSchedule && (
+          <div>
+            {isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0) && (
             <section>
               <SectionHeading title="When to go" />
               {model.weekDays.length > 0 && (
@@ -434,38 +459,10 @@ export default async function ActivityDetailPage({ params }: Props) {
               </div>
             </section>
           )}
+          </div>
+        )}
 
-          {model.goodToKnow.length > 0 && (
-            <section className="mt-12">
-              <SectionHeading title="Good to know" />
-              <div className="mt-3 grid items-start gap-3.5 sm:grid-cols-2">
-                {model.goodToKnow.map((card) => (
-                  <article
-                    key={`${card.title}-${card.body}`}
-                    className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5"
-                  >
-                    {card.body ? (
-                      <>
-                        <h3 className="text-sm font-extrabold text-[#292336]">
-                          {card.title}
-                        </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
-                          {card.body}
-                        </p>
-                      </>
-                    ) : (
-                      <p className="text-sm leading-relaxed text-[#4C4658]">
-                        {card.title}
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-
-        <aside className="space-y-8 lg:sticky lg:top-24">
+        <aside className={hasMainSchedule ? "space-y-8 lg:sticky lg:top-24" : "space-y-8"}>
           <section>
             <SectionHeading title="Location" />
             <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
