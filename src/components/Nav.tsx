@@ -7,8 +7,8 @@ import HandDrawnIcon from "@/components/HandDrawnIcon";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
 
 const NAV_LINK =
-  "whitespace-nowrap text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#B85B2D] sm:text-[13px]";
-const NAV_LINK_ACTIVE = "text-[#B85B2D]";
+  "whitespace-nowrap text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#A84A24] sm:text-[13px]";
+const NAV_LINK_ACTIVE = "text-[#A84A24]";
 
 export default function Nav() {
   const pathname = usePathname();

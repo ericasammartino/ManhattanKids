@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import {
-  buildGoogleMapsUrl,
   buildWeeklyHoursRows,
-  formatDaysOpenSummary,
   formatOrganizationAgeRange,
   getOrganizationAddressParts,
   type OrganizationAddressParts,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
-  type WeeklyHoursRow,
 } from "@/lib/organization-profiles";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { VENUE_TYPE_OPTIONS } from "@/lib/filter-options";
-import { getCategoryPillStyle } from "@/lib/taxonomy";
+import { normalizeRegistrationLabel } from "@/lib/registration";
+import { formatPriceWithFrequency } from "@/lib/session-display";
+import {
+  getCategoryPillStyle,
+  normalizePrimaryCategory,
+  splitSubcategories,
+} from "@/lib/taxonomy";
 import { safeImageUrl } from "@/lib/url";
 import ActivityCategoryArt from "@/components/ActivityCategoryArt";
 import BackNavLink from "@/components/BackNavLink";
@@ -29,7 +32,6 @@ import OrganizationHeroCarousel, {
 import OrganizationReviews from "@/components/OrganizationReviews";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import ParkPlacesSection from "@/components/ParkPlacesSection";
-import SharePageButton from "@/components/SharePageButton";
 
 const MUTED_ADDRESS_CLASS = "font-medium text-[#6B6578]";
 
@@ -129,15 +131,20 @@ function FacebookIcon({ className }: { className?: string }) {
 
 function amenityIconWash(label: string, kind: "feature" | "amenity"): string {
   const lower = label.toLowerCase();
-  if (lower.includes("toddler") || lower.includes("play")) return "#FDE4EE";
-  if (lower.includes("stroller") || lower.includes("wheelchair") || lower.includes("accessible")) {
-    return "#E4F1FA";
+  if (lower.includes("toddler") || lower.includes("play")) return "#F6DEDC";
+  if (
+    lower.includes("stroller") ||
+    lower.includes("wheelchair") ||
+    lower.includes("accessible") ||
+    lower.includes("elevator")
+  ) {
+    return "#DCEDEB";
   }
   if (lower.includes("family") || lower.includes("kids") || lower.includes("hands-on")) {
-    return "#EFE6F8";
+    return "#EBDFE6";
   }
-  if (kind === "feature") return "#FFF4C2";
-  return "#E7F0D8";
+  if (kind === "feature") return "#FEF3CA";
+  return "#E6EDD4";
 }
 
 function buildMapsEmbedUrl(profile: OrganizationProfile): string | null {
@@ -198,6 +205,57 @@ function collectHeroImages(
   return images;
 }
 
+/**
+ * Collect all applicable primary categories from the organization's profile
+ * AND every linked activity, deduplicating legacy "Arts & Creativity" when
+ * specific modern equivalents ("Arts & Crafts" or "Performing Arts") are present.
+ */
+function collectOrganizationPrimaryCategories(
+  profile: OrganizationProfile,
+  linkedActivities: OrganizationLinkedActivities
+): string[] {
+  const ordered: string[] = [];
+  const seen = new Set<string>();
+
+  const pushCategory = (raw: string | null | undefined) => {
+    for (const token of splitSubcategories(raw)) {
+      const normalized = normalizePrimaryCategory(token);
+      if (normalized && !seen.has(normalized)) {
+        seen.add(normalized);
+        ordered.push(normalized);
+      }
+    }
+  };
+
+  for (const cat of profile.categories) {
+    pushCategory(cat);
+  }
+
+  const extraFromActivities: string[] = [];
+  const allLinked = [
+    ...linkedActivities.programs,
+    ...linkedActivities.afterschool,
+  ];
+  for (const activity of allLinked) {
+    for (const token of splitSubcategories(activity["Primary Category"])) {
+      const normalized = normalizePrimaryCategory(token);
+      if (normalized && !seen.has(normalized)) {
+        seen.add(normalized);
+        extraFromActivities.push(normalized);
+      }
+    }
+  }
+  extraFromActivities.sort((a, b) => a.localeCompare(b));
+
+  const merged = [...ordered, ...extraFromActivities];
+  const hasSpecificArts =
+    merged.includes("Arts & Crafts") || merged.includes("Performing Arts");
+
+  return hasSpecificArts
+    ? merged.filter((cat) => cat !== "Arts & Creativity")
+    : merged;
+}
+
 function SectionHeading({
   title,
   icon,
@@ -227,6 +285,7 @@ function SectionHeading({
 
 interface GlanceFact {
   id: string;
+  label: string;
   value: string;
   hint: string | null;
   wash: string;
@@ -239,29 +298,77 @@ function formatRegistrationFact(
   const trimmed = raw?.trim();
   if (!trimmed) return null;
   const lower = trimmed.toLowerCase();
-  if (lower === "no" || lower === "none" || lower === "walk-ins welcome" || lower === "drop-in") {
+  if (
+    lower === "no" ||
+    lower === "none" ||
+    lower === "walk-ins welcome" ||
+    lower === "drop-in" ||
+    lower === "no registration required"
+  ) {
     return { value: "Just show up", hint: "No registration required" };
   }
   if (lower.includes("recommended") && lower.includes("walk-in")) {
     return { value: "Walk-ins welcome", hint: "Reservations recommended" };
   }
-  if (lower.includes("advance") || lower === "required" || lower.includes("registration required")) {
-    return { value: "Sign up ahead", hint: "Advance registration required" };
+  if (lower === "drop-in optional") {
+    return { value: "Drop-in optional", hint: null };
+  }
+  if (
+    lower.includes("advance") ||
+    lower === "required" ||
+    lower.includes("registration required")
+  ) {
+    return { value: "Sign up ahead", hint: "Registration required" };
   }
   if (lower.includes("recommended")) {
     return { value: "Book ahead", hint: "Reservations recommended" };
   }
   if (lower.includes("varies")) {
-    return { value: "Varies by program", hint: "Check individual listings" };
+    return { value: "Varies by program", hint: null };
   }
   return { value: trimmed, hint: null };
 }
 
+function collectOrganizationFormats(
+  profile: OrganizationProfile,
+  linkedActivities: OrganizationLinkedActivities
+): string[] {
+  const seen = new Set<string>();
+  const formats: string[] = [];
+
+  const pushFormat = (raw: string | null | undefined) => {
+    if (!raw) return;
+    for (const part of raw.split(",")) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      formats.push(trimmed);
+    }
+  };
+
+  for (const type of profile.activityTypes) {
+    pushFormat(type);
+  }
+  for (const activity of [
+    ...linkedActivities.programs,
+    ...linkedActivities.afterschool,
+  ]) {
+    pushFormat(activity["Activity Type"]);
+  }
+
+  const hasSpecificCamp = formats.some((f) =>
+    /summer camp|school break camp|holiday camp/i.test(f)
+  );
+  return hasSpecificCamp
+    ? formats.filter((f) => f.toLowerCase() !== "camp")
+    : formats;
+}
+
 function buildAtAGlanceFacts(
   profile: OrganizationProfile,
-  linkedActivities: OrganizationLinkedActivities,
-  parkPlaces: OrganizationProfile[],
-  daysOpenSummary: string | null
+  linkedActivities: OrganizationLinkedActivities
 ): GlanceFact[] {
   const facts: GlanceFact[] = [];
   const allLinked = [
@@ -269,7 +376,7 @@ function buildAtAGlanceFacts(
     ...linkedActivities.afterschool,
   ];
 
-  // 1. Ages
+  // 1. Age
   let minAge = profile.minimumAge;
   let maxAge = profile.maximumAge;
   if (minAge === null && maxAge === null && allLinked.length > 0) {
@@ -298,27 +405,29 @@ function buildAtAGlanceFacts(
   if (hasExplicitAge) {
     facts.push({
       id: "ages",
+      label: "Age",
       value: formatOrganizationAgeRange(minAge, maxAge),
       hint: null,
-      wash: "#EFE6F8",
+      wash: "#EBDFE6",
       icon: "person",
     });
   } else if (isAllAgesVenue) {
     facts.push({
       id: "ages",
+      label: "Age",
       value: "All ages",
       hint: null,
-      wash: "#EFE6F8",
+      wash: "#EBDFE6",
       icon: "person",
     });
   }
 
-  // 2. Admission / Cost
+  // 2. Price
   const admission = profile.admission?.trim() || null;
   const costStructure = profile.costStructure?.trim() || null;
   if (admission || costStructure) {
     const conciseAdmission =
-      admission && admission.length <= 40 ? admission : null;
+      admission && admission.length <= 42 ? admission : null;
     const value = conciseAdmission ?? costStructure ?? admission!;
     let hint: string | null = null;
     if (
@@ -332,126 +441,118 @@ function buildAtAGlanceFacts(
           : costStructure;
     } else if (!conciseAdmission && admission && admission !== value) {
       hint =
-        admission.length > 72 ? `${admission.slice(0, 69).trimEnd()}…` : admission;
+        admission.length > 56 ? `${admission.slice(0, 53).trimEnd()}…` : admission;
     } else if (value.toLowerCase() === "free") {
       hint = "No admission fee";
     }
     const isClassPricing =
-      /class|semester|tuition|session|lesson|program/i.test(
+      /class|semester|tuition|session|lesson|program|month|paid/i.test(
         `${value} ${costStructure ?? ""}`
       );
     facts.push({
-      id: "admission",
+      id: "price",
+      label: "Price",
       value,
       hint,
-      wash: "#FFF4C2",
+      wash: "#FEF3CA",
       icon: isClassPricing ? "cash" : "ticket",
     });
+  } else if (allLinked.length > 0) {
+    const allSessions = allLinked.flatMap((act) => act.sessions ?? []);
+    const sessionPrice =
+      allSessions.length > 0 ? formatPriceWithFrequency(allSessions) : null;
+    if (sessionPrice && sessionPrice !== "Pricing varies") {
+      facts.push({
+        id: "price",
+        label: "Price",
+        value: sessionPrice,
+        hint: null,
+        wash: "#FEF3CA",
+        icon: "cash",
+      });
+    } else {
+      const prices = allLinked
+        .map((act) => act["Price Minimum"])
+        .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+      if (prices.length > 0) {
+        const min = Math.min(...prices);
+        facts.push({
+          id: "price",
+          label: "Price",
+          value: min === 0 ? "Free options" : `From $${min}`,
+          hint: null,
+          wash: "#FEF3CA",
+          icon: min === 0 ? "ticket" : "cash",
+        });
+      }
+    }
   }
 
-  // 3. How to visit / registration (or days open fallback)
-  const regFact = formatRegistrationFact(profile.reservationRequired);
+  // 3. Registration requirements
+  let regFact = formatRegistrationFact(profile.reservationRequired);
+  if (!regFact && allLinked.length > 0) {
+    const regLabels = new Set(
+      allLinked
+        .map((act) =>
+          normalizeRegistrationLabel(act["Registration Requirement"])
+        )
+        .filter((label): label is NonNullable<typeof label> => Boolean(label))
+    );
+    if (regLabels.size === 1) {
+      regFact = formatRegistrationFact([...regLabels][0]);
+    } else if (regLabels.size > 1) {
+      regFact = { value: "Varies by program", hint: null };
+    }
+  }
   if (regFact) {
     facts.push({
       id: "registration",
+      label: "Registration",
       value: regFact.value,
       hint: regFact.hint,
-      wash: "#E7F0D8",
+      wash: "#E6EDD4",
       icon: "arrow-right",
-    });
-  } else if (daysOpenSummary) {
-    facts.push({
-      id: "days",
-      value: daysOpenSummary,
-      hint: profile.hoursNotes
-        ? profile.hoursNotes.length > 56
-          ? `${profile.hoursNotes.slice(0, 53).trimEnd()}…`
-          : profile.hoursNotes
-        : null,
-      wash: "#E7F0D8",
-      icon: "clock",
     });
   }
 
-  // 4. Venue / Listings summary
-  const listingCount = allLinked.length;
-  const venueLabel =
-    profile.venueType?.trim() ||
-    profile.organizationType?.trim() ||
-    profile.categories[0]?.trim() ||
-    null;
-
-  if (venueLabel) {
+  // 4. Format
+  const formats = collectOrganizationFormats(profile, linkedActivities);
+  if (formats.length > 0) {
+    let value: string;
     let hint: string | null = null;
-    if (listingCount > 0) {
-      hint = `${listingCount} listing${listingCount === 1 ? "" : "s"} on Little City Life`;
-    } else if (parkPlaces.length > 0) {
-      hint = `${parkPlaces.length} spot${parkPlaces.length === 1 ? "" : "s"} to explore`;
-    } else if (daysOpenSummary && regFact) {
-      hint = daysOpenSummary;
-    } else if (profile.neighborhood) {
-      hint = profile.neighborhood;
+    if (formats.length === 1) {
+      value = formats[0];
+    } else if (formats.length === 2) {
+      value = formats.join(" · ");
+    } else {
+      value = formats.slice(0, 2).join(", ");
+      const remaining = formats.slice(2);
+      const joinedRemaining = remaining.join(", ");
+      hint =
+        joinedRemaining.length <= 42
+          ? `+ ${joinedRemaining}`
+          : `+ ${remaining[0]} & ${remaining.length - 1} more`;
     }
     facts.push({
-      id: "venue",
-      value: venueLabel,
+      id: "format",
+      label: "Format",
+      value,
       hint,
-      wash: "#F3EDE4",
+      wash: "#DCEDEB",
+      icon: "star",
+    });
+  } else if (profile.venueType?.trim()) {
+    facts.push({
+      id: "format",
+      label: "Format",
+      value: profile.venueType.trim(),
+      hint: null,
+      wash: "#DCEDEB",
       icon: venueTypeIconName(profile.setting, profile.venueType),
     });
   }
 
   return facts.slice(0, 4);
-}
-
-interface GroupedHoursRow {
-  id: string;
-  daysLabel: string;
-  hoursLabel: string;
-  isClosed: boolean;
-}
-
-function groupWeeklyHoursRows(rows: WeeklyHoursRow[]): GroupedHoursRow[] {
-  const groups: {
-    startDay: string;
-    endDay: string;
-    count: number;
-    label: string;
-    isClosed: boolean;
-  }[] = [];
-
-  for (const row of rows) {
-    const prev = groups[groups.length - 1];
-    if (prev && prev.label === row.label && prev.isClosed === row.isClosed) {
-      prev.endDay = row.day;
-      prev.count += 1;
-    } else {
-      groups.push({
-        startDay: row.day,
-        endDay: row.day,
-        count: 1,
-        label: row.label,
-        isClosed: row.isClosed,
-      });
-    }
-  }
-
-  return groups.map((group, idx) => {
-    let daysLabel: string;
-    if (group.count === 7 && !group.isClosed) {
-      daysLabel = "Every day";
-    } else if (group.startDay === group.endDay) {
-      daysLabel = group.startDay;
-    } else {
-      daysLabel = `${group.startDay.slice(0, 3)}–${group.endDay.slice(0, 3)}`;
-    }
-    return {
-      id: `${idx}-${group.startDay}`,
-      daysLabel,
-      hoursLabel: group.label,
-      isClosed: group.isClosed,
-    };
-  });
 }
 
 export default function OrganizationProfileView({
@@ -460,8 +561,6 @@ export default function OrganizationProfileView({
   parkPlaces = [],
   otherOrganizations,
 }: Props) {
-  const daysOpenSummary = formatDaysOpenSummary(profile.daysOpen);
-  const mapsUrl = buildGoogleMapsUrl(profile);
   const mapsEmbedUrl = buildMapsEmbedUrl(profile);
   const addressParts = getOrganizationAddressParts(profile);
   const hasAddressLine = Boolean(
@@ -472,7 +571,6 @@ export default function OrganizationProfileView({
     : null;
   const typeHref = heroMetaTypeHref(profile);
   const weeklyHoursRows = buildWeeklyHoursRows(profile);
-  const groupedHoursRows = groupWeeklyHoursRows(weeklyHoursRows);
   const hasWeeklyHours =
     Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
   const heroImages = collectHeroImages(profile, linkedActivities);
@@ -486,29 +584,23 @@ export default function OrganizationProfileView({
   const breadcrumbCategory =
     profile.venueType || profile.categories[0] || profile.organizationType;
 
-  const primaryCategory = profile.categories[0] ?? "";
+  const displayCategories = collectOrganizationPrimaryCategories(
+    profile,
+    linkedActivities
+  );
+  const primaryCategory = displayCategories[0] ?? profile.categories[0] ?? "";
   const primaryPillStyle = getCategoryPillStyle(primaryCategory);
 
-  const atAGlanceFacts = buildAtAGlanceFacts(
-    profile,
-    linkedActivities,
-    parkPlaces,
-    daysOpenSummary
+  const atAGlanceFacts = buildAtAGlanceFacts(profile, linkedActivities);
+
+  const hasAmenities = profile.amenities.length > 0;
+  const hasKidFeatures = profile.kidFriendlyFeatures.length > 0;
+  const hoursNotes = profile.hoursNotes?.trim() || null;
+  const admissionNotes = profile.admissionNotes?.trim() || null;
+
+  const hasGoodToKnow = Boolean(
+    hasAmenities || hasKidFeatures || hoursNotes || admissionNotes
   );
-
-  const amenityItems = [
-    ...profile.kidFriendlyFeatures.map((label) => ({
-      label,
-      kind: "feature" as const,
-    })),
-    ...profile.amenities.map((label) => ({
-      label,
-      kind: "amenity" as const,
-    })),
-  ];
-
-  const hasGoodToKnow =
-    amenityItems.length > 0 || Boolean(profile.admissionNotes?.trim());
 
   const lastCheckedLabel = formatLastVerified(profile.lastVerified);
   const primaryActionUrl = showReservationCta
@@ -524,6 +616,10 @@ export default function OrganizationProfileView({
       profile.website ||
       profile.instagramUrl ||
       profile.facebookUrl
+  );
+
+  const showLocationCard = Boolean(
+    hasAddressLine || mapsEmbedUrl || primaryActionUrl || hasWeeklyHours
   );
 
   return (
@@ -574,27 +670,32 @@ export default function OrganizationProfileView({
         </nav>
       </div>
 
-      {/* Open Hero (matches ActivityDetailPage) */}
+      {/* Open Hero */}
       <header className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            {profile.categories.map((cat) => {
-              const style = getCategoryPillStyle(cat);
-              return (
-                <span
-                  key={cat}
-                  className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
-                  style={{
-                    backgroundColor: style.background,
-                    color: style.color,
-                  }}
-                >
-                  {cat}
-                </span>
-              );
-            })}
+          {displayCategories.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {displayCategories.map((cat) => {
+                const style = getCategoryPillStyle(cat);
+                return (
+                  <span
+                    key={cat}
+                    className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
+                    style={{
+                      backgroundColor: style.background,
+                      color: style.color,
+                    }}
+                  >
+                    {cat}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="mt-3 flex items-center gap-3.5">
             {profile.logoUrl && (
-              <span className="inline-flex h-8 max-w-[140px] items-center rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1">
+              <span className="sketch-logo-box inline-flex h-12 max-w-[116px] shrink-0 items-center justify-center bg-white px-2.5 py-1.5 sm:h-14 sm:max-w-[144px]">
                 <OrgLogoMark
                   src={profile.logoUrl}
                   alt={profile.logoAlt ?? `${profile.name} logo`}
@@ -603,14 +704,13 @@ export default function OrganizationProfileView({
                 />
               </span>
             )}
+            <h1 className="min-w-0 flex-1 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
+              {profile.name}
+            </h1>
           </div>
 
-          <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
-            {profile.name}
-          </h1>
-
           {hasAddressLine && (
-            <p className="mt-2 text-sm text-[#6B6578]">
+            <p className="mt-2.5 text-sm text-[#6B6578]">
               <OrganizationAddressText parts={addressParts} />
             </p>
           )}
@@ -656,60 +756,52 @@ export default function OrganizationProfileView({
                 category={primaryCategory}
                 className="h-full w-full"
               />
-              {profile.logoUrl && (
-                <div className="absolute bottom-3 left-3 rounded-2xl bg-white/90 px-2.5 py-2">
-                  <OrgLogoMark
-                    src={profile.logoUrl}
-                    alt={profile.logoAlt ?? `${profile.name} logo`}
-                    isLogo
-                    className="h-9 w-auto max-w-[140px] object-contain"
-                  />
-                </div>
-              )}
             </div>
           )}
         </div>
       </header>
 
-      {/* At a glance strip (matches ActivityDetailPage) */}
+      {/* At a glance strip (compact horizontal icon + text cards) */}
       {atAGlanceFacts.length > 0 && (
         <section className="mt-8">
           <SectionHeading
             title="At a glance"
             icon="clipboard"
-            wash="#E7F0D8"
+            wash="#E6EDD4"
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {atAGlanceFacts.map((fact) => (
               <div
                 key={fact.id}
-                className="sketch-card-storybook bg-white px-4 py-4"
+                className="sketch-card-storybook flex items-center gap-3 bg-white px-3.5 py-3"
               >
                 <span
-                  className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                   style={{ backgroundColor: fact.wash }}
                 >
-                  <HandDrawnIcon
-                    name={fact.icon}
-                    className="h-5 w-5"
-                  />
+                  <HandDrawnIcon name={fact.icon} className="h-5 w-5" />
                 </span>
-                <div className="text-[15px] font-bold text-[#1D2B4B]">
-                  {fact.value}
-                </div>
-                {fact.hint && (
-                  <div className="mt-1 text-xs leading-snug text-[#6B6578]">
-                    {fact.hint}
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#6B6578]">
+                    {fact.label}
                   </div>
-                )}
+                  <div className="text-[14px] font-bold leading-snug text-[#1D2B4B]">
+                    {fact.value}
+                  </div>
+                  {fact.hint && (
+                    <div className="mt-0.5 text-[11.5px] leading-snug text-[#6B6578]">
+                      {fact.hint}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      {/* Main + sticky sidebar (matches ActivityDetailPage) */}
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      {/* Main + sticky sidebar */}
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px]">
         <div className="space-y-10">
           {parkPlaces.length > 0 ? (
             <ParkPlacesSection parkName={profile.name} places={parkPlaces} />
@@ -721,120 +813,94 @@ export default function OrganizationProfileView({
             />
           )}
 
-          {/* When to go / Hours (matches ActivityDetailPage 7-day strip + schedule table) */}
-          {(hasWeeklyHours || profile.hoursNotes) && (
-            <section>
-              <SectionHeading
-                title="When to go"
-                icon="clock"
-                wash="#EFE6F8"
-                trailing={daysOpenSummary}
-              />
-
-              {hasWeeklyHours && (
-                <>
-                  <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
-                    {weeklyHoursRows.map((day) => (
-                      <div
-                        key={day.day}
-                        className={`sketch-logo-box flex min-h-[3.25rem] flex-col items-center justify-center px-1 py-2.5 text-center ${
-                          !day.isClosed
-                            ? "bg-[#EFE6F8]"
-                            : "bg-[#F6F3EE]"
-                        }`}
-                      >
-                        <div className="text-[11px] font-bold text-[#6B6578]">
-                          {day.short}
-                        </div>
-                        {day.isClosed && (
-                          <div className="mt-1 text-[11px] font-extrabold text-[#1D2B4B] sm:text-xs">
-                            Closed
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 sketch-divide-y sketch-border-y">
-                    {groupedHoursRows.map((row) => (
-                      <div
-                        key={row.id}
-                        className="grid gap-1 py-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start"
-                      >
-                        <div
-                          className={`text-[15px] font-semibold ${
-                            row.isClosed ? "text-[#6B6578]" : "text-[#1D2B4B]"
-                          }`}
-                        >
-                          {row.daysLabel}
-                        </div>
-                        <div
-                          className={`text-[15px] ${
-                            row.isClosed ? "text-[#6B6578]" : "text-[#1D2B4B]"
-                          }`}
-                        >
-                          {row.hoursLabel}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {profile.hoursNotes && (
-                <p className="mt-3 text-xs leading-relaxed text-[#6B6578]">
-                  {profile.hoursNotes}
-                </p>
-              )}
-            </section>
-          )}
-
-          {/* Good to know & amenities (matches ActivityDetailPage yellow section + 2-col cards) */}
+          {/* Good to know: Amenities & accessibility, Kid-friendly features, Hours notes, Admission notes */}
           {hasGoodToKnow && (
             <section>
               <SectionHeading
                 title="Good to know"
                 icon="wand"
-                wash="#FFF4C2"
+                wash="#FEF3CA"
               />
 
-              {profile.admissionNotes && (
-                <article className="sketch-card mb-3 bg-white px-4 py-3.5">
-                  <h3 className="text-sm font-extrabold text-[#1D2B4B]">
-                    Admission &amp; pricing notes
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
-                    {profile.admissionNotes}
-                  </p>
-                </article>
-              )}
+              <div className="space-y-3.5">
+                {hasAmenities && (
+                  <article className="sketch-card bg-white p-4">
+                    <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                      Amenities &amp; accessibility
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {profile.amenities.map((label) => (
+                        <li
+                          key={label}
+                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#1D2B4B]"
+                        >
+                          <span
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                            style={{
+                              backgroundColor: amenityIconWash(label, "amenity"),
+                            }}
+                          >
+                            <HandDrawnIcon name="check" className="h-3.5 w-3.5" />
+                          </span>
+                          <span>{label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
 
-              {amenityItems.length > 0 && (
-                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {amenityItems.map((item) => (
-                    <li
-                      key={`${item.kind}-${item.label}`}
-                      className="sketch-card flex items-center gap-3 bg-white px-4 py-3 text-sm font-semibold text-[#1D2B4B]"
-                    >
-                      <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
-                        style={{
-                          backgroundColor: amenityIconWash(
-                            item.label,
-                            item.kind
-                          ),
-                        }}
-                      >
-                        <HandDrawnIcon
-                          name="check"
-                          className="h-5 w-5"
-                        />
-                      </span>
-                      <span>{item.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                {hasKidFeatures && (
+                  <article className="sketch-card bg-white p-4">
+                    <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                      Kid-friendly features
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {profile.kidFriendlyFeatures.map((label) => (
+                        <li
+                          key={label}
+                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#1D2B4B]"
+                        >
+                          <span
+                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                            style={{
+                              backgroundColor: amenityIconWash(label, "feature"),
+                            }}
+                          >
+                            <HandDrawnIcon name="smiley" className="h-3.5 w-3.5" />
+                          </span>
+                          <span>{label}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                )}
+
+                {(hoursNotes || admissionNotes) && (
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    {hoursNotes && (
+                      <article className="sketch-card bg-white px-4 py-3.5">
+                        <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                          Hours notes
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
+                          {hoursNotes}
+                        </p>
+                      </article>
+                    )}
+
+                    {admissionNotes && (
+                      <article className="sketch-card bg-white px-4 py-3.5">
+                        <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                          Admission &amp; pricing notes
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
+                          {admissionNotes}
+                        </p>
+                      </article>
+                    )}
+                  </div>
+                )}
+              </div>
             </section>
           )}
 
@@ -846,13 +912,13 @@ export default function OrganizationProfileView({
           )}
         </div>
 
-        {/* Sticky Sidebar (matches ActivityDetailPage Location card + clean pastel-headed cards) */}
+        {/* Sticky Sidebar: Location (with 7-day Hours) + Contact */}
         <aside className="space-y-4 lg:sticky lg:top-24">
-          {(hasAddressLine || mapsEmbedUrl || primaryActionUrl) && (
+          {showLocationCard && (
             <div className="sketch-card-storybook overflow-hidden bg-white">
               <div
                 className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#E4F1FA" }}
+                style={{ backgroundColor: "#DCEDEB" }}
               >
                 <HandDrawnIcon name="pin" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
@@ -872,7 +938,7 @@ export default function OrganizationProfileView({
                 </div>
               )}
 
-              <div className="space-y-3 p-4">
+              <div className="space-y-3.5 p-4">
                 {hasAddressLine && (
                   <div>
                     {addressParts.street && (
@@ -896,9 +962,37 @@ export default function OrganizationProfileView({
                   </div>
                 )}
 
-                {profile.admission && (
-                  <div className="inline-flex rounded-full bg-[#FFF4C2] px-2.5 py-1 text-xs font-bold text-[#7A5C10]">
-                    {profile.admission}
+                {hasWeeklyHours && (
+                  <div className={hasAddressLine ? "sketch-border-t pt-3.5" : ""}>
+                    <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#6B6578]">
+                      <HandDrawnIcon name="clock" className="h-3.5 w-3.5" />
+                      <span>Hours</span>
+                    </div>
+                    <dl className="space-y-1.5 text-[13px]">
+                      {weeklyHoursRows.map((row) => (
+                        <div
+                          key={row.day}
+                          className="flex items-baseline justify-between gap-3"
+                        >
+                          <dt
+                            className={`shrink-0 font-semibold ${
+                              row.isClosed ? "text-[#8A8494]" : "text-[#1D2B4B]"
+                            }`}
+                          >
+                            {row.day}
+                          </dt>
+                          <dd
+                            className={`text-right ${
+                              row.isClosed
+                                ? "font-medium text-[#8A8494]"
+                                : "text-[#4C4658]"
+                            }`}
+                          >
+                            {row.label}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
                 )}
 
@@ -917,27 +1011,6 @@ export default function OrganizationProfileView({
                     />
                   </a>
                 )}
-
-                <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#1D2B4B]">
-                  {mapsUrl && (
-                    <a
-                      href={mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 hover:underline"
-                    >
-                      <HandDrawnIcon
-                        name="external-link"
-                        className="h-3.5 w-3.5"
-                      />
-                      <span>Directions</span>
-                    </a>
-                  )}
-                  <SharePageButton
-                    title={profile.name}
-                    className="hover:underline"
-                  />
-                </div>
               </div>
             </div>
           )}
@@ -946,7 +1019,7 @@ export default function OrganizationProfileView({
             <div className="sketch-card-storybook overflow-hidden bg-white">
               <div
                 className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#FDE4EE" }}
+                style={{ backgroundColor: "#F6DEDC" }}
               >
                 <HandDrawnIcon name="phone" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
@@ -1040,7 +1113,7 @@ export default function OrganizationProfileView({
       {/* Explore other organizations */}
       {otherOrganizations.length > 0 && (
         <section className="mt-12">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E7F0D8] px-4 py-2.5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E6EDD4] px-4 py-2.5">
             <div className="flex items-center gap-2">
               <HandDrawnIcon name="arch" className="h-5 w-5" />
               <h2 className="text-lg font-extrabold text-[#1D2B4B]">

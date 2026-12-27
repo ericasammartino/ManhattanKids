@@ -13,12 +13,12 @@ const ICONS: Record<string, string> = {
 };
 
 const TILE_STYLES: Record<string, { bg: string }> = {
-  "this-weekend": { bg: "#F9DAB8" },
-  afterschool: { bg: "#CFE5E7" },
-  "summer-camps": { bg: "#CBF5D8" },
-  "holiday-camps": { bg: "#D1AFD9" },
-  places: { bg: "#F7CEDF" },
-  free: { bg: "#FCF5D8" },
+  "this-weekend": { bg: "#FEE2CF" },
+  afterschool: { bg: "#DCEDEB" },
+  "summer-camps": { bg: "#DDF8E6" },
+  "holiday-camps": { bg: "#E8DBE4" },
+  places: { bg: "#F4D5D4" },
+  free: { bg: "#FEF3CA" },
 };
 
 export default function QuickShortcuts() {

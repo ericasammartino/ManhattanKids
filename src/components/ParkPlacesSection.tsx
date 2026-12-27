@@ -23,7 +23,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
     <section>
       <div
         className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
-        style={{ backgroundColor: "#EFE6F8" }}
+        style={{ backgroundColor: "#EBDFE6" }}
       >
         <div className="flex items-center gap-2">
           <HandDrawnIcon name="pin" className="h-5 w-5" />
@@ -71,7 +71,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
               </div>
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <h3 className="font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
+                  <h3 className="font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
                     {place.name}
                   </h3>
                   <p className="mt-1 flex items-start gap-1 text-xs font-medium text-[#5A5466]">

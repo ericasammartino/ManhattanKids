@@ -54,13 +54,13 @@ function factIconName(label: string, value?: string): HandDrawnIconName {
 
 function factIconWash(label: string): string {
   const key = label.toLowerCase();
-  if (key.includes("age") || key.includes("best")) return "#EFE6F8";
+  if (key.includes("age") || key.includes("best")) return "#EBDFE6";
   if (key.includes("admission") || key.includes("price") || key.includes("member")) {
-    return "#FFF4C2";
+    return "#FEF3CA";
   }
-  if (key.includes("sign")) return "#E7F0D8";
-  if (key.includes("grown") || key.includes("drop")) return "#FDE4EE";
-  return "#F3EDE4";
+  if (key.includes("sign")) return "#E6EDD4";
+  if (key.includes("grown") || key.includes("drop")) return "#F6DEDC";
+  return "#DCEDEB";
 }
 
 function SectionHeading({
@@ -188,7 +188,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             </p>
           )}
           {model.inviteLine && (
-            <p className="mt-4 inline-flex rounded-full bg-[#FFF6E4] px-3.5 py-1.5 text-sm font-bold text-[#7A4E12]">
+            <p className="mt-4 inline-flex rounded-full bg-[#FEF3CA] px-3.5 py-1.5 text-sm font-bold text-[#885A13]">
               {model.inviteLine}
             </p>
           )}
@@ -234,7 +234,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             <SectionHeading
               title="At a glance"
               icon="clipboard"
-              wash="#E7F0D8"
+              wash="#E6EDD4"
             />
           )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -274,7 +274,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 <SectionHeading
                   title="When to go"
                   icon="calendar"
-                  wash="#EFE6F8"
+                  wash="#EBDFE6"
                 />
               ) : (
                 <h2 className="text-xl font-extrabold text-[#1D2B4B]">When to go</h2>
@@ -286,7 +286,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                       key={day.day}
                       className={`sketch-logo-box flex min-h-[3.25rem] flex-col items-center justify-center px-1 py-2.5 text-center ${
                         day.status === "open"
-                          ? "bg-[#EFE6F8]"
+                          ? "bg-[#EBDFE6]"
                           : "bg-[#F6F3EE]"
                       }`}
                     >
@@ -348,7 +348,7 @@ export default async function ActivityDetailPage({ params }: Props) {
               <SectionHeading
                 title="Class schedule"
                 icon="calendar"
-                wash="#EFE6F8"
+                wash="#EBDFE6"
               />
               <div className="sketch-divide-y sketch-border-y">
                 {model.classSchedule.map((row) => (
@@ -399,7 +399,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 <SectionHeading
                   title="Good to know"
                   icon="wand"
-                  wash="#FFF4C2"
+                  wash="#FEF3CA"
                 />
               ) : (
                 <h2 className="text-xl font-extrabold text-[#1D2B4B]">
@@ -438,7 +438,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             {showSectionHeadings && (
               <div
                 className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#E4F1FA" }}
+                style={{ backgroundColor: "#DCEDEB" }}
               >
                 <HandDrawnIcon name="pin" className="h-5 w-5" />
                 <h2 className="text-lg font-extrabold text-[#1D2B4B]">
@@ -482,7 +482,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                 </p>
               )}
               {model.visitSticker && (
-                <span className="inline-flex rounded-full bg-[#FFF4C2] px-2.5 py-1 text-xs font-bold text-[#7A5C10]">
+                <span className="inline-flex rounded-full bg-[#FEF3CA] px-2.5 py-1 text-xs font-bold text-[#885A13]">
                   {model.visitSticker}
                 </span>
               )}

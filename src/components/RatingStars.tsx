@@ -33,7 +33,7 @@ export default function RatingStars({
           <Star
             key={star}
             className={`${iconClass} ${
-              filled ? "fill-[#F6B346] text-[#F6B346]" : "text-[#E0D7C8]"
+              filled ? "fill-[#F5A92E] text-[#F5A92E]" : "text-[#E0D7C8]"
             }`}
             aria-hidden
           />

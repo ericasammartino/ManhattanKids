@@ -186,7 +186,7 @@ export default function FilterProgramsPanel({
             <button
               type="button"
               onClick={clearAll}
-              className="text-sm font-semibold text-[#2B6CB0] hover:underline"
+              className="text-sm font-semibold text-[#26606B] hover:underline"
             >
               Clear All
             </button>
@@ -197,7 +197,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Category"
             icon={<HandDrawnIcon name="star" className="h-4 w-4 shrink-0" />}
-            iconBg="#FCE7EF"
+            iconBg="#F6DEDC"
             options={CATEGORIES.map((c) => ({ value: c, label: c }))}
             selected={categories}
             emptyLabel="All Categories"
@@ -206,7 +206,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Subcategory"
             icon={<HandDrawnIcon name="flag" className="h-4 w-4 shrink-0" />}
-            iconBg="#FFEDD5"
+            iconBg="#FEE2CF"
             options={subcategoryOptions}
             selected={subcategories}
             emptyLabel="All Subcategories"
@@ -215,7 +215,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Day"
             icon={<HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />}
-            iconBg="#DBEAFE"
+            iconBg="#DCEDEB"
             options={DAY_OPTIONS.map((d) => ({ value: d, label: d }))}
             selected={days}
             emptyLabel="Any Day"
@@ -224,7 +224,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Location"
             icon={<HandDrawnIcon name="pin" className="h-4 w-4 shrink-0" />}
-            iconBg="#FEF3C7"
+            iconBg="#FEF3CA"
             options={LOCATION_BANDS.map((b) => ({
               value: b.id,
               label: b.label,
@@ -236,7 +236,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Age"
             icon={<HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />}
-            iconBg="#EDE9FE"
+            iconBg="#EBDFE6"
             options={AGE_OPTIONS}
             selected={ages}
             emptyLabel="All Ages"
@@ -245,7 +245,7 @@ export default function FilterProgramsPanel({
           <MultiSelectMenu
             label="Month"
             icon={<HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />}
-            iconBg="#DCFCE7"
+            iconBg="#E6EDD4"
             options={MONTH_OPTIONS.map((m) => ({ value: m, label: m }))}
             selected={months}
             emptyLabel="Any Month"

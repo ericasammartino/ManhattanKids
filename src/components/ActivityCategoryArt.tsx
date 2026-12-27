@@ -35,7 +35,7 @@ export default function ActivityCategoryArt({ category, className }: Props) {
 function MuseumArt() {
   return (
     <>
-      <circle cx="286" cy="42" r="16" fill="#F6D56A" />
+      <circle cx="286" cy="42" r="16" fill="#F5A92E" />
       <path
         d="M48 54l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z"
         fill="#fff"
@@ -72,9 +72,9 @@ function MuseumArt() {
         strokeWidth="3"
         strokeLinecap="round"
       />
-      <circle cx="78" cy="176" r="16" fill="#F6D56A" />
+      <circle cx="78" cy="176" r="16" fill="#F5A92E" />
       <circle cx="108" cy="186" r="10" fill="#fff" />
-      <circle cx="292" cy="188" r="12" fill="#D9C7EF" />
+      <circle cx="292" cy="188" r="12" fill="#D2B8D5" />
     </>
   );
 }
@@ -82,7 +82,7 @@ function MuseumArt() {
 function DanceArt() {
   return (
     <>
-      <circle cx="62" cy="48" r="14" fill="#F6D56A" />
+      <circle cx="62" cy="48" r="14" fill="#F5A92E" />
       <circle cx="286" cy="58" r="8" fill="#fff" />
       <path
         d="M92 168c18-8 28-28 28-48 0-16 10-28 24-28 8 18 4 34-6 46"
@@ -98,13 +98,13 @@ function DanceArt() {
         strokeWidth="8"
         strokeLinecap="round"
       />
-      <ellipse cx="118" cy="176" rx="28" ry="12" fill="#8A3A6A" />
-      <ellipse cx="176" cy="168" rx="26" ry="11" fill="#8A3A6A" />
-      <circle cx="104" cy="176" r="4" fill="#F6D56A" />
-      <circle cx="164" cy="168" r="4" fill="#F6D56A" />
+      <ellipse cx="118" cy="176" rx="28" ry="12" fill="#961549" />
+      <ellipse cx="176" cy="168" rx="26" ry="11" fill="#961549" />
+      <circle cx="104" cy="176" r="4" fill="#F5A92E" />
+      <circle cx="164" cy="168" r="4" fill="#F5A92E" />
       <path
         d="M214 78c16 0 28 12 28 28v18h-56v-18c0-16 12-28 28-28z"
-        fill="#F7B7CF"
+        fill="#EAAFB1"
       />
       <rect x="206" y="124" width="16" height="46" rx="6" fill="#1D2B4B" />
       <path
@@ -113,7 +113,7 @@ function DanceArt() {
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <circle cx="248" cy="78" r="8" fill="#F6D56A" />
+      <circle cx="248" cy="78" r="8" fill="#F5A92E" />
     </>
   );
 }
@@ -121,11 +121,11 @@ function DanceArt() {
 function ArtArt() {
   return (
     <>
-      <circle cx="250" cy="58" r="18" fill="#F6D56A" />
-      <ellipse cx="150" cy="168" rx="78" ry="22" fill="#F7C7A8" />
+      <circle cx="250" cy="58" r="18" fill="#F5A92E" />
+      <ellipse cx="150" cy="168" rx="78" ry="22" fill="#FFC7A4" />
       <path
         d="M92 150c8-48 108-48 116 0"
-        fill="#F4A7C3"
+        fill="#EAAFB1"
         stroke="#1D2B4B"
         strokeWidth="6"
       />
@@ -160,7 +160,7 @@ function SportArt() {
         stroke="#1D2B4B"
         strokeWidth="5"
       />
-      <circle cx="72" cy="58" r="12" fill="#F6D56A" />
+      <circle cx="72" cy="58" r="12" fill="#F5A92E" />
     </>
   );
 }
@@ -181,12 +181,12 @@ function StemArt() {
       />
       <path
         d="M142 96h56M142 124h40M142 152h48"
-        stroke="#6B4C8A"
+        stroke="#632668"
         strokeWidth="6"
         strokeLinecap="round"
       />
-      <circle cx="248" cy="72" r="14" fill="#F6D56A" />
-      <circle cx="86" cy="168" r="16" fill="#D9C7EF" />
+      <circle cx="248" cy="72" r="14" fill="#F5A92E" />
+      <circle cx="86" cy="168" r="16" fill="#D2B8D5" />
     </>
   );
 }
@@ -194,11 +194,11 @@ function StemArt() {
 function PlayArt() {
   return (
     <>
-      <circle cx="118" cy="132" r="46" fill="#F6D56A" />
+      <circle cx="118" cy="132" r="46" fill="#F5A92E" />
       <circle cx="214" cy="118" r="38" fill="#fff" />
-      <circle cx="168" cy="176" r="28" fill="#B7D98A" />
+      <circle cx="168" cy="176" r="28" fill="#89B346" />
       <circle cx="78" cy="64" r="12" fill="#fff" />
-      <circle cx="262" cy="72" r="10" fill="#F6D56A" />
+      <circle cx="262" cy="72" r="10" fill="#F5A92E" />
     </>
   );
 }
@@ -209,13 +209,13 @@ function DefaultArt() {
       <circle cx="170" cy="118" r="54" fill="#fff" />
       <path
         d="M170 78l12 28 30 4-22 20 6 30-26-16-26 16 6-30-22-20 30-4z"
-        fill="#F6D56A"
+        fill="#F5A92E"
         stroke="#1D2B4B"
         strokeWidth="5"
         strokeLinejoin="round"
       />
       <circle cx="78" cy="62" r="12" fill="#fff" />
-      <circle cx="262" cy="176" r="14" fill="#D9C7EF" />
+      <circle cx="262" cy="176" r="14" fill="#D2B8D5" />
     </>
   );
 }

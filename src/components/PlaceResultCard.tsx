@@ -92,7 +92,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           })}
         </div>
 
-        <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#B86E08]">
+        <h3 className="mt-2 font-heading text-[17px] font-extrabold leading-snug tracking-tight text-[#1D2B4B] transition-colors group-hover:text-[#9B6512]">
           {org.name}
         </h3>
 

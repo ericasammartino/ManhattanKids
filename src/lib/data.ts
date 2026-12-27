@@ -644,18 +644,18 @@ export const MONTH_OPTIONS = [...MONTHS_OF_YEAR];
  * (inline styles) so arbitrary hex washes are never purged by Tailwind JIT.
  */
 export const CATEGORY_COLORS: Record<string, string> = {
-  "Arts & Crafts": "bg-[#FED8E4] text-[#9B3D5A]",
-  "Arts & Creativity": "bg-[#FED8E4] text-[#9B3D5A]",
-  "Performing Arts": "bg-[#F5D0E8] text-[#8A3A6A]",
-  "Games & Strategy": "bg-[#D7E8F5] text-[#2F5A7A]",
-  Dining: "bg-[#F8E0C8] text-[#8A4A28]",
-  "Sports & Movement": "bg-[#FFF4C2] text-[#7A5C10]",
-  STEM: "bg-[#F0DFF1] text-[#6B3D7A]",
-  "Play & Exploration": "bg-[#DAEAAE] text-[#3F5A1F]",
-  "Learning & Enrichment": "bg-[#FDD9B5] text-[#8B4A28]",
-  "Afterschool Care": "bg-[#CDEAE7] text-[#2F6B66]",
-  Entertainment: "bg-[#EDE4F5] text-[#6B4C8A]",
-  "Museums & Culture": "bg-[#EDE4F5] text-[#6B4C8A]",
+  "Arts & Crafts": "bg-[#F4D5D4] text-[#964043]",
+  "Arts & Creativity": "bg-[#F4D5D4] text-[#964043]",
+  "Performing Arts": "bg-[#FDD8E3] text-[#961549]",
+  "Games & Strategy": "bg-[#D6E8E8] text-[#26606B]",
+  Dining: "bg-[#FDE0D4] text-[#953F21]",
+  "Sports & Movement": "bg-[#FEF3C8] text-[#885A13]",
+  STEM: "bg-[#E8DBE4] text-[#632668]",
+  "Play & Exploration": "bg-[#DFE8C9] text-[#496421]",
+  "Learning & Enrichment": "bg-[#FEE0CC] text-[#973600]",
+  "Afterschool Care": "bg-[#D5EFE8] text-[#216B61]",
+  Entertainment: "bg-[#E9DEDD] text-[#65424A]",
+  "Museums & Culture": "bg-[#E9DEDD] text-[#65424A]",
 };
 
 export { getCategoryPillStyle, CATEGORY_PILL_FALLBACK };

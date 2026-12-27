@@ -424,25 +424,25 @@ function ProgramTypeIconBadge({
 }) {
   const lower = (activityType ?? "").toLowerCase();
   let icon: HandDrawnIconName = "star";
-  let wash = "#EFE6F8";
+  let wash = "#EBDFE6";
   if (lower.includes("camp")) {
     icon = "flag";
-    wash = "#E7F0D8";
+    wash = "#E6EDD4";
   } else if (lower.includes("birthday")) {
     icon = "cake";
-    wash = "#FDE4EE";
+    wash = "#F6DEDC";
   } else if (lower.includes("open play") || lower.includes("play")) {
     icon = "smiley";
-    wash = "#E4F1FA";
+    wash = "#DCEDEB";
   } else if (lower.includes("event")) {
     icon = "calendar";
-    wash = "#FFF4C2";
+    wash = "#FEF3CA";
   } else if (lower.includes("class") || lower.includes("lesson")) {
     icon = "star";
-    wash = "#EFE6F8";
+    wash = "#EBDFE6";
   } else if (lower.includes("afterschool") || lower.includes("program")) {
     icon = "wand";
-    wash = "#E7F0D8";
+    wash = "#D5EFE8";
   }
   return (
     <span
@@ -478,7 +478,7 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
         <ProgramTypeIconBadge activityType={activity["Activity Type"]} />
         <div className="min-w-0 flex-1">
           {dateLabel && (
-            <p className="text-[12px] font-bold tracking-wide text-[#B86E08]">
+            <p className="text-[12px] font-bold tracking-wide text-[#9B6512]">
               {dateLabel}
             </p>
           )}
@@ -487,7 +487,7 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
               dateLabel ? "mt-1" : ""
             }`}
           >
-            <Link href={href} className="transition-colors hover:text-[#B86E08]">
+            <Link href={href} className="transition-colors hover:text-[#9B6512]">
               {activity["Activity Name"]}
             </Link>
           </h3>
@@ -529,7 +529,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
         <ProgramTypeIconBadge activityType="Camp" />
         <div className="min-w-0 flex-1">
           {dateLabel && (
-            <p className="text-[12px] font-bold tracking-wide text-[#B86E08]">
+            <p className="text-[12px] font-bold tracking-wide text-[#9B6512]">
               {dateLabel}
             </p>
           )}
@@ -560,7 +560,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
         <button
           type="button"
           onClick={() => setExpanded((value) => !value)}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#26606B] transition-colors hover:text-[#1D2B4B] hover:underline"
           aria-expanded={expanded}
         >
           <span>
@@ -597,7 +597,7 @@ function CampTypeCard({ group }: { group: CampTypeGroup }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Register for ${group.typeName} ${variant.label}`}
-                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#E8E1D5] text-[#3B6EA5] transition hover:border-[#C5BBA8] hover:bg-white"
+                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#E8E1D5] text-[#26606B] transition hover:border-[#C5BBA8] hover:bg-white"
                   >
                     <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
                   </a>
@@ -941,7 +941,7 @@ export default function OrganizationActivitiesSection({
     <section>
       <div
         className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
-        style={{ backgroundColor: "#EFE6F8" }}
+        style={{ backgroundColor: "#EBDFE6" }}
       >
         <div className="flex items-center gap-2">
           <HandDrawnIcon name="calendar" className="h-5 w-5" />
@@ -984,7 +984,7 @@ export default function OrganizationActivitiesSection({
               )}
               <span
                 className={`tabular-nums ${
-                  selected ? "text-[#F6B346]" : "text-[#8A8494]"
+                  selected ? "text-[#F5A92E]" : "text-[#8A8494]"
                 }`}
               >
                 {tab.cards.length}
@@ -1009,7 +1009,7 @@ export default function OrganizationActivitiesSection({
           {afterschool.length > 0 && activeTab.id === "afterschool" && (
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] transition-colors hover:text-[#9B6512]"
             >
               <span>
                 View all {afterschool.length} afterschool program
@@ -1042,7 +1042,7 @@ export default function OrganizationActivitiesSection({
                     <button
                       type="button"
                       onClick={() => setAges([])}
-                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                      className="text-xs font-semibold text-[#9B6512] hover:underline"
                     >
                       Clear
                     </button>
@@ -1087,7 +1087,7 @@ export default function OrganizationActivitiesSection({
                     <button
                       type="button"
                       onClick={() => setDays([])}
-                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                      className="text-xs font-semibold text-[#9B6512] hover:underline"
                     >
                       Clear
                     </button>
@@ -1132,7 +1132,7 @@ export default function OrganizationActivitiesSection({
                     <button
                       type="button"
                       onClick={() => setStartTimes([])}
-                      className="text-xs font-semibold text-[#B86E08] hover:underline"
+                      className="text-xs font-semibold text-[#9B6512] hover:underline"
                     >
                       Clear
                     </button>
@@ -1187,7 +1187,7 @@ export default function OrganizationActivitiesSection({
                       <button
                         type="button"
                         onClick={() => setCategories([])}
-                        className="text-xs font-semibold text-[#B86E08] hover:underline"
+                        className="text-xs font-semibold text-[#9B6512] hover:underline"
                       >
                         Clear
                       </button>
@@ -1268,7 +1268,7 @@ export default function OrganizationActivitiesSection({
           <div className="mt-4">
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#1D2B4B] transition-colors hover:text-[#9B6512]"
             >
               <span>
                 View all {afterschool.length} afterschool program
