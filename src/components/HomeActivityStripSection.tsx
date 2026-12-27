@@ -170,7 +170,7 @@ export default function HomeActivityStripSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
         >
           {title}
         </h2>
@@ -184,7 +184,7 @@ export default function HomeActivityStripSection({
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+        <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           {emptyLabel}
         </p>
       ) : (
@@ -227,7 +227,7 @@ export default function HomeActivityStripSection({
                 >
                   <Link
                     href={href}
-                    className="flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
+                    className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                       {topImage.src && topImage.fit === "cover" ? (
@@ -290,10 +290,10 @@ export default function HomeActivityStripSection({
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-[14px] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)] transition hover:border-[#D6CBB8] hover:shadow-[0_8px_22px_rgba(29,43,75,0.08)]">
+                <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)] transition hover:shadow-[0_8px_22px_rgba(29,43,75,0.08)]">
                   <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4 sm:px-5">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-[#E5DFD5] bg-white">
+                      <div className="sketch-logo-box flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden bg-white">
                         <OrgLogoMark
                           src={logoSrc}
                           alt={org ? `${org} logo` : "Organization logo"}
@@ -355,7 +355,7 @@ export default function HomeActivityStripSection({
                       )}
                     </div>
 
-                    <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 border-t border-[#EEE9E1] pt-3">
+                    <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 sketch-border-t pt-3">
                       <p
                         title={price}
                         className="min-w-0 flex-1 truncate text-[11.5px] font-bold leading-snug text-[#1D2B4B]"

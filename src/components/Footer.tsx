@@ -3,25 +3,20 @@ import { FEEDBACK_FORM_URL } from "@/lib/constants";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-[#E8E1D5] bg-[#FAF7F2] text-[#6B6578] md:mt-20">
+    <footer className="mt-16 sketch-border-t-storybook bg-[#FAF7F2] text-[#6B6578] md:mt-20">
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-12">
         <div
-          className="relative overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white p-5 shadow-[0_8px_28px_rgba(29,43,75,0.06)] sm:p-6 md:rounded-3xl md:px-8 md:py-7"
+          className="sketch-card-storybook overflow-hidden bg-white p-5 shadow-[0_8px_28px_rgba(29,43,75,0.06)] sm:p-6 md:px-8 md:py-7"
           style={{
             backgroundImage:
               "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(246, 179, 70, 0.16), transparent 62%)",
           }}
         >
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F6B346] via-[#F6B346]/70 to-[#1D2B4B]/20"
-          />
-
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <div className="flex items-start gap-3.5 sm:gap-4">
               <div
                 aria-hidden
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#F6B346]/45 bg-[#FFF6E5] text-[#1D2B4B] sm:h-12 sm:w-12"
+                className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center bg-[#FFF6E5] text-[#1D2B4B] sm:h-12 sm:w-12"
               >
                 <HandDrawnIcon name="speech-bubble" className="h-5 w-5 shrink-0" />
               </div>
@@ -56,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[#E8E1D5] pt-7">
+        <div className="mt-8 sketch-border-t pt-7">
           <div className="max-w-3xl space-y-2">
             <p className="font-heading text-sm font-bold tracking-tight text-[#1D2B4B]">
               Little City Life
@@ -72,7 +67,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-[#E8E1D5]/80 pt-5 text-xs text-[#6B6578]/90 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 sketch-border-t pt-5 text-xs text-[#6B6578]/90 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Little City Life. All rights reserved.
           </p>

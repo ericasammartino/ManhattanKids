@@ -20,7 +20,7 @@ export default function AboutPage() {
       </p>
       <h1
         id="my-story"
-        className="mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl"
+        className="sketch-underline mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl"
       >
         My story
       </h1>

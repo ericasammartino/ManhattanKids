@@ -195,7 +195,7 @@ export default function OrganizationsDirectory({
     <div>
       <section ref={rootRef} aria-label={searchAriaLabel} className="mt-6">
         <form
-          className="rounded-[1.75rem] border border-[#E7E1D6] bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
+          className="sketch-card-storybook bg-[#FBF8F3] p-3 shadow-[0_10px_30px_rgba(41,35,54,0.04)] sm:p-4"
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
@@ -206,7 +206,7 @@ export default function OrganizationsDirectory({
           <label className="sr-only" htmlFor={`${baseId}-search`}>
             {searchAriaLabel}
           </label>
-          <div className="flex flex-col gap-2 rounded-[1.5rem] border border-[#EAE1D4] bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:rounded-full sm:py-1.5 sm:pl-4 sm:pr-1.5">
+          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 shadow-[0_4px_14px_rgba(41,35,54,0.04)] sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
             <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -244,7 +244,7 @@ export default function OrganizationsDirectory({
             ) : (
               <button
                 type="submit"
-                className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#FFCE14] bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+                className="sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
               >
                 Search
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -489,7 +489,7 @@ export default function OrganizationsDirectory({
               <Link
                 key={org.slug}
                 href={`/organizations/${org.slug}`}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#E8E1D5] bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#D5C8B3] hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
+                className="sketch-card sketch-card-hover group flex flex-col overflow-hidden bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
               >
                 {hasPhoto ? (
                   <div className="relative h-48 w-full overflow-hidden bg-[#EFE9DF]">
@@ -515,7 +515,7 @@ export default function OrganizationsDirectory({
                       )}
                     </div>
                     {org.logoUrl && (
-                      <div className="absolute bottom-3 left-3.5 flex h-11 max-w-[160px] items-center justify-center rounded-xl border border-[#E8E1D5] bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm">
+                      <div className="sketch-logo-box absolute bottom-3 left-3.5 flex h-11 max-w-[160px] items-center justify-center bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm">
                         <OrgLogoMark
                           src={org.logoUrl}
                           alt={org.logoAlt ?? `${org.name} logo`}
@@ -657,7 +657,7 @@ export default function OrganizationsDirectory({
                   </div>
 
                   <div className="mt-auto pt-4">
-                    <div className="flex items-center justify-between border-t border-[#EFE9DF] pt-3 text-xs font-bold text-[#1D2B4B]">
+                    <div className="flex items-center justify-between sketch-border-t pt-3 text-xs font-bold text-[#1D2B4B]">
                       <span>View full profile</span>
                       <HandDrawnIcon
                         name="arrow-right"
@@ -699,10 +699,8 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
-          active || open
-            ? "border-[#292336]/35"
-            : "border-[#EAE1D4] hover:border-[#D3CBBE]"
+        className={`inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+          active || open ? "sketch-pill-active" : "sketch-pill"
         }`}
       >
         <span>{label}</span>
@@ -711,7 +709,7 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className={`absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border border-[#E7E1D6] bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
+          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_12px_28px_rgba(41,35,54,0.08)] ${
             menuAlign === "end" ? "right-0" : "left-0"
           }`}
         >
@@ -757,10 +755,10 @@ function ChoicePill({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+      className={`px-2.5 py-1 text-xs font-bold ${
         active
-          ? "border-[#292336] bg-[#292336] text-white"
-          : "border-[#EAE1D4] bg-[#FBF8F3] text-[#292336]"
+          ? "sketch-pill-active bg-[#292336] text-white"
+          : "sketch-pill bg-[#FBF8F3] text-[#292336]"
       }`}
     >
       {children}

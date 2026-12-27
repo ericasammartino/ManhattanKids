@@ -33,7 +33,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
   return (
     <Link
       href={`/organizations/${org.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#E8E1D5] bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:border-[#D5C8B3] hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
+      className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
     >
       {hasPhoto ? (
         <div className="relative h-40 w-full overflow-hidden bg-[#EFE9DF]">
@@ -51,8 +51,8 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
           </div>
         </div>
       ) : (
-        <div className="relative flex h-28 items-center justify-center border-b border-[#EFE9DF] bg-[#FAF7F2] px-4">
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#E8E1D5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
+        <div className="relative flex h-28 items-center justify-center sketch-border-b bg-[#FAF7F2] px-4">
+          <span className="sketch-pill absolute left-3 top-3 inline-flex items-center gap-1 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B]">
             Place
           </span>
           {org.logoUrl ? (

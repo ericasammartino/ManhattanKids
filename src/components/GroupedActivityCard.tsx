@@ -205,12 +205,12 @@ export default function GroupedActivityCard({
       shortDateRange(dateRange) || seasonBadge || daySummary;
     const description = activity["Description"]?.trim() || "";
     return (
-      <article className="open-class-card flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#E8E2D8] bg-white shadow-[0_12px_32px_rgba(29,43,75,0.08)] xl:col-span-2">
+      <article className="open-class-card sketch-card-storybook flex h-full flex-col overflow-hidden bg-white shadow-[0_12px_32px_rgba(29,43,75,0.08)] xl:col-span-2">
         <div className="open-class-card__header relative flex flex-1 flex-col gap-3.5 p-4 sm:gap-4 sm:p-5">
           {/* Header: mobile = [logo | pill + title] then full-width description; sm+ = logo | divider | pill + title + description */}
           <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 sm:grid-cols-[144px_1px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:items-stretch sm:gap-x-4 sm:gap-y-0">
             <div className="flex w-[88px] flex-shrink-0 flex-col items-center justify-center sm:row-span-2 sm:w-[144px]">
-              <div className="flex h-[64px] w-full items-center justify-center overflow-hidden rounded-xl border border-[#E5DFD5] bg-white px-2 py-1.5 sm:h-[100px] sm:px-2.5 sm:py-2">
+              <div className="sketch-logo-box flex h-[64px] w-full items-center justify-center overflow-hidden bg-white px-2 py-1.5 sm:h-[100px] sm:px-2.5 sm:py-2">
                 <OrgLogoMark
                   src={imgSrc}
                   alt={provider || activity["Activity Name"]}
@@ -399,7 +399,7 @@ export default function GroupedActivityCard({
           <button
             type="button"
             onClick={toggleExpanded}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E8E2D8] text-[#6B6578] transition-colors hover:bg-[#FFF6F0]"
+            className="sketch-pill flex h-8 w-8 items-center justify-center text-[#6B6578] transition-colors hover:bg-[#FFF6F0]"
             aria-label="Collapse class times"
           >
             <ChevronDown className="h-4 w-4 rotate-180" />
@@ -410,11 +410,11 @@ export default function GroupedActivityCard({
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[14px] border border-[#E8E4DC] bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)]">
+    <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)]">
       <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4 sm:px-5">
         {/* Header: logo | title + org */}
         <div className="flex items-start gap-3">
-          <div className="flex h-[68px] w-[68px] flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5DFD5] bg-white sm:h-[76px] sm:w-[76px]">
+          <div className="sketch-logo-box flex h-[68px] w-[68px] flex-shrink-0 items-center justify-center overflow-hidden bg-white sm:h-[76px] sm:w-[76px]">
             <OrgLogoMark
               src={imgSrc}
               alt={provider || activity["Activity Name"]}
@@ -555,7 +555,7 @@ export default function GroupedActivityCard({
         </div>
 
         {/* Footer: price / frequency | View class times */}
-        <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 border-t border-[#EEE9E1] pt-3">
+        <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 sketch-border-t pt-3">
           <p
             title={priceLabel}
             className="min-w-0 flex-1 truncate whitespace-nowrap text-[11.5px] font-bold leading-none text-[#1D2B4B] sm:text-[12px]"

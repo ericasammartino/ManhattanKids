@@ -241,7 +241,7 @@ export default function HomeWeekList({
           ) : (
             <h2
               id={headingId}
-              className="font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+              className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
             >
               {heading}
             </h2>
@@ -282,10 +282,10 @@ export default function HomeWeekList({
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedSortKey(chip.sortKey)}
-              className={`shrink-0 rounded-full border px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
+              className={`shrink-0 px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
                 active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+                  ? "sketch-pill-active bg-[#1D2B4B] text-white"
+                  : "sketch-pill bg-white text-[#1D2B4B]"
               }`}
             >
               {dayPillLabel(chip.sortKey, isToday)}
@@ -311,10 +311,10 @@ export default function HomeWeekList({
                 onClick={() =>
                   setKind((current) => (current === option.id ? null : option.id))
                 }
-                className={`rounded-full border px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
+                className={`px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
                   active
-                    ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                    : "border-[#E5E7EB] bg-white text-[#1D2B4B] hover:border-[#D6CBB8]"
+                    ? "sketch-pill-active bg-[#1D2B4B] text-white"
+                    : "sketch-pill bg-white text-[#1D2B4B]"
                 }`}
               >
                 {option.label}
@@ -325,7 +325,7 @@ export default function HomeWeekList({
       ) : null}
 
       {dayGroups.length === 0 || (visibleTimed.length === 0 && visibleAllDay.length === 0) ? (
-        <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+        <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No upcoming listings on {activeDayAria}. Try another day or browse all
           activities.
         </p>
@@ -409,7 +409,7 @@ function WeekGroupSection({
         {title}
       </h3>
       <ul
-        className="divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white"
+        className="sketch-card sketch-divide-y overflow-hidden bg-white"
         aria-label={`${title} listings on ${activeDayAria}`}
       >
           {groups.map((group, index) => {
@@ -445,7 +445,7 @@ function WeekGroupSection({
                 <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5.25rem] sm:text-[13px]">
                   {timeLabel}
                 </p>
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
+                <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
                   <OrgLogoMark
                     src={src}
                     alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}

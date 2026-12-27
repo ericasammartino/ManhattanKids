@@ -41,7 +41,7 @@ export default function DayGroupedListings({
 
   if (groups.length === 0) {
     return (
-      <p className="mt-5 rounded-2xl border border-dashed border-[#E8E1D5] bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+      <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
         {emptyLabel}
       </p>
     );
@@ -59,7 +59,7 @@ export default function DayGroupedListings({
             >
               {heading}
             </h2>
-            <ul className="mt-3 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white">
+            <ul className="sketch-card sketch-divide-y mt-3 overflow-hidden bg-white">
               {group.events.map((item) => {
                 const passed = listingHasPassed(item, clock);
                 return (
@@ -75,7 +75,7 @@ export default function DayGroupedListings({
                       <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
                         {formatListingTimeRange(item)}
                       </p>
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EFE9DF] bg-[#FAF7F2]">
+                      <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
                         <OrgLogoMark
                           src={item.logoUrl}
                           alt={
