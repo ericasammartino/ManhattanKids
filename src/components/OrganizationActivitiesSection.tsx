@@ -18,6 +18,8 @@ import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
 import {
+  closedCardStartTimeSummary,
+  collectSessionDays,
   earliestSessionSortKey,
   formatPriceWithFrequency,
   minPriceAmount,
@@ -25,10 +27,12 @@ import {
 } from "@/lib/session-display";
 import {
   DAYS_OF_WEEK,
+  formatDayRange,
+  normalizePrimaryCategory,
   sessionRunsOnDay,
   type DayOfWeek,
 } from "@/lib/taxonomy";
-import type { EnrichedActivity } from "@/types";
+import type { EnrichedActivity, Session } from "@/types";
 
 interface Props {
   organizationName: string;
@@ -417,48 +421,211 @@ function buildTabs(
   return tabs;
 }
 
-function ProgramTypeIconBadge({
-  activityType,
-}: {
-  activityType: string | null | undefined;
-}) {
-  const lower = (activityType ?? "").toLowerCase();
-  let icon: HandDrawnIconName = "star";
-  let wash = "#EBDFE6";
-  if (lower.includes("camp")) {
-    icon = "flag";
-    wash = "#E6EDD4";
-  } else if (lower.includes("birthday")) {
-    icon = "cake";
-    wash = "#F6DEDC";
-  } else if (lower.includes("open play") || lower.includes("play")) {
-    icon = "smiley";
-    wash = "#DCEDEB";
-  } else if (lower.includes("event")) {
-    icon = "calendar";
-    wash = "#FEF3CA";
-  } else if (lower.includes("class") || lower.includes("lesson")) {
-    icon = "star";
-    wash = "#EBDFE6";
-  } else if (lower.includes("afterschool") || lower.includes("program")) {
-    icon = "wand";
-    wash = "#D5EFE8";
+interface ProgramCardTheme {
+  label: string;
+  stripe: string;
+  pillBg: string;
+  pillText: string;
+  linkText: string;
+  icon: HandDrawnIconName;
+}
+
+function programCardTheme(activityType: string | null | undefined): ProgramCardTheme {
+  const trimmed = activityType?.trim() || "";
+  const lower = trimmed.toLowerCase();
+
+  if (lower.includes("school break") || lower.includes("holiday camp")) {
+    return {
+      label: "School break camp",
+      stripe: "#FFC7A4",
+      pillBg: "#FEE0CC",
+      pillText: "#973600",
+      linkText: "#973600",
+      icon: "flag",
+    };
   }
+  if (lower.includes("summer camp")) {
+    return {
+      label: "Summer camp",
+      stripe: "#7FD6B8",
+      pillBg: "#D5EFE8",
+      pillText: "#216B61",
+      linkText: "#216B61",
+      icon: "sun",
+    };
+  }
+  if (lower.includes("camp")) {
+    return {
+      label: trimmed || "Camp",
+      stripe: "#7FD6B8",
+      pillBg: "#D5EFE8",
+      pillText: "#216B61",
+      linkText: "#216B61",
+      icon: "flag",
+    };
+  }
+  if (lower.includes("birthday")) {
+    return {
+      label: "Birthday party",
+      stripe: "#EAAFB1",
+      pillBg: "#F4D5D4",
+      pillText: "#964043",
+      linkText: "#964043",
+      icon: "cake",
+    };
+  }
+  if (lower.includes("afterschool")) {
+    return {
+      label: "Afterschool",
+      stripe: "#B4CE84",
+      pillBg: "#DFE8C9",
+      pillText: "#496421",
+      linkText: "#496421",
+      icon: "wand",
+    };
+  }
+  if (lower.includes("open play") || lower.includes("playspace")) {
+    return {
+      label: "Open play",
+      stripe: "#99D1D5",
+      pillBg: "#D6E8E8",
+      pillText: "#26606B",
+      linkText: "#26606B",
+      icon: "smiley",
+    };
+  }
+  if (lower.includes("drop-in") || lower.includes("drop in")) {
+    return {
+      label: "Drop-in class",
+      stripe: "#99D1D5",
+      pillBg: "#D6E8E8",
+      pillText: "#26606B",
+      linkText: "#26606B",
+      icon: "smiley",
+    };
+  }
+  if (
+    lower.includes("event") ||
+    lower.includes("workshop") ||
+    lower.includes("performance") ||
+    lower.includes("exhibit")
+  ) {
+    return {
+      label: trimmed || "Event",
+      stripe: "#F5C76A",
+      pillBg: "#FEF3C8",
+      pillText: "#885A13",
+      linkText: "#885A13",
+      icon: "calendar",
+    };
+  }
+  if (lower.includes("team") || lower.includes("league")) {
+    return {
+      label: "Team / League",
+      stripe: "#99C9D1",
+      pillBg: "#D6E8E8",
+      pillText: "#26606B",
+      linkText: "#26606B",
+      icon: "flag",
+    };
+  }
+  if (lower.includes("private")) {
+    return {
+      label: "Private lesson",
+      stripe: "#D1B5BC",
+      pillBg: "#E9DEDD",
+      pillText: "#65424A",
+      linkText: "#65424A",
+      icon: "star",
+    };
+  }
+  if (lower === "class" || lower === "classes" || lower.includes("weekly")) {
+    return {
+      label: "Weekly class",
+      stripe: "#C9A7CE",
+      pillBg: "#E8DBE4",
+      pillText: "#632668",
+      linkText: "#632668",
+      icon: "star",
+    };
+  }
+  return {
+    label: trimmed || "Program",
+    stripe: "#C9A7CE",
+    pillBg: "#E8DBE4",
+    pillText: "#632668",
+    linkText: "#632668",
+    icon: "star",
+  };
+}
+
+/**
+ * Compact schedule line for program cards: prefers concrete dates + time
+ * (e.g. "Jan 18 – Mar 26 · 9am"), falling back to recurring days + start time
+ * (e.g. "Wednesdays · 5pm" or "Mon–Fri").
+ */
+function programCardScheduleLabel(sessions: Session[]): string | null {
+  const dated = programCardDateLabel(sessions);
+  if (dated) return dated;
+
+  const days = collectSessionDays(sessions);
+  const { singleStartTime } = closedCardStartTimeSummary(sessions);
+  if (days.length === 1) {
+    const pluralDay = `${days[0]}s`;
+    return singleStartTime ? `${pluralDay} · ${singleStartTime}` : pluralDay;
+  }
+  const dayRange = formatDayRange(days);
+  if (dayRange) {
+    return singleStartTime ? `${dayRange} · ${singleStartTime}` : dayRange;
+  }
+  return singleStartTime;
+}
+
+function splitPriceParts(raw: string): { main: string; unit: string | null } {
+  const slashIdx = raw.indexOf("/");
+  if (slashIdx <= 0) return { main: raw, unit: null };
+  return {
+    main: raw.slice(0, slashIdx).trim(),
+    unit: `/${raw.slice(slashIdx + 1).trim()}`,
+  };
+}
+
+function ProgramPriceLabel({ priceLabel }: { priceLabel: string }) {
+  if (priceLabel === "Pricing varies") {
+    return (
+      <span className="text-[12.5px] font-semibold text-[#6B6578]">
+        See pricing
+      </span>
+    );
+  }
+  const { main, unit } = splitPriceParts(priceLabel);
   return (
-    <span
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
-      style={{ backgroundColor: wash }}
-      aria-hidden
-    >
-      <HandDrawnIcon name={icon} className="h-5 w-5" />
+    <span className="text-[14px] font-extrabold text-[#1D2B4B]">
+      {main}
+      {unit && (
+        <span className="ml-0.5 text-[12px] font-medium text-[#6B6578]">
+          {unit}
+        </span>
+      )}
     </span>
   );
 }
 
-function CardShell({ children }: { children: ReactNode }) {
+function CardShell({
+  stripe,
+  children,
+}: {
+  stripe: string;
+  children: ReactNode;
+}) {
   return (
-    <article className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white p-4 transition">
-      {children}
+    <article className="sketch-card sketch-card-hover group relative flex h-full flex-col overflow-hidden bg-white transition">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-0 w-[5px]"
+        style={{ backgroundColor: stripe }}
+      />
+      <div className="flex flex-1 flex-col py-4 pl-5 pr-4">{children}</div>
     </article>
   );
 }
@@ -470,47 +637,77 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
   );
   const href = `/activities/${activity["Activity ID"]}`;
   const priceLabel = formatActivityPrice(activity);
-  const dateLabel = programCardDateLabel(activity.sessions ?? []);
+  const scheduleLabel = programCardScheduleLabel(activity.sessions ?? []);
+  const theme = programCardTheme(activity["Activity Type"]);
+  const primaryCategory = normalizePrimaryCategory(
+    activity["Primary Category"]
+  );
 
   return (
-    <CardShell>
-      <div className="flex items-start gap-3">
-        <ProgramTypeIconBadge activityType={activity["Activity Type"]} />
-        <div className="min-w-0 flex-1">
-          {dateLabel && (
-            <p className="text-[12px] font-bold tracking-wide text-[#9B6512]">
-              {dateLabel}
-            </p>
-          )}
-          <h3
-            className={`font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B] ${
-              dateLabel ? "mt-1" : ""
-            }`}
+    <CardShell stripe={theme.stripe}>
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+            style={{
+              backgroundColor: theme.pillBg,
+              color: theme.pillText,
+            }}
           >
-            <Link href={href} className="transition-colors hover:text-[#9B6512]">
-              {activity["Activity Name"]}
-            </Link>
-          </h3>
-        </div>
-      </div>
-
-      <div className="mt-auto flex items-end justify-between gap-2 pt-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
-            {ageLabel}
+            {theme.label}
           </span>
-          {priceLabel !== "Pricing varies" && (
-            <span className="text-[11px] font-semibold text-[#1D2B4B]">
-              {priceLabel}
+          {primaryCategory && (
+            <span className="text-[11px] font-semibold text-[#6B6578]">
+              {primaryCategory}
             </span>
           )}
         </div>
+        <span
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+          style={{ backgroundColor: theme.pillBg }}
+          aria-hidden
+        >
+          <HandDrawnIcon name={theme.icon} className="h-4 w-4" />
+        </span>
+      </div>
+
+      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#1D2B4B]">
         <Link
           href={href}
-          aria-label={`View ${activity["Activity Name"]}`}
-          className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#1D2B4B] text-white transition hover:bg-[#273A63]"
+          className="transition-colors hover:text-[#9B6512] hover:underline"
         >
-          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" inverted />
+          {activity["Activity Name"]}
+        </Link>
+      </h3>
+
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#5A5466]">
+        {scheduleLabel && (
+          <span className="inline-flex items-center gap-1.5">
+            <HandDrawnIcon
+              name="calendar"
+              className="h-3.5 w-3.5 shrink-0 opacity-80"
+            />
+            <span>{scheduleLabel}</span>
+          </span>
+        )}
+        <span className="inline-flex items-center gap-1.5">
+          <HandDrawnIcon
+            name="person"
+            className="h-3.5 w-3.5 shrink-0 opacity-80"
+          />
+          <span>{ageLabel}</span>
+        </span>
+      </div>
+
+      <div className="mt-auto flex items-baseline justify-between gap-3 pt-3.5">
+        <ProgramPriceLabel priceLabel={priceLabel} />
+        <Link
+          href={href}
+          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold transition-opacity hover:opacity-80 hover:underline"
+          style={{ color: theme.linkText }}
+        >
+          <span>View details</span>
+          <span aria-hidden>→</span>
         </Link>
       </div>
     </CardShell>
@@ -519,53 +716,81 @@ function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
 
 function CampTypeCard({ group }: { group: CampTypeGroup }) {
   const [expanded, setExpanded] = useState(false);
-  const dateLabel = programCardDateLabel(
+  const scheduleLabel = programCardScheduleLabel(
     group.activities.flatMap((activity) => activity.sessions ?? [])
+  );
+  const theme = programCardTheme(
+    group.activities[0]?.["Activity Type"] ?? "Camp"
+  );
+  const primaryCategory = normalizePrimaryCategory(
+    group.activities[0]?.["Primary Category"]
   );
 
   return (
-    <CardShell>
-      <div className="flex items-start gap-3">
-        <ProgramTypeIconBadge activityType="Camp" />
-        <div className="min-w-0 flex-1">
-          {dateLabel && (
-            <p className="text-[12px] font-bold tracking-wide text-[#9B6512]">
-              {dateLabel}
-            </p>
-          )}
-          <h3
-            className={`font-heading text-[15px] font-extrabold leading-snug text-[#1D2B4B] ${
-              dateLabel ? "mt-1" : ""
-            }`}
+    <CardShell stripe={theme.stripe}>
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+            style={{
+              backgroundColor: theme.pillBg,
+              color: theme.pillText,
+            }}
           >
-            {group.typeName}
-          </h3>
+            {theme.label}
+          </span>
+          {primaryCategory && (
+            <span className="text-[11px] font-semibold text-[#6B6578]">
+              {primaryCategory}
+            </span>
+          )}
         </div>
+        <span
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+          style={{ backgroundColor: theme.pillBg }}
+          aria-hidden
+        >
+          <HandDrawnIcon name={theme.icon} className="h-4 w-4" />
+        </span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex rounded-full border border-[#E8E1D5] bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-bold text-[#5A5466]">
-          {group.ageLabel}
+      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#1D2B4B]">
+        {group.typeName}
+      </h3>
+
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#5A5466]">
+        {scheduleLabel && (
+          <span className="inline-flex items-center gap-1.5">
+            <HandDrawnIcon
+              name="calendar"
+              className="h-3.5 w-3.5 shrink-0 opacity-80"
+            />
+            <span>{scheduleLabel}</span>
+          </span>
+        )}
+        <span className="inline-flex items-center gap-1.5">
+          <HandDrawnIcon
+            name="person"
+            className="h-3.5 w-3.5 shrink-0 opacity-80"
+          />
+          <span>{group.ageLabel}</span>
         </span>
-        <span className="text-[11px] font-semibold text-[#1D2B4B]">
-          {group.priceSummary}
-        </span>
-        <span className="text-[11px] font-semibold text-[#8A8494]">
-          · {group.variants.length} schedule
+        <span className="text-[12px] font-semibold text-[#6B6578]">
+          {group.variants.length} schedule
           {group.variants.length === 1 ? "" : "s"}
         </span>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-auto flex items-baseline justify-between gap-3 pt-3.5">
+        <ProgramPriceLabel priceLabel={group.priceSummary} />
         <button
           type="button"
           onClick={() => setExpanded((value) => !value)}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#26606B] transition-colors hover:text-[#1D2B4B] hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold transition-opacity hover:opacity-80 hover:underline"
+          style={{ color: theme.linkText }}
           aria-expanded={expanded}
         >
-          <span>
-            {expanded ? "Hide" : "View"} schedules &amp; costs
-          </span>
+          <span>{expanded ? "Hide schedules" : "View schedules"}</span>
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform ${
               expanded ? "rotate-180" : ""
@@ -966,10 +1191,10 @@ export default function OrganizationActivitiesSection({
               role="tab"
               aria-selected={selected}
               onClick={() => handleSelectTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold transition ${
                 selected
-                  ? "bg-[#1D2B4B] text-white"
-                  : "border border-[#E8E1D5] bg-white text-[#1D2B4B] hover:border-[#D0C5B2]"
+                  ? "rounded-full bg-[#1D2B4B] text-white"
+                  : "sketch-pill bg-white text-[#1D2B4B] hover:bg-[#FAF7F2]"
               }`}
             >
               <span>{tab.label}</span>
@@ -1247,7 +1472,7 @@ export default function OrganizationActivitiesSection({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {filteredCards.map((card) =>
               card.kind === "camp-group" ? (
                 <CampTypeCard
