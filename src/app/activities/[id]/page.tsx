@@ -15,6 +15,7 @@ import {
 import {
   getCategoryPillStyle,
   normalizePrimaryCategory,
+  splitSubcategories,
 } from "@/lib/taxonomy";
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
@@ -147,10 +148,31 @@ export default async function ActivityDetailPage({ params }: Props) {
   });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
+  const heroPrimaryUrl = isDropIn ? visitUrl : model.signUpUrl;
+  const heroPrimaryLabel = isDropIn ? "Plan your visit" : "Sign up";
   const orgHref =
     ORGANIZATION_PAGES_ENABLED && organizationProfile
       ? `/organizations/${organizationProfile.slug}`
       : null;
+  const categoryLeadWord = category.toLowerCase().split(/[\s&]+/)[0] ?? "";
+  const firstSubcategory =
+    splitSubcategories(activity["Subcategory"]).find((sub) => {
+      const lower = sub.toLowerCase();
+      if (lower === category.toLowerCase()) return false;
+      if (categoryLeadWord.length >= 4 && lower.startsWith(categoryLeadWord)) {
+        return false;
+      }
+      return true;
+    }) ?? null;
+  const eyebrowSecond =
+    firstSubcategory ??
+    (activity["Activity Type"]?.trim() &&
+    activity["Activity Type"].trim().toLowerCase() !== category.toLowerCase()
+      ? activity["Activity Type"].trim()
+      : null);
+  const eyebrowParts = [category || null, eyebrowSecond].filter(
+    (part): part is string => Boolean(part)
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5 md:px-6 md:py-9">
@@ -162,67 +184,106 @@ export default async function ActivityDetailPage({ params }: Props) {
         Back to results
       </BackNavLink>
 
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
-          <h1 className="text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
-            {activity["Activity Name"]}
-          </h1>
-          {(orgName || locationMetaParts.length > 0) && (
-            <p className="mt-2 text-sm text-[#6B6578]">
-              {orgHref ? (
-                <Link
-                  href={orgHref}
-                  className="font-medium text-[#292336] hover:underline"
-                >
-                  {orgName}
-                </Link>
-              ) : (
-                orgName
-              )}
-              {orgName && locationMetaParts.length > 0 ? " · " : null}
-              {locationMetaParts.join(" · ")}
-            </p>
-          )}
-          {description && (
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#4C4658]">
-              {description}
-            </p>
-          )}
-        </div>
+      <header className="rounded-3xl border border-[#EAE1D4]/70 bg-white p-5 sm:p-7 lg:p-8">
+        <div className="grid items-center gap-6 md:grid-cols-2 lg:gap-10">
+          <div>
+            {eyebrowParts.length > 0 && (
+              <p className="text-[11px] font-bold uppercase tracking-[0.11em] text-[#6B6578]">
+                {eyebrowParts.join(" · ")}
+              </p>
+            )}
+            <h1 className="mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.25rem]">
+              {activity["Activity Name"]}
+            </h1>
+            {(orgName || locationMetaParts.length > 0) && (
+              <p className="mt-2 text-sm text-[#6B6578]">
+                {orgHref ? (
+                  <Link
+                    href={orgHref}
+                    className="font-medium text-[#292336] hover:underline"
+                  >
+                    {orgName}
+                  </Link>
+                ) : (
+                  orgName
+                )}
+                {orgName && locationMetaParts.length > 0 ? " · " : null}
+                {locationMetaParts.map((part, idx) => (
+                  <span key={part} className="whitespace-nowrap">
+                    {idx > 0 ? " · " : null}
+                    {part}
+                  </span>
+                ))}
+              </p>
+            )}
+            {description && (
+              <p className="mt-4 text-[15px] leading-relaxed text-[#4C4658]">
+                {description}
+              </p>
+            )}
+            {(heroPrimaryUrl || orgHref) && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {heroPrimaryUrl && (
+                  <a
+                    href={heroPrimaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
+                  >
+                    <span>{heroPrimaryLabel}</span>
+                    <HandDrawnIcon
+                      name="external-link"
+                      className="h-4 w-4"
+                      inverted
+                    />
+                  </a>
+                )}
+                {orgHref && (
+                  <Link
+                    href={orgHref}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] hover:text-[#292336]"
+                  >
+                    View organization
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
 
-        <div
-          className="relative mx-auto h-52 w-full max-w-[320px] overflow-hidden rounded-[32px] md:h-56"
-          style={{ backgroundColor: pillStyle.background }}
-        >
-          {showPhoto ? (
-            <OrgLogoMark
-              src={photoSrc}
-              alt={photoAlt}
-              isLogo={false}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <>
-              <ActivityCategoryArt
-                category={category}
-                className="h-full w-full"
+          <div
+            className="relative h-56 w-full overflow-hidden rounded-2xl sm:h-64 md:h-72"
+            style={{ backgroundColor: pillStyle.background }}
+          >
+            {showPhoto ? (
+              <OrgLogoMark
+                src={photoSrc}
+                alt={photoAlt}
+                isLogo={false}
+                className="h-full w-full object-cover"
               />
-              {(imgSrc || textFallback) && (
-                <div className="absolute bottom-3 left-3 rounded-2xl bg-white/90 px-2.5 py-2">
-                  <OrgLogoMark
-                    src={imgSrc}
-                    alt={orgName ?? activity["Activity Name"]}
-                    textFallback={textFallback}
-                    isLogo={isLogo}
-                    className="h-9 w-auto max-w-[140px] object-contain"
-                    textClassName="text-xs"
-                  />
-                </div>
-              )}
-            </>
-          )}
+            ) : (
+              <>
+                <ActivityCategoryArt
+                  category={category}
+                  className="h-full w-full"
+                />
+                {(imgSrc || textFallback) && (
+                  <div className="absolute bottom-3 left-3 rounded-2xl bg-white/90 px-2.5 py-2">
+                    <OrgLogoMark
+                      src={imgSrc}
+                      alt={orgName ?? activity["Activity Name"]}
+                      textFallback={textFallback}
+                      isLogo={isLogo}
+                      className="h-9 w-auto max-w-[140px] object-contain"
+                      textClassName="text-xs"
+                    />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      </header>
 
       {model.facts.length > 0 && (
         <section className="mt-10">
