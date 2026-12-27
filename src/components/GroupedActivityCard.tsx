@@ -205,7 +205,7 @@ export default function GroupedActivityCard({
       shortDateRange(dateRange) || seasonBadge || daySummary;
     const description = activity["Description"]?.trim() || "";
     return (
-      <article className="open-class-card sketch-card-storybook flex h-full flex-col overflow-hidden bg-white shadow-[0_12px_32px_rgba(29,43,75,0.08)] xl:col-span-2">
+      <article className="open-class-card sketch-card-storybook flex h-full flex-col overflow-hidden bg-white shadow-[0_6px_20px_rgba(120,104,84,0.07)] xl:col-span-2">
         <div className="open-class-card__header relative flex flex-1 flex-col gap-3.5 p-4 sm:gap-4 sm:p-5">
           {/* Header: mobile = [logo | pill + title] then full-width description; sm+ = logo | divider | pill + title + description */}
           <div className="relative z-[1] grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2.5 sm:grid-cols-[144px_1px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:items-stretch sm:gap-x-4 sm:gap-y-0">
@@ -410,7 +410,7 @@ export default function GroupedActivityCard({
   }
 
   return (
-    <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)]">
+    <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]">
       <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4 sm:px-5">
         {/* Header: logo | title + org */}
         <div className="flex items-start gap-3">

@@ -313,7 +313,7 @@ export default function UpcomingEventsSection({
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
               >
-                <article className="sketch-card sketch-card-hover group flex h-full min-h-[12.5rem] flex-col bg-white p-3 shadow-[0_2px_10px_rgba(29,43,75,0.03)] transition hover:shadow-[0_8px_22px_rgba(29,43,75,0.07)] sm:p-3.5">
+                <article className="sketch-card sketch-card-hover group flex h-full min-h-[12.5rem] flex-col bg-white p-3 transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] sm:p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="sketch-logo-box flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
                       <OrgLogoMark

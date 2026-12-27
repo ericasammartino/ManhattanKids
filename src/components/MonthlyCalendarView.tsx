@@ -163,7 +163,7 @@ export default function MonthlyCalendarView({
 
   return (
     <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
-      <div className="sketch-card-storybook bg-white p-4 shadow-[0_6px_22px_rgba(29,43,75,0.05)] sm:p-5 lg:sticky lg:top-[6.25rem]">
+      <div className="sketch-card-storybook bg-white p-4 sm:p-5 lg:sticky lg:top-[6.25rem]">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B]">
             {monthHeading(monthData.year, monthData.month)}

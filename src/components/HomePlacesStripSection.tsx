@@ -83,7 +83,7 @@ export default function HomePlacesStripSection({
             >
               <Link
                 href={href}
-                className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
+                className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                   {org.featuredImage ? (

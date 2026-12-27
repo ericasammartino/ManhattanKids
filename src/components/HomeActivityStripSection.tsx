@@ -227,7 +227,7 @@ export default function HomeActivityStripSection({
                 >
                   <Link
                     href={href}
-                    className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.05)] transition hover:shadow-[0_10px_24px_rgba(29,43,75,0.08)]"
+                    className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                       {topImage.src && topImage.fit === "cover" ? (
@@ -290,7 +290,7 @@ export default function HomeActivityStripSection({
                   animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
                 }}
               >
-                <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white shadow-[0_4px_16px_rgba(29,43,75,0.06)] transition hover:shadow-[0_8px_22px_rgba(29,43,75,0.08)]">
+                <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]">
                   <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4 sm:px-5">
                     <div className="flex items-center gap-2.5">
                       <div className="sketch-logo-box flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden bg-white">

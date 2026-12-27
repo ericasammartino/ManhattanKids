@@ -33,7 +33,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
   return (
     <Link
       href={`/organizations/${org.slug}`}
-      className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white shadow-[0_6px_24px_rgba(29,43,75,0.05)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(29,43,75,0.09)]"
+      className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(120,104,84,0.07)]"
     >
       {hasPhoto ? (
         <div className="relative h-40 w-full overflow-hidden bg-[#EFE9DF]">

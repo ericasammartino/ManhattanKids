@@ -39,7 +39,7 @@ export default function QuickShortcuts() {
               style={{ animationDelay: `${60 + i * 35}ms` }}
             >
               <span
-                className="flex h-[5.15rem] w-[5.15rem] items-center justify-center rounded-full transition group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_rgba(29,43,75,0.08)] sm:h-[5.5rem] sm:w-[5.5rem]"
+                className="flex h-[5.15rem] w-[5.15rem] items-center justify-center rounded-full transition group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_14px_rgba(120,104,84,0.07)] sm:h-[5.5rem] sm:w-[5.5rem]"
                 style={{ backgroundColor: style.bg }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
