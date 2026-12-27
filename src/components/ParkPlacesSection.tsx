@@ -22,16 +22,16 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
   return (
     <section>
       <div
-        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
-        style={{ backgroundColor: "#EBDFE6" }}
+        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-1.5"
+        style={{ backgroundColor: "#EFEBF3" }}
       >
         <div className="flex items-center gap-2">
-          <HandDrawnIcon name="pin" className="h-5 w-5" />
-          <h2 className="text-lg font-extrabold text-[#292336]">
+          <HandDrawnIcon name="pin" className="h-4 w-4 shrink-0" />
+          <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
             Places to visit
           </h2>
         </div>
-        <span className="text-xs font-bold text-[#5A5466]">
+        <span className="text-xs font-semibold text-[#5A5466]">
           {places.length} spot{places.length === 1 ? "" : "s"} in {parkName}
         </span>
       </div>
