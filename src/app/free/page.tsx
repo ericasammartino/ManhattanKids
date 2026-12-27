@@ -8,6 +8,8 @@ import { getNextOccurrenceListings } from "@/lib/upcoming-events";
 import Link from "next/link";
 import PageBackLink from "@/components/PageBackLink";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Free things to do on the Upper West Side | Little City Life",
   description:

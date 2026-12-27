@@ -14,6 +14,8 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   if (!ORGANIZATION_PAGES_ENABLED) {
     return [];

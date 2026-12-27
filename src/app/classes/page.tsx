@@ -6,6 +6,8 @@ import { ORGANIZATION_PAGES_ENABLED, REVIEWS_ENABLED } from "@/lib/feature-flags
 import { getClassOrganizations } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 
+export const revalidate = 3600;
+
 export function generateMetadata(): Metadata {
   if (!ORGANIZATION_PAGES_ENABLED) {
     return {

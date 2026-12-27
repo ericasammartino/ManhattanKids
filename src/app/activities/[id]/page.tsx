@@ -32,6 +32,8 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   const activities = getEnrichedActivities();
   return activities.map((a) => ({ id: a["Activity ID"] }));
@@ -40,8 +42,13 @@ export async function generateStaticParams() {
 function factIconName(label: string, value?: string): HandDrawnIconName {
   const key = label.toLowerCase();
   if (key.includes("age") || key.includes("best")) return "person";
-  if (key.includes("admission") || key.includes("price") || key.includes("member")) {
-    return key.includes("price") ? "cash" : "ticket";
+  if (
+    key.includes("cost") ||
+    key.includes("admission") ||
+    key.includes("price") ||
+    key.includes("member")
+  ) {
+    return /admission|member/i.test(value ?? "") ? "ticket" : "cash";
   }
   if (key.includes("sign")) return "arrow-right";
   if (key.includes("grown") || key.includes("drop")) return "smiley";
@@ -54,7 +61,12 @@ function factIconName(label: string, value?: string): HandDrawnIconName {
 function factIconWash(label: string): string {
   const key = label.toLowerCase();
   if (key.includes("age") || key.includes("best")) return "#EBDFE6";
-  if (key.includes("admission") || key.includes("price") || key.includes("member")) {
+  if (
+    key.includes("cost") ||
+    key.includes("admission") ||
+    key.includes("price") ||
+    key.includes("member")
+  ) {
     return "#FFEEAE";
   }
   if (key.includes("sign")) return "#E6EDD4";

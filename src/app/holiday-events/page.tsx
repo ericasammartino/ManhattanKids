@@ -13,6 +13,8 @@ import {
   getUpcomingListings,
 } from "@/lib/upcoming-events";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Holiday events on the Upper West Side | Little City Life",
   description:

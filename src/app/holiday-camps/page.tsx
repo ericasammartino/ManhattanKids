@@ -4,6 +4,8 @@ import { getEnrichedActivities } from "@/lib/data";
 import { isHolidayCamp } from "@/lib/home-activity-sections";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "School's closed | Little City Life",
   description:

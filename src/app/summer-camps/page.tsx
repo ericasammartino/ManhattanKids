@@ -6,6 +6,8 @@ import { toClientActivities } from "@/lib/client-catalog";
 import { getEnrichedActivities } from "@/lib/data";
 import { isSummerCampActivity } from "@/lib/summer-camps";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Summer Camps on the Upper West Side | Little City Life",
   description:
