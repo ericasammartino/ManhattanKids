@@ -4,12 +4,12 @@ import {
   getActivityById,
   getEnrichedActivities,
   resolveActivityImage,
+  resolveNeighborhood,
   safeExternalUrl,
   safeImageUrl,
 } from "@/lib/data";
 import {
   buildActivityDetailModel,
-  mapsDirectionsUrl,
   mapsEmbedUrl,
 } from "@/lib/activity-detail";
 import {
@@ -25,7 +25,6 @@ import HandDrawnIcon, {
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
 import OrgLogoMark from "@/components/OrgLogoMark";
-import SharePageButton from "@/components/SharePageButton";
 import ActivityDateList from "@/components/ActivityDateList";
 import ActivityCategoryArt from "@/components/ActivityCategoryArt";
 
@@ -114,7 +113,19 @@ export default async function ActivityDetailPage({ params }: Props) {
     activity.location?.["Cross Streets"] ??
     organizationProfile?.crossStreets ??
     null;
-  const directionsUrl = mapsDirectionsUrl(activity);
+  const neighborhood =
+    resolveNeighborhood(activity.location) ??
+    organizationProfile?.neighborhood ??
+    null;
+  const locationMetaParts = [crossStreets, neighborhood].filter(
+    (part): part is string => Boolean(part)
+  );
+  const sessionDescription =
+    activity.sessions
+      ?.map((session) => session["Description"]?.trim())
+      .find((value): value is string => Boolean(value)) ?? null;
+  const description =
+    sessionDescription ?? activity["Description"]?.trim() ?? null;
   const mapEmbedUrl = mapsEmbedUrl(activity, {
     address: organizationProfile?.address,
     neighborhood: organizationProfile?.neighborhood,
@@ -144,7 +155,7 @@ export default async function ActivityDetailPage({ params }: Props) {
           <h1 className="text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
             {activity["Activity Name"]}
           </h1>
-          {(orgName || crossStreets) && (
+          {(orgName || locationMetaParts.length > 0) && (
             <p className="mt-2 text-sm text-[#6B6578]">
               {orgHref ? (
                 <Link
@@ -156,18 +167,13 @@ export default async function ActivityDetailPage({ params }: Props) {
               ) : (
                 orgName
               )}
-              {orgName && crossStreets ? " · " : null}
-              {crossStreets}
+              {orgName && locationMetaParts.length > 0 ? " · " : null}
+              {locationMetaParts.join(" · ")}
             </p>
           )}
-          {activity["Description"] && (
+          {description && (
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#4C4658]">
-              {activity["Description"]}
-            </p>
-          )}
-          {model.inviteLine && (
-            <p className="mt-4 inline-flex rounded-full bg-[#FFEEAE] px-3.5 py-1.5 text-sm font-bold text-[#292336]">
-              {model.inviteLine}
+              {description}
             </p>
           )}
         </div>
@@ -412,24 +418,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                   </div>
                 </div>
               )}
-              {!isDropIn && model.priceHeadline && (
-                <div className="text-2xl font-extrabold text-[#292336]">
-                  {model.priceHeadline}
-                </div>
-              )}
-              {!isDropIn && model.nextClassLabel && (
-                <p className="text-sm leading-snug text-[#6B6578]">
-                  Next class
-                  <span className="mt-0.5 block font-medium text-[#292336]">
-                    {model.nextClassLabel}
-                  </span>
-                </p>
-              )}
-              {model.visitSticker && (
-                <span className="inline-flex rounded-full bg-[#FFEEAE] px-2.5 py-1 text-xs font-bold text-[#292336]">
-                  {model.visitSticker}
-                </span>
-              )}
               {isDropIn && visitUrl && (
                 <a
                   href={visitUrl}
@@ -460,23 +448,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                   />
                 </a>
               )}
-              <div className="flex items-center justify-center gap-5 text-sm font-semibold text-[#292336]">
-                {directionsUrl && (
-                  <a
-                    href={directionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:underline"
-                  >
-                    <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
-                    <span>Directions</span>
-                  </a>
-                )}
-                <SharePageButton
-                  title={activity["Activity Name"]}
-                  className="hover:underline"
-                />
-              </div>
             </div>
             </div>
           </section>
