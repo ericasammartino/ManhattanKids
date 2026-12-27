@@ -1164,15 +1164,11 @@ export default function OrganizationActivitiesSection({
 
   return (
     <section>
-      <div
-        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
-        style={{ backgroundColor: "#EBDFE6" }}
-      >
-        <div className="flex items-center gap-2">
-          <HandDrawnIcon name="calendar" className="h-5 w-5" />
-          <h2 className="text-lg font-extrabold text-[#292336]">Programs</h2>
-        </div>
-        <span className="text-xs font-bold text-[#5A5466]">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+          Programs
+        </h2>
+        <span className="text-xs font-semibold text-[#6B6578]">
           {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
         </span>
       </div>
@@ -1219,37 +1215,37 @@ export default function OrganizationActivitiesSection({
         })}
       </div>
 
-      <div className="mt-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <h3 className="font-heading text-sm font-bold text-[#292336]">
-              {activeTab.label}
-            </h3>
-            {showFilters && hasActiveFilters && (
+      <div className="mt-4">
+        {((showFilters && hasActiveFilters) ||
+          (afterschool.length > 0 && activeTab.id === "afterschool")) && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            {showFilters && hasActiveFilters ? (
               <span className="text-xs font-semibold text-[#6F687B]">
                 Showing {filteredCards.length} of {activeTab.cards.length}
               </span>
+            ) : (
+              <span />
+            )}
+            {afterschool.length > 0 && activeTab.id === "afterschool" && (
+              <Link
+                href={browseAllHref}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] transition-colors hover:text-[#9B6512]"
+              >
+                <span>
+                  View all {afterschool.length} afterschool program
+                  {afterschool.length === 1 ? "" : "s"}
+                </span>
+                <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
+              </Link>
             )}
           </div>
-          {afterschool.length > 0 && activeTab.id === "afterschool" && (
-            <Link
-              href={browseAllHref}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] transition-colors hover:text-[#9B6512]"
-            >
-              <span>
-                View all {afterschool.length} afterschool program
-                {afterschool.length === 1 ? "" : "s"}
-              </span>
-              <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
-            </Link>
-          )}
-        </div>
+        )}
 
         {showFilters && (
           <div
             ref={filterBarRef}
             aria-label={`Filter ${activeTab.label}`}
-            className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-[#EFE9DF] bg-[#FAF7F2]/80 px-3 py-2.5"
+            className="mb-4 flex flex-wrap items-center gap-2"
           >
             <ProgramFilterChip
               id={`${baseId}-age`}

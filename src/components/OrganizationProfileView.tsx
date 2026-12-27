@@ -132,24 +132,6 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-function amenityIconWash(label: string, kind: "feature" | "amenity"): string {
-  const lower = label.toLowerCase();
-  if (lower.includes("toddler") || lower.includes("play")) return "#F6DEDC";
-  if (
-    lower.includes("stroller") ||
-    lower.includes("wheelchair") ||
-    lower.includes("accessible") ||
-    lower.includes("elevator")
-  ) {
-    return "#DCEDEB";
-  }
-  if (lower.includes("family") || lower.includes("kids") || lower.includes("hands-on")) {
-    return "#EBDFE6";
-  }
-  if (kind === "feature") return "#FFEEAE";
-  return "#E6EDD4";
-}
-
 function buildMapsEmbedUrl(profile: OrganizationProfile): string | null {
   const parts = [
     profile.address,
@@ -259,28 +241,22 @@ function collectOrganizationPrimaryCategories(
     : merged;
 }
 
+const SUBTLE_ICON_WASH = "#F3EFE9";
+
 function SectionHeading({
   title,
-  icon,
-  wash,
   trailing,
 }: {
   title: string;
-  icon: HandDrawnIconName;
-  wash: string;
   trailing?: string | null;
 }) {
   return (
-    <div
-      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5"
-      style={{ backgroundColor: wash }}
-    >
-      <div className="flex items-center gap-2">
-        <HandDrawnIcon name={icon} className="h-5 w-5" />
-        <h2 className="text-lg font-extrabold text-[#292336]">{title}</h2>
-      </div>
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+      <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+        {title}
+      </h2>
       {trailing && (
-        <span className="text-xs font-bold text-[#5A5466]">{trailing}</span>
+        <span className="text-xs font-semibold text-[#6B6578]">{trailing}</span>
       )}
     </div>
   );
@@ -858,27 +834,7 @@ export default function OrganizationProfileView({
       {/* Open Hero */}
       <header className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
-          {displayCategories.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              {displayCategories.map((cat) => {
-                const style = getCategoryPillStyle(cat);
-                return (
-                  <span
-                    key={cat}
-                    className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
-                    style={{
-                      backgroundColor: style.background,
-                      color: style.color,
-                    }}
-                  >
-                    {cat}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="mt-3 flex items-center gap-3.5">
+          <div className="flex items-center gap-3.5">
             {profile.logoUrl && (
               <span className="sketch-logo-box inline-flex h-12 max-w-[116px] shrink-0 items-center justify-center bg-white px-2.5 py-1.5 sm:h-14 sm:max-w-[144px]">
                 <OrgLogoMark
@@ -948,17 +904,13 @@ export default function OrganizationProfileView({
 
       {/* At a glance strip (compact horizontal icon + text cards) */}
       {atAGlanceFacts.length > 0 && (
-        <section className="mt-8">
-          <SectionHeading
-            title="At a glance"
-            icon="clipboard"
-            wash="#E6EDD4"
-          />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-10">
+          <SectionHeading title="At a glance" />
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {atAGlanceFacts.map((fact) => (
               <div
                 key={fact.id}
-                className="sketch-card-storybook flex items-center gap-3 bg-white px-3.5 py-3"
+                className="flex items-center gap-3 rounded-2xl border border-[#EAE1D4]/55 bg-white px-3.5 py-3"
               >
                 <span
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
@@ -986,8 +938,8 @@ export default function OrganizationProfileView({
       )}
 
       {/* Main + sticky sidebar */}
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px]">
-        <div className="space-y-10">
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-12">
+        <div className="space-y-12">
           {parkPlaces.length > 0 ? (
             <ParkPlacesSection parkName={profile.name} places={parkPlaces} />
           ) : (
@@ -1001,15 +953,11 @@ export default function OrganizationProfileView({
           {/* Good to know: Amenities & accessibility, Kid-friendly features, Hours notes, Admission notes */}
           {hasGoodToKnow && (
             <section>
-              <SectionHeading
-                title="Good to know"
-                icon="wand"
-                wash="#FFEEAE"
-              />
+              <SectionHeading title="Good to know" />
 
-              <div className="space-y-3.5">
+              <div className="space-y-4">
                 {hasAmenities && (
-                  <article className="sketch-card bg-white p-4">
+                  <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white p-4">
                     <h3 className="text-sm font-extrabold text-[#292336]">
                       Amenities &amp; accessibility
                     </h3>
@@ -1017,15 +965,13 @@ export default function OrganizationProfileView({
                       {profile.amenities.map((label) => (
                         <li
                           key={label}
-                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
+                          className="inline-flex items-center gap-2 rounded-full border border-[#EAE1D4]/50 bg-[#FDFBF7] py-1 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
                         >
                           <span
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
-                            style={{
-                              backgroundColor: amenityIconWash(label, "amenity"),
-                            }}
+                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                            style={{ backgroundColor: SUBTLE_ICON_WASH }}
                           >
-                            <HandDrawnIcon name="check" className="h-3.5 w-3.5" />
+                            <HandDrawnIcon name="check" className="h-3 w-3" />
                           </span>
                           <span>{label}</span>
                         </li>
@@ -1035,7 +981,7 @@ export default function OrganizationProfileView({
                 )}
 
                 {hasKidFeatures && (
-                  <article className="sketch-card bg-white p-4">
+                  <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white p-4">
                     <h3 className="text-sm font-extrabold text-[#292336]">
                       Kid-friendly features
                     </h3>
@@ -1043,15 +989,13 @@ export default function OrganizationProfileView({
                       {profile.kidFriendlyFeatures.map((label) => (
                         <li
                           key={label}
-                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
+                          className="inline-flex items-center gap-2 rounded-full border border-[#EAE1D4]/50 bg-[#FDFBF7] py-1 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
                         >
                           <span
-                            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
-                            style={{
-                              backgroundColor: amenityIconWash(label, "feature"),
-                            }}
+                            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                            style={{ backgroundColor: SUBTLE_ICON_WASH }}
                           >
-                            <HandDrawnIcon name="smiley" className="h-3.5 w-3.5" />
+                            <HandDrawnIcon name="smiley" className="h-3 w-3" />
                           </span>
                           <span>{label}</span>
                         </li>
@@ -1063,7 +1007,7 @@ export default function OrganizationProfileView({
                 {(hoursNotes || admissionNotes) && (
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     {hoursNotes && (
-                      <article className="sketch-card bg-white px-4 py-3.5">
+                      <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5">
                         <h3 className="text-sm font-extrabold text-[#292336]">
                           Hours notes
                         </h3>
@@ -1074,7 +1018,7 @@ export default function OrganizationProfileView({
                     )}
 
                     {admissionNotes && (
-                      <article className="sketch-card bg-white px-4 py-3.5">
+                      <article className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5">
                         <h3 className="text-sm font-extrabold text-[#292336]">
                           Admission &amp; pricing notes
                         </h3>
@@ -1098,15 +1042,11 @@ export default function OrganizationProfileView({
         </div>
 
         {/* Sticky Sidebar: Location (with 7-day Hours) + Contact */}
-        <aside className="space-y-4 lg:sticky lg:top-24">
+        <aside className="space-y-6 lg:sticky lg:top-24">
           {showLocationCard && (
-            <div className="sketch-card-storybook overflow-hidden bg-white">
-              <div
-                className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#DCEDEB" }}
-              >
-                <HandDrawnIcon name="pin" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#292336]">
+            <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+              <div className="px-4 pb-2.5 pt-3.5">
+                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
                   Location
                 </h2>
               </div>
@@ -1201,13 +1141,9 @@ export default function OrganizationProfileView({
           )}
 
           {hasContactDetails && (
-            <div className="sketch-card-storybook overflow-hidden bg-white">
-              <div
-                className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#F6DEDC" }}
-              >
-                <HandDrawnIcon name="phone" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#292336]">
+            <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+              <div className="px-4 pb-1 pt-3.5">
+                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
                   Contact
                 </h2>
               </div>
@@ -1297,27 +1233,24 @@ export default function OrganizationProfileView({
 
       {/* Explore other organizations */}
       {otherOrganizations.length > 0 && (
-        <section className="mt-12">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E6EDD4] px-4 py-2.5">
-            <div className="flex items-center gap-2">
-              <HandDrawnIcon name="arch" className="h-5 w-5" />
-              <h2 className="text-lg font-extrabold text-[#292336]">
-                More{" "}
-                {profile.neighborhood
-                  ? `${profile.neighborhood} places`
-                  : "places"}
-              </h2>
-            </div>
+        <section className="mt-16">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+              More{" "}
+              {profile.neighborhood
+                ? `${profile.neighborhood} places`
+                : "places"}
+            </h2>
             <Link
               href="/organizations"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#292336] hover:underline"
             >
               <span>View all</span>
               <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(profile.neighborhood
               ? [
                   ...otherOrganizations.filter(
@@ -1334,7 +1267,7 @@ export default function OrganizationProfileView({
                 <Link
                   key={org.slug}
                   href={`/organizations/${org.slug}`}
-                  className="sketch-card sketch-card-hover group flex flex-col justify-between bg-white p-4 transition"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#EAE1D4]/60 bg-white p-4 transition hover:border-[#D6C8B4]/85"
                 >
                   <div>
                     <div className="sketch-logo-box flex h-12 w-full items-center justify-start bg-[#FAF7F2] px-3 py-2">

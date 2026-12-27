@@ -63,22 +63,12 @@ function factIconWash(label: string): string {
   return "#DCEDEB";
 }
 
-function SectionHeading({
-  title,
-  icon,
-  wash,
-}: {
-  title: string;
-  icon: HandDrawnIconName;
-  wash: string;
-}) {
+function SectionHeading({ title }: { title: string }) {
   return (
-    <div
-      className="mb-4 flex items-center gap-2 rounded-2xl px-4 py-2.5"
-      style={{ backgroundColor: wash }}
-    >
-      <HandDrawnIcon name={icon} className="h-5 w-5" />
-      <h2 className="text-lg font-extrabold text-[#292336]">{title}</h2>
+    <div className="mb-4">
+      <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+        {title}
+      </h2>
     </div>
   );
 }
@@ -134,7 +124,6 @@ export default async function ActivityDetailPage({ params }: Props) {
   });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
-  const showSectionHeadings = isDropIn || model.ongoingClass;
   const orgHref =
     ORGANIZATION_PAGES_ENABLED && organizationProfile
       ? `/organizations/${organizationProfile.slug}`
@@ -152,18 +141,7 @@ export default async function ActivityDetailPage({ params }: Props) {
 
       <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
-          {category && (
-            <span
-              className="inline-flex rounded-full px-3 py-1 text-xs font-bold"
-              style={{
-                backgroundColor: pillStyle.background,
-                color: pillStyle.color,
-              }}
-            >
-              {category}
-            </span>
-          )}
-          <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
+          <h1 className="text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
             {activity["Activity Name"]}
           </h1>
           {(orgName || crossStreets) && (
@@ -229,56 +207,47 @@ export default async function ActivityDetailPage({ params }: Props) {
       </div>
 
       {model.facts.length > 0 && (
-        <div className="mt-8">
-          {showSectionHeadings && (
-            <SectionHeading
-              title="At a glance"
-              icon="clipboard"
-              wash="#E6EDD4"
-            />
-          )}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-10">
+          <SectionHeading title="At a glance" />
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {model.facts.map((fact) => {
               const iconName = factIconName(fact.label, fact.value);
               return (
                 <div
                   key={`${fact.label}-${fact.value}`}
-                  className="sketch-card-storybook bg-white px-4 py-4"
+                  className="flex items-center gap-3 rounded-2xl border border-[#EAE1D4]/55 bg-white px-3.5 py-3"
                 >
                   <span
-                    className="mb-3 flex h-8 w-8 items-center justify-center rounded-xl"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                     style={{ backgroundColor: factIconWash(fact.label) }}
                   >
                     <HandDrawnIcon name={iconName} className="h-5 w-5" />
                   </span>
-                  <div className="text-[15px] font-bold text-[#292336]">
-                    {fact.value}
-                  </div>
-                  {fact.hint && (
-                    <div className="mt-1 text-xs leading-snug text-[#6B6578]">
-                      {fact.hint}
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-[#6B6578]">
+                      {fact.label}
                     </div>
-                  )}
+                    <div className="text-[14px] font-bold leading-snug text-[#292336]">
+                      {fact.value}
+                    </div>
+                    {fact.hint && (
+                      <div className="mt-0.5 text-[11.5px] leading-snug text-[#6B6578]">
+                        {fact.hint}
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
         <div>
           {isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0) && (
             <section>
-              {showSectionHeadings ? (
-                <SectionHeading
-                  title="When to go"
-                  icon="calendar"
-                  wash="#EBDFE6"
-                />
-              ) : (
-                <h2 className="text-xl font-extrabold text-[#292336]">When to go</h2>
-              )}
+              <SectionHeading title="When to go" />
               {model.weekDays.length > 0 && (
                 <div className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2">
                   {model.weekDays.map((day) => (
@@ -345,11 +314,7 @@ export default async function ActivityDetailPage({ params }: Props) {
 
           {!isDropIn && model.ongoingClass && model.classSchedule.length > 0 && (
             <section>
-              <SectionHeading
-                title="Class schedule"
-                icon="calendar"
-                wash="#EBDFE6"
-              />
+              <SectionHeading title="Class schedule" />
               <div className="sketch-divide-y sketch-border-y">
                 {model.classSchedule.map((row) => (
                   <div
@@ -384,9 +349,7 @@ export default async function ActivityDetailPage({ params }: Props) {
 
           {!isDropIn && !model.ongoingClass && model.classDates.length > 0 && (
             <section>
-              <h2 className="text-xl font-extrabold text-[#292336]">
-                Pick a date
-              </h2>
+              <SectionHeading title="Pick a date" />
               <div className="mt-3">
                 <ActivityDateList rows={model.classDates} />
               </div>
@@ -394,23 +357,13 @@ export default async function ActivityDetailPage({ params }: Props) {
           )}
 
           {model.goodToKnow.length > 0 && (
-            <section className="mt-10">
-              {showSectionHeadings ? (
-                <SectionHeading
-                  title="Good to know"
-                  icon="wand"
-                  wash="#FFEEAE"
-                />
-              ) : (
-                <h2 className="text-xl font-extrabold text-[#292336]">
-                  Good to know
-                </h2>
-              )}
-              <div className="mt-3 grid items-start gap-3 sm:grid-cols-2">
+            <section className="mt-12">
+              <SectionHeading title="Good to know" />
+              <div className="mt-3 grid items-start gap-3.5 sm:grid-cols-2">
                 {model.goodToKnow.map((card) => (
                   <article
                     key={`${card.title}-${card.body}`}
-                    className="sketch-card bg-white px-4 py-3.5"
+                    className="rounded-2xl border border-[#EAE1D4]/55 bg-white px-4 py-3.5"
                   >
                     {card.body ? (
                       <>
@@ -433,19 +386,13 @@ export default async function ActivityDetailPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-4 lg:sticky lg:top-24">
-          <div className="sketch-card-storybook overflow-hidden bg-white">
-            {showSectionHeadings && (
-              <div
-                className="flex items-center gap-2 px-4 py-2.5"
-                style={{ backgroundColor: "#DCEDEB" }}
-              >
-                <HandDrawnIcon name="pin" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#292336]">
-                  Location
-                </h2>
-              </div>
-            )}
+        <aside className="space-y-6 lg:sticky lg:top-24">
+          <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+            <div className="px-4 pb-2.5 pt-3.5">
+              <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
+                Location
+              </h2>
+            </div>
             {mapEmbedUrl && (
               <div className="h-44 w-full bg-[#EFE9DF]">
                 <iframe
