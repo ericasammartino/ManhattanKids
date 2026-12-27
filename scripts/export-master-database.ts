@@ -14,7 +14,7 @@ import * as path from "path";
 import * as XLSX from "xlsx";
 import { getEnrichedActivities } from "../src/lib/data";
 import { isSessionPast } from "../src/lib/session-display";
-import type { Session } from "../src/lib/types";
+import type { Session } from "../src/types";
 
 type JsonRecord = Record<string, unknown>;
 
