@@ -241,30 +241,22 @@ function collectOrganizationPrimaryCategories(
     : merged;
 }
 
-const SECTION_BAR_BG = "#EFEBF3";
+const SUBTLE_ICON_WASH = "#F3EFE9";
 
 function SectionHeading({
   title,
-  icon,
   trailing,
 }: {
   title: string;
-  icon: HandDrawnIconName;
   trailing?: string | null;
 }) {
   return (
-    <div
-      className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-1.5"
-      style={{ backgroundColor: SECTION_BAR_BG }}
-    >
-      <div className="flex items-center gap-2">
-        <HandDrawnIcon name={icon} className="h-4 w-4 shrink-0" />
-        <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
-          {title}
-        </h2>
-      </div>
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+      <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+        {title}
+      </h2>
       {trailing && (
-        <span className="text-xs font-semibold text-[#5A5466]">{trailing}</span>
+        <span className="text-xs font-semibold text-[#6B6578]">{trailing}</span>
       )}
     </div>
   );
@@ -933,7 +925,7 @@ export default function OrganizationProfileView({
       {/* At a glance strip (compact horizontal icon + text cards) */}
       {atAGlanceFacts.length > 0 && (
         <section className="mt-10">
-          <SectionHeading title="At a glance" icon="clipboard" />
+          <SectionHeading title="At a glance" />
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {atAGlanceFacts.map((fact) => (
               <div
@@ -981,7 +973,7 @@ export default function OrganizationProfileView({
           {/* Good to know: Amenities & accessibility, Kid-friendly features, Hours notes, Admission notes */}
           {hasGoodToKnow && (
             <section>
-              <SectionHeading title="Good to know" icon="wand" />
+              <SectionHeading title="Good to know" />
 
               <div className="space-y-4">
                 {hasAmenities && (
@@ -997,7 +989,7 @@ export default function OrganizationProfileView({
                         >
                           <span
                             className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                            style={{ backgroundColor: SECTION_BAR_BG }}
+                            style={{ backgroundColor: SUBTLE_ICON_WASH }}
                           >
                             <HandDrawnIcon name="check" className="h-3 w-3" />
                           </span>
@@ -1021,7 +1013,7 @@ export default function OrganizationProfileView({
                         >
                           <span
                             className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                            style={{ backgroundColor: SECTION_BAR_BG }}
+                            style={{ backgroundColor: SUBTLE_ICON_WASH }}
                           >
                             <HandDrawnIcon name="smiley" className="h-3 w-3" />
                           </span>
@@ -1073,12 +1065,8 @@ export default function OrganizationProfileView({
         <aside className="space-y-6 lg:sticky lg:top-24">
           {showLocationCard && (
             <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
-              <div
-                className="flex items-center gap-2 px-3.5 py-1.5"
-                style={{ backgroundColor: SECTION_BAR_BG }}
-              >
-                <HandDrawnIcon name="pin" className="h-4 w-4 shrink-0" />
-                <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
+              <div className="px-4 pb-2.5 pt-3.5">
+                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
                   Location
                 </h2>
               </div>
@@ -1174,12 +1162,8 @@ export default function OrganizationProfileView({
 
           {hasContactDetails && (
             <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
-              <div
-                className="flex items-center gap-2 px-3.5 py-1.5"
-                style={{ backgroundColor: SECTION_BAR_BG }}
-              >
-                <HandDrawnIcon name="phone" className="h-4 w-4 shrink-0" />
-                <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
+              <div className="px-4 pb-1 pt-3.5">
+                <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
                   Contact
                 </h2>
               </div>
@@ -1270,22 +1254,16 @@ export default function OrganizationProfileView({
       {/* Explore other organizations */}
       {otherOrganizations.length > 0 && (
         <section className="mt-16">
-          <div
-            className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-1.5"
-            style={{ backgroundColor: SECTION_BAR_BG }}
-          >
-            <div className="flex items-center gap-2">
-              <HandDrawnIcon name="arch" className="h-4 w-4 shrink-0" />
-              <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
-                More{" "}
-                {profile.neighborhood
-                  ? `${profile.neighborhood} places`
-                  : "places"}
-              </h2>
-            </div>
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+              More{" "}
+              {profile.neighborhood
+                ? `${profile.neighborhood} places`
+                : "places"}
+            </h2>
             <Link
               href="/organizations"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#292336] hover:underline"
             >
               <span>View all</span>
               <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />

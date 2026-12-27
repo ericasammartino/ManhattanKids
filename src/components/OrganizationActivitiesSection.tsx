@@ -1164,17 +1164,11 @@ export default function OrganizationActivitiesSection({
 
   return (
     <section>
-      <div
-        className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-1.5"
-        style={{ backgroundColor: "#EFEBF3" }}
-      >
-        <div className="flex items-center gap-2">
-          <HandDrawnIcon name="calendar" className="h-4 w-4 shrink-0" />
-          <h2 className="text-[15.5px] font-extrabold tracking-tight text-[#292336]">
-            Programs
-          </h2>
-        </div>
-        <span className="text-xs font-semibold text-[#5A5466]">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+        <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+          Programs
+        </h2>
+        <span className="text-xs font-semibold text-[#6B6578]">
           {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life
         </span>
       </div>
