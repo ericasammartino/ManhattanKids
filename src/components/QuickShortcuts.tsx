@@ -18,7 +18,7 @@ const TILE_STYLES: Record<string, { bg: string }> = {
   "summer-camps": { bg: "#DDF8E6" },
   "holiday-camps": { bg: "#E8DBE4" },
   places: { bg: "#F4D5D4" },
-  free: { bg: "#FEF3CA" },
+  free: { bg: "#FFEEAE" },
 };
 
 export default function QuickShortcuts() {

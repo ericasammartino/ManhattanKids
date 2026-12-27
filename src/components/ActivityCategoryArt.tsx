@@ -46,12 +46,12 @@ function MuseumArt() {
         cy="108"
         r="30"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="8"
       />
       <path
         d="M150 130l36 38"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="8"
         strokeLinecap="round"
       />
@@ -87,14 +87,14 @@ function DanceArt() {
       <path
         d="M92 168c18-8 28-28 28-48 0-16 10-28 24-28 8 18 4 34-6 46"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="8"
         strokeLinecap="round"
       />
       <path
         d="M168 92c22 8 34 28 30 50"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="8"
         strokeLinecap="round"
       />
@@ -106,10 +106,10 @@ function DanceArt() {
         d="M214 78c16 0 28 12 28 28v18h-56v-18c0-16 12-28 28-28z"
         fill="#EAAFB1"
       />
-      <rect x="206" y="124" width="16" height="46" rx="6" fill="#1D2B4B" />
+      <rect x="206" y="124" width="16" height="46" rx="6" fill="#292336" />
       <path
         d="M248 86v52"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="6"
         strokeLinecap="round"
       />
@@ -126,13 +126,13 @@ function ArtArt() {
       <path
         d="M92 150c8-48 108-48 116 0"
         fill="#EAAFB1"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="6"
       />
       <path
         d="M118 118c10-22 54-22 64 0"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="6"
         strokeLinecap="round"
       />
@@ -151,13 +151,13 @@ function SportArt() {
         cy="124"
         r="62"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="7"
       />
       <path
         d="M170 62v124M108 124h124M128 82c28 18 56 18 84 0M128 166c28-18 56-18 84 0"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="5"
       />
       <circle cx="72" cy="58" r="12" fill="#F5A92E" />
@@ -176,7 +176,7 @@ function StemArt() {
         height="132"
         rx="16"
         fill="none"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="7"
       />
       <path
@@ -210,7 +210,7 @@ function DefaultArt() {
       <path
         d="M170 78l12 28 30 4-22 20 6 30-26-16-26 16 6-30-22-20 30-4z"
         fill="#F5A92E"
-        stroke="#1D2B4B"
+        stroke="#292336"
         strokeWidth="5"
         strokeLinejoin="round"
       />

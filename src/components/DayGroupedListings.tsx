@@ -55,7 +55,7 @@ export default function DayGroupedListings({
           <section key={group.sortKey} aria-labelledby={`day-${group.sortKey}`}>
             <h2
               id={`day-${group.sortKey}`}
-              className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B]"
+              className="font-heading text-lg font-extrabold tracking-tight text-[#292336]"
             >
               {heading}
             </h2>
@@ -72,7 +72,7 @@ export default function DayGroupedListings({
                         greyPast && passed ? "opacity-45" : ""
                       }`}
                     >
-                      <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[7rem] sm:text-[13px]">
+                      <p className="w-[5.75rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[7rem] sm:text-[13px]">
                         {formatListingTimeRange(item)}
                       </p>
                       <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
@@ -90,7 +90,7 @@ export default function DayGroupedListings({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
+                        <p className="truncate text-[14px] font-extrabold text-[#292336]">
                           {item.activityName}
                         </p>
                         {(item.orgLabel || item.crossStreets) && (

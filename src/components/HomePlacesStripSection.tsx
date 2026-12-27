@@ -38,13 +38,13 @@ export default function HomePlacesStripSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+          className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.85rem]"
         >
           {title}
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
         >
           <span>{seeAllLabel}</span>
           <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
@@ -118,7 +118,7 @@ export default function HomePlacesStripSection({
                       {category}
                     </span>
                   )}
-                  <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#1D2B4B]">
+                  <h3 className="line-clamp-2 text-[15px] font-extrabold leading-snug text-[#292336]">
                     {org.name}
                   </h3>
                   <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-[#6B6578]">

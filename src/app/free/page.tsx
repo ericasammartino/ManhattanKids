@@ -47,7 +47,7 @@ export default function FreePage() {
       <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
         Upper West Side
       </p>
-      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
+      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
         Free things to do
       </h1>
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
@@ -63,11 +63,11 @@ export default function FreePage() {
         <section className="mt-10" aria-labelledby="free-places-heading">
           <h2
             id="free-places-heading"
-            className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B]"
+            className="font-heading text-lg font-extrabold tracking-tight text-[#292336]"
           >
             Free places
           </h2>
-          <ul className="mt-3 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#E8E1D5] bg-white">
+          <ul className="mt-3 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#EAE1D4]/70 bg-white">
             {freePlaces.map((org) => (
               <li key={org.slug}>
                 <Link
@@ -75,7 +75,7 @@ export default function FreePage() {
                   className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[#FAF7F2]"
                 >
                   <span>
-                    <span className="block text-[14px] font-extrabold text-[#1D2B4B]">
+                    <span className="block text-[14px] font-extrabold text-[#292336]">
                       {org.name}
                     </span>
                     <span className="block text-[12px] font-medium text-[#8A8494]">
@@ -84,7 +84,7 @@ export default function FreePage() {
                         .join(" · ")}
                     </span>
                   </span>
-                  <span className="text-[12px] font-bold text-[#1D2B4B]">
+                  <span className="text-[12px] font-bold text-[#292336]">
                     Free
                   </span>
                 </Link>

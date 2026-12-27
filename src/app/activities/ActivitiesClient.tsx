@@ -824,7 +824,7 @@ export default function ActivitiesClient({
   };
 
   const filterSelectClass =
-    "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40";
+    "w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]";
 
   return (
     <div
@@ -840,7 +840,7 @@ export default function ActivitiesClient({
       <div className="mb-3 text-left md:mb-5 md:flex md:items-end md:justify-between md:gap-4">
         <div>
           {hideDefaultBrowseCopy ? null : (
-          <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#1D2B4B] md:text-3xl">
+          <h1 className="mb-1 text-[26px] font-extrabold tracking-tight text-[#292336] md:text-3xl">
             {resultsCopy.title}
           </h1>
           )}
@@ -883,7 +883,7 @@ export default function ActivitiesClient({
           <div className="relative inline-flex items-center">
             <ArrowUpDown
               className={`pointer-events-none absolute left-3 h-3.5 w-3.5 ${
-                filters.sort !== "default" ? "text-[#1D2B4B]" : "text-[#6B6578]"
+                filters.sort !== "default" ? "text-[#292336]" : "text-[#6B6578]"
               }`}
               aria-hidden
             />
@@ -893,10 +893,10 @@ export default function ActivitiesClient({
               onChange={(e) =>
                 update({ sort: e.target.value as ActivitySort })
               }
-              className={`cursor-pointer appearance-none rounded-full border py-2 pl-8 pr-8 text-[13px] font-semibold text-[#1D2B4B] transition-colors focus:border-[#1D2B4B]/50 focus:outline-none focus:ring-2 focus:ring-[#F6B346]/35 ${
+              className={`cursor-pointer appearance-none rounded-full border py-2 pl-8 pr-8 text-[13px] font-semibold text-[#292336] transition-colors focus:border-[#292336]/50 focus:outline-none focus:ring-2 focus:ring-[#FFEEAE] ${
                 filters.sort !== "default"
-                  ? "border-[#1D2B4B]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(29,43,75,0.08)]"
-                  : "border-[#DDD6CA] bg-white shadow-[0_1px_4px_rgba(29,43,75,0.05)] hover:border-[#C7BEB0]"
+                  ? "border-[#292336]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
+                  : "border-[#EAE1D4]/70 bg-white shadow-[0_1px_4px_rgba(41,35,54,0.05)] hover:border-[#D6C8B4]/85"
               }`}
             >
               {SORT_OPTIONS.map((opt) => (
@@ -963,14 +963,14 @@ export default function ActivitiesClient({
             aria-expanded={mobileSheetOpen}
             className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
               activeSheetFilterCount > 0
-                ? "border-[#1D2B4B] bg-[#1D2B4B] text-white shadow-[0_2px_8px_rgba(29,43,75,0.2)]"
-                : "border-[#DDD6CA] bg-white text-[#1D2B4B] shadow-[0_1px_4px_rgba(29,43,75,0.06)]"
+                ? "border-[#292336] bg-[#292336] text-white shadow-[0_2px_8px_rgba(41,35,54,0.2)]"
+                : "border-[#EAE1D4]/70 bg-white text-[#292336] shadow-[0_1px_4px_rgba(41,35,54,0.06)]"
             }`}
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden />
             <span>Filters</span>
             {activeSheetFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-[#1D2B4B]">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-[#292336]">
                 {activeSheetFilterCount}
               </span>
             )}
@@ -979,7 +979,7 @@ export default function ActivitiesClient({
           <div className="relative inline-flex min-w-0 max-w-[64%] items-center">
             <ArrowUpDown
               className={`pointer-events-none absolute left-3 h-3.5 w-3.5 ${
-                filters.sort !== "default" ? "text-[#1D2B4B]" : "text-[#6B6578]"
+                filters.sort !== "default" ? "text-[#292336]" : "text-[#6B6578]"
               }`}
               aria-hidden
             />
@@ -990,10 +990,10 @@ export default function ActivitiesClient({
               onChange={(e) =>
                 update({ sort: e.target.value as ActivitySort })
               }
-              className={`w-full cursor-pointer appearance-none truncate rounded-full border py-2 pl-8 pr-7 text-[13px] font-bold text-[#1D2B4B] transition-colors focus:border-[#1D2B4B]/50 focus:outline-none focus:ring-2 focus:ring-[#F6B346]/35 ${
+              className={`w-full cursor-pointer appearance-none truncate rounded-full border py-2 pl-8 pr-7 text-[13px] font-bold text-[#292336] transition-colors focus:border-[#292336]/50 focus:outline-none focus:ring-2 focus:ring-[#FFEEAE] ${
                 filters.sort !== "default"
-                  ? "border-[#1D2B4B]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(29,43,75,0.08)]"
-                  : "border-[#DDD6CA] bg-white shadow-[0_1px_4px_rgba(29,43,75,0.06)]"
+                  ? "border-[#292336]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
+                  : "border-[#EAE1D4]/70 bg-white shadow-[0_1px_4px_rgba(41,35,54,0.06)]"
               }`}
             >
               {SORT_OPTIONS.map((opt) => (
@@ -1020,16 +1020,16 @@ export default function ActivitiesClient({
                 type="button"
                 onClick={() => removeMobileChip(chip)}
                 aria-label={`Remove ${chip.label} filter`}
-                className="inline-flex items-center gap-1 rounded-full border border-[#1D2B4B]/15 bg-[#EFEAE0] px-2.5 py-1 text-[12px] font-semibold text-[#1D2B4B] transition-colors active:bg-[#E5DEC9]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#292336]/15 bg-[#EFEAE0] px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors active:bg-[#E5DEC9]"
               >
                 <span>{chip.label}</span>
-                <X className="h-3 w-3 text-[#1D2B4B]/70" aria-hidden />
+                <X className="h-3 w-3 text-[#292336]/70" aria-hidden />
               </button>
             ))}
             <button
               type="button"
               onClick={clearSheetFilters}
-              className="px-1.5 py-1 text-[12px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
+              className="px-1.5 py-1 text-[12px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336]"
             >
               Clear all
             </button>
@@ -1362,7 +1362,7 @@ export default function ActivitiesClient({
               </h2>
               <Link
                 href="/organizations"
-                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B86E08]"
+                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B86E08]"
               >
                 <span>See all</span>
                 <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />

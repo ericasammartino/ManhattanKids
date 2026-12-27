@@ -90,7 +90,7 @@ export default async function FullCalendarPage({ searchParams }: Props) {
       <PageBackLink />
       <header className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl">
+          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
             Full Calendar
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
@@ -100,7 +100,7 @@ export default async function FullCalendarPage({ searchParams }: Props) {
         </div>
         <Link
           href="/week"
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
         >
           <span>This week view</span>
           <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />

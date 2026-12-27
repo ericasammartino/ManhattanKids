@@ -234,14 +234,14 @@ export default function HomeWeekList({
           {headingAs === "h1" ? (
             <h1
               id={headingId}
-              className="font-heading text-3xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-4xl"
+              className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl"
             >
               {heading}
             </h1>
           ) : (
             <h2
               id={headingId}
-              className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#1D2B4B] sm:text-[1.85rem]"
+              className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.85rem]"
             >
               {heading}
             </h2>
@@ -255,7 +255,7 @@ export default function HomeWeekList({
         {showCalendarLink ? (
           <Link
             href={calendarLinkHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
           >
             View full calendar
             <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
@@ -284,8 +284,8 @@ export default function HomeWeekList({
               onClick={() => setSelectedSortKey(chip.sortKey)}
               className={`shrink-0 px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
                 active
-                  ? "sketch-pill-active bg-[#1D2B4B] text-white"
-                  : "sketch-pill bg-white text-[#1D2B4B]"
+                  ? "sketch-pill-active bg-[#292336] text-white"
+                  : "sketch-pill bg-white text-[#292336]"
               }`}
             >
               {dayPillLabel(chip.sortKey, isToday)}
@@ -313,8 +313,8 @@ export default function HomeWeekList({
                 }
                 className={`px-3.5 py-2 text-[12px] font-bold transition-colors sm:px-4 ${
                   active
-                    ? "sketch-pill-active bg-[#1D2B4B] text-white"
-                    : "sketch-pill bg-white text-[#1D2B4B]"
+                    ? "sketch-pill-active bg-[#292336] text-white"
+                    : "sketch-pill bg-white text-[#292336]"
                 }`}
               >
                 {option.label}
@@ -364,7 +364,7 @@ export default function HomeWeekList({
         <div className="mt-4 flex justify-center">
           <Link
             href={seeAllHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#1D2B4B] transition-colors hover:text-[#B85B2D]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
           >
             See all {dayGroups.length}{" "}
             {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
@@ -442,7 +442,7 @@ function WeekGroupSection({
 
             const summary = (
               <>
-                <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5.25rem] sm:text-[13px]">
+                <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
                   {timeLabel}
                 </p>
                 <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
@@ -456,7 +456,7 @@ function WeekGroupSection({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
+                  <p className="truncate text-[14px] font-extrabold text-[#292336]">
                     {group.title}
                   </p>
                   {(orgLabel || crossStreets) && (
@@ -534,7 +534,7 @@ function WeekGroupSection({
                                 className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
                               >
                                 <div className="min-w-0">
-                                  <p className="truncate text-[13px] font-bold text-[#1D2B4B]">
+                                  <p className="truncate text-[13px] font-bold text-[#292336]">
                                     {option.activity["Activity Name"]}
                                   </p>
                                   <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">

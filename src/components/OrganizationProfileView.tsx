@@ -11,7 +11,10 @@ import {
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
 import { REVIEWS_ENABLED } from "@/lib/feature-flags";
 import { VENUE_TYPE_OPTIONS } from "@/lib/filter-options";
-import { normalizeRegistrationLabel } from "@/lib/registration";
+import {
+  formatSignUpWording,
+  normalizeRegistrationLabel,
+} from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import {
   getCategoryPillStyle,
@@ -47,7 +50,7 @@ function OrganizationAddressText({
 
   return (
     <span>
-      {street && <span className="font-semibold text-[#1D2B4B]">{street}</span>}
+      {street && <span className="font-semibold text-[#292336]">{street}</span>}
       {cross && (
         <span className={MUTED_ADDRESS_CLASS}>
           {street ? " " : ""}@ {cross}
@@ -65,7 +68,7 @@ function OrganizationAddressText({
         </>
       )}
       {zipCode?.trim() && (
-        <span className="font-semibold text-[#1D2B4B]"> {zipCode.trim()}</span>
+        <span className="font-semibold text-[#292336]"> {zipCode.trim()}</span>
       )}
     </span>
   );
@@ -143,7 +146,7 @@ function amenityIconWash(label: string, kind: "feature" | "amenity"): string {
   if (lower.includes("family") || lower.includes("kids") || lower.includes("hands-on")) {
     return "#EBDFE6";
   }
-  if (kind === "feature") return "#FEF3CA";
+  if (kind === "feature") return "#FFEEAE";
   return "#E6EDD4";
 }
 
@@ -274,7 +277,7 @@ function SectionHeading({
     >
       <div className="flex items-center gap-2">
         <HandDrawnIcon name={icon} className="h-5 w-5" />
-        <h2 className="text-lg font-extrabold text-[#1D2B4B]">{title}</h2>
+        <h2 className="text-lg font-extrabold text-[#292336]">{title}</h2>
       </div>
       {trailing && (
         <span className="text-xs font-bold text-[#5A5466]">{trailing}</span>
@@ -292,41 +295,226 @@ interface GlanceFact {
   icon: HandDrawnIconName;
 }
 
-function formatRegistrationFact(
-  raw: string | null
-): { value: string; hint: string | null } | null {
-  const trimmed = raw?.trim();
-  if (!trimmed) return null;
-  const lower = trimmed.toLowerCase();
+function capitalizeFirst(text: string): string {
+  if (!text) return text;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function formatGlanceAgeMain(min: number | null, max: number | null): string {
+  const raw = formatOrganizationAgeRange(min, max);
+  return raw.replace(/^Ages?\s+/i, "");
+}
+
+function inferAgesSmallLine(
+  profile: OrganizationProfile,
+  allLinked: OrganizationLinkedActivities["programs"]
+): string | null {
+  const venueLower = (profile.venueType ?? "").toLowerCase();
+  if (venueLower.includes("indoor play")) {
+    return "Grown-up stays";
+  }
+
+  for (const act of allLinked) {
+    const dropOff = act["Drop-Off Allowed"]?.trim();
+    if (dropOff && /^(yes|y|true|allowed|drop-?off)/i.test(dropOff)) {
+      return "Drop-off";
+    }
+    const adult = act["Adult Required"]?.trim();
+    if (adult && !/^(no|n|false|not required)$/i.test(adult)) {
+      return "Grown-up stays";
+    }
+  }
+
+  const blob = [
+    profile.description,
+    profile.notes,
+    ...allLinked.map((act) => act["Notes"]),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
   if (
-    lower === "no" ||
-    lower === "none" ||
-    lower === "walk-ins welcome" ||
-    lower === "drop-in" ||
-    lower === "no registration required"
+    /\b(?:adult required|caregiver required|grown-up stays|parent-child|caregiver\s*&\s*me)\b/.test(
+      blob
+    )
   ) {
-    return { value: "Just show up", hint: "No registration required" };
+    return "Grown-up stays";
   }
-  if (lower.includes("recommended") && lower.includes("walk-in")) {
-    return { value: "Walk-ins welcome", hint: "Reservations recommended" };
+
+  return null;
+}
+
+function humanizePerUnit(text: string): string {
+  return text
+    .replace(/^from\s+/i, "From ")
+    .replace(
+      /\/(class|term|session|lesson|month|week|hour|visit|child|adult|day)\b/gi,
+      (_match, unit: string) => ` per ${unit.toLowerCase()}`
+    );
+}
+
+function formatCostFact(
+  profile: OrganizationProfile,
+  allLinked: OrganizationLinkedActivities["programs"]
+): { value: string; hint: string | null; isClassPricing: boolean } | null {
+  const admission = profile.admission?.trim() || null;
+  const admissionNotes = profile.admissionNotes?.trim() || null;
+  const costStructure = profile.costStructure?.trim() || null;
+
+  if (admission) {
+    const isClassPricing =
+      /class|semester|tuition|session|lesson|program|month|paid/i.test(
+        `${admission} ${costStructure ?? ""}`
+      );
+
+    if (/^free(?:\s+general\s+access)?$/i.test(admission)) {
+      return {
+        value: "Free",
+        hint:
+          admissionNotes && admissionNotes.length <= 48
+            ? admissionNotes
+            : "No admission fee",
+        isClassPricing: false,
+      };
+    }
+
+    // Parse child + adult admission pairs cleanly (e.g. "$35 child ages 1–8; $10 adult",
+    // "Standard adult $37, child 3–12 $22", "Adults $24; ages 5–13 $6",
+    // "$10 children; $15 adults; under 2 free")
+    const childPriceMatch =
+      admission.match(/(\$[\d,]+(?:\.\d{2})?)\s*(?:per\s+)?child(?:ren)?\b/i) ??
+      admission.match(/\bchild(?:ren)?\b[^;,$]{0,20}(\$[\d,]+(?:\.\d{2})?)/i) ??
+      admission.match(/\bages?\s*\d+\s*[–-]\s*\d+\s*(\$[\d,]+(?:\.\d{2})?)/i);
+    const adultPriceMatch =
+      admission.match(/(\$[\d,]+(?:\.\d{2})?)\s*(?:per\s+)?adults?\b/i) ??
+      admission.match(/\badults?\b[^;,$]{0,20}(\$[\d,]+(?:\.\d{2})?)/i);
+
+    if (childPriceMatch && adultPriceMatch) {
+      const underFreeMatch = admission.match(/\bunder\s+\d+\s+free\b/i);
+      const extra = underFreeMatch?.[0]
+        ? ` · ${underFreeMatch[0].toLowerCase()}`
+        : "";
+      return {
+        value: `${childPriceMatch[1]} per child`,
+        hint: `${adultPriceMatch[1]} per adult${extra}`,
+        isClassPricing: false,
+      };
+    }
+
+    // Split semicolon-separated admission into main + small line
+    const semiParts = admission
+      .split(/\s*;\s*/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (semiParts.length >= 2 && semiParts[0].length <= 44) {
+      const rest = semiParts.slice(1).join(" · ");
+      return {
+        value: humanizePerUnit(semiParts[0]),
+        hint:
+          rest.length <= 54
+            ? humanizePerUnit(rest)
+            : `${humanizePerUnit(rest).slice(0, 51).trimEnd()}…`,
+        isClassPricing,
+      };
+    }
+
+    const formatted = humanizePerUnit(admission);
+    if (formatted.length <= 44) {
+      let hint: string | null = null;
+      if (admissionNotes && admissionNotes.length <= 48) {
+        hint = admissionNotes;
+      } else if (
+        costStructure &&
+        costStructure.toLowerCase() !== admission.toLowerCase() &&
+        costStructure.toLowerCase() !== "visit" &&
+        costStructure.toLowerCase() !== "paid"
+      ) {
+        hint = costStructure;
+      }
+      return { value: formatted, hint, isClassPricing };
+    }
+
+    return {
+      value: costStructure ?? `${formatted.slice(0, 41).trimEnd()}…`,
+      hint:
+        formatted.length > 56
+          ? `${formatted.slice(0, 53).trimEnd()}…`
+          : formatted,
+      isClassPricing,
+    };
   }
-  if (lower === "drop-in optional") {
-    return { value: "Drop-in optional", hint: null };
+
+  if (allLinked.length > 0) {
+    const allSessions = allLinked.flatMap((act) => act.sessions ?? []);
+    const sessionPrice =
+      allSessions.length > 0 ? formatPriceWithFrequency(allSessions) : null;
+    if (sessionPrice && sessionPrice !== "Pricing varies") {
+      return {
+        value: humanizePerUnit(sessionPrice),
+        hint:
+          admissionNotes && admissionNotes.length <= 48 ? admissionNotes : null,
+        isClassPricing: true,
+      };
+    }
+    const prices = allLinked
+      .map((act) => act["Price Minimum"])
+      .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    if (prices.length > 0) {
+      const min = Math.min(...prices);
+      return {
+        value: min === 0 ? "Free options" : `From $${min}`,
+        hint:
+          admissionNotes && admissionNotes.length <= 48 ? admissionNotes : null,
+        isClassPricing: min > 0,
+      };
+    }
   }
-  if (
-    lower.includes("advance") ||
-    lower === "required" ||
-    lower.includes("registration required")
-  ) {
-    return { value: "Sign up ahead", hint: "Registration required" };
+
+  if (costStructure) {
+    const isFree = costStructure.toLowerCase() === "free";
+    return {
+      value: isFree ? "Free" : costStructure,
+      hint: isFree ? "No admission fee" : null,
+      isClassPricing: !isFree && costStructure.toLowerCase() !== "visit",
+    };
   }
-  if (lower.includes("recommended")) {
-    return { value: "Book ahead", hint: "Reservations recommended" };
-  }
-  if (lower.includes("varies")) {
-    return { value: "Varies by program", hint: null };
-  }
-  return { value: trimmed, hint: null };
+
+  return null;
+}
+
+const FORMAT_NATURAL_PLURAL: Record<string, string> = {
+  "open play": "open play",
+  workshop: "workshops",
+  workshops: "workshops",
+  "birthday party": "birthday parties",
+  "birthday parties": "birthday parties",
+  "weekly class": "weekly classes",
+  "weekly classes": "weekly classes",
+  "drop-in class": "drop-in classes",
+  "drop in class": "drop-in classes",
+  "afterschool program": "afterschool programs",
+  afterschool: "afterschool programs",
+  "summer camp": "summer camps",
+  "school break camp": "school break camps",
+  "holiday camp": "holiday camps",
+  camp: "camps",
+  event: "events",
+  events: "events",
+  exhibit: "exhibits",
+  performance: "performances",
+  "private lesson": "private lessons",
+  "private lessons": "private lessons",
+  "team / league": "teams & leagues",
+  "movie screening": "movie screenings",
+  "ongoing attraction": "ongoing attractions",
+  "preschool program": "preschool programs",
+  "facility rental": "facility rentals",
+  tour: "tours",
+};
+
+function naturalizeFormatLabel(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  return FORMAT_NATURAL_PLURAL[key] ?? key;
 }
 
 function collectOrganizationFormats(
@@ -358,12 +546,64 @@ function collectOrganizationFormats(
     pushFormat(activity["Activity Type"]);
   }
 
-  const hasSpecificCamp = formats.some((f) =>
+  let filtered = formats;
+  const hasSpecificCamp = filtered.some((f) =>
     /summer camp|school break camp|holiday camp/i.test(f)
   );
-  return hasSpecificCamp
-    ? formats.filter((f) => f.toLowerCase() !== "camp")
-    : formats;
+  if (hasSpecificCamp) {
+    filtered = filtered.filter((f) => f.toLowerCase() !== "camp");
+  }
+  // Drop generic "Ongoing Attraction" when paired with a more specific play/event format
+  if (filtered.length > 1) {
+    filtered = filtered.filter((f) => f.toLowerCase() !== "ongoing attraction");
+  }
+  return filtered;
+}
+
+function formatWhatsHereFact(
+  formats: string[]
+): { value: string; hint: string | null } {
+  const items = formats.map(naturalizeFormatLabel);
+  // Keep birthday parties at the end when multiple formats exist so it reads "Birthday parties too"
+  const bdayIdx = items.indexOf("birthday parties");
+  if (bdayIdx >= 0 && items.length >= 2 && bdayIdx !== items.length - 1) {
+    items.splice(bdayIdx, 1);
+    items.push("birthday parties");
+  }
+
+  if (items.length === 1) {
+    return { value: capitalizeFirst(items[0]), hint: null };
+  }
+  if (items.length === 2) {
+    if (items[1] === "birthday parties") {
+      return {
+        value: capitalizeFirst(items[0]),
+        hint: "Birthday parties too",
+      };
+    }
+    return {
+      value: `${capitalizeFirst(items[0])} and ${items[1]}`,
+      hint: null,
+    };
+  }
+  if (items.length === 3) {
+    return {
+      value: `${capitalizeFirst(items[0])} and ${items[1]}`,
+      hint: `${capitalizeFirst(items[2])} too`,
+    };
+  }
+  const rest = items.slice(2);
+  const twoRest = `${capitalizeFirst(rest[0])} and ${rest[1]} too`;
+  if (rest.length === 2 && twoRest.length <= 36) {
+    return {
+      value: `${capitalizeFirst(items[0])} and ${items[1]}`,
+      hint: twoRest,
+    };
+  }
+  return {
+    value: `${capitalizeFirst(items[0])} and ${items[1]}`,
+    hint: `${capitalizeFirst(rest[0])}, ${rest[1]}, and more`,
+  };
 }
 
 function buildAtAGlanceFacts(
@@ -375,8 +615,16 @@ function buildAtAGlanceFacts(
     ...linkedActivities.programs,
     ...linkedActivities.afterschool,
   ];
+  const orgContextText = [
+    profile.description,
+    profile.notes,
+    profile.hoursNotes,
+    profile.admissionNotes,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-  // 1. Age
+  // 1. Ages
   let minAge = profile.minimumAge;
   let maxAge = profile.maximumAge;
   if (minAge === null && maxAge === null && allLinked.length > 0) {
@@ -401,96 +649,47 @@ function buildAtAGlanceFacts(
     venueLower.includes("garden") ||
     venueLower.includes("bookstore") ||
     venueLower.includes("toy");
+  const agesHint = inferAgesSmallLine(profile, allLinked);
 
   if (hasExplicitAge) {
     facts.push({
       id: "ages",
-      label: "Age",
-      value: formatOrganizationAgeRange(minAge, maxAge),
-      hint: null,
+      label: "Ages",
+      value: formatGlanceAgeMain(minAge, maxAge),
+      hint: agesHint,
       wash: "#EBDFE6",
       icon: "person",
     });
   } else if (isAllAgesVenue) {
     facts.push({
       id: "ages",
-      label: "Age",
+      label: "Ages",
       value: "All ages",
-      hint: null,
+      hint: agesHint,
       wash: "#EBDFE6",
       icon: "person",
     });
   }
 
-  // 2. Price
-  const admission = profile.admission?.trim() || null;
-  const costStructure = profile.costStructure?.trim() || null;
-  if (admission || costStructure) {
-    const conciseAdmission =
-      admission && admission.length <= 42 ? admission : null;
-    const value = conciseAdmission ?? costStructure ?? admission!;
-    let hint: string | null = null;
-    if (
-      conciseAdmission &&
-      costStructure &&
-      costStructure.toLowerCase() !== conciseAdmission.toLowerCase()
-    ) {
-      hint =
-        costStructure.toLowerCase() === "visit"
-          ? "Per visit admission"
-          : costStructure;
-    } else if (!conciseAdmission && admission && admission !== value) {
-      hint =
-        admission.length > 56 ? `${admission.slice(0, 53).trimEnd()}…` : admission;
-    } else if (value.toLowerCase() === "free") {
-      hint = "No admission fee";
-    }
-    const isClassPricing =
-      /class|semester|tuition|session|lesson|program|month|paid/i.test(
-        `${value} ${costStructure ?? ""}`
-      );
+  // 2. Cost
+  const costFact = formatCostFact(profile, allLinked);
+  if (costFact) {
     facts.push({
       id: "price",
-      label: "Price",
-      value,
-      hint,
-      wash: "#FEF3CA",
-      icon: isClassPricing ? "cash" : "ticket",
+      label: "Cost",
+      value: costFact.value,
+      hint: costFact.hint,
+      wash: "#FFEEAE",
+      icon: costFact.isClassPricing ? "cash" : "ticket",
     });
-  } else if (allLinked.length > 0) {
-    const allSessions = allLinked.flatMap((act) => act.sessions ?? []);
-    const sessionPrice =
-      allSessions.length > 0 ? formatPriceWithFrequency(allSessions) : null;
-    if (sessionPrice && sessionPrice !== "Pricing varies") {
-      facts.push({
-        id: "price",
-        label: "Price",
-        value: sessionPrice,
-        hint: null,
-        wash: "#FEF3CA",
-        icon: "cash",
-      });
-    } else {
-      const prices = allLinked
-        .map((act) => act["Price Minimum"])
-        .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
-      if (prices.length > 0) {
-        const min = Math.min(...prices);
-        facts.push({
-          id: "price",
-          label: "Price",
-          value: min === 0 ? "Free options" : `From $${min}`,
-          hint: null,
-          wash: "#FEF3CA",
-          icon: min === 0 ? "ticket" : "cash",
-        });
-      }
-    }
   }
 
-  // 3. Registration requirements
-  let regFact = formatRegistrationFact(profile.reservationRequired);
-  if (!regFact && allLinked.length > 0) {
+  // 3. Sign-up
+  let regWording = formatSignUpWording(
+    profile.reservationRequired,
+    orgContextText
+  );
+  if (!regWording && allLinked.length > 0) {
     const regLabels = new Set(
       allLinked
         .map((act) =>
@@ -499,52 +698,38 @@ function buildAtAGlanceFacts(
         .filter((label): label is NonNullable<typeof label> => Boolean(label))
     );
     if (regLabels.size === 1) {
-      regFact = formatRegistrationFact([...regLabels][0]);
+      regWording = formatSignUpWording([...regLabels][0], orgContextText);
     } else if (regLabels.size > 1) {
-      regFact = { value: "Varies by program", hint: null };
+      regWording = { main: "Varies by program", small: null };
     }
   }
-  if (regFact) {
+  if (regWording) {
     facts.push({
       id: "registration",
-      label: "Registration",
-      value: regFact.value,
-      hint: regFact.hint,
+      label: "Sign-up",
+      value: regWording.main,
+      hint: regWording.small,
       wash: "#E6EDD4",
       icon: "arrow-right",
     });
   }
 
-  // 4. Format
+  // 4. What's here
   const formats = collectOrganizationFormats(profile, linkedActivities);
   if (formats.length > 0) {
-    let value: string;
-    let hint: string | null = null;
-    if (formats.length === 1) {
-      value = formats[0];
-    } else if (formats.length === 2) {
-      value = formats.join(" · ");
-    } else {
-      value = formats.slice(0, 2).join(", ");
-      const remaining = formats.slice(2);
-      const joinedRemaining = remaining.join(", ");
-      hint =
-        joinedRemaining.length <= 42
-          ? `+ ${joinedRemaining}`
-          : `+ ${remaining[0]} & ${remaining.length - 1} more`;
-    }
+    const formatted = formatWhatsHereFact(formats);
     facts.push({
       id: "format",
-      label: "Format",
-      value,
-      hint,
+      label: "What\u2019s here",
+      value: formatted.value,
+      hint: formatted.hint,
       wash: "#DCEDEB",
       icon: "star",
     });
   } else if (profile.venueType?.trim()) {
     facts.push({
       id: "format",
-      label: "Format",
+      label: "What\u2019s here",
       value: profile.venueType.trim(),
       hint: null,
       wash: "#DCEDEB",
@@ -628,7 +813,7 @@ export default function OrganizationProfileView({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <BackNavLink
           href="/organizations"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#1D2B4B]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#292336]"
         >
           <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
           <span>Back to places</span>
@@ -642,7 +827,7 @@ export default function OrganizationProfileView({
             (neighborhoodHref ? (
               <Link
                 href={neighborhoodHref}
-                className="inline-flex items-center gap-1 transition-colors hover:text-[#1D2B4B]"
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#292336]"
               >
                 <HandDrawnIcon name="pin" className="h-4 w-4" />
                 {profile.neighborhood}
@@ -660,7 +845,7 @@ export default function OrganizationProfileView({
             (typeHref ? (
               <Link
                 href={typeHref}
-                className="transition-colors hover:text-[#1D2B4B]"
+                className="transition-colors hover:text-[#292336]"
               >
                 {breadcrumbCategory}
               </Link>
@@ -704,7 +889,7 @@ export default function OrganizationProfileView({
                 />
               </span>
             )}
-            <h1 className="min-w-0 flex-1 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#1D2B4B] sm:text-[2.35rem]">
+            <h1 className="min-w-0 flex-1 text-[1.7rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[2.35rem]">
               {profile.name}
             </h1>
           </div>
@@ -727,7 +912,7 @@ export default function OrganizationProfileView({
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#273A63]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
               >
                 <span>Visit website</span>
                 <HandDrawnIcon
@@ -785,7 +970,7 @@ export default function OrganizationProfileView({
                   <div className="text-[11px] font-bold uppercase tracking-wide text-[#6B6578]">
                     {fact.label}
                   </div>
-                  <div className="text-[14px] font-bold leading-snug text-[#1D2B4B]">
+                  <div className="text-[14px] font-bold leading-snug text-[#292336]">
                     {fact.value}
                   </div>
                   {fact.hint && (
@@ -819,20 +1004,20 @@ export default function OrganizationProfileView({
               <SectionHeading
                 title="Good to know"
                 icon="wand"
-                wash="#FEF3CA"
+                wash="#FFEEAE"
               />
 
               <div className="space-y-3.5">
                 {hasAmenities && (
                   <article className="sketch-card bg-white p-4">
-                    <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                    <h3 className="text-sm font-extrabold text-[#292336]">
                       Amenities &amp; accessibility
                     </h3>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {profile.amenities.map((label) => (
                         <li
                           key={label}
-                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#1D2B4B]"
+                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
                         >
                           <span
                             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
@@ -851,14 +1036,14 @@ export default function OrganizationProfileView({
 
                 {hasKidFeatures && (
                   <article className="sketch-card bg-white p-4">
-                    <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                    <h3 className="text-sm font-extrabold text-[#292336]">
                       Kid-friendly features
                     </h3>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {profile.kidFriendlyFeatures.map((label) => (
                         <li
                           key={label}
-                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#1D2B4B]"
+                          className="sketch-pill inline-flex items-center gap-2 bg-[#FAF7F2]/60 py-1.5 pl-1.5 pr-3 text-xs font-semibold text-[#292336]"
                         >
                           <span
                             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
@@ -879,7 +1064,7 @@ export default function OrganizationProfileView({
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     {hoursNotes && (
                       <article className="sketch-card bg-white px-4 py-3.5">
-                        <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                        <h3 className="text-sm font-extrabold text-[#292336]">
                           Hours notes
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
@@ -890,7 +1075,7 @@ export default function OrganizationProfileView({
 
                     {admissionNotes && (
                       <article className="sketch-card bg-white px-4 py-3.5">
-                        <h3 className="text-sm font-extrabold text-[#1D2B4B]">
+                        <h3 className="text-sm font-extrabold text-[#292336]">
                           Admission &amp; pricing notes
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-[#4C4658]">
@@ -921,7 +1106,7 @@ export default function OrganizationProfileView({
                 style={{ backgroundColor: "#DCEDEB" }}
               >
                 <HandDrawnIcon name="pin" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+                <h2 className="text-lg font-extrabold text-[#292336]">
                   Location
                 </h2>
               </div>
@@ -942,7 +1127,7 @@ export default function OrganizationProfileView({
                 {hasAddressLine && (
                   <div>
                     {addressParts.street && (
-                      <div className="text-sm font-bold text-[#1D2B4B]">
+                      <div className="text-sm font-bold text-[#292336]">
                         {addressParts.street}
                         {profile.zipCode?.trim()
                           ? `, ${profile.zipCode.trim()}`
@@ -976,7 +1161,7 @@ export default function OrganizationProfileView({
                         >
                           <dt
                             className={`shrink-0 font-semibold ${
-                              row.isClosed ? "text-[#8A8494]" : "text-[#1D2B4B]"
+                              row.isClosed ? "text-[#8A8494]" : "text-[#292336]"
                             }`}
                           >
                             {row.day}
@@ -1001,7 +1186,7 @@ export default function OrganizationProfileView({
                     href={primaryActionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1D2B4B] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#273A63]"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3A324B]"
                   >
                     <span>{primaryActionLabel}</span>
                     <HandDrawnIcon
@@ -1022,7 +1207,7 @@ export default function OrganizationProfileView({
                 style={{ backgroundColor: "#F6DEDC" }}
               >
                 <HandDrawnIcon name="phone" className="h-5 w-5" />
-                <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+                <h2 className="text-lg font-extrabold text-[#292336]">
                   Contact
                 </h2>
               </div>
@@ -1033,7 +1218,7 @@ export default function OrganizationProfileView({
                     <li>
                       <a
                         href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
-                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
+                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#292336] transition-colors hover:underline"
                       >
                         <HandDrawnIcon name="phone" className="h-[18px] w-[18px]" />
                         <span>{profile.phone}</span>
@@ -1044,7 +1229,7 @@ export default function OrganizationProfileView({
                     <li>
                       <a
                         href={`mailto:${profile.contactEmail}`}
-                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
+                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#292336] transition-colors hover:underline"
                       >
                         <HandDrawnIcon name="mail" className="h-[18px] w-[18px]" />
                         <span className="break-all">{profile.contactEmail}</span>
@@ -1057,7 +1242,7 @@ export default function OrganizationProfileView({
                         href={profile.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1D2B4B] transition-colors hover:underline"
+                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#292336] transition-colors hover:underline"
                       >
                         <HandDrawnIcon name="link" className="h-[18px] w-[18px]" />
                         <span>{formatWebsiteHost(profile.website)}</span>
@@ -1074,7 +1259,7 @@ export default function OrganizationProfileView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram"
-                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#FAF7F2]"
                       >
                         <InstagramIcon className="h-4 w-4" />
                       </a>
@@ -1085,7 +1270,7 @@ export default function OrganizationProfileView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Facebook"
-                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#1D2B4B] transition hover:bg-[#FAF7F2]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#FAF7F2]"
                       >
                         <FacebookIcon className="h-4 w-4" />
                       </a>
@@ -1102,7 +1287,7 @@ export default function OrganizationProfileView({
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#1D2B4B] hover:underline"
+              className="font-semibold text-[#292336] hover:underline"
             >
               Report a change
             </a>
@@ -1116,7 +1301,7 @@ export default function OrganizationProfileView({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#E6EDD4] px-4 py-2.5">
             <div className="flex items-center gap-2">
               <HandDrawnIcon name="arch" className="h-5 w-5" />
-              <h2 className="text-lg font-extrabold text-[#1D2B4B]">
+              <h2 className="text-lg font-extrabold text-[#292336]">
                 More{" "}
                 {profile.neighborhood
                   ? `${profile.neighborhood} places`
@@ -1125,7 +1310,7 @@ export default function OrganizationProfileView({
             </div>
             <Link
               href="/organizations"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] hover:underline"
             >
               <span>View all</span>
               <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
@@ -1167,7 +1352,7 @@ export default function OrganizationProfileView({
                         />
                       )}
                     </div>
-                    <h3 className="mt-3 font-heading text-sm font-extrabold leading-snug text-[#1D2B4B] group-hover:underline">
+                    <h3 className="mt-3 font-heading text-sm font-extrabold leading-snug text-[#292336] group-hover:underline">
                       {org.name}
                     </h3>
                     <p className="mt-1 text-xs font-medium text-[#6B6578]">
@@ -1177,7 +1362,7 @@ export default function OrganizationProfileView({
                     </p>
                   </div>
 
-                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1D2B4B] group-hover:underline">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#292336] group-hover:underline">
                     <span>View place</span>
                     <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
                   </span>

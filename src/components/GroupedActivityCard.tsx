@@ -221,11 +221,11 @@ export default function GroupedActivityCard({
                 />
               </div>
               {provider && !textFallback && (
-                <p className="mt-1 line-clamp-2 text-center text-[10px] font-semibold leading-tight text-[#1D2B4B]/80 sm:mt-1.5">
+                <p className="mt-1 line-clamp-2 text-center text-[10px] font-semibold leading-tight text-[#292336]/80 sm:mt-1.5">
                   {organizationProfile ? (
                     <Link
                       href={`/organizations/${organizationProfile.slug}`}
-                      className="underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#1D2B4B] hover:decoration-[#F6B346]"
+                      className="underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#292336] hover:decoration-[#FFEEAE]"
                     >
                       {provider}
                     </Link>
@@ -253,7 +253,7 @@ export default function GroupedActivityCard({
                   {taxonomyPill}
                 </span>
               )}
-              <h3 className="mt-1.5 text-[1.05rem] font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:mt-2 sm:text-[1.15rem]">
+              <h3 className="mt-1.5 text-[1.05rem] font-extrabold leading-snug tracking-tight text-[#292336] sm:mt-2 sm:text-[1.15rem]">
                 {activity["Activity Name"]}
               </h3>
             </div>
@@ -281,7 +281,7 @@ export default function GroupedActivityCard({
                     aria-hidden
                   />
                 )}
-                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
+                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#292336] sm:gap-1.5 sm:text-[14.5px]">
                   <HandDrawnIcon name="calendar" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span className="truncate sm:hidden">{mobileDateLabel}</span>
                   <span className="hidden truncate sm:inline">
@@ -298,7 +298,7 @@ export default function GroupedActivityCard({
                     aria-hidden
                   />
                 )}
-                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#1D2B4B] sm:gap-1.5 sm:text-[14.5px]">
+                <span className="inline-flex min-w-0 shrink items-center gap-1 text-[11.5px] font-semibold text-[#292336] sm:gap-1.5 sm:text-[14.5px]">
                   <HandDrawnIcon name="pin" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   <span className="truncate">{locationLabel}</span>
                 </span>
@@ -313,7 +313,7 @@ export default function GroupedActivityCard({
                   href={website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline"
+                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#3B6EA5] transition-colors hover:text-[#292336] hover:underline"
                 >
                   <span>Website</span>
                   <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
@@ -322,7 +322,7 @@ export default function GroupedActivityCard({
               {organizationProfile && (
                 <Link
                   href={`/organizations/${organizationProfile.slug}`}
-                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#1D2B4B] transition-colors hover:text-[#B86E08] hover:underline"
+                  className="inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-[#292336] transition-colors hover:text-[#B86E08] hover:underline"
                 >
                   <span>View organization page</span>
                   <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
@@ -331,7 +331,7 @@ export default function GroupedActivityCard({
             </div>
           )}
 
-          <p className="relative z-[1] text-[13px] font-bold text-[#1D2B4B]">
+          <p className="relative z-[1] text-[13px] font-bold text-[#292336]">
             {priceLabel}
           </p>
 
@@ -343,7 +343,7 @@ export default function GroupedActivityCard({
               {cardNotes.map((line) => (
                 <span
                   key={line}
-                  className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#E8E1D5] bg-[#F8F5F0] px-3 py-1.5 text-[12px] font-medium leading-snug text-[#5A5466]"
+                  className="inline-flex max-w-full items-start gap-1.5 rounded-2xl border border-[#EAE1D4]/70 bg-[#F8F5F0] px-3 py-1.5 text-[12px] font-medium leading-snug text-[#5A5466]"
                 >
                   <HandDrawnIcon name="question" className="mt-0.5 h-3.5 w-3.5" />
                   <span className="break-words">{line}</span>
@@ -355,7 +355,7 @@ export default function GroupedActivityCard({
           {/* Plain class-time schedule (non-interactive) */}
           {sessions.length > 0 && (
             <div className="relative z-[1]">
-              <h4 className="text-[13px] font-bold text-[#1D2B4B]">
+              <h4 className="text-[13px] font-bold text-[#292336]">
                 Class times
               </h4>
               <ul className="mt-2.5 space-y-2">
@@ -374,9 +374,9 @@ export default function GroupedActivityCard({
                   return (
                     <li
                       key={id}
-                      className="flex w-full items-center gap-3 rounded-xl border border-[#E8E2D8] bg-[#FBF9F6] px-3 py-2.5"
+                      className="flex w-full items-center gap-3 rounded-xl border border-[#EAE1D4]/70 bg-[#FBF9F6] px-3 py-2.5"
                     >
-                      <span className="min-w-0 flex-1 text-[13px] font-semibold text-[#1D2B4B]">
+                      <span className="min-w-0 flex-1 text-[13px] font-semibold text-[#292336]">
                         {day}
                       </span>
                       <span className="text-[12px] font-medium text-[#374151]">
@@ -440,7 +440,7 @@ export default function GroupedActivityCard({
                 {category}
               </span>
             )}
-            <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#1D2B4B]">
+            <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#292336]">
               {activity["Activity Name"]}
             </h3>
             {provider && (
@@ -448,7 +448,7 @@ export default function GroupedActivityCard({
                 {organizationProfile ? (
                   <Link
                     href={`/organizations/${organizationProfile.slug}`}
-                    className="text-[#5A5466] underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#1D2B4B] hover:decoration-[#F6B346]"
+                    className="text-[#5A5466] underline decoration-[#E8E1D5] underline-offset-2 transition-colors hover:text-[#292336] hover:decoration-[#FFEEAE]"
                   >
                     {provider}
                   </Link>
@@ -516,7 +516,7 @@ export default function GroupedActivityCard({
                 <button
                   type="button"
                   onClick={toggleExpanded}
-                  className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] hover:underline sm:gap-1.5"
+                  className="inline-flex flex-shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-[#3B6EA5] transition-colors hover:text-[#292336] hover:underline sm:gap-1.5"
                 >
                   <HandDrawnIcon
                     name="clock"
@@ -558,14 +558,14 @@ export default function GroupedActivityCard({
         <div className="mt-auto flex flex-nowrap items-center justify-between gap-2 sketch-border-t pt-3">
           <p
             title={priceLabel}
-            className="min-w-0 flex-1 truncate whitespace-nowrap text-[11.5px] font-bold leading-none text-[#1D2B4B] sm:text-[12px]"
+            className="min-w-0 flex-1 truncate whitespace-nowrap text-[11.5px] font-bold leading-none text-[#292336] sm:text-[12px]"
           >
             {priceLabel}
           </p>
           <button
             type="button"
             onClick={toggleExpanded}
-            className="inline-flex flex-shrink-0 items-center gap-0.5 whitespace-nowrap text-[11.5px] font-semibold leading-none text-[#3B6EA5] transition-colors hover:text-[#1D2B4B] sm:text-[12px]"
+            className="inline-flex flex-shrink-0 items-center gap-0.5 whitespace-nowrap text-[11.5px] font-semibold leading-none text-[#3B6EA5] transition-colors hover:text-[#292336] sm:text-[12px]"
           >
             View class times
             <ChevronDown className="h-3.5 w-3.5 flex-shrink-0" aria-hidden />

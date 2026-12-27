@@ -20,7 +20,7 @@ export default function AboutPage() {
       </p>
       <h1
         id="my-story"
-        className="sketch-underline mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1D2B4B] sm:text-4xl"
+        className="sketch-underline mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#292336] sm:text-4xl"
       >
         My story
       </h1>
@@ -61,13 +61,13 @@ export default function AboutPage() {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#1D2B4B] underline decoration-[#F5A92E] underline-offset-4 hover:text-[#A84A24]"
+              className="font-semibold text-[#292336] underline decoration-[#FFEEAE] decoration-2 underline-offset-4 hover:bg-[#FFEEAE]/60"
             >
               tell me
             </a>
             .
           </p>
-          <p className="font-heading text-lg font-extrabold text-[#1D2B4B]">
+          <p className="font-heading text-lg font-extrabold text-[#292336]">
             Erica
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       <p className="mt-10 text-sm text-[#5A5466]">
         <Link
           href="/"
-          className="font-semibold text-[#1D2B4B] underline underline-offset-4 hover:text-[#A84A24]"
+          className="font-semibold text-[#292336] underline underline-offset-4 hover:text-[#A84A24]"
         >
           Back to search
         </Link>

@@ -107,7 +107,7 @@ export default function MultiSelectMenu({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggle(opt.value)}
-                    className="h-4 w-4 rounded border-gray-300 text-[#1D2B4B] focus:ring-[#1D2B4B]"
+                    className="h-4 w-4 rounded border-gray-300 text-[#292336] focus:ring-[#292336]"
                   />
                   <span className="min-w-0 flex-1 text-foreground">{opt.label}</span>
                 </label>

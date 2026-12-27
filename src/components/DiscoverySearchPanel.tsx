@@ -389,10 +389,10 @@ export default function DiscoverySearchPanel({
       className={`mx-auto max-w-6xl px-5 md:px-6 ${isPending ? "opacity-90" : ""}`}
       aria-label="Filter programs"
     >
-      <div className="rounded-[1.35rem] border border-[#E8E1D5] bg-[#FFFCF7] px-4 py-4 shadow-[0_6px_18px_rgba(29,43,75,0.03)] sm:px-5 sm:py-[1.1rem]">
+      <div className="rounded-[1.35rem] border border-[#EAE1D4]/70 bg-[#FFFCF7] px-4 py-4 shadow-[0_6px_18px_rgba(41,35,54,0.03)] sm:px-5 sm:py-[1.1rem]">
         {/* Looking for tabs */}
         <div
-          className="flex gap-5 border-b border-[#E8E1D5]"
+          className="flex gap-5 border-b border-[#EAE1D4]/70"
           role="tablist"
           aria-label="Looking for"
         >
@@ -409,13 +409,13 @@ export default function DiscoverySearchPanel({
                 }
                 className={`relative pb-2.5 text-sm font-bold transition-colors ${
                   active
-                    ? "text-[#1D2B4B]"
-                    : "text-[#8A8494] hover:text-[#1D2B4B]"
+                    ? "text-[#292336]"
+                    : "text-[#8A8494] hover:text-[#292336]"
                 }`}
               >
                 {opt.label}
                 {active && (
-                  <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#1D2B4B]" />
+                  <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#292336]" />
                 )}
               </button>
             );
@@ -423,7 +423,7 @@ export default function DiscoverySearchPanel({
         </div>
 
         {/* Primary filter bar: Age / Date / Time / Where / Category / More */}
-        <div className="relative mt-3.5 overflow-visible rounded-[1.1rem] border border-[#E8E1D5] bg-white">
+        <div className="relative mt-3.5 overflow-visible rounded-[1.1rem] border border-[#EAE1D4]/70 bg-white">
           <div className="grid grid-cols-2 divide-y divide-[#EFE9DF] sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-y-0">
           {filterTiles.map((tile) => {
             const open =
@@ -456,7 +456,7 @@ export default function DiscoverySearchPanel({
                     <span className="block text-[10px] font-bold uppercase tracking-[0.06em] text-[#8A8494]">
                       {tile.label}
                     </span>
-                    <span className="mt-px block truncate text-[0.8125rem] font-bold text-[#1D2B4B]">
+                    <span className="mt-px block truncate text-[0.8125rem] font-bold text-[#292336]">
                       {tile.value}
                     </span>
                   </span>
@@ -471,7 +471,7 @@ export default function DiscoverySearchPanel({
                 {open && tile.key !== "more" && (
                   <div
                     id={`${baseId}-${tile.key}`}
-                    className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-auto rounded-2xl border border-[#E8E1D5] bg-white p-3 shadow-xl lg:min-w-[16rem]"
+                    className="absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-auto rounded-2xl border border-[#EAE1D4]/70 bg-white p-3 shadow-xl lg:min-w-[16rem]"
                   >
                     {tile.key === "age" && (
                       <div className="flex flex-wrap gap-2">
@@ -490,8 +490,8 @@ export default function DiscoverySearchPanel({
                               }}
                               className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
                                 active
-                                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                                  : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
+                                  ? "border-[#292336] bg-[#292336] text-white"
+                                  : "border-[#EAE1D4]/70 bg-[#FAF7F2] text-[#292336]"
                               }`}
                             >
                               {opt.label}
@@ -522,9 +522,9 @@ export default function DiscoverySearchPanel({
                                         opt.id === "custom" ? draft.days : [],
                                     })
                                   }
-                                  className="accent-[#1D2B4B]"
+                                  className="accent-[#292336]"
                                 />
-                                <span className="text-sm font-medium text-[#1D2B4B]">
+                                <span className="text-sm font-medium text-[#292336]">
                                   {opt.label}
                                 </span>
                               </label>
@@ -550,7 +550,7 @@ export default function DiscoverySearchPanel({
                                 onChange={(e) =>
                                   patchDraft({ dateFrom: e.target.value })
                                 }
-                                className="mt-1 w-full rounded-xl border border-[#E4DCCE] px-2.5 py-2 text-sm"
+                                className="mt-1 w-full rounded-xl border border-[#EAE1D4]/70 px-2.5 py-2 text-sm"
                               />
                             </label>
                             <label className="text-xs font-semibold text-[#6B6578]">
@@ -561,7 +561,7 @@ export default function DiscoverySearchPanel({
                                 onChange={(e) =>
                                   patchDraft({ dateTo: e.target.value })
                                 }
-                                className="mt-1 w-full rounded-xl border border-[#E4DCCE] px-2.5 py-2 text-sm"
+                                className="mt-1 w-full rounded-xl border border-[#EAE1D4]/70 px-2.5 py-2 text-sm"
                               />
                             </label>
                           </div>
@@ -585,8 +585,8 @@ export default function DiscoverySearchPanel({
                                   }
                                   className={`rounded-xl border px-2 py-2 text-sm font-semibold ${
                                     active
-                                      ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                                      : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
+                                      ? "border-[#292336] bg-[#292336] text-white"
+                                      : "border-[#EAE1D4]/70 bg-[#FAF7F2] text-[#292336]"
                                   }`}
                                 >
                                   {d.short}
@@ -623,10 +623,10 @@ export default function DiscoverySearchPanel({
                                       customTimeTo: null,
                                     })
                                   }
-                                  className="mt-1 accent-[#1D2B4B]"
+                                  className="mt-1 accent-[#292336]"
                                 />
                                 <span>
-                                  <span className="block text-sm font-semibold text-[#1D2B4B]">
+                                  <span className="block text-sm font-semibold text-[#292336]">
                                     {opt.label}
                                   </span>
                                   <span className="block text-xs text-[#8A8494]">
@@ -661,7 +661,7 @@ export default function DiscoverySearchPanel({
                                     });
                                   }
                                 }}
-                                className="mt-1 w-full rounded-full border border-[#E4DCCE] px-3 py-2 text-sm"
+                                className="mt-1 w-full rounded-full border border-[#EAE1D4]/70 px-3 py-2 text-sm"
                               />
                             </label>
                             <label className="text-xs font-semibold text-[#6B6578]">
@@ -683,7 +683,7 @@ export default function DiscoverySearchPanel({
                                     });
                                   }
                                 }}
-                                className="mt-1 w-full rounded-full border border-[#E4DCCE] px-3 py-2 text-sm"
+                                className="mt-1 w-full rounded-full border border-[#EAE1D4]/70 px-3 py-2 text-sm"
                               />
                             </label>
                           </div>
@@ -709,8 +709,8 @@ export default function DiscoverySearchPanel({
                               }
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
-                                  ? "bg-[#1D2B4B] text-white"
-                                  : "text-[#1D2B4B] hover:bg-[#FAF7F2]"
+                                  ? "bg-[#292336] text-white"
+                                  : "text-[#292336] hover:bg-[#FAF7F2]"
                               }`}
                             >
                               {band.label}
@@ -738,8 +738,8 @@ export default function DiscoverySearchPanel({
                               }
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
-                                  ? "bg-[#1D2B4B] text-white"
-                                  : "text-[#1D2B4B] hover:bg-[#FAF7F2]"
+                                  ? "bg-[#292336] text-white"
+                                  : "text-[#292336] hover:bg-[#FAF7F2]"
                               }`}
                             >
                               {cat}
@@ -761,10 +761,10 @@ export default function DiscoverySearchPanel({
         {moreOpen && (
           <div
             id={`${baseId}-more`}
-            className="mt-3 rounded-2xl border border-[#E8E1D5] bg-white p-4"
+            className="mt-3 rounded-2xl border border-[#EAE1D4]/70 bg-white p-4"
           >
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#1D2B4B]">More filters</h3>
+              <h3 className="text-sm font-bold text-[#292336]">More filters</h3>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
@@ -784,7 +784,7 @@ export default function DiscoverySearchPanel({
                   {CONTEXTUAL_FILTERS_BY_FOCUS[contextualFocus].map((label) => (
                     <span
                       key={label}
-                      className="rounded-full border border-[#E4DCCE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1D2B4B]"
+                      className="rounded-full border border-[#EAE1D4]/70 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#292336]"
                     >
                       {label}
                     </span>
@@ -902,23 +902,23 @@ export default function DiscoverySearchPanel({
             />
 
             <div className="mt-3 flex flex-wrap gap-2">
-              <label className="inline-flex items-center gap-2 rounded-full border border-[#E4DCCE] bg-[#FAF7F2] px-3 py-1.5 text-sm font-semibold text-[#1D2B4B]">
+              <label className="inline-flex items-center gap-2 rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-3 py-1.5 text-sm font-semibold text-[#292336]">
                 <input
                   type="checkbox"
                   checked={draft.openNow}
                   onChange={(e) => patchDraft({ openNow: e.target.checked })}
-                  className="accent-[#1D2B4B]"
+                  className="accent-[#292336]"
                 />
                 Open Now
               </label>
-              <label className="inline-flex items-center gap-2 rounded-full border border-[#E4DCCE] bg-[#FAF7F2] px-3 py-1.5 text-sm font-semibold text-[#1D2B4B]">
+              <label className="inline-flex items-center gap-2 rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-3 py-1.5 text-sm font-semibold text-[#292336]">
                 <input
                   type="checkbox"
                   checked={draft.freeAdmission}
                   onChange={(e) =>
                     patchDraft({ freeAdmission: e.target.checked })
                   }
-                  className="accent-[#1D2B4B]"
+                  className="accent-[#292336]"
                 />
                 Free Admission
               </label>
@@ -931,14 +931,14 @@ export default function DiscoverySearchPanel({
           <button
             type="button"
             onClick={clearAll}
-            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#1D2B4B]"
+            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336]"
           >
             Clear all
           </button>
           <button
             type="button"
             onClick={showResults}
-            className="inline-flex items-center justify-center rounded-full bg-[#1D2B4B] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-[#292336] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-opacity hover:opacity-90"
           >
             Show results
           </button>
@@ -974,8 +974,8 @@ function MoreFilterGroup({
               onClick={() => onChange(toggleValue(selected, opt))}
               className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold ${
                 active
-                  ? "border-[#1D2B4B] bg-[#1D2B4B] text-white"
-                  : "border-[#E4DCCE] bg-[#FAF7F2] text-[#1D2B4B]"
+                  ? "border-[#292336] bg-[#292336] text-white"
+                  : "border-[#EAE1D4]/70 bg-[#FAF7F2] text-[#292336]"
               }`}
             >
               {opt}

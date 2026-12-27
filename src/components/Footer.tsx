@@ -9,23 +9,23 @@ export default function Footer() {
           className="sketch-card-storybook overflow-hidden bg-white p-5 sm:p-6 md:px-8 md:py-7"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(245, 169, 46, 0.16), transparent 62%)",
+              "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(255, 238, 174, 0.55), transparent 64%)",
           }}
         >
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <div className="flex items-start gap-3.5 sm:gap-4">
               <div
                 aria-hidden
-                className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center bg-[#FEF3CA] text-[#1D2B4B] sm:h-12 sm:w-12"
+                className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center bg-[#FFEEAE] text-[#292336] sm:h-12 sm:w-12"
               >
                 <HandDrawnIcon name="speech-bubble" className="h-5 w-5 shrink-0" />
               </div>
 
               <div className="min-w-0 max-w-xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9B6512]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B6578]">
                   Help shape Little City Life
                 </p>
-                <h2 className="mt-1 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#1D2B4B] sm:text-xl">
+                <h2 className="mt-1 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#292336] sm:text-xl">
                   Tell us what you think of the site
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5A5468]">
@@ -41,7 +41,7 @@ export default function Footer() {
                 href={FEEDBACK_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1D2B4B] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(29,43,75,0.18)] transition-all hover:bg-[#273A63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A92E] sm:w-auto sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#292336] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(41,35,54,0.18)] transition-all hover:bg-[#3A324B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEAE] sm:w-auto sm:text-[15px]"
               >
                 <HandDrawnIcon name="speech-bubble" className="h-4 w-4 shrink-0" inverted />
                 <span>Share feedback</span>
@@ -53,7 +53,7 @@ export default function Footer() {
 
         <div className="mt-8 sketch-border-t pt-7">
           <div className="max-w-3xl space-y-2">
-            <p className="font-heading text-sm font-bold tracking-tight text-[#1D2B4B]">
+            <p className="font-heading text-sm font-bold tracking-tight text-[#292336]">
               Little City Life
             </p>
             <p className="text-[13px] leading-relaxed text-[#6B6578]">
@@ -77,7 +77,7 @@ export default function Footer() {
           >
             <a
               href="mailto:erica.sammartino@gmail.com"
-              className="transition-colors hover:text-[#1D2B4B] hover:underline underline-offset-4"
+              className="transition-colors hover:text-[#292336] hover:underline underline-offset-4"
             >
               Contact
             </a>

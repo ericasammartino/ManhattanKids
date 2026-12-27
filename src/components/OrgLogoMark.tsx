@@ -29,7 +29,7 @@ export default function OrgLogoMark({
   if (textFallback && (!resolved || failed)) {
     return (
       <span
-        className={`flex h-full w-full items-center justify-center px-2 text-center font-[family-name:var(--font-jakarta)] font-bold leading-tight tracking-tight text-[#1D2B4B] ${textClassName}`}
+        className={`flex h-full w-full items-center justify-center px-2 text-center font-[family-name:var(--font-jakarta)] font-bold leading-tight tracking-tight text-[#292336] ${textClassName}`}
         role="img"
         aria-label={textFallback}
       >

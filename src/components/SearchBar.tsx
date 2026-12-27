@@ -289,7 +289,7 @@ export default function SearchBar({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Category"
             >
               <option value="all">Any category</option>
@@ -307,7 +307,7 @@ export default function SearchBar({
             <select
               value={subcategory}
               onChange={(e) => setSubcategory(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Subcategory"
             >
               <option value="all">Any subcategory</option>
@@ -325,7 +325,7 @@ export default function SearchBar({
             <select
               value={day}
               onChange={(e) => setDay(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Day of the week"
             >
               <option value="all">Any day</option>
@@ -343,7 +343,7 @@ export default function SearchBar({
             <select
               value={locationBand}
               onChange={(e) => setLocationBand(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Location by street band"
             >
               <option value="all">Any blocks</option>
@@ -361,7 +361,7 @@ export default function SearchBar({
             <select
               value={age}
               onChange={(e) => setAge(e.target.value)}
-              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#F6B346]/40"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Child's age"
             >
               <option value="">Any</option>

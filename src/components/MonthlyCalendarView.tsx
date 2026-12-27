@@ -165,7 +165,7 @@ export default function MonthlyCalendarView({
     <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
       <div className="sketch-card-storybook bg-white p-4 sm:p-5 lg:sticky lg:top-[6.25rem]">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#1D2B4B]">
+          <h2 className="font-heading text-lg font-extrabold tracking-tight text-[#292336]">
             {monthHeading(monthData.year, monthData.month)}
           </h2>
           <div className="flex items-center gap-1">
@@ -173,7 +173,7 @@ export default function MonthlyCalendarView({
               type="button"
               onClick={handleGoToday}
               disabled={isLoading}
-              className="sketch-pill bg-[#FAF7F2] px-2.5 py-1 text-[11px] font-bold text-[#1D2B4B] transition hover:bg-white disabled:opacity-50"
+              className="sketch-pill bg-[#FAF7F2] px-2.5 py-1 text-[11px] font-bold text-[#292336] transition hover:bg-white disabled:opacity-50"
             >
               Today
             </button>
@@ -182,7 +182,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(-1)}
               disabled={isLoading}
               aria-label="Previous month"
-              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#1D2B4B] transition hover:bg-[#FAF7F2] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#FAF7F2] disabled:opacity-50"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </button>
@@ -191,7 +191,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(1)}
               disabled={isLoading}
               aria-label="Next month"
-              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#1D2B4B] transition hover:bg-[#FAF7F2] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#FAF7F2] disabled:opacity-50"
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
             </button>
@@ -230,11 +230,11 @@ export default function MonthlyCalendarView({
                 aria-label={`${formatFullDayHeading(cell.sortKey)}, ${count} ${count === 1 ? "option" : "options"}`}
                 className={`relative flex h-11 flex-col items-center justify-center rounded-xl text-[13px] font-bold transition ${
                   selected
-                    ? "bg-[#1D2B4B] text-white shadow-[0_4px_12px_rgba(29,43,75,0.2)]"
+                    ? "bg-[#292336] text-white shadow-[0_4px_12px_rgba(41,35,54,0.2)]"
                     : isToday
-                      ? "border border-[#F5A92E] bg-[#FEF3CA]/60 text-[#1D2B4B] hover:bg-[#FEF3CA]"
+                      ? "border border-[#E6D38A] bg-[#FFEEAE] text-[#292336] hover:bg-[#F7E396]"
                       : count > 0
-                        ? "bg-[#FAF7F2]/70 text-[#1D2B4B] hover:bg-[#F3ECE0]"
+                        ? "bg-[#FAF7F2]/70 text-[#292336] hover:bg-[#F3ECE0]"
                         : "text-[#9B95A6] hover:bg-[#FAF7F2]"
                 }`}
               >
@@ -242,7 +242,7 @@ export default function MonthlyCalendarView({
                 {count > 0 && (
                   <span
                     className={`mt-1 h-1.5 w-1.5 rounded-full ${
-                      selected ? "bg-[#F5A92E]" : "bg-[#A84A24]"
+                      selected ? "bg-[#FFEEAE]" : "bg-[#292336]/55"
                     }`}
                     aria-hidden
                   />
@@ -254,12 +254,12 @@ export default function MonthlyCalendarView({
 
         <div className="mt-4 flex items-center justify-between sketch-border-t pt-3 text-[11.5px] font-semibold text-[#6B6578]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#A84A24]" aria-hidden />
+            <span className="h-2 w-2 rounded-full bg-[#292336]/55" aria-hidden />
             Options available
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="h-2.5 w-2.5 rounded-full border border-[#F5A92E] bg-[#FEF3CA]/60"
+              className="h-2.5 w-2.5 rounded-full border border-[#E6D38A] bg-[#FFEEAE]"
               aria-hidden
             />
             Today
@@ -276,7 +276,7 @@ export default function MonthlyCalendarView({
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-2 sketch-border-b-storybook pb-3">
           <div>
-            <h2 className="font-heading text-xl font-extrabold tracking-tight text-[#1D2B4B] sm:text-2xl">
+            <h2 className="font-heading text-xl font-extrabold tracking-tight text-[#292336] sm:text-2xl">
               {activeDayHeading}
             </h2>
             <p className="mt-0.5 text-[13px] font-semibold text-[#6B6578]">
@@ -357,7 +357,7 @@ function CalendarGroupSection({
 
           const summary = (
             <>
-              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#1D2B4B] sm:w-[5.25rem] sm:text-[13px]">
+              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
                 {group.timeLabel}
               </p>
               <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
@@ -375,7 +375,7 @@ function CalendarGroupSection({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-extrabold text-[#1D2B4B]">
+                <p className="truncate text-[14px] font-extrabold text-[#292336]">
                   {group.title}
                 </p>
                 {(group.orgLabel || group.crossStreets) && (
@@ -440,7 +440,7 @@ function CalendarGroupSection({
                             className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
                           >
                             <div className="min-w-0">
-                              <p className="truncate text-[13px] font-bold text-[#1D2B4B]">
+                              <p className="truncate text-[13px] font-bold text-[#292336]">
                                 {option.name}
                               </p>
                               <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">
