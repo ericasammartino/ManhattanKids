@@ -386,14 +386,11 @@ export default async function ActivityDetailPage({ params }: Props) {
           )}
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-24">
-          <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
-            <div className="px-4 pb-2.5 pt-3.5">
-              <h2 className="sketch-underline font-heading text-[1.05rem] font-extrabold tracking-tight text-[#292336]">
-                Location
-              </h2>
-            </div>
-            {mapEmbedUrl && (
+        <aside className="space-y-8 lg:sticky lg:top-24">
+          <section>
+            <SectionHeading title="Location" />
+            <div className="overflow-hidden rounded-2xl border border-[#EAE1D4]/65 bg-white">
+              {mapEmbedUrl && (
               <div className="h-44 w-full bg-[#EFE9DF]">
                 <iframe
                   title={`${locationName || activity["Activity Name"]} map`}
@@ -481,7 +478,8 @@ export default async function ActivityDetailPage({ params }: Props) {
                 />
               </div>
             </div>
-          </div>
+            </div>
+          </section>
 
           <div className="px-1 text-xs text-[#6B6578]">
             {model.lastChecked && <p>{model.lastChecked}.</p>}
