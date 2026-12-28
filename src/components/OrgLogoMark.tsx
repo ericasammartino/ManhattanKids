@@ -46,6 +46,8 @@ export default function OrgLogoMark({
       src={resolved}
       alt={alt}
       className={className}
+      loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       data-is-logo={isLogo ? "true" : "false"}
     />

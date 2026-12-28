@@ -30,7 +30,11 @@ import {
   type ActivitySort,
 } from "@/lib/activity-filters";
 import { filterOrganizations } from "@/lib/org-filters";
-import type { OrganizationProfile } from "@/lib/organization-profiles";
+import {
+  formatDaysOpenSummary,
+  formatOrganizationAgeRange,
+  type OrganizationProfile,
+} from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
@@ -38,13 +42,26 @@ import { searchResultsCopy } from "@/lib/search-results-copy";
 import PageBackLink from "@/components/PageBackLink";
 import {
   getCategoryPillStyle,
+  normalizePrimaryCategory,
   RESULT_PILL_CATEGORIES,
   subcategoriesPresentOnActivities,
 } from "@/lib/taxonomy";
+import {
+  activityOrgName,
+  activitySquareMeta,
+  displayPrimaryCategory,
+  groupItemsByCategory,
+  resolveActivitySquareMedia,
+  resolveOrganizationSquareMedia,
+} from "@/lib/activity-card-media";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MobileListingSquareCard,
+  MobileSquareCardRail,
+} from "@/components/MobileListingSquareCard";
 import PlaceResultCard from "@/components/PlaceResultCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
 import {
@@ -101,6 +118,8 @@ interface Props {
   showCategoryPills?: boolean;
   /** Hide the in-results desktop filter row (homepage uses DiscoverySearchPanel). */
   hideInlineFilters?: boolean;
+  /** Hide the duplicate mobile Filters sheet trigger when an inline search/filter bar is already shown above. */
+  hideMobileFilterButton?: boolean;
   /**
    * Homepage browse mode: when filters are clear, show a shuffled org row
    * (See all). Also keeps the org strip on activities browse
@@ -251,6 +270,7 @@ export default function ActivitiesClient({
   groupedCards = false,
   showCategoryPills = false,
   hideInlineFilters = false,
+  hideMobileFilterButton = false,
   previewRows = false,
   organizationsAtBottom = false,
   heroAligned = false,
@@ -477,6 +497,13 @@ export default function ActivitiesClient({
   const sorted = useMemo(
     () => sortActivities(filtered, filters.sort, filters),
     [filtered, filters]
+  );
+  const mobileActivityCategoryGroups = useMemo(
+    () =>
+      groupItemsByCategory(sorted, (activity) =>
+        displayPrimaryCategory(activity["Primary Category"])
+      ),
+    [sorted]
   );
   const filteredOrgs = useMemo(
     () => filterOrganizations(shuffledOrganizations, filters),
@@ -956,27 +983,39 @@ export default function ActivitiesClient({
       {/* Compact mobile filter + sort bar (< md) */}
       <div className="mb-4 md:hidden">
         <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => setMobileSheetOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={mobileSheetOpen}
-            className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
-              activeSheetFilterCount > 0
-                ? "border-[#292336] bg-[#292336] text-white shadow-[0_2px_8px_rgba(41,35,54,0.2)]"
-                : "border-[#EAE1D4]/70 bg-white text-[#292336] shadow-[0_1px_4px_rgba(41,35,54,0.06)]"
-            }`}
-          >
-            <SlidersHorizontal className="h-4 w-4" aria-hidden />
-            <span>Filters</span>
-            {activeSheetFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-[#292336]">
-                {activeSheetFilterCount}
-              </span>
-            )}
-          </button>
+          {hideMobileFilterButton ? (
+            <p className="min-w-0 truncate text-[13px] font-semibold text-[#6B6578]">
+              {totalResultCount} {emptyLabel}
+              {search.trim() && (
+                <span className="text-[#8A8494]">
+                  {" "}
+                  · “{search.trim()}”
+                </span>
+              )}
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setMobileSheetOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={mobileSheetOpen}
+              className={`inline-flex flex-shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-bold transition-all active:scale-[0.98] ${
+                activeSheetFilterCount > 0
+                  ? "border-[#292336] bg-[#292336] text-white shadow-[0_2px_8px_rgba(41,35,54,0.2)]"
+                  : "border-[#EAE1D4]/70 bg-white text-[#292336] shadow-[0_1px_4px_rgba(41,35,54,0.06)]"
+              }`}
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden />
+              <span>Filters</span>
+              {activeSheetFilterCount > 0 && (
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-[#292336]">
+                  {activeSheetFilterCount}
+                </span>
+              )}
+            </button>
+          )}
 
-          <div className="relative inline-flex min-w-0 max-w-[64%] items-center">
+          <div className="relative inline-flex min-w-0 max-w-[60%] items-center">
             <ArrowUpDown
               className={`pointer-events-none absolute left-3 h-3.5 w-3.5 ${
                 filters.sort !== "default" ? "text-[#292336]" : "text-[#6B6578]"
@@ -990,10 +1029,10 @@ export default function ActivitiesClient({
               onChange={(e) =>
                 update({ sort: e.target.value as ActivitySort })
               }
-              className={`w-full cursor-pointer appearance-none truncate rounded-full border py-2 pl-8 pr-7 text-[13px] font-bold text-[#292336] transition-colors focus:border-[#292336]/50 focus:outline-none focus:ring-2 focus:ring-[#FFEEAE] ${
+              className={`w-full cursor-pointer appearance-none truncate py-1.5 pl-8 pr-7 text-[12.5px] font-bold text-[#292336] transition-colors focus:border-[#292336]/50 focus:outline-none focus:ring-2 focus:ring-[#FFEEAE] ${
                 filters.sort !== "default"
-                  ? "border-[#292336]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
-                  : "border-[#EAE1D4]/70 bg-white shadow-[0_1px_4px_rgba(41,35,54,0.06)]"
+                  ? "sketch-pill-active bg-[#FAF5EC]"
+                  : "sketch-pill bg-white"
               }`}
             >
               {SORT_OPTIONS.map((opt) => (
@@ -1009,7 +1048,7 @@ export default function ActivitiesClient({
           </div>
         </div>
 
-        {activeMobileChips.length > 0 && (
+        {!hideMobileFilterButton && activeMobileChips.length > 0 && (
           <div
             className="mt-2.5 flex flex-wrap items-center gap-1.5"
             aria-label="Active filters"
@@ -1342,22 +1381,48 @@ export default function ActivitiesClient({
       </form>
       )}
 
-      <div className="sketch-pill mb-3.5 flex items-start gap-2 bg-[#FAF7F2] px-3 py-2 text-[12px] leading-snug text-[#6B6578] sm:mb-4 sm:inline-flex sm:items-center sm:px-3.5 sm:py-1.5 sm:text-[12.5px]">
-        <HandDrawnIcon
-          name="question"
-          className="mt-0.5 h-4 w-4 flex-shrink-0 sm:mt-0"
-        />
-        <p>
-          Details may change. Always check the program’s website for the latest
-          info.
-        </p>
-      </div>
-
       {(() => {
+        const renderOrgMobileCard = (org: OrganizationProfile) => {
+          const media = resolveOrganizationSquareMedia(org);
+          const category =
+            normalizePrimaryCategory(org.categories[0]) ??
+            org.categories[0] ??
+            org.venueType ??
+            null;
+          const ageRange = formatOrganizationAgeRange(
+            org.minimumAge,
+            org.maximumAge
+          );
+          const daysSummary = formatDaysOpenSummary(org.daysOpen);
+          const meta =
+            [
+              ageRange !== "All ages" ? ageRange : null,
+              org.crossStreets?.trim() || daysSummary || org.venueType || null,
+            ]
+              .filter(Boolean)
+              .join(" · ") || ageRange;
+
+          return (
+            <li key={org.slug} className="w-[154px] shrink-0 snap-start">
+              <MobileListingSquareCard
+                title={org.name}
+                href={`/organizations/${org.slug}`}
+                category={category}
+                imageSrc={media.src}
+                imageFit={media.fit}
+                imageAlt={media.alt}
+                textFallback={media.textFallback}
+                secondaryMeta={meta}
+                sizes="154px"
+              />
+            </li>
+          );
+        };
+
         const organizationsSection = showOrganizationsStrip ? (
           <section aria-label="Organizations">
             <div className="mb-3 flex items-end justify-between gap-3">
-              <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+              <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494] md:text-sm md:font-bold md:text-[#B86E08]">
                 Organizations
               </h2>
               <Link
@@ -1368,7 +1433,21 @@ export default function ActivitiesClient({
                 <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="relative -mx-5 overflow-hidden md:hidden">
+              <ul
+                className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+                aria-label="Organizations"
+              >
+                {previewOrgs.map(renderOrgMobileCard)}
+              </ul>
+              {previewOrgs.length > 2 && (
+                <div
+                  className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                  aria-hidden
+                />
+              )}
+            </div>
+            <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {previewOrgs.map((org) => (
                 <PlaceResultCard
                   key={org.slug}
@@ -1393,12 +1472,23 @@ export default function ActivitiesClient({
 
         const placesSection = showPlaces ? (
           <section aria-label="Places">
+            <div className="md:hidden">
+              <MobileSquareCardRail
+                title="Places"
+                headingId="activities-places-mobile-heading"
+                count={filteredOrgs.length}
+                ariaLabel="Places"
+                itemCount={filteredOrgs.length}
+              >
+                {filteredOrgs.map(renderOrgMobileCard)}
+              </MobileSquareCardRail>
+            </div>
             {showActivities && (
-              <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+              <h2 className="mb-3 hidden text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08] md:block">
                 Places
               </h2>
             )}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredOrgs.map((org) => (
                 <PlaceResultCard
                   key={org.slug}
@@ -1420,17 +1510,61 @@ export default function ActivitiesClient({
               }
             >
               {(showPlaces || showOrganizationsStrip) && (
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08]">
+                <h2 className="mb-3 hidden text-sm font-bold uppercase tracking-[0.12em] text-[#B86E08] md:block">
                   {isAfterschoolTypeOnly
                     ? "Afterschool activities"
                     : "Programs & activities"}
                 </h2>
               )}
+
+              <div className="space-y-6 md:hidden">
+                {mobileActivityCategoryGroups.map((group) => (
+                  <MobileSquareCardRail
+                    key={group.key}
+                    title={group.label}
+                    headingId={`activities-cat-${group.key}`}
+                    count={group.items.length}
+                    ariaLabel={`${group.label} programs`}
+                    itemCount={group.items.length}
+                  >
+                    {group.items.map((activity) => {
+                      const org = activityOrgName(activity);
+                      const category = displayPrimaryCategory(
+                        activity["Primary Category"]
+                      );
+                      const media = resolveActivitySquareMedia(activity, org);
+                      return (
+                        <li
+                          key={activity["Activity ID"]}
+                          className="w-[154px] shrink-0 snap-start"
+                        >
+                          <MobileListingSquareCard
+                            title={activity["Activity Name"]}
+                            href={`/activities/${activity["Activity ID"]}`}
+                            orgName={org}
+                            category={category}
+                            imageSrc={media.src}
+                            imageFit={media.fit}
+                            imageAlt={media.alt}
+                            textFallback={media.textFallback}
+                            secondaryMeta={activitySquareMeta(
+                              activity,
+                              "schedule"
+                            )}
+                            sizes="154px"
+                          />
+                        </li>
+                      );
+                    })}
+                  </MobileSquareCardRail>
+                ))}
+              </div>
+
               <div
                 className={
                   groupedCards
-                    ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                    : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                    ? "hidden gap-3 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    : "hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3"
                 }
               >
                 {sorted.map((activity) => {

@@ -4,6 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MobileListingSquareCard,
+  MobileSquareCardRail,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import {
   groupListingCards,
@@ -11,6 +15,7 @@ import {
   type ListingCard,
 } from "@/lib/listing-card";
 import {
+  formatListingStartTime,
   formatListingTimeRange,
   listingHasPassed,
   nyClock,
@@ -48,18 +53,58 @@ export default function DayGroupedListings({
   }
 
   return (
-    <div className="mt-6 space-y-7">
+    <div className="mt-6 space-y-6 md:space-y-7">
       {groups.map((group) => {
         const heading = listingDateHeading(group.sortKey, group.dateLabel);
         return (
           <section key={group.sortKey} aria-labelledby={`day-${group.sortKey}`}>
+            <div className="md:hidden">
+              <MobileSquareCardRail
+                title={heading}
+                headingId={`day-mobile-${group.sortKey}`}
+                count={group.events.length}
+                ariaLabel={`Listings on ${heading}`}
+                itemCount={group.events.length}
+              >
+                {group.events.map((item) => {
+                  const passed = listingHasPassed(item, clock);
+                  const timeLabel = formatListingStartTime(item);
+                  const secondaryMeta =
+                    item.ageLabel !== "All ages"
+                      ? item.ageLabel
+                      : item.priceLabel || null;
+                  return (
+                    <li
+                      key={`${item.activityId}-${item.sessionId}-${item.sortKey}`}
+                      className="w-[154px] shrink-0 snap-start"
+                    >
+                      <MobileListingSquareCard
+                        title={item.activityName}
+                        href={`/activities/${item.activityId}`}
+                        orgName={item.orgLabel}
+                        category={item.category}
+                        imageSrc={item.imageSrc}
+                        imageFit={item.imageFit}
+                        imageAlt={item.imageAlt}
+                        textFallback={item.orgLabel}
+                        timeLabel={timeLabel}
+                        secondaryMeta={secondaryMeta}
+                        dimmed={greyPast && passed}
+                        sizes="154px"
+                      />
+                    </li>
+                  );
+                })}
+              </MobileSquareCardRail>
+            </div>
+
             <h2
               id={`day-${group.sortKey}`}
-              className="font-heading text-lg font-extrabold tracking-tight text-[#292336]"
+              className="hidden font-heading text-lg font-extrabold tracking-tight text-[#292336] md:block"
             >
               {heading}
             </h2>
-            <ul className="sketch-card sketch-divide-y mt-3 overflow-hidden bg-white">
+            <ul className="sketch-card sketch-divide-y mt-3 hidden overflow-hidden bg-white md:block">
               {group.events.map((item) => {
                 const passed = listingHasPassed(item, clock);
                 return (

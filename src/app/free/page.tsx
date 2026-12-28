@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import DayGroupedListings from "@/components/DayGroupedListings";
-import { getOrganizationProfiles } from "@/lib/organization-profiles";
+import {
+  MobileListingSquareCard,
+  MobileSquareCardRail,
+} from "@/components/MobileListingSquareCard";
+import PageBackLink from "@/components/PageBackLink";
+import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
 import { isListedAsFree } from "@/lib/data";
 import { toListingCards } from "@/lib/listing-card";
+import {
+  formatOrganizationAgeRange,
+  getOrganizationProfiles,
+} from "@/lib/organization-profiles";
 import { isDailyListingRegistration } from "@/lib/registration";
+import { normalizePrimaryCategory } from "@/lib/taxonomy";
 import { getNextOccurrenceListings } from "@/lib/upcoming-events";
-import Link from "next/link";
-import PageBackLink from "@/components/PageBackLink";
 
 export const revalidate = 3600;
 
@@ -42,34 +51,80 @@ export default function FreePage() {
     );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:px-6 md:pt-8">
-      <div className="mb-4">
-        <PageBackLink />
-      </div>
-      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
-        Upper West Side
-      </p>
-      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
-        Free things to do
-      </h1>
-      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-        Storytimes, singalongs, playgrounds, and more on the Upper West Side. No
-        wallet required.
-      </p>
+    <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">
+      <PageBackLink />
+      <header className="mt-4">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
+          Free things to do
+        </h1>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
+          Storytimes, singalongs, playgrounds, and more on the Upper West Side.
+          No wallet required.
+        </p>
+      </header>
       <DayGroupedListings
         events={toListingCards(events)}
         emptyLabel="No matching free activities with upcoming times are listed yet."
         greyPast={false}
       />
       {freePlaces.length > 0 && (
-        <section className="mt-10" aria-labelledby="free-places-heading">
+        <section className="mt-8 md:mt-10" aria-labelledby="free-places-heading">
+          <div className="md:hidden">
+            <MobileSquareCardRail
+              title="Free places"
+              headingId="free-places-mobile-heading"
+              count={freePlaces.length}
+              ariaLabel="Free places"
+              itemCount={freePlaces.length}
+            >
+              {freePlaces.map((org) => {
+                const media = resolveOrganizationSquareMedia(org);
+                const category =
+                  normalizePrimaryCategory(org.categories[0]) ??
+                  org.categories[0] ??
+                  org.venueType ??
+                  null;
+                const ageRange = formatOrganizationAgeRange(
+                  org.minimumAge,
+                  org.maximumAge
+                );
+                const meta =
+                  [
+                    "Free",
+                    org.crossStreets?.trim() ||
+                      (ageRange !== "All ages" ? ageRange : null) ||
+                      org.venueType ||
+                      null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+
+                return (
+                  <li key={org.slug} className="w-[154px] shrink-0 snap-start">
+                    <MobileListingSquareCard
+                      title={org.name}
+                      href={`/organizations/${org.slug}`}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={meta}
+                      sizes="154px"
+                    />
+                  </li>
+                );
+              })}
+            </MobileSquareCardRail>
+          </div>
+
           <h2
             id="free-places-heading"
-            className="font-heading text-lg font-extrabold tracking-tight text-[#292336]"
+            className="hidden font-heading text-lg font-extrabold tracking-tight text-[#292336] md:block"
           >
             Free places
           </h2>
-          <ul className="mt-3 divide-y divide-[#EFE9DF] overflow-hidden rounded-2xl border border-[#EAE1D4]/70 bg-white">
+          <ul className="sketch-card sketch-divide-y mt-3 hidden overflow-hidden bg-white md:block">
             {freePlaces.map((org) => (
               <li key={org.slug}>
                 <Link

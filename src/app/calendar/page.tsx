@@ -22,17 +22,26 @@ function firstParam(value: string | string[] | undefined): string {
   return value?.trim() ?? "";
 }
 
+function normalizeDayParam(rawDay: string, rawDate: string): string {
+  if (/^\d{8}$/.test(rawDay)) return rawDay;
+  const isoMatch = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoMatch) return `${isoMatch[1]}${isoMatch[2]}${isoMatch[3]}`;
+  return "";
+}
+
 function parseInitialSelection(
   rawDay: string,
+  rawDate: string,
   rawMonth: string,
   today: { year: number; month: number; day: number }
 ): { year: number; monthIndex0: number; selectedSortKey: number } {
   const todaySortKey = calendarDayToSortKey(today);
+  const normalizedDay = normalizeDayParam(rawDay, rawDate);
 
-  if (/^\d{8}$/.test(rawDay)) {
-    const year = Number(rawDay.slice(0, 4));
-    const month1 = Number(rawDay.slice(4, 6));
-    const day = Number(rawDay.slice(6, 8));
+  if (normalizedDay) {
+    const year = Number(normalizedDay.slice(0, 4));
+    const month1 = Number(normalizedDay.slice(4, 6));
+    const day = Number(normalizedDay.slice(6, 8));
     const daysInMonth = new Date(year, month1, 0).getDate();
     if (
       year >= 2024 &&
@@ -79,6 +88,7 @@ export default async function FullCalendarPage({ searchParams }: Props) {
   const todaySortKey = calendarDayToSortKey(today);
   const { year, monthIndex0, selectedSortKey } = parseInitialSelection(
     firstParam(params.day),
+    firstParam(params.date),
     firstParam(params.month),
     today
   );

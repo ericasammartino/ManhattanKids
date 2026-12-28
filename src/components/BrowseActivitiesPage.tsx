@@ -34,8 +34,8 @@ export default function BrowseActivitiesPage({
   const clientActivities = toClientActivities(activities);
 
   return (
-    <div className="pb-8">
-      <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6">
+    <div className="pb-12">
+      <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6 md:pt-7">
         <PageBackLink />
         <header className="mt-4">
           <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
@@ -45,7 +45,7 @@ export default function BrowseActivitiesPage({
             {subtitle}
           </p>
         </header>
-        <div className="mt-6">
+        <div className="mt-5">
           <Suspense fallback={null}>
             <HomeCompactSearch
               resultsPath={resultsPath}
@@ -71,6 +71,7 @@ export default function BrowseActivitiesPage({
           emptyLabel={emptyLabel}
           groupedCards
           hideInlineFilters
+          hideMobileFilterButton
           hideHeading
           heroAligned
         />

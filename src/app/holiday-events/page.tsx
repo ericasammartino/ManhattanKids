@@ -39,27 +39,24 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
     : getUpcomingListings(isHolidayHappening);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-10 pt-6 md:px-6 md:pt-8">
-      <div className="mb-4">
-        <PageBackLink />
-      </div>
-      <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#E67E22]">
-        Upper West Side
-      </p>
-      <h1 className="mt-1.5 font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
-        Holiday events
-      </h1>
-      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-        Holiday activities and anything marked seasonal, listed in date order.
-      </p>
+    <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">
+      <PageBackLink />
+      <header className="mt-4">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
+          Holiday events
+        </h1>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
+          Holiday activities and anything marked seasonal, listed in date order.
+        </p>
+      </header>
       <div className="mt-5 flex flex-wrap gap-2">
         <Link
           href="/holiday-events"
           aria-current={!christmasOnly ? "page" : undefined}
-          className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+          className={`px-3.5 py-2 text-[12px] font-bold transition-colors ${
             !christmasOnly
-              ? "border-[#292336] bg-[#292336] text-white"
-              : "border-[#E5E7EB] bg-white text-[#292336] hover:border-[#D6C8B4]/85"
+              ? "sketch-pill-active bg-[#292336] text-white"
+              : "sketch-pill bg-white text-[#292336]"
           }`}
         >
           All holiday events
@@ -67,10 +64,10 @@ export default async function HolidayEventsPage({ searchParams }: Props) {
         <Link
           href="/holiday-events?open=christmas"
           aria-current={christmasOnly ? "page" : undefined}
-          className={`rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
+          className={`px-3.5 py-2 text-[12px] font-bold transition-colors ${
             christmasOnly
-              ? "border-[#292336] bg-[#292336] text-white"
-              : "border-[#E5E7EB] bg-white text-[#292336] hover:border-[#D6C8B4]/85"
+              ? "sketch-pill-active bg-[#292336] text-white"
+              : "sketch-pill bg-white text-[#292336]"
           }`}
         >
           Open on Christmas

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronRight, X } from "lucide-react";
@@ -11,12 +11,14 @@ import { getCategoryPillStyle } from "@/lib/taxonomy";
 export interface MobileSquareCardProps {
   title: string;
   href: string;
+  /** Organization running the activity. Omit on org-level cards whose title is already the org name. */
+  orgName?: string | null;
   category: string | null;
   imageSrc: string | null;
   imageFit: "cover" | "contain";
   imageAlt: string;
   textFallback: string | null;
-  timeLabel: string;
+  timeLabel?: string | null;
   secondaryMeta: string | null;
   grouped?: boolean;
   expanded?: boolean;
@@ -28,12 +30,13 @@ export interface MobileSquareCardProps {
 export function MobileListingSquareCard({
   title,
   href,
+  orgName = null,
   category,
   imageSrc,
   imageFit,
   imageAlt,
   textFallback,
-  timeLabel,
+  timeLabel = null,
   secondaryMeta,
   grouped = false,
   expanded = false,
@@ -43,6 +46,10 @@ export function MobileListingSquareCard({
 }: MobileSquareCardProps) {
   const categoryPillStyle = getCategoryPillStyle(category);
   const hasTime = Boolean(timeLabel && timeLabel !== "—");
+  const cleanOrg = orgName?.trim() || null;
+  const showOrgName =
+    Boolean(cleanOrg) &&
+    cleanOrg!.toLowerCase() !== title.trim().toLowerCase();
 
   const cardInner = (
     <>
@@ -57,7 +64,7 @@ export function MobileListingSquareCard({
         ) : (
           <div
             className={`flex h-full items-center justify-center px-3 ${
-              category ? "pb-2 pt-7" : "py-3"
+              category ? "pb-2 pt-7" : "py-2.5"
             }`}
           >
             <OrgLogoMark
@@ -66,7 +73,7 @@ export function MobileListingSquareCard({
               textFallback={textFallback}
               isLogo={imageFit === "contain"}
               className="max-h-full max-w-full object-contain"
-              textClassName="text-[12px]"
+              textClassName="text-[11.5px]"
             />
           </div>
         )}
@@ -82,12 +89,20 @@ export function MobileListingSquareCard({
           </span>
         )}
       </div>
-      <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2">
-        <h4 className="line-clamp-2 text-[12.5px] font-extrabold leading-[1.22] text-[#292336]">
+      <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2 pt-1.5">
+        <h4 className="line-clamp-2 text-[12px] font-extrabold leading-[1.2] text-[#292336]">
           {title}
         </h4>
+        {showOrgName && (
+          <p
+            className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#8A8494]"
+            title={cleanOrg!}
+          >
+            {cleanOrg}
+          </p>
+        )}
         {(hasTime || secondaryMeta) && (
-          <p className="mt-1 truncate text-[11px] font-semibold text-[#6B6578]">
+          <p className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#6B6578]">
             {hasTime && (
               <span className="font-bold tabular-nums text-[#292336]">
                 {timeLabel}
@@ -123,6 +138,60 @@ export function MobileListingSquareCard({
     <Link href={href} className={sharedClass}>
       {cardInner}
     </Link>
+  );
+}
+
+/**
+ * Horizontally scrollable mobile rail of square cards matching `/calendar`.
+ * Bleeds edge-to-edge inside a `px-5` parent with `overflow-hidden` so
+ * page-level horizontal overflow stays at 0px.
+ */
+export function MobileSquareCardRail({
+  title,
+  headingId,
+  count,
+  ariaLabel,
+  itemCount,
+  children,
+}: {
+  title: string;
+  headingId: string;
+  count?: number;
+  ariaLabel?: string;
+  itemCount: number;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={headingId}>
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <h3
+          id={headingId}
+          className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[#8A8494]"
+        >
+          {title}
+        </h3>
+        {typeof count === "number" && (
+          <span className="text-[11px] font-semibold tabular-nums text-[#8A8494]">
+            {count}
+          </span>
+        )}
+      </div>
+
+      <div className="relative -mx-5 overflow-hidden">
+        <ul
+          className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+          aria-label={ariaLabel ?? title}
+        >
+          {children}
+        </ul>
+        {itemCount > 2 && (
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+            aria-hidden
+          />
+        )}
+      </div>
+    </section>
   );
 }
 

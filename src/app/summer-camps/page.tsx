@@ -22,16 +22,14 @@ export default function SummerCampsPage() {
   const clientCamps = toClientActivities(camps);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-8 pt-5 md:px-6">
+    <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">
       <PageBackLink />
       <header className="mt-4">
         <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
           Summer Camps
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-          {clientCamps.length} summer camps on the Upper West Side. Filter by
-          your child&apos;s age at camp start, weeks, hours, type, location, and
-          weekly price.
+          {clientCamps.length} ways to fill the ten weeks school doesn&apos;t.
         </p>
       </header>
 

@@ -1,4 +1,8 @@
 import { logoForOrganization } from "@/data/org-logos";
+import {
+  displayPrimaryCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
@@ -17,6 +21,10 @@ export type ListingCard = {
   endTimeMinutes: number | null;
   orgLabel: string | null;
   logoUrl: string | null;
+  category: string | null;
+  imageSrc: string | null;
+  imageFit: "cover" | "contain";
+  imageAlt: string;
   crossStreets: string | null;
   ageLabel: string;
   priceLabel: string | null;
@@ -45,6 +53,8 @@ export function toListingCard(item: UpcomingEventItem): ListingCard {
   const logoUrl =
     safeImageUrl(item.activity.organization?.["Logo URL"]) ??
     safeImageUrl(logoForOrganization(orgLabel));
+  const category = displayPrimaryCategory(item.activity["Primary Category"]);
+  const media = resolveActivitySquareMedia(item.activity, orgLabel);
   return {
     activityId: item.activity["Activity ID"],
     activityName: item.activity["Activity Name"],
@@ -57,6 +67,10 @@ export function toListingCard(item: UpcomingEventItem): ListingCard {
     endTimeMinutes: item.endTimeMinutes,
     orgLabel,
     logoUrl,
+    category,
+    imageSrc: media.src,
+    imageFit: media.fit,
+    imageAlt: media.alt,
     crossStreets: item.activity.location?.["Cross Streets"]?.trim() || null,
     ageLabel: formatOrganizationAgeRange(
       item.activity["Age Minimum"],

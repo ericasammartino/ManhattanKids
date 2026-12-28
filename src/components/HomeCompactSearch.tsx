@@ -10,9 +10,12 @@ import {
   useTransition,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronDown, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import {
+  MobileMoreFiltersButton,
+  MobileMoreFiltersSheet,
+} from "@/components/MobileMoreFiltersSheet";
 import { CATEGORIES, DAY_OPTIONS } from "@/lib/data";
 import {
   encodeFilterList,
@@ -147,7 +150,6 @@ export default function HomeCompactSearch({
   mode = "home",
   subcategoryActivities = [],
 }: Props) {
-  const isHomeMode = mode === "home";
   const isBrowsePage = mode === "afterschool" || mode === "camps";
   const dayOptions = isBrowsePage ? WEEKDAY_OPTIONS : DAY_OPTIONS;
   const timeOptions =
@@ -202,20 +204,6 @@ export default function HomeCompactSearch({
       window.removeEventListener("keydown", onKey);
     };
   }, [openMenu]);
-
-  useEffect(() => {
-    if (!mobileMoreOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMoreOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [mobileMoreOpen]);
 
   const writeUrl = useCallback(
     (next: ActivityFilters) => {
@@ -319,15 +307,14 @@ export default function HomeCompactSearch({
         "Day",
         draft.days.map((day) => DAY_SHORT[day] ?? day)
       );
-  const dayChipLabel: ReactNode =
-    isHomeMode && !dayActive ? (
-      <>
-        <span className="md:hidden">Date</span>
-        <span className="hidden md:inline">Day</span>
-      </>
-    ) : (
-      dayLabel
-    );
+  const dayChipLabel: ReactNode = !dayActive ? (
+    <>
+      <span className="md:hidden">Date</span>
+      <span className="hidden md:inline">Day</span>
+    </>
+  ) : (
+    dayLabel
+  );
 
   const timeLabel = chipLabel(
     "Time",
@@ -427,15 +414,21 @@ export default function HomeCompactSearch({
     draft.settings.length > 0 ||
     (!isBrowsePage && draft.subcategories.length > 0);
 
-  const mobileMoreCount =
-    draft.locationBands.length +
-    draft.categories.length +
-    draft.subcategories.length +
-    draft.activityTypes.length +
-    draft.prices.length +
-    draft.settings.length +
-    (draft.freeAdmission && !draft.prices.includes("free") ? 1 : 0) +
-    (draft.openNow ? 1 : 0);
+  const nonDefaultActivityTypes = draft.activityTypes.filter(
+    (type) => type !== defaultType
+  );
+  const mobileMoreCount = isBrowsePage
+    ? draft.locationBands.length +
+      draft.categories.length +
+      draft.subcategories.length
+    : draft.locationBands.length +
+      draft.categories.length +
+      draft.subcategories.length +
+      nonDefaultActivityTypes.length +
+      draft.prices.length +
+      draft.settings.length +
+      (draft.freeAdmission && !draft.prices.includes("free") ? 1 : 0) +
+      (draft.openNow ? 1 : 0);
 
   const clearMobileMoreFilters = () => {
     applyDraft((prev) => ({
@@ -459,26 +452,10 @@ export default function HomeCompactSearch({
     <section ref={rootRef} aria-label="Search activities">
       <form
         onSubmit={onSubmit}
-        className={
-          isHomeMode
-            ? "sketch-card-storybook home-search-mobile-bare bg-transparent p-0 md:bg-[#FBF8F3] md:p-4"
-            : "sketch-card-storybook bg-[#FBF8F3] p-3 sm:p-4"
-        }
+        className="sketch-card-storybook home-search-mobile-bare bg-transparent p-0 md:bg-[#FBF8F3] md:p-4"
       >
-        <div
-          className={
-            isHomeMode
-              ? "sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-4 pr-1.5 shadow-[0_2px_10px_rgba(41,35,54,0.05)] focus-within:ring-2 focus-within:ring-[#FFEEAE] md:gap-2 md:shadow-none"
-              : "sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5"
-          }
-        >
-          <div
-            className={
-              isHomeMode
-                ? "flex min-w-0 flex-1 items-center gap-2"
-                : "flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0"
-            }
-          >
+        <div className="sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-4 pr-1.5 shadow-[0_2px_10px_rgba(41,35,54,0.05)] focus-within:ring-2 focus-within:ring-[#FFEEAE] md:gap-2 md:shadow-none">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/icons/hero-search.png"
@@ -492,7 +469,7 @@ export default function HomeCompactSearch({
                 setDraft((prev) => ({ ...prev, search: e.target.value }))
               }
               placeholder="Search activities, camps, classes & more..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-[#292336] placeholder:text-[#292336]/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+              className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/60 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               aria-label="Search activities, camps, classes and more"
               autoComplete="off"
             />
@@ -508,11 +485,7 @@ export default function HomeCompactSearch({
                   search: "",
                 }));
               }}
-              className={
-                isHomeMode
-                  ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
-                  : "inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
-              }
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -525,15 +498,9 @@ export default function HomeCompactSearch({
             <button
               type="submit"
               aria-label="Search"
-              className={
-                isHomeMode
-                  ? "sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
-                  : "sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
-              }
+              className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
             >
-              <span className={isHomeMode ? "sr-only md:not-sr-only" : ""}>
-                Search
-              </span>
+              <span className="sr-only md:not-sr-only">Search</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/icons/hero-search-arrow.png"
@@ -544,19 +511,13 @@ export default function HomeCompactSearch({
           )}
         </div>
 
-        <div
-          className={
-            isHomeMode
-              ? "relative mt-3 flex flex-wrap items-center gap-1.5 md:gap-2"
-              : "mt-3 flex flex-wrap gap-2"
-          }
-        >
+        <div className="relative mt-3 flex flex-wrap items-center gap-1.5 md:gap-2">
           <FilterChip
             id={`${baseId}-age`}
             label={ageLabel}
             open={openMenu === "age"}
             active={draft.ages.length > 0}
-            fullWidthOnMobile={isHomeMode}
+            fullWidthOnMobile
             onClick={() => toggleMenu("age")}
           >
             <MenuButton
@@ -618,7 +579,7 @@ export default function HomeCompactSearch({
             label={dayChipLabel}
             open={openMenu === "day"}
             active={dayActive}
-            fullWidthOnMobile={isHomeMode}
+            fullWidthOnMobile
             onClick={() => toggleMenu("day")}
           >
             <MenuButton
@@ -668,7 +629,7 @@ export default function HomeCompactSearch({
             label={timeLabel}
             open={openMenu === "time"}
             active={draft.startTimes.length > 0}
-            fullWidthOnMobile={isHomeMode}
+            fullWidthOnMobile
             onClick={() => toggleMenu("time")}
             menuAlign="end"
           >
@@ -711,7 +672,7 @@ export default function HomeCompactSearch({
             })}
           </FilterChip>
 
-          <div className={isHomeMode ? "hidden md:contents" : "contents"}>
+          <div className="hidden md:contents">
             <FilterChip
               id={`${baseId}-street`}
               label={streetLabel}
@@ -983,35 +944,14 @@ export default function HomeCompactSearch({
             ) : null}
           </div>
 
-          {isHomeMode ? (
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={mobileMoreOpen}
-              onClick={() => {
-                setOpenMenu(null);
-                setMobileMoreOpen(true);
-              }}
-              className={`inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#292336] md:hidden ${
-                mobileMoreCount > 0 || mobileMoreOpen
-                  ? "sketch-pill-active"
-                  : "sketch-pill"
-              }`}
-            >
-              <span>More filters</span>
-              {mobileMoreCount > 0 ? (
-                <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FFEEAE] px-1 text-[11px] font-extrabold leading-none text-[#292336]">
-                  {mobileMoreCount}
-                </span>
-              ) : null}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/icons/hero-more-filters.png"
-                alt=""
-                className="h-3.5 w-3.5 shrink-0 object-contain"
-              />
-            </button>
-          ) : null}
+          <MobileMoreFiltersButton
+            count={mobileMoreCount}
+            open={mobileMoreOpen}
+            onClick={() => {
+              setOpenMenu(null);
+              setMobileMoreOpen(true);
+            }}
+          />
 
           {canClear ? (
             <button
@@ -1022,11 +962,7 @@ export default function HomeCompactSearch({
                 setSubmittedSearch(null);
                 applyDraft(() => clearedFilters(defaultType));
               }}
-              className={
-                isHomeMode
-                  ? "inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#292336]/45 md:px-3.5 md:py-2 md:text-[13px]"
-                  : "inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3.5 py-2 text-[13px] font-bold text-[#292336] hover:border-[#292336]/45"
-              }
+              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#292336]/45 md:px-3.5 md:py-2 md:text-[13px]"
             >
               Clear filters
             </button>
@@ -1034,326 +970,263 @@ export default function HomeCompactSearch({
         </div>
       </form>
 
-      {isHomeMode && mobileMoreOpen && typeof document !== "undefined"
-        ? createPortal(
-            <div
-              className="fixed inset-0 z-[70] flex flex-col justify-end md:hidden"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby={`${baseId}-mobile-more-title`}
+      <MobileMoreFiltersSheet
+        open={mobileMoreOpen}
+        titleId={`${baseId}-mobile-more-title`}
+        activeCount={mobileMoreCount}
+        onClose={() => setMobileMoreOpen(false)}
+        onClear={clearMobileMoreFilters}
+      >
+        {/* Where */}
+        <section aria-label="Where">
+          <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+            Where (UWS)
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            <ChoicePill
+              surface="sheet"
+              active={draft.locationBands.length === 0}
+              onClick={() =>
+                applyDraft((prev) => ({
+                  ...prev,
+                  locationBands: [],
+                  locationBand: "all",
+                }))
+              }
             >
-              <div
-                className="animate-sheet-backdrop absolute inset-0 bg-[#292336]/45 backdrop-blur-[1.5px]"
-                onClick={() => setMobileMoreOpen(false)}
-                aria-hidden
-              />
+              Entire UWS
+            </ChoicePill>
+            {LOCATION_BANDS.map((band) => (
+              <ChoicePill
+                key={band.id}
+                surface="sheet"
+                active={draft.locationBands.includes(band.id)}
+                onClick={() => toggleValue("locationBands", band.id)}
+              >
+                {band.label}
+              </ChoicePill>
+            ))}
+          </div>
+        </section>
 
-              <div className="animate-sheet-up relative flex max-h-[88dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(41,35,54,0.2)]">
-                <div className="flex justify-center pt-3 pb-1">
-                  <div
-                    className="h-1 w-10 rounded-full bg-[#D8D0C4]"
-                    aria-hidden
-                  />
-                </div>
+        {/* Interest / Category */}
+        <section
+          className="border-t border-[#EAE1D4]/70 pt-4"
+          aria-label="Interest"
+        >
+          <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+            Interest
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            <ChoicePill
+              surface="sheet"
+              active={draft.categories.length === 0}
+              onClick={() =>
+                applyDraft((prev) => ({
+                  ...prev,
+                  categories: [],
+                  category: "all",
+                  subcategories: [],
+                  subcategory: "all",
+                }))
+              }
+            >
+              Any interest
+            </ChoicePill>
+            {CATEGORIES.map((category) => (
+              <ChoicePill
+                key={category}
+                surface="sheet"
+                active={draft.categories.includes(category)}
+                onClick={() => toggleCategory(category)}
+              >
+                {category}
+              </ChoicePill>
+            ))}
+          </div>
+        </section>
 
-                <div className="flex items-center justify-between border-b border-[#EAE1D4]/70 px-5 pb-3 pt-1">
-                  <div className="flex items-center gap-2">
-                    <h2
-                      id={`${baseId}-mobile-more-title`}
-                      className="font-heading text-[19px] font-extrabold tracking-tight text-[#292336]"
-                    >
-                      More filters
-                    </h2>
-                    {mobileMoreCount > 0 ? (
-                      <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FFEEAE] px-1.5 text-[11px] font-extrabold text-[#292336]">
-                        {mobileMoreCount}
-                      </span>
-                    ) : null}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMoreOpen(false)}
-                    aria-label="Close more filters"
-                    className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#EFEAE0] hover:text-[#292336]"
+        {!isBrowsePage ? (
+          <>
+            {/* Price */}
+            <section
+              className="border-t border-[#EAE1D4]/70 pt-4"
+              aria-label="Price"
+            >
+              <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+                Price
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                <ChoicePill
+                  surface="sheet"
+                  active={draft.prices.length === 0 && !draft.freeAdmission}
+                  onClick={() =>
+                    applyDraft((prev) => ({
+                      ...prev,
+                      prices: [],
+                      freeAdmission: false,
+                    }))
+                  }
+                >
+                  Any price
+                </ChoicePill>
+                {PRICE_OPTIONS.map((option) => (
+                  <ChoicePill
+                    key={option.id}
+                    surface="sheet"
+                    active={draft.prices.includes(option.id)}
+                    onClick={() => togglePrice(option.id)}
                   >
-                    <X className="h-5 w-5" strokeWidth={2.25} />
-                  </button>
-                </div>
-
-                <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-4">
-                  {/* Where */}
-                  <section aria-label="Where">
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Where (UWS)
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      <ChoicePill
-                        surface="sheet"
-                        active={draft.locationBands.length === 0}
-                        onClick={() =>
-                          applyDraft((prev) => ({
-                            ...prev,
-                            locationBands: [],
-                            locationBand: "all",
-                          }))
-                        }
-                      >
-                        Entire UWS
-                      </ChoicePill>
-                      {LOCATION_BANDS.map((band) => (
-                        <ChoicePill
-                          key={band.id}
-                          surface="sheet"
-                          active={draft.locationBands.includes(band.id)}
-                          onClick={() => toggleValue("locationBands", band.id)}
-                        >
-                          {band.label}
-                        </ChoicePill>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Interest / Category */}
-                  <section
-                    className="border-t border-[#EAE1D4]/70 pt-4"
-                    aria-label="Interest"
-                  >
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Interest
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      <ChoicePill
-                        surface="sheet"
-                        active={draft.categories.length === 0}
-                        onClick={() =>
-                          applyDraft((prev) => ({
-                            ...prev,
-                            categories: [],
-                            category: "all",
-                            subcategories: [],
-                            subcategory: "all",
-                          }))
-                        }
-                      >
-                        Any interest
-                      </ChoicePill>
-                      {CATEGORIES.map((category) => (
-                        <ChoicePill
-                          key={category}
-                          surface="sheet"
-                          active={draft.categories.includes(category)}
-                          onClick={() => toggleCategory(category)}
-                        >
-                          {category}
-                        </ChoicePill>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Price */}
-                  <section
-                    className="border-t border-[#EAE1D4]/70 pt-4"
-                    aria-label="Price"
-                  >
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Price
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      <ChoicePill
-                        surface="sheet"
-                        active={
-                          draft.prices.length === 0 && !draft.freeAdmission
-                        }
-                        onClick={() =>
-                          applyDraft((prev) => ({
-                            ...prev,
-                            prices: [],
-                            freeAdmission: false,
-                          }))
-                        }
-                      >
-                        Any price
-                      </ChoicePill>
-                      {PRICE_OPTIONS.map((option) => (
-                        <ChoicePill
-                          key={option.id}
-                          surface="sheet"
-                          active={draft.prices.includes(option.id)}
-                          onClick={() => togglePrice(option.id)}
-                        >
-                          {option.label}
-                        </ChoicePill>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Setting (Indoor / Outdoor) */}
-                  <section
-                    className="border-t border-[#EAE1D4]/70 pt-4"
-                    aria-label="Indoor or outdoor"
-                  >
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Indoor / Outdoor
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      <ChoicePill
-                        surface="sheet"
-                        active={draft.settings.length === 0}
-                        onClick={() =>
-                          applyDraft((prev) => ({ ...prev, settings: [] }))
-                        }
-                      >
-                        Any setting
-                      </ChoicePill>
-                      {SETTING_OPTIONS.map((setting) => (
-                        <ChoicePill
-                          key={setting}
-                          surface="sheet"
-                          active={draft.settings.includes(setting)}
-                          onClick={() => toggleValue("settings", setting)}
-                        >
-                          {setting}
-                        </ChoicePill>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Format */}
-                  <section
-                    className="border-t border-[#EAE1D4]/70 pt-4"
-                    aria-label="Format"
-                  >
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Format
-                    </h3>
-                    <div className="flex flex-wrap gap-1.5">
-                      <ChoicePill
-                        surface="sheet"
-                        active={draft.activityTypes.length === 0}
-                        onClick={() =>
-                          applyDraft((prev) => ({
-                            ...prev,
-                            activityTypes: [],
-                            activityType: "all",
-                          }))
-                        }
-                      >
-                        Any format
-                      </ChoicePill>
-                      {FORMAT_OPTIONS.map((format) => (
-                        <ChoicePill
-                          key={format}
-                          surface="sheet"
-                          active={draft.activityTypes.includes(format)}
-                          onClick={() => toggleValue("activityTypes", format)}
-                        >
-                          {format}
-                        </ChoicePill>
-                      ))}
-                    </div>
-                  </section>
-
-                  {/* Quick options */}
-                  <section
-                    className="border-t border-[#EAE1D4]/70 pt-4"
-                    aria-label="Quick options"
-                  >
-                    <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                      Quick options
-                    </h3>
-                    <div className="flex flex-col gap-1">
-                      <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3 py-2.5">
-                        <input
-                          type="checkbox"
-                          checked={freeSelected}
-                          onChange={(e) =>
-                            applyDraft((prev) => {
-                              const withoutFree = prev.prices.filter(
-                                (id) => id !== "free"
-                              );
-                              return {
-                                ...prev,
-                                freeAdmission: e.target.checked,
-                                prices: e.target.checked
-                                  ? [...withoutFree, "free"]
-                                  : withoutFree,
-                              };
-                            })
-                          }
-                          className="h-4 w-4 accent-[#292336]"
-                        />
-                        <span className="text-[13.5px] font-semibold text-[#292336]">
-                          Free admission
-                        </span>
-                      </label>
-                      <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3 py-2.5">
-                        <input
-                          type="checkbox"
-                          checked={draft.openNow}
-                          onChange={(e) =>
-                            applyDraft((prev) => ({
-                              ...prev,
-                              openNow: e.target.checked,
-                            }))
-                          }
-                          className="h-4 w-4 accent-[#292336]"
-                        />
-                        <span className="text-[13.5px] font-semibold text-[#292336]">
-                          Open now
-                        </span>
-                      </label>
-                    </div>
-                  </section>
-
-                  {/* Subcategories */}
-                  {subcategoryOptions.length > 0 ? (
-                    <section
-                      className="border-t border-[#EAE1D4]/70 pt-4"
-                      aria-label="Subcategories"
-                    >
-                      <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
-                        Subcategories
-                      </h3>
-                      <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-0.5">
-                        {subcategoryOptions.map((subcategory) => (
-                          <ChoicePill
-                            key={subcategory}
-                            surface="sheet"
-                            active={draft.subcategories.includes(subcategory)}
-                            onClick={() => toggleSubcategory(subcategory)}
-                          >
-                            {subcategory}
-                          </ChoicePill>
-                        ))}
-                      </div>
-                    </section>
-                  ) : null}
-                </div>
-
-                <div className="flex items-center justify-between gap-3 border-t border-[#EAE1D4]/70 bg-[#FAF7F2] px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                  <button
-                    type="button"
-                    disabled={mobileMoreCount === 0}
-                    onClick={clearMobileMoreFilters}
-                    className="px-2 py-2.5 text-[14px] font-semibold text-[#292336] transition-opacity hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-35"
-                  >
-                    Clear more
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMoreOpen(false)}
-                    className="flex-1 rounded-full bg-[#292336] px-5 py-3 text-center text-[14px] font-bold text-white shadow-[0_2px_10px_rgba(41,35,54,0.2)] transition active:scale-[0.99]"
-                  >
-                    {mobileMoreCount > 0
-                      ? `Show results (${mobileMoreCount})`
-                      : "Done"}
-                  </button>
-                </div>
+                    {option.label}
+                  </ChoicePill>
+                ))}
               </div>
-            </div>,
-            document.body
-          )
-        : null}
+            </section>
+
+            {/* Setting (Indoor / Outdoor) */}
+            <section
+              className="border-t border-[#EAE1D4]/70 pt-4"
+              aria-label="Indoor or outdoor"
+            >
+              <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+                Indoor / Outdoor
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                <ChoicePill
+                  surface="sheet"
+                  active={draft.settings.length === 0}
+                  onClick={() =>
+                    applyDraft((prev) => ({ ...prev, settings: [] }))
+                  }
+                >
+                  Any setting
+                </ChoicePill>
+                {SETTING_OPTIONS.map((setting) => (
+                  <ChoicePill
+                    key={setting}
+                    surface="sheet"
+                    active={draft.settings.includes(setting)}
+                    onClick={() => toggleValue("settings", setting)}
+                  >
+                    {setting}
+                  </ChoicePill>
+                ))}
+              </div>
+            </section>
+
+            {/* Format */}
+            <section
+              className="border-t border-[#EAE1D4]/70 pt-4"
+              aria-label="Format"
+            >
+              <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+                Format
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                <ChoicePill
+                  surface="sheet"
+                  active={draft.activityTypes.length === 0}
+                  onClick={() =>
+                    applyDraft((prev) => ({
+                      ...prev,
+                      activityTypes: [],
+                      activityType: "all",
+                    }))
+                  }
+                >
+                  Any format
+                </ChoicePill>
+                {FORMAT_OPTIONS.map((format) => (
+                  <ChoicePill
+                    key={format}
+                    surface="sheet"
+                    active={draft.activityTypes.includes(format)}
+                    onClick={() => toggleValue("activityTypes", format)}
+                  >
+                    {format}
+                  </ChoicePill>
+                ))}
+              </div>
+            </section>
+
+            {/* Quick options */}
+            <section
+              className="border-t border-[#EAE1D4]/70 pt-4"
+              aria-label="Quick options"
+            >
+              <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+                Quick options
+              </h3>
+              <div className="flex flex-col gap-1">
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3 py-2.5">
+                  <input
+                    type="checkbox"
+                    checked={freeSelected}
+                    onChange={(e) =>
+                      applyDraft((prev) => {
+                        const withoutFree = prev.prices.filter(
+                          (id) => id !== "free"
+                        );
+                        return {
+                          ...prev,
+                          freeAdmission: e.target.checked,
+                          prices: e.target.checked
+                            ? [...withoutFree, "free"]
+                            : withoutFree,
+                        };
+                      })
+                    }
+                    className="h-4 w-4 accent-[#292336]"
+                  />
+                  <span className="text-[13.5px] font-semibold text-[#292336]">
+                    Free admission
+                  </span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3 py-2.5">
+                  <input
+                    type="checkbox"
+                    checked={draft.openNow}
+                    onChange={(e) =>
+                      applyDraft((prev) => ({
+                        ...prev,
+                        openNow: e.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 accent-[#292336]"
+                  />
+                  <span className="text-[13.5px] font-semibold text-[#292336]">
+                    Open now
+                  </span>
+                </label>
+              </div>
+            </section>
+          </>
+        ) : null}
+
+        {/* Subcategories */}
+        {subcategoryOptions.length > 0 ? (
+          <section
+            className="border-t border-[#EAE1D4]/70 pt-4"
+            aria-label="Subcategories"
+          >
+            <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+              Subcategories
+            </h3>
+            <div className="flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-0.5">
+              {subcategoryOptions.map((subcategory) => (
+                <ChoicePill
+                  key={subcategory}
+                  surface="sheet"
+                  active={draft.subcategories.includes(subcategory)}
+                  onClick={() => toggleSubcategory(subcategory)}
+                >
+                  {subcategory}
+                </ChoicePill>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </MobileMoreFiltersSheet>
     </section>
   );
 }
@@ -1388,10 +1261,10 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 bg-white font-semibold text-[#292336] ${
+        className={`inline-flex items-center whitespace-nowrap bg-white font-semibold text-[#292336] ${
           fullWidthOnMobile
-            ? "px-3 py-1.5 text-[12.5px] md:px-3.5 md:py-2 md:text-[13px]"
-            : "px-3.5 py-2 text-[13px]"
+            ? "gap-1 px-2.5 py-1.5 text-[12px] md:gap-1.5 md:px-3.5 md:py-2 md:text-[13px]"
+            : "gap-1.5 px-3 py-1.5 text-[12.5px] sm:px-3.5 sm:py-2 sm:text-[13px]"
         } ${active || open ? "sketch-pill-active" : "sketch-pill"}`}
       >
         <span>{label}</span>

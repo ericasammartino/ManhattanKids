@@ -401,7 +401,7 @@ function CalendarGroupSection({
             const grouped = group.options.length > 1;
             const secondaryMeta = grouped
               ? `${group.options.length} options`
-              : group.ageLabel || group.priceLabel || group.orgLabel;
+              : group.ageLabel || group.priceLabel || null;
 
             return (
               <li
@@ -411,6 +411,7 @@ function CalendarGroupSection({
                 <MobileListingSquareCard
                   title={group.title}
                   href={group.href}
+                  orgName={group.orgLabel}
                   category={group.category}
                   imageSrc={group.imageSrc}
                   imageFit={group.imageFit}

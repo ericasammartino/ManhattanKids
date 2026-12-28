@@ -3,8 +3,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import { MobileListingSquareCard } from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
+import {
+  displayPrimaryCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
 import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
@@ -285,10 +290,62 @@ export default function UpcomingEventsSection({
           browse all activities.
         </p>
       ) : (
-        <ul
-          className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
-          aria-label={`Listings on ${activeDayAria}`}
-        >
+        <>
+          <div className="relative -mx-5 mt-5 overflow-hidden md:hidden">
+            <ul
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              aria-label={`Listings on ${activeDayAria}`}
+            >
+              {visibleEvents.map((item) => {
+                const activity = item.activity;
+                const href = `/activities/${activity["Activity ID"]}`;
+                const orgLabel = eventOrgLabel(item);
+                const category = displayPrimaryCategory(
+                  activity["Primary Category"]
+                );
+                const media = resolveActivitySquareMedia(activity, orgLabel);
+                const ageLabel = formatOrganizationAgeRange(
+                  activity["Age Minimum"],
+                  activity["Age Maximum"]
+                );
+                const priceLabel = eventPriceLabel(item);
+                const secondaryMeta =
+                  ageLabel !== "All ages" ? ageLabel : priceLabel || null;
+
+                return (
+                  <li
+                    key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
+                    className="w-[154px] shrink-0 snap-start"
+                  >
+                    <MobileListingSquareCard
+                      title={activity["Activity Name"]}
+                      href={href}
+                      orgName={orgLabel}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      timeLabel={item.timeLabel}
+                      secondaryMeta={secondaryMeta}
+                      sizes="154px"
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            {visibleEvents.length > 2 && (
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                aria-hidden
+              />
+            )}
+          </div>
+
+          <ul
+            className="mt-5 hidden gap-3 md:grid md:grid-cols-3 lg:grid-cols-4"
+            aria-label={`Listings on ${activeDayAria}`}
+          >
           {visibleEvents.map((item, index) => {
             const activity = item.activity;
             const href = `/activities/${activity["Activity ID"]}`;
@@ -377,7 +434,8 @@ export default function UpcomingEventsSection({
               </li>
             );
           })}
-        </ul>
+          </ul>
+        </>
       )}
     </section>
   );
