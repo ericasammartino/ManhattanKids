@@ -45,6 +45,7 @@ export default async function WeekPage({ searchParams }: Props) {
           calendarLinkLabel="Full calendar"
           mobileSquareCards
           mobileLayout="rail"
+          desktopSquareCards
         />
       ) : (
         <p className="mx-auto max-w-6xl px-5 text-sm text-[#5A5466] md:px-6">

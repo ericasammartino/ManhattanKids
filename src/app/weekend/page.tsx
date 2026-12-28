@@ -59,6 +59,7 @@ export default async function WeekendPage({ searchParams }: Props) {
         initialKind={initialKind}
         mobileSquareCards
         mobileLayout="rail"
+        desktopSquareCards
       />
     </div>
   );

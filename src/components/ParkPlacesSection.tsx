@@ -1,8 +1,15 @@
-import Link from "next/link";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
-import OrgLogoMark from "@/components/OrgLogoMark";
-import SafeFillImage from "@/components/SafeFillImage";
-import type { OrganizationProfile } from "@/lib/organization-profiles";
+import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
+import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
+import {
+  formatDaysOpenSummary,
+  formatOrganizationAgeRange,
+  type OrganizationProfile,
+} from "@/lib/organization-profiles";
+import { normalizePrimaryCategory } from "@/lib/taxonomy";
 
 type Props = {
   parkName: string;
@@ -33,58 +40,84 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
         {subtitle} in {parkName}
       </p>
 
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {places.map((place) => (
-          <li key={place.slug}>
-            <Link
-              href={`/organizations/${place.slug}`}
-              className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white transition"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
-                {place.featuredImage ? (
-                  <SafeFillImage
-                    src={place.featuredImage}
-                    alt={place.featuredImageAlt ?? place.name}
-                    className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                  />
-                ) : place.logoUrl ? (
-                  <div className="flex h-full items-center justify-center px-6">
-                    <OrgLogoMark
-                      src={place.logoUrl}
-                      alt={place.logoAlt ?? `${place.name} logo`}
-                      isLogo
-                      className="max-h-16 w-auto max-w-full object-contain"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex h-full items-center justify-center text-sm font-bold text-[#8A8494]">
-                    {place.name}
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <h3 className="font-heading text-sm font-extrabold leading-snug text-[#292336] transition-colors group-hover:text-[#9B6512]">
-                    {place.name}
-                  </h3>
-                  <p className="mt-1 flex items-start gap-1 text-xs font-medium text-[#5A5466]">
-                    <HandDrawnIcon name="pin" className="mt-0.5 h-3.5 w-3.5" />
-                    <span>
-                      {[place.venueType, place.crossStreets]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </p>
-                </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#292336] group-hover:underline">
-                  <span>View place</span>
-                  <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
+      <ul className="grid grid-cols-2 gap-3 md:hidden">
+        {places.map((place) => {
+          const media = resolveOrganizationSquareMedia(place);
+          const category =
+            normalizePrimaryCategory(place.categories[0]) ??
+            place.categories[0] ??
+            place.venueType ??
+            null;
+          const ageLabel = formatOrganizationAgeRange(
+            place.minimumAge,
+            place.maximumAge
+          );
+          const daysSummary = formatDaysOpenSummary(place.daysOpen);
+          const meta =
+            [
+              ageLabel !== "All ages" ? ageLabel : null,
+              place.crossStreets?.trim() || daysSummary || place.venueType || null,
+            ]
+              .filter(Boolean)
+              .join(" · ") || ageLabel;
+          return (
+            <li key={place.slug}>
+              <MobileListingSquareCard
+                title={place.name}
+                href={`/organizations/${place.slug}`}
+                category={category}
+                imageSrc={media.src}
+                imageFit={media.fit}
+                imageAlt={media.alt}
+                textFallback={media.textFallback}
+                secondaryMeta={meta}
+                variant="grid"
+              />
+            </li>
+          );
+        })}
+      </ul>
+
+      <ul
+        className={`${DESKTOP_SQUARE_GRID_CLASS} gap-4`}
+        aria-label={`Places in ${parkName}`}
+      >
+        {places.map((place) => {
+          const media = resolveOrganizationSquareMedia(place);
+          const category =
+            normalizePrimaryCategory(place.categories[0]) ??
+            place.categories[0] ??
+            place.venueType ??
+            null;
+          const ageLabel = formatOrganizationAgeRange(
+            place.minimumAge,
+            place.maximumAge
+          );
+          const daysSummary = formatDaysOpenSummary(place.daysOpen);
+          const meta =
+            [
+              ageLabel !== "All ages" ? ageLabel : null,
+              place.crossStreets?.trim() || daysSummary || place.venueType || null,
+            ]
+              .filter(Boolean)
+              .join(" · ") || ageLabel;
+          return (
+            <li key={place.slug}>
+              <MobileListingSquareCard
+                title={place.name}
+                href={`/organizations/${place.slug}`}
+                category={category}
+                imageSrc={media.src}
+                imageFit={media.fit}
+                imageAlt={media.alt}
+                textFallback={media.textFallback}
+                secondaryMeta={meta}
+                variant="rail"
+                sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+              />
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

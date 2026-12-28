@@ -5,12 +5,12 @@ import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import ListingRail from "@/components/ListingRail";
 import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
 } from "@/components/MobileListingSquareCard";
-import OrgLogoMark from "@/components/OrgLogoMark";
-import { logoForOrganization } from "@/data/org-logos";
 import {
   displayPrimaryCategory,
   resolveActivitySquareMedia,
@@ -19,7 +19,6 @@ import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
 import { formatPriceWithFrequency } from "@/lib/session-display";
-import { safeImageUrl } from "@/lib/url";
 import {
   HOME_CALENDAR_TYPE_OPTIONS,
   THINGS_TO_DO_TYPE_OPTIONS,
@@ -62,17 +61,6 @@ function eventOrgLabel(item: UpcomingEventItem): string | null {
     item.activity["Default Location Name"]?.trim() ||
     null
   );
-}
-
-function eventOrgLogo(item: UpcomingEventItem): {
-  src: string | null;
-  textFallback: string | null;
-} {
-  const orgLabel = eventOrgLabel(item);
-  const src =
-    safeImageUrl(item.activity.organization?.["Logo URL"]) ??
-    safeImageUrl(logoForOrganization(orgLabel));
-  return { src, textFallback: orgLabel };
 }
 
 function eventPriceLabel(item: UpcomingEventItem): string | null {
@@ -342,94 +330,43 @@ export default function UpcomingEventsSection({
           </ListingRail>
 
           <ul
-            className="mt-5 hidden gap-3 md:grid md:grid-cols-3 lg:grid-cols-4"
+            className={`mt-5 ${DESKTOP_SQUARE_GRID_CLASS}`}
             aria-label={`Listings on ${activeDayAria}`}
           >
-          {visibleEvents.map((item, index) => {
+          {visibleEvents.map((item) => {
             const activity = item.activity;
             const href = `/activities/${activity["Activity ID"]}`;
             const orgLabel = eventOrgLabel(item);
-            const { src: logoSrc, textFallback } = eventOrgLogo(item);
+            const category = displayPrimaryCategory(
+              activity["Primary Category"]
+            );
+            const media = resolveActivitySquareMedia(activity, orgLabel);
             const ageLabel = formatOrganizationAgeRange(
               activity["Age Minimum"],
               activity["Age Maximum"]
             );
             const priceLabel = eventPriceLabel(item);
-            const typeLabel = (activity["Activity Type"] ?? "Event").trim();
-            const metaBits = [
-              typeLabel,
-              ageLabel !== "All ages" ? ageLabel : null,
-            ].filter(Boolean) as string[];
+            const secondaryMeta =
+              ageLabel !== "All ages" ? ageLabel : priceLabel || null;
 
             return (
               <li
                 key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
-                className="animate-fade-up"
-                style={{
-                  animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
-                }}
               >
-                <article className="sketch-card sketch-card-hover group flex h-full min-h-[12.5rem] flex-col bg-white p-3 transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] sm:p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="sketch-logo-box flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
-                      <OrgLogoMark
-                        src={logoSrc}
-                        alt={
-                          orgLabel
-                            ? `${orgLabel} logo`
-                            : "Organization logo"
-                        }
-                        textFallback={textFallback}
-                        isLogo={Boolean(logoSrc)}
-                        className="max-h-7 max-w-[2rem] object-contain"
-                        textClassName="text-[8px]"
-                      />
-                    </div>
-                    <Link
-                      href={href}
-                      aria-label={`View ${activity["Activity Name"]}`}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#292336] text-white transition hover:bg-[#3A324B]"
-                    >
-                      <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" inverted />
-                    </Link>
-                  </div>
-
-                  <div className="mt-2 flex min-h-0 flex-1 flex-col">
-                    <h3 className="font-heading line-clamp-3 text-[12.5px] font-extrabold leading-snug text-[#292336] sm:text-[13px]">
-                      <Link
-                        href={href}
-                        className="transition-colors hover:text-[#A84A24]"
-                        title={activity["Activity Name"] ?? undefined}
-                      >
-                        {activity["Activity Name"]}
-                      </Link>
-                    </h3>
-                    {orgLabel && (
-                      <p
-                        className="mt-1 line-clamp-2 text-[10.5px] font-medium leading-snug text-[#5A5466]"
-                        title={orgLabel}
-                      >
-                        {orgLabel}
-                      </p>
-                    )}
-                    <div className="mt-auto flex min-w-0 flex-col gap-1 pt-2">
-                      {item.timeLabel && (
-                        <p className="inline-flex items-center gap-1 text-[11px] font-bold text-[#292336]">
-                          <HandDrawnIcon name="clock" className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">{item.timeLabel}</span>
-                        </p>
-                      )}
-                      <p className="truncate text-[10px] font-bold uppercase tracking-[0.04em] text-[#8A8494]">
-                        {metaBits.join(" · ")}
-                      </p>
-                      {priceLabel && (
-                        <span className="line-clamp-2 text-[11px] font-semibold leading-snug text-[#292336]">
-                          {priceLabel}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </article>
+                <MobileListingSquareCard
+                  title={activity["Activity Name"]}
+                  href={href}
+                  orgName={orgLabel}
+                  category={category}
+                  imageSrc={media.src}
+                  imageFit={media.fit}
+                  imageAlt={media.alt}
+                  textFallback={media.textFallback}
+                  timeLabel={item.timeLabel}
+                  secondaryMeta={secondaryMeta}
+                  variant="rail"
+                  sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                />
               </li>
             );
           })}

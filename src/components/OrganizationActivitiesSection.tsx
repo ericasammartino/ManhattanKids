@@ -3,11 +3,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronDown, X } from "lucide-react";
-import HandDrawnIcon, {
-  type HandDrawnIconName,
-} from "@/components/HandDrawnIcon";
+import HandDrawnIcon from "@/components/HandDrawnIcon";
 import ListingRail from "@/components/ListingRail";
 import {
+  DESKTOP_SQUARE_GRID_ORG_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileGroupOptionsSheet,
@@ -30,21 +30,16 @@ import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
 import {
-  closedCardStartTimeSummary,
-  collectSessionDays,
   earliestSessionSortKey,
   formatPriceWithFrequency,
   minPriceAmount,
-  programCardDateLabel,
 } from "@/lib/session-display";
 import {
   DAYS_OF_WEEK,
-  formatDayRange,
-  normalizePrimaryCategory,
   sessionRunsOnDay,
   type DayOfWeek,
 } from "@/lib/taxonomy";
-import type { EnrichedActivity, Session } from "@/types";
+import type { EnrichedActivity } from "@/types";
 
 interface Props {
   organizationName: string;
@@ -431,428 +426,6 @@ function buildTabs(
   }
 
   return tabs;
-}
-
-interface ProgramCardTheme {
-  label: string;
-  stripe: string;
-  pillBg: string;
-  pillText: string;
-  linkText: string;
-  icon: HandDrawnIconName;
-}
-
-function programCardTheme(activityType: string | null | undefined): ProgramCardTheme {
-  const trimmed = activityType?.trim() || "";
-  const lower = trimmed.toLowerCase();
-
-  if (lower.includes("school break") || lower.includes("holiday camp")) {
-    return {
-      label: "School break camp",
-      stripe: "#FFC7A4",
-      pillBg: "#FEE0CC",
-      pillText: "#973600",
-      linkText: "#973600",
-      icon: "flag",
-    };
-  }
-  if (lower.includes("summer camp")) {
-    return {
-      label: "Summer camp",
-      stripe: "#7FD6B8",
-      pillBg: "#D5EFE8",
-      pillText: "#216B61",
-      linkText: "#216B61",
-      icon: "sun",
-    };
-  }
-  if (lower.includes("camp")) {
-    return {
-      label: trimmed || "Camp",
-      stripe: "#7FD6B8",
-      pillBg: "#D5EFE8",
-      pillText: "#216B61",
-      linkText: "#216B61",
-      icon: "flag",
-    };
-  }
-  if (lower.includes("birthday")) {
-    return {
-      label: "Birthday party",
-      stripe: "#EAAFB1",
-      pillBg: "#F4D5D4",
-      pillText: "#964043",
-      linkText: "#964043",
-      icon: "cake",
-    };
-  }
-  if (lower.includes("afterschool")) {
-    return {
-      label: "Afterschool",
-      stripe: "#B4CE84",
-      pillBg: "#DFE8C9",
-      pillText: "#496421",
-      linkText: "#496421",
-      icon: "wand",
-    };
-  }
-  if (lower.includes("open play") || lower.includes("playspace")) {
-    return {
-      label: "Open play",
-      stripe: "#99D1D5",
-      pillBg: "#D6E8E8",
-      pillText: "#26606B",
-      linkText: "#26606B",
-      icon: "smiley",
-    };
-  }
-  if (lower.includes("drop-in") || lower.includes("drop in")) {
-    return {
-      label: "Drop-in class",
-      stripe: "#99D1D5",
-      pillBg: "#D6E8E8",
-      pillText: "#26606B",
-      linkText: "#26606B",
-      icon: "smiley",
-    };
-  }
-  if (
-    lower.includes("event") ||
-    lower.includes("workshop") ||
-    lower.includes("performance") ||
-    lower.includes("exhibit")
-  ) {
-    return {
-      label: trimmed || "Event",
-      stripe: "#F5C76A",
-      pillBg: "#FFEEAE",
-      pillText: "#885A13",
-      linkText: "#885A13",
-      icon: "calendar",
-    };
-  }
-  if (lower.includes("team") || lower.includes("league")) {
-    return {
-      label: "Team / League",
-      stripe: "#99C9D1",
-      pillBg: "#D6E8E8",
-      pillText: "#26606B",
-      linkText: "#26606B",
-      icon: "flag",
-    };
-  }
-  if (lower.includes("private")) {
-    return {
-      label: "Private lesson",
-      stripe: "#D1B5BC",
-      pillBg: "#E9DEDD",
-      pillText: "#65424A",
-      linkText: "#65424A",
-      icon: "star",
-    };
-  }
-  if (lower === "class" || lower === "classes" || lower.includes("weekly")) {
-    return {
-      label: "Weekly class",
-      stripe: "#C9A7CE",
-      pillBg: "#E8DBE4",
-      pillText: "#632668",
-      linkText: "#632668",
-      icon: "star",
-    };
-  }
-  return {
-    label: trimmed || "Program",
-    stripe: "#C9A7CE",
-    pillBg: "#E8DBE4",
-    pillText: "#632668",
-    linkText: "#632668",
-    icon: "star",
-  };
-}
-
-/**
- * Compact schedule line for program cards: prefers concrete dates + time
- * (e.g. "Jan 18 – Mar 26 · 9am"), falling back to recurring days + start time
- * (e.g. "Wednesdays · 5pm" or "Mon–Fri").
- */
-function programCardScheduleLabel(sessions: Session[]): string | null {
-  const dated = programCardDateLabel(sessions);
-  if (dated) return dated;
-
-  const days = collectSessionDays(sessions);
-  const { singleStartTime } = closedCardStartTimeSummary(sessions);
-  if (days.length === 1) {
-    const pluralDay = `${days[0]}s`;
-    return singleStartTime ? `${pluralDay} · ${singleStartTime}` : pluralDay;
-  }
-  const dayRange = formatDayRange(days);
-  if (dayRange) {
-    return singleStartTime ? `${dayRange} · ${singleStartTime}` : dayRange;
-  }
-  return singleStartTime;
-}
-
-function splitPriceParts(raw: string): { main: string; unit: string | null } {
-  const slashIdx = raw.indexOf("/");
-  if (slashIdx <= 0) return { main: raw, unit: null };
-  return {
-    main: raw.slice(0, slashIdx).trim(),
-    unit: `/${raw.slice(slashIdx + 1).trim()}`,
-  };
-}
-
-function ProgramPriceLabel({ priceLabel }: { priceLabel: string }) {
-  if (priceLabel === "Pricing varies") {
-    return (
-      <span className="text-[12.5px] font-semibold text-[#6B6578]">
-        See pricing
-      </span>
-    );
-  }
-  const { main, unit } = splitPriceParts(priceLabel);
-  return (
-    <span className="text-[14px] font-extrabold text-[#292336]">
-      {main}
-      {unit && (
-        <span className="ml-0.5 text-[12px] font-medium text-[#6B6578]">
-          {unit}
-        </span>
-      )}
-    </span>
-  );
-}
-
-function CardShell({
-  stripe,
-  children,
-}: {
-  stripe: string;
-  children: ReactNode;
-}) {
-  return (
-    <article className="sketch-card sketch-card-hover group relative flex h-full flex-col overflow-hidden bg-white transition">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 w-[5px]"
-        style={{ backgroundColor: stripe }}
-      />
-      <div className="flex flex-1 flex-col py-4 pl-5 pr-4">{children}</div>
-    </article>
-  );
-}
-
-function FeaturedProgramCard({ activity }: { activity: EnrichedActivity }) {
-  const ageLabel = formatOrganizationAgeRange(
-    activity["Age Minimum"],
-    activity["Age Maximum"]
-  );
-  const href = `/activities/${activity["Activity ID"]}`;
-  const priceLabel = formatActivityPrice(activity);
-  const scheduleLabel = programCardScheduleLabel(activity.sessions ?? []);
-  const theme = programCardTheme(activity["Activity Type"]);
-  const primaryCategory = normalizePrimaryCategory(
-    activity["Primary Category"]
-  );
-
-  return (
-    <CardShell stripe={theme.stripe}>
-      <div className="flex items-start justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-            style={{
-              backgroundColor: theme.pillBg,
-              color: theme.pillText,
-            }}
-          >
-            {theme.label}
-          </span>
-          {primaryCategory && (
-            <span className="text-[11px] font-semibold text-[#6B6578]">
-              {primaryCategory}
-            </span>
-          )}
-        </div>
-        <span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: theme.pillBg }}
-          aria-hidden
-        >
-          <HandDrawnIcon name={theme.icon} className="h-4 w-4" />
-        </span>
-      </div>
-
-      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#292336]">
-        <Link
-          href={href}
-          className="transition-colors hover:text-[#9B6512] hover:underline"
-        >
-          {activity["Activity Name"]}
-        </Link>
-      </h3>
-
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#5A5466]">
-        {scheduleLabel && (
-          <span className="inline-flex items-center gap-1.5">
-            <HandDrawnIcon
-              name="calendar"
-              className="h-3.5 w-3.5 shrink-0 opacity-80"
-            />
-            <span>{scheduleLabel}</span>
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5">
-          <HandDrawnIcon
-            name="person"
-            className="h-3.5 w-3.5 shrink-0 opacity-80"
-          />
-          <span>{ageLabel}</span>
-        </span>
-      </div>
-
-      <div className="mt-auto flex items-baseline justify-between gap-3 pt-3.5">
-        <ProgramPriceLabel priceLabel={priceLabel} />
-        <Link
-          href={href}
-          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold transition-opacity hover:opacity-80 hover:underline"
-          style={{ color: theme.linkText }}
-        >
-          <span>View details</span>
-          <span aria-hidden>→</span>
-        </Link>
-      </div>
-    </CardShell>
-  );
-}
-
-function CampTypeCard({ group }: { group: CampTypeGroup }) {
-  const [expanded, setExpanded] = useState(false);
-  const scheduleLabel = programCardScheduleLabel(
-    group.activities.flatMap((activity) => activity.sessions ?? [])
-  );
-  const theme = programCardTheme(
-    group.activities[0]?.["Activity Type"] ?? "Camp"
-  );
-  const primaryCategory = normalizePrimaryCategory(
-    group.activities[0]?.["Primary Category"]
-  );
-
-  return (
-    <CardShell stripe={theme.stripe}>
-      <div className="flex items-start justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-            style={{
-              backgroundColor: theme.pillBg,
-              color: theme.pillText,
-            }}
-          >
-            {theme.label}
-          </span>
-          {primaryCategory && (
-            <span className="text-[11px] font-semibold text-[#6B6578]">
-              {primaryCategory}
-            </span>
-          )}
-        </div>
-        <span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: theme.pillBg }}
-          aria-hidden
-        >
-          <HandDrawnIcon name={theme.icon} className="h-4 w-4" />
-        </span>
-      </div>
-
-      <h3 className="mt-2 font-heading text-[15.5px] font-extrabold leading-snug text-[#292336]">
-        {group.typeName}
-      </h3>
-
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] font-medium text-[#5A5466]">
-        {scheduleLabel && (
-          <span className="inline-flex items-center gap-1.5">
-            <HandDrawnIcon
-              name="calendar"
-              className="h-3.5 w-3.5 shrink-0 opacity-80"
-            />
-            <span>{scheduleLabel}</span>
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5">
-          <HandDrawnIcon
-            name="person"
-            className="h-3.5 w-3.5 shrink-0 opacity-80"
-          />
-          <span>{group.ageLabel}</span>
-        </span>
-        <span className="text-[12px] font-semibold text-[#6B6578]">
-          {group.variants.length} schedule
-          {group.variants.length === 1 ? "" : "s"}
-        </span>
-      </div>
-
-      <div className="mt-auto flex items-baseline justify-between gap-3 pt-3.5">
-        <ProgramPriceLabel priceLabel={group.priceSummary} />
-        <button
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold transition-opacity hover:opacity-80 hover:underline"
-          style={{ color: theme.linkText }}
-          aria-expanded={expanded}
-        >
-          <span>{expanded ? "Hide schedules" : "View schedules"}</span>
-          <ChevronDown
-            className={`h-3.5 w-3.5 transition-transform ${
-              expanded ? "rotate-180" : ""
-            }`}
-            aria-hidden
-          />
-        </button>
-      </div>
-
-      {expanded && (
-        <ul className="mt-3 space-y-2 sketch-border-t pt-3">
-          {group.variants.map((variant) => (
-            <li
-              key={variant.activity["Activity ID"]}
-              className="sketch-logo-box flex items-center gap-3 bg-[#FBF9F6] px-3 py-2.5"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-[#292336]">
-                  {variant.label}
-                </p>
-                <p className="mt-0.5 text-[12px] font-medium text-[#5A5466]">
-                  {variant.priceLabel}
-                </p>
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                {variant.regUrl && (
-                  <a
-                    href={variant.regUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Register for ${group.typeName} ${variant.label}`}
-                    className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full border border-[#EAE1D4]/70 text-[#26606B] transition hover:border-[#D6C8B4]/85 hover:bg-white"
-                  >
-                    <HandDrawnIcon name="external-link" className="h-3.5 w-3.5" />
-                  </a>
-                )}
-                <Link
-                  href={variant.href}
-                  aria-label={`View ${group.typeName} ${variant.label}`}
-                  className="inline-flex h-8 w-8 shrink-0 aspect-square items-center justify-center rounded-full bg-[#292336] text-white transition hover:bg-[#3A324B]"
-                >
-                  <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" inverted />
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </CardShell>
-  );
 }
 
 type ProgramFilterMenuId = "age" | "day" | "time" | "category";
@@ -1516,6 +1089,9 @@ export default function OrganizationActivitiesSection({
                               card.group.ageLabel !== "All ages"
                                 ? card.group.ageLabel
                                 : null,
+                              card.group.priceSummary !== "Pricing varies"
+                                ? card.group.priceSummary
+                                : null,
                               grouped
                                 ? `${card.group.variants.length} schedules`
                                 : activitySquareMeta(activity, "schedule"),
@@ -1563,7 +1139,16 @@ export default function OrganizationActivitiesSection({
                         imageFit={media.fit}
                         imageAlt={media.alt}
                         textFallback={media.textFallback}
-                        secondaryMeta={activitySquareMeta(activity, "schedule")}
+                        secondaryMeta={
+                          [
+                            activitySquareMeta(activity, "schedule"),
+                            formatActivityPrice(activity) !== "Pricing varies"
+                              ? formatActivityPrice(activity)
+                              : null,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ") || null
+                        }
                         variant="rail"
                         sizes={MOBILE_RAIL_IMAGE_SIZES}
                       />
@@ -1572,21 +1157,100 @@ export default function OrganizationActivitiesSection({
                 })}
             </ListingRail>
 
-            <div className="hidden gap-3.5 md:grid md:grid-cols-2">
-              {filteredCards.map((card) =>
-                card.kind === "camp-group" ? (
-                  <CampTypeCard
-                    key={`camp:${card.group.typeName}`}
-                    group={card.group}
-                  />
-                ) : (
-                  <FeaturedProgramCard
-                    key={card.activity["Activity ID"]}
-                    activity={card.activity}
-                  />
-                )
-              )}
-            </div>
+            <ul
+              className={DESKTOP_SQUARE_GRID_ORG_CLASS}
+              aria-label={`${activeTab.label} programs`}
+            >
+              {filteredCards.map((card) => {
+                if (card.kind === "camp-group") {
+                  const activity = card.group.activities[0]!;
+                  const media = resolveActivitySquareMedia(
+                    activity,
+                    organizationName
+                  );
+                  const grouped = card.group.variants.length > 1;
+                  return (
+                    <li key={`camp:${card.group.typeName}`}>
+                      <MobileListingSquareCard
+                        title={card.group.typeName}
+                        href={card.group.href}
+                        orgName={organizationName}
+                        category={displayPrimaryCategory(
+                          activity["Primary Category"]
+                        )}
+                        imageSrc={media.src}
+                        imageFit={media.fit}
+                        imageAlt={media.alt}
+                        textFallback={media.textFallback}
+                        secondaryMeta={
+                          [
+                            card.group.ageLabel !== "All ages"
+                              ? card.group.ageLabel
+                              : null,
+                            card.group.priceSummary !== "Pricing varies"
+                              ? card.group.priceSummary
+                              : null,
+                            grouped
+                              ? `${card.group.variants.length} schedules`
+                              : activitySquareMeta(activity, "schedule"),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ") || null
+                        }
+                        grouped={grouped}
+                        expanded={
+                          mobileSheetKey === `camp:${card.group.typeName}`
+                        }
+                        onOpenGroup={
+                          grouped
+                            ? () =>
+                                setMobileSheetKey(
+                                  `camp:${card.group.typeName}`
+                                )
+                            : undefined
+                        }
+                        variant="rail"
+                        sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                      />
+                    </li>
+                  );
+                }
+
+                const activity = card.activity;
+                const media = resolveActivitySquareMedia(
+                  activity,
+                  organizationName
+                );
+                return (
+                  <li key={activity["Activity ID"]}>
+                    <MobileListingSquareCard
+                      title={activity["Activity Name"]}
+                      href={`/activities/${activity["Activity ID"]}`}
+                      orgName={organizationName}
+                      category={displayPrimaryCategory(
+                        activity["Primary Category"]
+                      )}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={
+                        [
+                          activitySquareMeta(activity, "schedule"),
+                          formatActivityPrice(activity) !== "Pricing varies"
+                            ? formatActivityPrice(activity)
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ") || null
+                      }
+                      variant="rail"
+                      sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </>
         )}
 
@@ -1609,6 +1273,7 @@ export default function OrganizationActivitiesSection({
                 meta: variant.priceLabel,
               }))}
               onClose={() => setMobileSheetKey(null)}
+              showOnDesktop
             />
           );
         })()}
