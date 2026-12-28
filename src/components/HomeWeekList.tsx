@@ -68,7 +68,7 @@ type Props = {
   initialKind?: "timed" | "all-day" | null;
   /** Render mobile listings as square cards (< md). */
   mobileSquareCards?: boolean;
-  /** Mobile square cards layout: 2-column grid (homepage) or horizontal scrollable rail (/calendar style). */
+  /** Mobile square cards layout: 2-column grid or 280px horizontal scrollable rail. */
   mobileLayout?: "grid" | "rail";
 };
 

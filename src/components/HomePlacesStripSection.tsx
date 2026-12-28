@@ -1,7 +1,13 @@
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
+import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
 import {
   formatDaysOpenSummary,
   formatOrganizationAgeRange,
@@ -30,12 +36,12 @@ export default function HomePlacesStripSection({
 }: Props) {
   if (places.length === 0) return null;
 
-  const maxCount = Math.max(previewCount, mobilePreviewCount);
-  const visible = places.slice(0, maxCount);
+  const mobileVisible = places.slice(0, mobilePreviewCount);
+  const desktopVisible = places.slice(0, previewCount);
 
   return (
     <section
-      className="mx-auto max-w-6xl px-4 md:px-6"
+      className="mx-auto max-w-6xl px-5 md:px-6"
       aria-labelledby={headingId}
     >
       <div className="flex items-end justify-between gap-3">
@@ -54,11 +60,66 @@ export default function HomePlacesStripSection({
         </Link>
       </div>
 
+      <div className="relative -mx-5 mt-4 overflow-hidden md:hidden">
+        <ul
+          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+          aria-label={title}
+        >
+          {mobileVisible.map((org) => {
+            const media = resolveOrganizationSquareMedia(org);
+            const category =
+              normalizePrimaryCategory(org.categories[0]) ??
+              org.categories[0] ??
+              null;
+            const ageLabel = formatOrganizationAgeRange(
+              org.minimumAge,
+              org.maximumAge
+            );
+            const daysSummary = formatDaysOpenSummary(org.daysOpen);
+            const location =
+              org.crossStreets?.trim() ||
+              org.address?.trim() ||
+              org.venueType?.trim() ||
+              null;
+            const mobileMeta =
+              [
+                ageLabel !== "All ages" ? ageLabel : null,
+                location || daysSummary,
+              ]
+                .filter(Boolean)
+                .join(" · ") || ageLabel;
+
+            return (
+              <li key={org.slug} className={MOBILE_RAIL_CARD_CLASS}>
+                <MobileListingSquareCard
+                  title={org.name}
+                  href={`/organizations/${org.slug}`}
+                  category={category}
+                  imageSrc={media.src}
+                  imageFit={media.fit}
+                  imageAlt={media.alt}
+                  textFallback={media.textFallback}
+                  secondaryMeta={mobileMeta}
+                  variant="rail"
+                  sizes={MOBILE_RAIL_IMAGE_SIZES}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        {mobileVisible.length > 1 && (
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+            aria-hidden
+          />
+        )}
+      </div>
+
       <ul
-        className="mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:gap-5 lg:grid-cols-3"
+        className="mt-5 hidden gap-5 md:grid md:grid-cols-2"
         aria-label={title}
       >
-        {visible.map((org, index) => {
+        {desktopVisible.map((org, index) => {
           const href = `/organizations/${org.slug}`;
           const category =
             normalizePrimaryCategory(org.categories[0]) ??
@@ -75,58 +136,44 @@ export default function HomePlacesStripSection({
             org.address?.trim() ||
             org.venueType?.trim() ||
             null;
-          const mobileMeta = ageLabel || location || daysSummary;
 
           return (
             <li
               key={org.slug}
-              className={`animate-fade-up ${
-                index >= previewCount ? "lg:hidden" : ""
-              }`}
+              className="animate-fade-up"
               style={{
                 animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
               }}
             >
               <Link
                 href={href}
-                className="sketch-card sketch-card-hover flex aspect-square h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] md:aspect-auto"
+                className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
               >
-                <div className="relative min-h-0 flex-1 overflow-hidden bg-[#F3ECE0] md:flex-none md:aspect-[16/10]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
                   {org.featuredImage ? (
                     <SafeFillImage
                       src={org.featuredImage}
                       alt={org.featuredImageAlt || org.name}
                       className="object-cover"
-                      sizes="(max-width: 767px) 48vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="50vw"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center px-3 pb-2 pt-7 md:px-6 md:py-5">
+                    <div className="flex h-full items-center justify-center px-6 py-5">
                       <OrgLogoMark
                         src={org.logoUrl}
                         alt={org.logoAlt || `${org.name} logo`}
                         textFallback={org.name}
                         isLogo={Boolean(org.logoUrl)}
                         className="max-h-full max-w-full object-contain"
-                        textClassName="text-[12px] md:text-[15px]"
+                        textClassName="text-[15px]"
                       />
                     </div>
                   )}
-                  {category && (
-                    <span
-                      className="absolute left-2 top-2 z-[2] inline-flex max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)] md:hidden"
-                      style={{
-                        backgroundColor: categoryPillStyle.background,
-                        color: categoryPillStyle.color,
-                      }}
-                    >
-                      {category}
-                    </span>
-                  )}
                 </div>
-                <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2 md:flex-1 md:px-5 md:pb-5 md:pt-4">
+                <div className="flex flex-1 flex-col bg-white px-5 pb-5 pt-4">
                   {category && (
                     <span
-                      className="hidden md:mb-2 md:inline-flex md:w-fit md:max-w-full md:truncate md:rounded-full md:px-2.5 md:py-1 md:text-[11px] md:font-semibold md:leading-none"
+                      className="mb-2 inline-flex w-fit max-w-full truncate rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none"
                       style={{
                         backgroundColor: categoryPillStyle.background,
                         color: categoryPillStyle.color,
@@ -135,21 +182,16 @@ export default function HomePlacesStripSection({
                       {category}
                     </span>
                   )}
-                  <h3 className="line-clamp-2 text-[13px] font-extrabold leading-[1.2] text-[#292336] md:text-[16px] md:leading-snug">
+                  <h3 className="line-clamp-2 text-[17px] font-extrabold leading-snug text-[#292336]">
                     {org.name}
                   </h3>
-                  {mobileMeta && (
-                    <p className="mt-0.5 truncate text-[11px] font-semibold leading-[1.25] text-[#6B6578] md:hidden">
-                      {mobileMeta}
-                    </p>
-                  )}
-                  <p className="hidden md:mt-2.5 md:flex md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
+                  <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-[#6B6578]">
                     {ageLabel && <span>{ageLabel}</span>}
                     {ageLabel && daysSummary && <span aria-hidden>|</span>}
                     {daysSummary && <span>{daysSummary}</span>}
                   </p>
                   {location && (
-                    <p className="hidden md:mt-1.5 md:flex md:items-center md:gap-1.5 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
+                    <p className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#6B6578]">
                       <HandDrawnIcon name="pin" className="h-4 w-4" />
                       <span className="truncate">{location}</span>
                     </p>

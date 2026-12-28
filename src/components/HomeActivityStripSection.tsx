@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
+import { activitySquareMeta } from "@/lib/activity-card-media";
 import { formatAgeRange, resolveActivityImage } from "@/lib/data";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import {
@@ -31,7 +37,7 @@ type Props = {
   headingId: string;
   /** Max cards shown on desktop before See all. */
   previewCount?: number;
-  /** Max cards shown on mobile/tablet 2x2 grid (defaults to previewCount). */
+  /** Max cards shown in the mobile 280px rail (defaults to previewCount). */
   mobilePreviewCount?: number;
   /** Photo cards (mockup) vs compact logo cards. */
   variant?: "default" | "photo";
@@ -164,11 +170,13 @@ export default function HomeActivityStripSection({
 
   const maxCount = Math.max(previewCount, mobilePreviewCount);
   const visible = activities.slice(0, maxCount);
+  const mobileVisible = activities.slice(0, mobilePreviewCount);
+  const desktopVisible = activities.slice(0, previewCount);
   const isPhoto = variant === "photo";
 
   return (
     <section
-      className="mx-auto max-w-6xl px-4 md:px-6"
+      className="mx-auto max-w-6xl px-5 md:px-6"
       aria-labelledby={headingId}
     >
       <div className="flex items-end justify-between gap-3">
@@ -191,19 +199,154 @@ export default function HomeActivityStripSection({
         <p className="sketch-card-dashed mt-5 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           {emptyLabel}
         </p>
+      ) : isPhoto ? (
+        <>
+          <div className="relative -mx-5 mt-4 overflow-hidden md:hidden">
+            <ul
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              aria-label={title}
+            >
+              {mobileVisible.map((activity) => {
+                const org = orgLabel(activity);
+                const media = homeCardTopImage(activity);
+                const category = displayPrimaryCategory(
+                  activity["Primary Category"]
+                );
+                return (
+                  <li
+                    key={activity["Activity ID"]}
+                    className={MOBILE_RAIL_CARD_CLASS}
+                  >
+                    <MobileListingSquareCard
+                      title={activity["Activity Name"]}
+                      href={`/activities/${activity["Activity ID"]}`}
+                      orgName={org}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={activitySquareMeta(activity, "schedule")}
+                      variant="rail"
+                      sizes={MOBILE_RAIL_IMAGE_SIZES}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+            {mobileVisible.length > 1 && (
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                aria-hidden
+              />
+            )}
+          </div>
+
+          <ul
+            className="mt-5 hidden gap-5 md:grid md:grid-cols-2"
+            aria-label={title}
+          >
+            {desktopVisible.map((activity, index) => {
+              const href = `/activities/${activity["Activity ID"]}`;
+              const org = orgLabel(activity);
+              const topImage = homeCardTopImage(activity);
+              const category = displayPrimaryCategory(
+                activity["Primary Category"]
+              );
+              const categoryPillStyle = getCategoryPillStyle(category);
+              const ageLabel = formatAgeRange(
+                activity["Age Minimum"],
+                activity["Age Maximum"]
+              );
+              const schedule = scheduleLabel(activity);
+              const location = locationLabel(activity);
+
+              return (
+                <li
+                  key={activity["Activity ID"]}
+                  className="animate-fade-up"
+                  style={{
+                    animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
+                  }}
+                >
+                  <Link
+                    href={href}
+                    className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-[#F3ECE0]">
+                      {topImage.src && topImage.fit === "cover" ? (
+                        <SafeFillImage
+                          src={topImage.src}
+                          alt={topImage.alt}
+                          className="object-cover"
+                          sizes="(max-width: 767px) 50vw, 50vw"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center px-6 py-5">
+                          <OrgLogoMark
+                            src={topImage.src}
+                            alt={topImage.alt}
+                            textFallback={topImage.textFallback}
+                            isLogo={topImage.fit === "contain"}
+                            className="max-h-full max-w-full object-contain"
+                            textClassName="text-[15px]"
+                          />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col bg-white px-5 pb-5 pt-4">
+                      {category && (
+                        <span
+                          className="mb-2 inline-flex w-fit max-w-full truncate rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none"
+                          style={{
+                            backgroundColor: categoryPillStyle.background,
+                            color: categoryPillStyle.color,
+                          }}
+                        >
+                          {category}
+                        </span>
+                      )}
+                      <h3 className="line-clamp-2 text-[17px] font-extrabold leading-snug text-[#292336]">
+                        {activity["Activity Name"]}
+                      </h3>
+                      {org &&
+                        org.toLowerCase() !==
+                          (activity["Activity Name"] ?? "")
+                            .trim()
+                            .toLowerCase() && (
+                          <p
+                            className="mt-1 truncate text-[13.5px] font-medium text-[#6B6578]"
+                            title={org}
+                          >
+                            {org}
+                          </p>
+                        )}
+                      <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-[#6B6578]">
+                        {ageLabel && <span>{ageLabel}</span>}
+                        {ageLabel && schedule && <span aria-hidden>|</span>}
+                        {schedule && <span>{schedule}</span>}
+                      </p>
+                      {location && (
+                        <p className="mt-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-[#6B6578]">
+                          <HandDrawnIcon name="pin" className="h-4 w-4" />
+                          <span className="truncate">{location}</span>
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       ) : (
         <ul
-          className={
-            isPhoto
-              ? "mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:gap-5 lg:grid-cols-3"
-              : "mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-          }
+          className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           aria-label={title}
         >
           {visible.map((activity, index) => {
             const href = `/activities/${activity["Activity ID"]}`;
             const org = orgLabel(activity);
-            const topImage = homeCardTopImage(activity);
             const { src: resolvedSrc, isLogo, textFallback } =
               resolveActivityImage(activity);
             const logoSrc =
@@ -221,103 +364,6 @@ export default function HomeActivityStripSection({
             const schedule = scheduleLabel(activity);
             const location = locationLabel(activity);
             const price = priceLabel(activity) ?? "Pricing varies";
-            const mobileMeta = ageLabel || schedule || location;
-
-            if (isPhoto) {
-              return (
-                <li
-                  key={activity["Activity ID"]}
-                  className={`animate-fade-up ${
-                    index >= previewCount ? "lg:hidden" : ""
-                  }`}
-                  style={{
-                    animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
-                  }}
-                >
-                  <Link
-                    href={href}
-                    className="sketch-card sketch-card-hover flex aspect-square h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] md:aspect-auto"
-                  >
-                    <div className="relative min-h-0 flex-1 overflow-hidden bg-[#F3ECE0] md:flex-none md:aspect-[16/10]">
-                      {topImage.src && topImage.fit === "cover" ? (
-                        <SafeFillImage
-                          src={topImage.src}
-                          alt={topImage.alt}
-                          className="object-cover"
-                          sizes="(max-width: 767px) 48vw, (max-width: 1024px) 50vw, 33vw"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center px-3 pb-2 pt-7 md:px-6 md:py-5">
-                          <OrgLogoMark
-                            src={topImage.src}
-                            alt={topImage.alt}
-                            textFallback={topImage.textFallback}
-                            isLogo={topImage.fit === "contain"}
-                            className="max-h-full max-w-full object-contain"
-                            textClassName="text-[12px] md:text-[15px]"
-                          />
-                        </div>
-                      )}
-                      {category && (
-                        <span
-                          className="absolute left-2 top-2 z-[2] inline-flex max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)] md:hidden"
-                          style={{
-                            backgroundColor: categoryPillStyle.background,
-                            color: categoryPillStyle.color,
-                          }}
-                        >
-                          {category}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2 md:flex-1 md:px-5 md:pb-5 md:pt-4">
-                      {category && (
-                        <span
-                          className="hidden md:mb-2 md:inline-flex md:w-fit md:max-w-full md:truncate md:rounded-full md:px-2.5 md:py-1 md:text-[11px] md:font-semibold md:leading-none"
-                          style={{
-                            backgroundColor: categoryPillStyle.background,
-                            color: categoryPillStyle.color,
-                          }}
-                        >
-                          {category}
-                        </span>
-                      )}
-                      <h3 className="line-clamp-2 text-[13px] font-extrabold leading-[1.2] text-[#292336] md:text-[16px] md:leading-snug">
-                        {activity["Activity Name"]}
-                      </h3>
-                      {org &&
-                        org.toLowerCase() !==
-                          (activity["Activity Name"] ?? "")
-                            .trim()
-                            .toLowerCase() && (
-                          <p
-                            className="mt-0.5 truncate text-[11px] font-semibold leading-[1.25] text-[#8A8494] md:mt-1 md:text-[13px] md:font-medium md:text-[#6B6578]"
-                            title={org}
-                          >
-                            {org}
-                          </p>
-                        )}
-                      {mobileMeta && (
-                        <p className="mt-0.5 truncate text-[11px] font-semibold leading-[1.25] text-[#6B6578] md:hidden">
-                          {mobileMeta}
-                        </p>
-                      )}
-                      <p className="hidden md:mt-2.5 md:flex md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
-                        {ageLabel && <span>{ageLabel}</span>}
-                        {ageLabel && schedule && <span aria-hidden>|</span>}
-                        {schedule && <span>{schedule}</span>}
-                      </p>
-                      {location && (
-                        <p className="hidden md:mt-1.5 md:flex md:items-center md:gap-1.5 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
-                          <HandDrawnIcon name="pin" className="h-4 w-4" />
-                          <span className="truncate">{location}</span>
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              );
-            }
 
             return (
               <li
