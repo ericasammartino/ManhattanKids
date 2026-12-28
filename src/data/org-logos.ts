@@ -15,6 +15,7 @@ export const ORG_LOGOS: Record<string, string> = {
   "Supermud Pottery": "/__cursor/assets/logos/supermud.png",
   "Bloomingdale Library": "/__cursor/assets/logos/bloomingdale-library.png",
   "Riverside Library": "/__cursor/assets/logos/riverside-library.png",
+  "St. Agnes Library": "/__cursor/assets/logos/st-agnes-library.png",
   Robofun: "/__cursor/assets/logos/robofun.png",
   ZPlaySchool: "/__cursor/assets/logos/z-play.png",
   "Writopia Lab Upper West Side": "/__cursor/assets/logos/writopia-lab.png",
