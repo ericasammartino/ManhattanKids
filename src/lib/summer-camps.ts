@@ -239,7 +239,8 @@ function campHoursBuckets(
     activity.Description,
     activity.Notes,
     ...(activity.sessions ?? []).map(
-      (s) => `${s["Session Name"] ?? ""} ${s["Price Notes"] ?? ""} ${s.Notes ?? ""}`
+      (s) =>
+        `${s["Session Name"] ?? ""} ${s["Price Notes"] ?? ""} ${s.Notes ?? ""} ${s["Option Label"] ?? ""}`
     ),
   ].join(" ");
 
@@ -456,6 +457,7 @@ function campMatchesSearch(activity: EnrichedActivity, query: string): boolean {
       activity.location?.["Cross Streets"],
       activity.location?.["Street Address"],
       ...(activity.sessions ?? []).map((s) => s["Price Notes"]),
+      ...(activity.sessions ?? []).map((s) => s["Option Label"]),
     ]
       .filter(Boolean)
       .join(" ")

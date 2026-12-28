@@ -8,6 +8,7 @@ import {
   compareCalendarDays,
   formatCompactStartTime,
   formatFrequencyLabel,
+  formatPriceWithFrequency,
   isIncludedWithAdmissionLabel,
   isIncludedWithMembershipLabel,
   isPlaceholderTime,
@@ -96,6 +97,15 @@ export type ClassDateRow = {
   statusLabel: string | null;
 };
 
+export type CampOptionRow = {
+  id: string;
+  label: string;
+  dateLabel: string | null;
+  timeLabel: string | null;
+  priceLabel: string | null;
+  signUpUrl: string | null;
+};
+
 export type ClassScheduleRow = {
   id: string;
   dayLabel: string;
@@ -115,6 +125,7 @@ export type ActivityDetailModel = {
   whenToGo: WhenToGoRow[];
   scheduleNote: string | null;
   classDates: ClassDateRow[];
+  campOptions: CampOptionRow[];
   classSchedule: ClassScheduleRow[];
   visitSticker: string | null;
   priceHeadline: string | null;
@@ -1070,6 +1081,60 @@ function buildOngoingClassSchedule(
     });
 }
 
+function optionPriceLabel(sessions: Session[]): string | null {
+  const label = formatPriceWithFrequency(sessions);
+  if (!label || label === "Pricing varies") {
+    const amount = sessions
+      .map((session) => session["Price Amount"])
+      .find((value) => typeof value === "number" && Number.isFinite(value));
+    return typeof amount === "number" ? `$${amount}` : null;
+  }
+  return label.replace(/^from\s+/i, "");
+}
+
+function buildCampOptions(
+  activity: EnrichedActivity,
+  sessions: Session[],
+  signUpUrl: string | null
+): CampOptionRow[] {
+  const grouped = new Map<string, Session[]>();
+  for (const session of sessions) {
+    const label = nonempty(session["Option Label"]);
+    if (!label) continue;
+    const list = grouped.get(label) ?? [];
+    list.push(session);
+    grouped.set(label, list);
+  }
+  if (grouped.size === 0) return [];
+
+  return [...grouped.entries()]
+    .sort(([a], [b]) =>
+      a.localeCompare(b, "en", { numeric: true, sensitivity: "base" })
+    )
+    .map(([label, optionSessions]) => {
+      const dates = [
+        ...new Set(
+          optionSessions
+            .map((session) => nonempty(session["Price Notes"]))
+            .filter((value): value is string => Boolean(value))
+        ),
+      ];
+      const timeLabel =
+        optionSessions.map(sessionTimeLabel).find(Boolean) ?? null;
+      return {
+        id: `${activity["Activity ID"]}-${label}`,
+        label,
+        dateLabel: dates.join(" · ") || null,
+        timeLabel,
+        priceLabel: optionPriceLabel(optionSessions),
+        signUpUrl:
+          optionSessions
+            .map((session) => safeExternalUrl(session["Registration URL"]))
+            .find(Boolean) ?? signUpUrl,
+      };
+    });
+}
+
 function buildClassDates(
   activity: EnrichedActivity,
   sessions: Session[],
@@ -1314,8 +1379,9 @@ export function buildActivityDetailModel(
   const classSchedule = ongoingClass
     ? buildOngoingClassSchedule(activity, sessions, signUpUrl)
     : [];
+  const campOptions = buildCampOptions(activity, sessions, signUpUrl);
   const classDates =
-    layout === "class" && !ongoingClass
+    layout === "class" && !ongoingClass && campOptions.length === 0
       ? buildClassDates(activity, sessions, today, signUpUrl)
       : [];
   const nextDates =
@@ -1336,6 +1402,7 @@ export function buildActivityDetailModel(
     whenToGo: whenRows,
     scheduleNote: when?.note ?? null,
     classDates,
+    campOptions,
     classSchedule,
     visitSticker: sticker,
     priceHeadline: price?.value ?? null,
