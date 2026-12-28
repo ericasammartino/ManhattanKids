@@ -13,6 +13,18 @@ export const MOBILE_RAIL_IMAGE_SIZES = "280px";
 export const MOBILE_RAIL_SEE_ALL_CLASS =
   "w-[min(168px,46vw)] shrink-0 snap-start";
 
+/** Homepage rails: mobile keeps 280px cards; desktop fits 4 squares across. */
+export const HOME_SQUARE_RAIL_CARD_CLASS =
+  "w-[min(280px,74vw)] shrink-0 snap-start md:w-[calc((100%-3.75rem)/4)]";
+export const HOME_SQUARE_RAIL_SEE_ALL_CLASS =
+  "w-[min(168px,46vw)] shrink-0 snap-start md:w-[calc((100%-3.75rem)/4)]";
+export const HOME_SQUARE_RAIL_IMAGE_SIZES =
+  "(max-width: 767px) 280px, 25vw";
+export const HOME_SQUARE_RAIL_SCROLL_CLASS =
+  "no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity md:gap-5 md:px-0 md:scroll-px-0";
+export const HOME_SQUARE_RAIL_FRAME_CLASS =
+  "relative -mx-5 mt-4 overflow-hidden md:mx-0";
+
 export interface MobileSquareCardProps {
   title: string;
   href: string;
@@ -183,14 +195,21 @@ export function MobileListingSquareCard({
 export function MobileRailSeeAllCard({
   href,
   label = "See all",
+  squareOnDesktop = false,
 }: {
   href: string;
   label?: string;
+  /** Match desktop homepage squares, which are narrower than the mobile rail cards. */
+  squareOnDesktop?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="sketch-card sketch-card-hover flex h-[min(280px,74vw)] w-full flex-col items-center justify-center gap-2 bg-[#FAF7F2] px-4 text-center transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
+      className={`sketch-card sketch-card-hover flex w-full flex-col items-center justify-center gap-2 bg-[#FAF7F2] px-4 text-center transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] ${
+        squareOnDesktop
+          ? "h-[min(280px,74vw)] md:aspect-square md:h-auto"
+          : "h-[min(280px,74vw)]"
+      }`}
     >
       <span className="text-[16px] font-extrabold leading-tight text-[#292336]">
         {label}
@@ -269,12 +288,15 @@ export function MobileGroupOptionsSheet({
   subtitle,
   options,
   onClose,
+  showOnDesktop = false,
 }: {
   open: boolean;
   title: string;
   subtitle: string | null;
   options: MobileGroupOptionItem[];
   onClose: () => void;
+  /** Homepage desktop square cards reuse this picker; other pages keep it mobile-only. */
+  showOnDesktop?: boolean;
 }) {
   useEffect(() => {
     if (!open) return;
@@ -294,7 +316,11 @@ export function MobileGroupOptionsSheet({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex flex-col justify-end md:hidden"
+      className={`fixed inset-0 z-[70] flex flex-col ${
+        showOnDesktop
+          ? "justify-end md:items-center md:justify-center md:p-6"
+          : "justify-end md:hidden"
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label={`${title} options`}
@@ -304,7 +330,13 @@ export function MobileGroupOptionsSheet({
         onClick={onClose}
         aria-hidden
       />
-      <div className="animate-sheet-up relative flex max-h-[80dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(41,35,54,0.2)]">
+      <div
+        className={`animate-sheet-up relative flex max-h-[80dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(41,35,54,0.2)] ${
+          showOnDesktop
+            ? "md:max-h-[min(80dvh,36rem)] md:max-w-lg md:rounded-[28px] md:shadow-[0_12px_40px_rgba(41,35,54,0.2)]"
+            : ""
+        }`}
+      >
         <div className="flex justify-center pb-1 pt-3">
           <div className="h-1 w-10 rounded-full bg-[#D8D0C4]" aria-hidden />
         </div>
