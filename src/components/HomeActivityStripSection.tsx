@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
-import { MobileListingSquareCard } from "@/components/MobileListingSquareCard";
+import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
+  MOBILE_RAIL_SEE_ALL_CLASS,
+  MobileListingSquareCard,
+  MobileRailSeeAllCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import { activitySquareMeta } from "@/lib/activity-card-media";
@@ -33,7 +39,7 @@ type Props = {
   headingId: string;
   /** Max cards shown on desktop before See all. */
   previewCount?: number;
-  /** Max cards shown in the mobile 2x2 grid (defaults to previewCount). */
+  /** Max cards shown in the mobile rail (defaults to previewCount). */
   mobilePreviewCount?: number;
   /** Photo cards (mockup) vs compact logo cards. */
   variant?: "default" | "photo";
@@ -172,7 +178,7 @@ export default function HomeActivityStripSection({
 
   return (
     <section
-      className="mx-auto max-w-6xl px-2 md:px-6"
+      className="mx-auto max-w-6xl px-5 md:px-6"
       aria-labelledby={headingId}
     >
       <div className="flex items-end justify-between gap-3">
@@ -197,41 +203,49 @@ export default function HomeActivityStripSection({
         </p>
       ) : isPhoto ? (
         <>
-          <ul
-            className="mt-4 grid grid-cols-2 gap-2 md:hidden"
-            aria-label={title}
-          >
-            {mobileVisible.map((activity, index) => {
-              const org = orgLabel(activity);
-              const media = homeCardTopImage(activity);
-              const category = displayPrimaryCategory(
-                activity["Primary Category"]
-              );
-              return (
-                <li
-                  key={activity["Activity ID"]}
-                  className="animate-fade-up"
-                  style={{
-                    animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
-                  }}
-                >
-                  <MobileListingSquareCard
-                    title={activity["Activity Name"]}
-                    href={`/activities/${activity["Activity ID"]}`}
-                    orgName={org}
-                    category={category}
-                    imageSrc={media.src}
-                    imageFit={media.fit}
-                    imageAlt={media.alt}
-                    textFallback={media.textFallback}
-                    secondaryMeta={activitySquareMeta(activity, "schedule")}
-                    variant="grid"
-                    sizes="(max-width: 767px) 50vw, 200px"
-                  />
-                </li>
-              );
-            })}
-          </ul>
+          <div className="relative -mx-5 mt-4 overflow-hidden md:hidden">
+            <ul
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              aria-label={title}
+            >
+              {mobileVisible.map((activity) => {
+                const org = orgLabel(activity);
+                const media = homeCardTopImage(activity);
+                const category = displayPrimaryCategory(
+                  activity["Primary Category"]
+                );
+                return (
+                  <li
+                    key={activity["Activity ID"]}
+                    className={MOBILE_RAIL_CARD_CLASS}
+                  >
+                    <MobileListingSquareCard
+                      title={activity["Activity Name"]}
+                      href={`/activities/${activity["Activity ID"]}`}
+                      orgName={org}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={activitySquareMeta(activity, "schedule")}
+                      variant="rail"
+                      sizes={MOBILE_RAIL_IMAGE_SIZES}
+                    />
+                  </li>
+                );
+              })}
+              <li className={MOBILE_RAIL_SEE_ALL_CLASS}>
+                <MobileRailSeeAllCard href={seeAllHref} label={seeAllLabel} />
+              </li>
+            </ul>
+            {mobileVisible.length > 0 && (
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                aria-hidden
+              />
+            )}
+          </div>
 
           <ul
             className="mt-5 hidden gap-5 md:grid md:grid-cols-2"

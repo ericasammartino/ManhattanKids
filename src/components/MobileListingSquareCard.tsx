@@ -10,6 +10,8 @@ import { getCategoryPillStyle } from "@/lib/taxonomy";
 
 export const MOBILE_RAIL_CARD_CLASS = "w-[min(280px,74vw)] shrink-0 snap-start";
 export const MOBILE_RAIL_IMAGE_SIZES = "280px";
+export const MOBILE_RAIL_SEE_ALL_CLASS =
+  "w-[min(168px,46vw)] shrink-0 snap-start";
 
 export interface MobileSquareCardProps {
   title: string;
@@ -173,6 +175,29 @@ export function MobileListingSquareCard({
   return (
     <Link href={href} className={sharedClass}>
       {cardInner}
+    </Link>
+  );
+}
+
+/** End-of-rail link matching the 280px homepage/category square height. */
+export function MobileRailSeeAllCard({
+  href,
+  label = "See all",
+}: {
+  href: string;
+  label?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="sketch-card sketch-card-hover flex h-[min(280px,74vw)] w-full flex-col items-center justify-center gap-2 bg-[#FAF7F2] px-4 text-center transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
+    >
+      <span className="text-[16px] font-extrabold leading-tight text-[#292336]">
+        {label}
+      </span>
+      <span className="text-[13px] font-semibold text-[#6B6578]">
+        Browse more
+      </span>
     </Link>
   );
 }
