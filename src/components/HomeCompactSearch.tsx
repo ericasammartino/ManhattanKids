@@ -469,16 +469,10 @@ export default function HomeCompactSearch({
           className={
             isHomeMode
               ? "sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-4 pr-1.5 shadow-[0_2px_10px_rgba(41,35,54,0.05)] focus-within:ring-2 focus-within:ring-[#FFEEAE] md:gap-2 md:shadow-none"
-              : "sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5"
+              : "sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-3.5 pr-1.5 focus-within:ring-2 focus-within:ring-[#FFEEAE] sm:gap-2 sm:pl-4"
           }
         >
-          <div
-            className={
-              isHomeMode
-                ? "flex min-w-0 flex-1 items-center gap-2"
-                : "flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0"
-            }
-          >
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/icons/hero-search.png"
@@ -492,7 +486,7 @@ export default function HomeCompactSearch({
                 setDraft((prev) => ({ ...prev, search: e.target.value }))
               }
               placeholder="Search activities, camps, classes & more..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-[#292336] placeholder:text-[#292336]/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+              className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/60 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               aria-label="Search activities, camps, classes and more"
               autoComplete="off"
             />
@@ -508,11 +502,7 @@ export default function HomeCompactSearch({
                   search: "",
                 }));
               }}
-              className={
-                isHomeMode
-                  ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
-                  : "inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
-              }
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -528,10 +518,10 @@ export default function HomeCompactSearch({
               className={
                 isHomeMode
                   ? "sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
-                  : "sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+                  : "sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2"
               }
             >
-              <span className={isHomeMode ? "sr-only md:not-sr-only" : ""}>
+              <span className={isHomeMode ? "sr-only md:not-sr-only" : "sr-only sm:not-sr-only"}>
                 Search
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -548,7 +538,7 @@ export default function HomeCompactSearch({
           className={
             isHomeMode
               ? "relative mt-3 flex flex-wrap items-center gap-1.5 md:gap-2"
-              : "mt-3 flex flex-wrap gap-2"
+              : "mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2"
           }
         >
           <FilterChip
@@ -1391,7 +1381,7 @@ function FilterChip({
         className={`inline-flex items-center gap-1.5 bg-white font-semibold text-[#292336] ${
           fullWidthOnMobile
             ? "px-3 py-1.5 text-[12.5px] md:px-3.5 md:py-2 md:text-[13px]"
-            : "px-3.5 py-2 text-[13px]"
+            : "px-3 py-1.5 text-[12.5px] sm:px-3.5 sm:py-2 sm:text-[13px]"
         } ${active || open ? "sketch-pill-active" : "sketch-pill"}`}
       >
         <span>{label}</span>

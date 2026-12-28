@@ -48,7 +48,7 @@ export default async function ClassesDirectoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-8 pt-5 md:px-6">
+    <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">
       <PageBackLink />
       <header className="mt-4">
         <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">

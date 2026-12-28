@@ -30,7 +30,7 @@ export default async function WeekPage({ searchParams }: Props) {
   const sortKey = parseSortKey(firstParam(params.day));
 
   return (
-    <div className="pb-10 pt-6 md:pt-8">
+    <div className="pb-12 pt-5 md:pt-7">
       <div className="mx-auto mb-4 max-w-6xl px-5 md:px-6">
         <PageBackLink />
       </div>
@@ -39,8 +39,11 @@ export default async function WeekPage({ searchParams }: Props) {
           events={events}
           showAll
           initialSortKey={sortKey}
+          headingAs="h1"
           showCalendarLink
           calendarLinkHref="/calendar"
+          mobileSquareCards
+          mobileLayout="rail"
         />
       ) : (
         <p className="mx-auto max-w-6xl px-5 text-sm text-[#5A5466] md:px-6">

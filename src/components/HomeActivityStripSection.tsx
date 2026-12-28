@@ -270,7 +270,7 @@ export default function HomeActivityStripSection({
                         </span>
                       )}
                     </div>
-                    <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2 md:flex-1 md:px-4 md:pb-4 md:pt-3.5">
+                    <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2 pt-1.5 md:flex-1 md:px-4 md:pb-4 md:pt-3.5">
                       {category && (
                         <span
                           className="hidden md:mb-2 md:inline-flex md:w-fit md:max-w-full md:truncate md:rounded-full md:px-2.5 md:py-1 md:text-[11px] md:font-semibold md:leading-none"
@@ -282,11 +282,23 @@ export default function HomeActivityStripSection({
                           {category}
                         </span>
                       )}
-                      <h3 className="line-clamp-2 text-[12.5px] font-extrabold leading-[1.22] text-[#292336] md:text-[15px] md:leading-snug">
+                      <h3 className="line-clamp-2 text-[12px] font-extrabold leading-[1.2] text-[#292336] md:text-[15px] md:leading-snug">
                         {activity["Activity Name"]}
                       </h3>
+                      {org &&
+                        org.toLowerCase() !==
+                          (activity["Activity Name"] ?? "")
+                            .trim()
+                            .toLowerCase() && (
+                          <p
+                            className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#8A8494] md:mt-1 md:text-[12.5px] md:font-medium md:text-[#6B6578]"
+                            title={org}
+                          >
+                            {org}
+                          </p>
+                        )}
                       {mobileMeta && (
-                        <p className="mt-1 truncate text-[11px] font-semibold text-[#6B6578] md:hidden">
+                        <p className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#6B6578] md:hidden">
                           {mobileMeta}
                         </p>
                       )}

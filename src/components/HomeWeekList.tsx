@@ -61,8 +61,10 @@ type Props = {
   /** Weekend page filter between timed listings and all-day drop-ins. */
   showKindFilter?: boolean;
   initialKind?: "timed" | "all-day" | null;
-  /** Render mobile listings as a 2-column grid of square cards (< md). */
+  /** Render mobile listings as square cards (< md). */
   mobileSquareCards?: boolean;
+  /** Mobile square cards layout: 2-column grid (homepage) or horizontal scrollable rail (/calendar style). */
+  mobileLayout?: "grid" | "rail";
 };
 
 type WeekendKind = "timed" | "all-day";
@@ -118,6 +120,7 @@ export default function HomeWeekList({
   showKindFilter = false,
   initialKind = null,
   mobileSquareCards = false,
+  mobileLayout = "grid",
 }: Props) {
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
@@ -374,6 +377,7 @@ export default function HomeWeekList({
               expandedKey={expandedKey}
               setExpandedKey={setExpandedKey}
               mobileSquareCards={mobileSquareCards}
+              mobileLayout={mobileLayout}
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay={false}
@@ -390,6 +394,7 @@ export default function HomeWeekList({
               expandedKey={expandedKey}
               setExpandedKey={setExpandedKey}
               mobileSquareCards={mobileSquareCards}
+              mobileLayout={mobileLayout}
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay
@@ -469,6 +474,7 @@ function WeekGroupSection({
   expandedKey,
   setExpandedKey,
   mobileSquareCards,
+  mobileLayout,
   mobileSheetKey,
   setMobileSheetKey,
   allDay,
@@ -484,10 +490,74 @@ function WeekGroupSection({
     value: string | null | ((current: string | null) => string | null)
   ) => void;
   mobileSquareCards: boolean;
+  mobileLayout: "grid" | "rail";
   mobileSheetKey: string | null;
   setMobileSheetKey: (value: string | null) => void;
   allDay: boolean;
 }) {
+  const isRail = mobileLayout === "rail";
+
+  const squareItems = groups.map((group, index) => {
+    const item = group.items[0]!;
+    const activity = item.activity;
+    const grouped = group.items.length > 1;
+    const href = `/activities/${activity["Activity ID"]}`;
+    const orgLabel = eventOrgLabel(item);
+    const bounds = weekGroupTimeBounds(group);
+    const ageLabel = grouped
+      ? weekGroupAgeLabel(group)
+      : formatOrganizationAgeRange(
+          activity["Age Minimum"],
+          activity["Age Maximum"]
+        );
+    const priceLabel = grouped
+      ? weekGroupPriceLabel(group)
+      : eventPriceLabel(item);
+    const passed = groupHasPassed(group, clock);
+    const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
+    const category = displayPrimaryCategory(activity["Primary Category"]);
+    const media = resolveActivitySquareMedia(activity, orgLabel);
+    const secondaryMeta = grouped
+      ? `${group.items.length} options`
+      : ageLabel !== "All ages"
+        ? ageLabel
+        : priceLabel || null;
+
+    return (
+      <li
+        key={group.key}
+        className={isRail ? "w-[154px] shrink-0 snap-start" : "animate-fade-up"}
+        style={
+          isRail
+            ? undefined
+            : {
+                animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
+              }
+        }
+      >
+        <MobileListingSquareCard
+          title={group.title}
+          href={href}
+          orgName={orgLabel}
+          category={category}
+          imageSrc={media.src}
+          imageFit={media.fit}
+          imageAlt={media.alt}
+          textFallback={media.textFallback}
+          timeLabel={timeLabel}
+          secondaryMeta={secondaryMeta}
+          grouped={grouped}
+          expanded={mobileSheetKey === group.key}
+          onOpenGroup={
+            grouped ? () => setMobileSheetKey(group.key) : undefined
+          }
+          dimmed={passed && showAll}
+          sizes={isRail ? "154px" : "(max-width: 767px) 46vw, 180px"}
+        />
+      </li>
+    );
+  });
+
   return (
     <section aria-labelledby={headingId}>
       <h3
@@ -497,71 +567,30 @@ function WeekGroupSection({
         {title}
       </h3>
 
-      {mobileSquareCards && (
-        <ul
-          className="grid grid-cols-2 gap-3 md:hidden"
-          aria-label={`${title} listings on ${activeDayAria}`}
-        >
-          {groups.map((group, index) => {
-            const item = group.items[0]!;
-            const activity = item.activity;
-            const grouped = group.items.length > 1;
-            const href = `/activities/${activity["Activity ID"]}`;
-            const orgLabel = eventOrgLabel(item);
-            const bounds = weekGroupTimeBounds(group);
-            const ageLabel = grouped
-              ? weekGroupAgeLabel(group)
-              : formatOrganizationAgeRange(
-                  activity["Age Minimum"],
-                  activity["Age Maximum"]
-                );
-            const priceLabel = grouped
-              ? weekGroupPriceLabel(group)
-              : eventPriceLabel(item);
-            const passed = groupHasPassed(group, clock);
-            const timeLabel = allDay
-              ? "All day"
-              : formatListingStartTime(bounds);
-            const category = displayPrimaryCategory(
-              activity["Primary Category"]
-            );
-            const media = resolveActivitySquareMedia(activity, orgLabel);
-            const secondaryMeta = grouped
-              ? `${group.items.length} options`
-              : ageLabel !== "All ages"
-                ? ageLabel
-                : priceLabel || orgLabel;
-
-            return (
-              <li
-                key={group.key}
-                className="animate-fade-up"
-                style={{
-                  animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
-                }}
-              >
-                <MobileListingSquareCard
-                  title={group.title}
-                  href={href}
-                  category={category}
-                  imageSrc={media.src}
-                  imageFit={media.fit}
-                  imageAlt={media.alt}
-                  textFallback={media.textFallback}
-                  timeLabel={timeLabel}
-                  secondaryMeta={secondaryMeta}
-                  grouped={grouped}
-                  expanded={mobileSheetKey === group.key}
-                  onOpenGroup={
-                    grouped ? () => setMobileSheetKey(group.key) : undefined
-                  }
-                  dimmed={passed && showAll}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      {mobileSquareCards &&
+        (isRail ? (
+          <div className="relative -mx-5 overflow-hidden md:hidden">
+            <ul
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              aria-label={`${title} listings on ${activeDayAria}`}
+            >
+              {squareItems}
+            </ul>
+            {groups.length > 2 && (
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                aria-hidden
+              />
+            )}
+          </div>
+        ) : (
+          <ul
+            className="grid grid-cols-2 gap-3 md:hidden"
+            aria-label={`${title} listings on ${activeDayAria}`}
+          >
+            {squareItems}
+          </ul>
+        ))}
 
       <ul
         className={`sketch-card sketch-divide-y overflow-hidden bg-white ${

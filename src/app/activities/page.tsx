@@ -35,8 +35,8 @@ export default async function ActivitiesPage({ searchParams }: Props) {
   });
 
   return (
-    <div className="pb-10">
-      <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6">
+    <div className="pb-12">
+      <div className="mx-auto max-w-6xl px-5 pt-5 md:px-6 md:pt-7">
         <PageBackLink />
       </div>
       {!hasDiscoveryQuery && upcomingEvents.length > 0 && (

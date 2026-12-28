@@ -39,7 +39,7 @@ export default async function WeekendPage({ searchParams }: Props) {
   const weekendDates = formatThisWeekendDateRange();
 
   return (
-    <div className="pb-10 pt-6 md:pt-8">
+    <div className="pb-12 pt-5 md:pt-7">
       <div className="mx-auto mb-4 max-w-6xl px-5 md:px-6">
         <PageBackLink />
       </div>
@@ -57,6 +57,8 @@ export default async function WeekendPage({ searchParams }: Props) {
         listPath="/weekend"
         showKindFilter
         initialKind={initialKind}
+        mobileSquareCards
+        mobileLayout="rail"
       />
     </div>
   );

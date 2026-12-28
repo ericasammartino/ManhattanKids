@@ -48,6 +48,14 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
     />
   );
   const ageRange = formatAgeRange(activity["Age Minimum"], activity["Age Maximum"]);
+  const orgName =
+    activity.organization?.["Organization Name"]?.trim() ||
+    activity["Default Location Name"]?.trim() ||
+    "";
+  const showOrgName =
+    Boolean(orgName) &&
+    orgName.toLowerCase() !==
+      (activity["Activity Name"] ?? "").trim().toLowerCase();
   const locationName = activity.location?.["Location Name"] ?? activity["Default Location Name"] ?? "";
   const neighborhood = activity.location?.["Neighborhood"];
   const nextSession = activity.sessions?.[0];
@@ -58,9 +66,14 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
         <div className="sketch-card sketch-card-hover overflow-hidden bg-white transition-shadow hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]">
           <div className={`${imgWrapClass} h-44`}>{logoMark}</div>
           <div className="p-4">
-            <h3 className="font-semibold text-gray-900 text-sm leading-tight mb-1">
+            <h3 className="font-semibold text-gray-900 text-sm leading-tight mb-0.5">
               {activity["Activity Name"]}
             </h3>
+            {showOrgName && (
+              <p className="truncate text-xs font-medium text-[#8A8494] mb-1">
+                {orgName}
+              </p>
+            )}
             {nextSession?.["Start Date"] && (
               <div className="flex items-center gap-1 text-xs text-gray-500 mb-1">
                 <HandDrawnIcon name="calendar" className="h-3.5 w-3.5" />
@@ -92,9 +105,14 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
         <div className="sketch-card sketch-card-hover overflow-hidden bg-white transition-shadow hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]">
           <div className={`${imgWrapClass} h-32`}>{logoMark}</div>
           <div className="p-3">
-            <p className="font-medium text-sm text-gray-900 leading-tight line-clamp-2 mb-1">
+            <p className="font-medium text-sm text-gray-900 leading-tight line-clamp-2 mb-0.5">
               {activity["Activity Name"]}
             </p>
+            {showOrgName && (
+              <p className="truncate text-xs font-medium text-[#8A8494] mb-1">
+                {orgName}
+              </p>
+            )}
             {locationName && (
               <div className="flex items-center gap-1 text-xs text-gray-500">
                 <HandDrawnIcon name="pin" className="h-3.5 w-3.5" />
@@ -125,9 +143,14 @@ export default function ActivityCard({ activity, variant = "default" }: Props) {
           )}
         </div>
         <div className="p-4">
-          <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-green-800 transition-colors">
+          <h3 className="font-semibold text-gray-900 mb-0.5 group-hover:text-green-800 transition-colors">
             {activity["Activity Name"]}
           </h3>
+          {showOrgName && (
+            <p className="truncate text-xs font-medium text-[#8A8494] mb-1.5">
+              {orgName}
+            </p>
+          )}
           {activity["Description"] && (
             <p className="text-sm text-gray-500 line-clamp-2 mb-3">
               {activity["Description"]}

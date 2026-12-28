@@ -10,6 +10,17 @@ import {
 } from "react";
 import { ChevronDown } from "lucide-react";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
+import {
+  MobileListingSquareCard,
+  MobileSquareCardRail,
+} from "@/components/MobileListingSquareCard";
+import {
+  activityOrgName,
+  activitySquareMeta,
+  displayPrimaryCategory,
+  groupItemsByCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   filterSummerCamps,
@@ -93,6 +104,14 @@ export default function SummerCampsBrowser({ activities }: Props) {
     weeklyPrices,
   ]);
 
+  const mobileCategoryGroups = useMemo(
+    () =>
+      groupItemsByCategory(filtered, (activity) =>
+        displayPrimaryCategory(activity["Primary Category"])
+      ),
+    [filtered]
+  );
+
   const hasFilters =
     Boolean(search.trim()) ||
     Boolean(submittedSearch.trim()) ||
@@ -174,8 +193,8 @@ export default function SummerCampsBrowser({ activities }: Props) {
           <label className="sr-only" htmlFor="summer-camps-search">
             Search summer camps
           </label>
-          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
-            <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
+          <div className="sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-3.5 pr-1.5 focus-within:ring-2 focus-within:ring-[#FFEEAE] sm:gap-2 sm:pl-4">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/icons/hero-search.png"
@@ -188,7 +207,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search summer camps by name, program, or interest..."
-                className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
                 autoComplete="off"
               />
             </div>
@@ -200,7 +219,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
                   setSearch("");
                   setSubmittedSearch("");
                 }}
-                className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -212,9 +231,10 @@ export default function SummerCampsBrowser({ activities }: Props) {
             ) : (
               <button
                 type="submit"
-                className="sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+                aria-label="Search"
+                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2"
               >
-                Search
+                <span className="sr-only sm:not-sr-only">Search</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/icons/hero-search-arrow.png"
@@ -225,7 +245,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <FilterChip
               id={`${baseId}-age`}
               label={ageLabel}
@@ -445,21 +465,63 @@ export default function SummerCampsBrowser({ activities }: Props) {
           clearing a filter.
         </p>
       ) : (
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((activity) => {
-            const id = activity["Activity ID"];
-            return (
-              <GroupedActivityCard
-                key={id}
-                activity={activity}
-                expanded={expandedId === id}
-                onToggle={() =>
-                  setExpandedId((current) => (current === id ? null : id))
-                }
-              />
-            );
-          })}
-        </div>
+        <>
+          <div className="mt-5 space-y-6 md:hidden">
+            {mobileCategoryGroups.map((group) => (
+              <MobileSquareCardRail
+                key={group.key}
+                title={group.label}
+                headingId={`summer-camps-cat-${group.key}`}
+                count={group.items.length}
+                ariaLabel={`${group.label} summer camps`}
+                itemCount={group.items.length}
+              >
+                {group.items.map((activity) => {
+                  const org = activityOrgName(activity);
+                  const category = displayPrimaryCategory(
+                    activity["Primary Category"]
+                  );
+                  const media = resolveActivitySquareMedia(activity, org);
+                  return (
+                    <li
+                      key={activity["Activity ID"]}
+                      className="w-[154px] shrink-0 snap-start"
+                    >
+                      <MobileListingSquareCard
+                        title={activity["Activity Name"]}
+                        href={`/activities/${activity["Activity ID"]}`}
+                        orgName={org}
+                        category={category}
+                        imageSrc={media.src}
+                        imageFit={media.fit}
+                        imageAlt={media.alt}
+                        textFallback={media.textFallback}
+                        secondaryMeta={activitySquareMeta(activity, "price")}
+                        sizes="154px"
+                      />
+                    </li>
+                  );
+                })}
+              </MobileSquareCardRail>
+            ))}
+          </div>
+
+          <div className="mt-5 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((activity) => {
+              const id = activity["Activity ID"];
+              return (
+                <GroupedActivityCard
+                  key={id}
+                  activity={activity}
+                  expanded={expandedId === id}
+                  onToggle={() =>
+                    setExpandedId((current) => (current === id ? null : id))
+                  }
+                />
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );
@@ -491,7 +553,7 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+        className={`inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#292336] sm:px-3.5 sm:py-2 sm:text-[13px] ${
           active || open ? "sketch-pill-active" : "sketch-pill"
         }`}
       >

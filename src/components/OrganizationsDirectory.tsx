@@ -11,9 +11,17 @@ import {
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
+import {
+  MobileListingSquareCard,
+  MobileSquareCardRail,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
+import {
+  groupItemsByCategory,
+  resolveOrganizationSquareMedia,
+} from "@/lib/activity-card-media";
 import type { StartTimeBucket } from "@/lib/activity-filters";
 import {
   PRICE_OPTIONS,
@@ -31,6 +39,7 @@ import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   DAYS_OF_WEEK,
   getCategoryPillStyle,
+  normalizePrimaryCategory,
   PRIMARY_CATEGORIES,
 } from "@/lib/taxonomy";
 
@@ -132,6 +141,19 @@ export default function OrganizationsDirectory({
     prices,
   ]);
 
+  const mobileCategoryGroups = useMemo(
+    () =>
+      groupItemsByCategory(
+        filtered,
+        (org) =>
+          normalizePrimaryCategory(org.categories[0]) ??
+          org.categories[0] ??
+          org.venueType ??
+          null
+      ),
+    [filtered]
+  );
+
   const hasFilters =
     Boolean(search.trim()) ||
     Boolean(submittedSearch.trim()) ||
@@ -206,8 +228,8 @@ export default function OrganizationsDirectory({
           <label className="sr-only" htmlFor={`${baseId}-search`}>
             {searchAriaLabel}
           </label>
-          <div className="sketch-pill flex flex-col gap-2 bg-[#FEFDFB] p-1.5 sm:flex-row sm:items-center sm:py-1.5 sm:pl-4 sm:pr-1.5">
-            <div className="flex min-w-0 flex-1 items-center gap-2 px-2 sm:px-0">
+          <div className="sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-3.5 pr-1.5 focus-within:ring-2 focus-within:ring-[#FFEEAE] sm:gap-2 sm:pl-4">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/icons/hero-search.png"
@@ -220,7 +242,7 @@ export default function OrganizationsDirectory({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:text-[14px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
                 autoComplete="off"
               />
             </div>
@@ -232,7 +254,7 @@ export default function OrganizationsDirectory({
                   setSearch("");
                   setSubmittedSearch("");
                 }}
-                className="inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -244,9 +266,10 @@ export default function OrganizationsDirectory({
             ) : (
               <button
                 type="submit"
-                className="sketch-pill-gold inline-flex w-full shrink-0 items-center justify-center gap-2 bg-[#FFEEAE] px-4 py-2.5 text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:w-auto sm:py-2"
+                aria-label="Search"
+                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2"
               >
-                Search
+                <span className="sr-only sm:not-sr-only">Search</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/icons/hero-search-arrow.png"
@@ -257,7 +280,7 @@ export default function OrganizationsDirectory({
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
             <FilterChip
               id={`${baseId}-age`}
               label={ageLabel}
@@ -468,11 +491,65 @@ export default function OrganizationsDirectory({
       </p>
 
       {filtered.length === 0 ? (
-        <p className="mt-7 rounded-2xl border border-dashed border-[#EAE1D4]/70 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
+        <p className="sketch-card-dashed mt-6 bg-[#FAF7F2] px-4 py-6 text-sm text-[#5A5466]">
           No {pluralLabel} match those filters. Try a different search.
         </p>
       ) : (
-        <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <>
+          <div className="mt-5 space-y-6 md:hidden">
+            {mobileCategoryGroups.map((group) => (
+              <MobileSquareCardRail
+                key={group.key}
+                title={group.label}
+                headingId={`orgs-cat-${group.key}`}
+                count={group.items.length}
+                ariaLabel={`${group.label} ${pluralLabel}`}
+                itemCount={group.items.length}
+              >
+                {group.items.map((org) => {
+                  const media = resolveOrganizationSquareMedia(org);
+                  const category =
+                    normalizePrimaryCategory(org.categories[0]) ??
+                    org.categories[0] ??
+                    org.venueType ??
+                    null;
+                  const ageRange = formatOrganizationAgeRange(
+                    org.minimumAge,
+                    org.maximumAge
+                  );
+                  const daysSummary = formatDaysOpenSummary(org.daysOpen);
+                  const meta =
+                    [
+                      ageRange !== "All ages" ? ageRange : null,
+                      org.crossStreets?.trim() ||
+                        daysSummary ||
+                        org.venueType ||
+                        null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || ageRange;
+
+                  return (
+                    <li key={org.slug} className="w-[154px] shrink-0 snap-start">
+                      <MobileListingSquareCard
+                        title={org.name}
+                        href={`/organizations/${org.slug}`}
+                        category={category}
+                        imageSrc={media.src}
+                        imageFit={media.fit}
+                        imageAlt={media.alt}
+                        textFallback={media.textFallback}
+                        secondaryMeta={meta}
+                        sizes="154px"
+                      />
+                    </li>
+                  );
+                })}
+              </MobileSquareCardRail>
+            ))}
+          </div>
+
+          <div className="mt-7 hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((org) => {
             const ageRange = formatOrganizationAgeRange(
               org.minimumAge,
@@ -670,6 +747,7 @@ export default function OrganizationsDirectory({
             );
           })}
         </div>
+        </>
       )}
     </div>
   );
@@ -699,7 +777,7 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] ${
+        className={`inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#292336] sm:px-3.5 sm:py-2 sm:text-[13px] ${
           active || open ? "sketch-pill-active" : "sketch-pill"
         }`}
       >
