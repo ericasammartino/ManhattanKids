@@ -36,7 +36,7 @@ export default function PlaceResultCard({ org, reviewSummary = null }: Props) {
       className="sketch-card sketch-card-hover group flex h-full flex-col overflow-hidden bg-white transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(120,104,84,0.07)]"
     >
       {hasPhoto ? (
-        <div className="relative h-40 w-full overflow-hidden bg-[#EFE9DF]">
+        <div className="relative h-44 w-full overflow-hidden bg-[#EFE9DF]">
           <SafeFillImage
             src={org.featuredImage!}
             alt={org.featuredImageAlt ?? org.name}

@@ -411,10 +411,10 @@ export default function GroupedActivityCard({
 
   return (
     <article className="sketch-card sketch-card-hover flex h-full flex-col overflow-hidden bg-white transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]">
-      <div className="flex flex-1 flex-col px-4 pb-3.5 pt-4 sm:px-5">
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-4 sm:p-5">
         {/* Header: logo | title + org */}
-        <div className="flex items-start gap-3">
-          <div className="sketch-logo-box flex h-[68px] w-[68px] flex-shrink-0 items-center justify-center overflow-hidden bg-white sm:h-[76px] sm:w-[76px]">
+        <div className="flex items-start gap-3.5">
+          <div className="sketch-logo-box flex h-[68px] w-[68px] flex-shrink-0 items-center justify-center overflow-hidden bg-white sm:h-[80px] sm:w-[80px]">
             <OrgLogoMark
               src={imgSrc}
               alt={provider || activity["Activity Name"]}
@@ -431,7 +431,7 @@ export default function GroupedActivityCard({
           <div className="min-w-0 flex-1 pt-0.5">
             {category && (
               <span
-                className="mb-1.5 inline-flex max-w-full truncate rounded-full px-2.5 py-1 text-[11.5px] font-semibold leading-[1.2] tracking-wide sm:mb-1 sm:px-2 sm:py-0.5 sm:text-[9px] sm:leading-normal"
+                className="mb-1.5 inline-flex max-w-full truncate rounded-full px-2.5 py-1 text-[11.5px] font-semibold leading-[1.2] tracking-wide sm:mb-1.5 sm:px-2.5 sm:py-0.5 sm:text-[10.5px] sm:leading-normal"
                 style={{
                   backgroundColor: categoryPillStyle.background,
                   color: categoryPillStyle.color,
@@ -440,11 +440,11 @@ export default function GroupedActivityCard({
                 {category}
               </span>
             )}
-            <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#292336]">
+            <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight text-[#292336] sm:text-[16px]">
               {activity["Activity Name"]}
             </h3>
             {provider && (
-              <p className="mt-0.5 truncate text-[13px] text-[#8A8494]">
+              <p className="mt-0.5 truncate text-[13px] text-[#8A8494] sm:text-[13.5px]">
                 {organizationProfile ? (
                   <Link
                     href={`/organizations/${organizationProfile.slug}`}

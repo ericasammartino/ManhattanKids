@@ -3,7 +3,11 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
-import { MobileListingSquareCard } from "@/components/MobileListingSquareCard";
+import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
 import {
@@ -293,7 +297,7 @@ export default function UpcomingEventsSection({
         <>
           <div className="relative -mx-5 mt-5 overflow-hidden md:hidden">
             <ul
-              className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
               aria-label={`Listings on ${activeDayAria}`}
             >
               {visibleEvents.map((item) => {
@@ -315,7 +319,7 @@ export default function UpcomingEventsSection({
                 return (
                   <li
                     key={`${activity["Activity ID"]}-${item.sessionId}-${item.sortKey}`}
-                    className="w-[154px] shrink-0 snap-start"
+                    className={MOBILE_RAIL_CARD_CLASS}
                   >
                     <MobileListingSquareCard
                       title={activity["Activity Name"]}
@@ -328,15 +332,16 @@ export default function UpcomingEventsSection({
                       textFallback={media.textFallback}
                       timeLabel={item.timeLabel}
                       secondaryMeta={secondaryMeta}
-                      sizes="154px"
+                      variant="rail"
+                      sizes={MOBILE_RAIL_IMAGE_SIZES}
                     />
                   </li>
                 );
               })}
             </ul>
-            {visibleEvents.length > 2 && (
+            {visibleEvents.length > 1 && (
               <div
-                className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
                 aria-hidden
               />
             )}

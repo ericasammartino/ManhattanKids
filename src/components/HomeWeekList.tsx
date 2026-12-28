@@ -6,6 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileGroupOptionsSheet,
   MobileListingSquareCard,
 } from "@/components/MobileListingSquareCard";
@@ -42,7 +44,10 @@ import {
 type Props = {
   events: UpcomingEventItem[];
   previewCount?: number;
+  /** Max square cards shown per subsection on mobile 2-column grid (defaults to previewCount). */
+  mobilePreviewCount?: number;
   calendarLinkHref?: string;
+  calendarLinkLabel?: string;
   /** Show every listing for the selected day. Used on the full week page. */
   showAll?: boolean;
   /** Drop listings whose end time has already passed. Used on the home page. */
@@ -105,7 +110,9 @@ function groupHasPassed(
 export default function HomeWeekList({
   events,
   previewCount = 6,
+  mobilePreviewCount = previewCount,
   calendarLinkHref = "/calendar",
+  calendarLinkLabel = "See all",
   showAll = false,
   hidePast = false,
   initialSortKey = null,
@@ -188,14 +195,15 @@ export default function HomeWeekList({
 
   const showTimed = !showKindFilter || kind !== "all-day";
   const showAllDay = !showKindFilter || kind !== "timed";
+  const maxPreviewCount = Math.max(previewCount, mobilePreviewCount);
   const visibleTimed = useMemo(
     () =>
       !showTimed
         ? []
         : showAll
           ? timedGroups
-          : timedGroups.slice(0, previewCount),
-    [showTimed, showAll, timedGroups, previewCount]
+          : timedGroups.slice(0, maxPreviewCount),
+    [showTimed, showAll, timedGroups, maxPreviewCount]
   );
   const visibleAllDay = useMemo(
     () =>
@@ -203,8 +211,8 @@ export default function HomeWeekList({
         ? []
         : showAll
           ? allDayGroups
-          : allDayGroups.slice(0, previewCount),
-    [showAllDay, showAll, allDayGroups, previewCount]
+          : allDayGroups.slice(0, maxPreviewCount),
+    [showAllDay, showAll, allDayGroups, maxPreviewCount]
   );
   const todayKey = clock.sortKey;
   const activeParts =
@@ -214,11 +222,6 @@ export default function HomeWeekList({
     activeSortKey != null && !isTodaySelected
       ? `${calendarLinkHref}?day=${activeSortKey}`
       : calendarLinkHref;
-  const seeAllDayLabel = isTodaySelected
-    ? "today"
-    : activeParts
-      ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
-      : "this day";
   const activeDayAria = activeParts
     ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
     : "selected day";
@@ -258,13 +261,17 @@ export default function HomeWeekList({
     return null;
   }
 
+  const isGridSection = mobileSquareCards && mobileLayout === "grid";
+
   return (
     <section
-      className="mx-auto max-w-6xl px-5 md:px-6"
+      className={`mx-auto max-w-6xl md:px-6 ${
+        isGridSection ? "px-4" : "px-5"
+      }`}
       aria-labelledby={headingId}
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+      <div className="flex items-end justify-between gap-3">
+        <div className="min-w-0">
           {headingAs === "h1" ? (
             <h1
               id={headingId}
@@ -288,11 +295,11 @@ export default function HomeWeekList({
         </div>
         {showCalendarLink ? (
           <Link
-            href={calendarLinkHref}
+            href={seeAllHref}
             className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
           >
-            View full calendar
-            <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
+            <span>{calendarLinkLabel}</span>
+            <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />
           </Link>
         ) : null}
       </div>
@@ -370,6 +377,8 @@ export default function HomeWeekList({
               title="Timed"
               headingId="home-week-timed-heading"
               groups={visibleTimed}
+              desktopPreviewCount={previewCount}
+              mobilePreviewCount={mobilePreviewCount}
               activeDayAria={activeDayAria}
               clock={clock}
               showAll={showAll}
@@ -387,6 +396,8 @@ export default function HomeWeekList({
               title="All-day drop-ins"
               headingId="home-week-all-day-heading"
               groups={visibleAllDay}
+              desktopPreviewCount={previewCount}
+              mobilePreviewCount={mobilePreviewCount}
               activeDayAria={activeDayAria}
               clock={clock}
               showAll={showAll}
@@ -399,20 +410,6 @@ export default function HomeWeekList({
               allDay
             />
           )}
-        </div>
-      )}
-
-      {!showAll && dayGroups.length > 0 && (
-        <div className="mt-4 flex justify-center">
-          <Link
-            href={seeAllHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
-          >
-            See all {dayGroups.length}{" "}
-            {dayGroups.length === 1 ? "activity" : "activities"} for{" "}
-            {seeAllDayLabel}
-            <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
-          </Link>
         </div>
       )}
 
@@ -467,6 +464,8 @@ function WeekGroupSection({
   title,
   headingId,
   groups,
+  desktopPreviewCount,
+  mobilePreviewCount,
   activeDayAria,
   clock,
   showAll,
@@ -481,6 +480,8 @@ function WeekGroupSection({
   title: string;
   headingId: string;
   groups: WeekListGroup[];
+  desktopPreviewCount: number;
+  mobilePreviewCount: number;
   activeDayAria: string;
   clock: ReturnType<typeof nyClock>;
   showAll: boolean;
@@ -495,8 +496,11 @@ function WeekGroupSection({
   allDay: boolean;
 }) {
   const isRail = mobileLayout === "rail";
+  const mobileGroups =
+    !showAll && !isRail ? groups.slice(0, mobilePreviewCount) : groups;
+  const desktopGroups = showAll ? groups : groups.slice(0, desktopPreviewCount);
 
-  const squareItems = groups.map((group, index) => {
+  const squareItems = mobileGroups.map((group, index) => {
     const item = group.items[0]!;
     const activity = item.activity;
     const grouped = group.items.length > 1;
@@ -525,7 +529,7 @@ function WeekGroupSection({
     return (
       <li
         key={group.key}
-        className={isRail ? "w-[154px] shrink-0 snap-start" : "animate-fade-up"}
+        className={isRail ? MOBILE_RAIL_CARD_CLASS : "animate-fade-up"}
         style={
           isRail
             ? undefined
@@ -551,7 +555,12 @@ function WeekGroupSection({
             grouped ? () => setMobileSheetKey(group.key) : undefined
           }
           dimmed={passed && showAll}
-          sizes={isRail ? "154px" : "(max-width: 767px) 46vw, 180px"}
+          variant={isRail ? "rail" : "grid"}
+          sizes={
+            isRail
+              ? MOBILE_RAIL_IMAGE_SIZES
+              : "(max-width: 767px) 48vw, 200px"
+          }
         />
       </li>
     );
@@ -570,21 +579,21 @@ function WeekGroupSection({
         (isRail ? (
           <div className="relative -mx-5 overflow-hidden md:hidden">
             <ul
-              className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
               aria-label={`${title} listings on ${activeDayAria}`}
             >
               {squareItems}
             </ul>
-            {groups.length > 2 && (
+            {mobileGroups.length > 1 && (
               <div
-                className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
                 aria-hidden
               />
             )}
           </div>
         ) : (
           <ul
-            className="grid grid-cols-2 gap-3 md:hidden"
+            className="grid grid-cols-2 gap-2.5 md:hidden"
             aria-label={`${title} listings on ${activeDayAria}`}
           >
             {squareItems}
@@ -597,7 +606,7 @@ function WeekGroupSection({
         }`}
         aria-label={`${title} listings on ${activeDayAria}`}
       >
-        {groups.map((group, index) => {
+        {desktopGroups.map((group, index) => {
           const item = group.items[0]!;
           const activity = item.activity;
           const grouped = group.items.length > 1;

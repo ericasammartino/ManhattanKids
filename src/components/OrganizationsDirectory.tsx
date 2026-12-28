@@ -12,6 +12,8 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
@@ -676,7 +678,7 @@ export default function OrganizationsDirectory({
                       .join(" · ") || ageRange;
 
                   return (
-                    <li key={org.slug} className="w-[154px] shrink-0 snap-start">
+                    <li key={org.slug} className={MOBILE_RAIL_CARD_CLASS}>
                       <MobileListingSquareCard
                         title={org.name}
                         href={`/organizations/${org.slug}`}
@@ -686,7 +688,8 @@ export default function OrganizationsDirectory({
                         imageAlt={media.alt}
                         textFallback={media.textFallback}
                         secondaryMeta={meta}
-                        sizes="154px"
+                        variant="rail"
+                        sizes={MOBILE_RAIL_IMAGE_SIZES}
                       />
                     </li>
                   );
