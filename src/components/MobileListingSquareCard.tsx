@@ -7,18 +7,21 @@ import { ChevronRight, X } from "lucide-react";
 import ListingRail from "@/components/ListingRail";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
+import {
+  RAIL_SEE_ALL,
+  type RailSeeAllVariant,
+} from "@/lib/rail-see-all";
+import { resolveBundledImageSrc } from "@/lib/static-assets";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 
 export const MOBILE_RAIL_CARD_CLASS = "w-[min(280px,74vw)] shrink-0 snap-start";
 export const MOBILE_RAIL_IMAGE_SIZES = "280px";
-export const MOBILE_RAIL_SEE_ALL_CLASS =
-  "w-[min(168px,46vw)] shrink-0 snap-start";
+export const MOBILE_RAIL_SEE_ALL_CLASS = MOBILE_RAIL_CARD_CLASS;
 
 /** Homepage rails: mobile keeps 280px cards; desktop fits 4 squares across. */
 export const HOME_SQUARE_RAIL_CARD_CLASS =
   "w-[min(280px,74vw)] shrink-0 snap-start md:w-[calc((100%-3.75rem)/4)]";
-export const HOME_SQUARE_RAIL_SEE_ALL_CLASS =
-  "w-[min(168px,46vw)] shrink-0 snap-start md:w-[calc((100%-3.75rem)/4)]";
+export const HOME_SQUARE_RAIL_SEE_ALL_CLASS = HOME_SQUARE_RAIL_CARD_CLASS;
 export const HOME_SQUARE_RAIL_IMAGE_SIZES =
   "(max-width: 767px) 280px, 25vw";
 export const HOME_SQUARE_RAIL_SCROLL_CLASS =
@@ -192,32 +195,85 @@ export function MobileListingSquareCard({
   );
 }
 
-/** End-of-rail link matching the 280px homepage/category square height. */
+/** End-of-rail link matching the homepage/category square cards. */
 export function MobileRailSeeAllCard({
   href,
-  label = "See all",
-  squareOnDesktop = false,
+  label,
+  variant = "afterschool",
+  count,
+  countLabel: countLabelOverride,
+  dayLabel,
 }: {
   href: string;
   label?: string;
-  /** Match desktop homepage squares, which are narrower than the mobile rail cards. */
+  variant?: RailSeeAllVariant;
+  count?: number;
+  countLabel?: string;
+  /** Weekday or date used on this-week count lines. */
+  dayLabel?: string;
+  /** Kept so existing callers can keep passing desktop square sizing. */
   squareOnDesktop?: boolean;
 }) {
+  const config = RAIL_SEE_ALL[variant];
+  const title = label?.trim() || config.title;
+  const countLabel =
+    countLabelOverride?.trim() ||
+    (typeof count === "number" ? config.countLabel(count, dayLabel) : null);
+  const arrowSrc =
+    resolveBundledImageSrc("/icons/ui/arrow-right.png") ??
+    "/icons/ui/arrow-right.png";
+
   return (
     <Link
       href={href}
-      className={`sketch-card sketch-card-hover flex w-full flex-col items-center justify-center gap-2 bg-[#FAF7F2] px-4 text-center transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] ${
-        squareOnDesktop
-          ? "h-[min(280px,74vw)] md:aspect-square md:h-auto"
-          : "h-[min(280px,74vw)]"
-      }`}
+      aria-label={countLabel ? `${title}. ${countLabel}` : title}
+      className="sketch-card sketch-card-hover flex aspect-square h-full w-full flex-col overflow-hidden bg-white text-left transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
     >
-      <span className="text-[16px] font-extrabold leading-tight text-[#292336]">
-        {label}
-      </span>
-      <span className="text-[13px] font-semibold text-[#6B6578]">
-        Browse more
-      </span>
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-1.5 px-2.5 pb-1.5 pt-2.5">
+        {config.tiles.map((tile) => {
+          const src = resolveBundledImageSrc(tile.src) ?? tile.src;
+          return (
+            <span
+              key={`${variant}-${tile.src}-${tile.bg}`}
+              className="flex items-center justify-center rounded-[14px]"
+              style={{ backgroundColor: tile.bg }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={src}
+                alt=""
+                aria-hidden
+                className="h-[46%] w-[46%] object-contain"
+                decoding="async"
+              />
+            </span>
+          );
+        })}
+      </div>
+      <div className="flex min-h-[4.35rem] shrink-0 items-center gap-2 px-3 pb-3 pt-1.5">
+        <div className="min-w-0 flex-1">
+          <span className="block text-[15px] font-extrabold leading-[1.2] text-[#292336] md:text-[16px]">
+            {title}
+          </span>
+          {countLabel ? (
+            <span className="mt-0.5 block text-[12px] font-semibold leading-[1.25] text-[#8A8494] md:text-[12.5px]">
+              {countLabel}
+            </span>
+          ) : null}
+        </div>
+        <span
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFEEAE] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
+          aria-hidden
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={arrowSrc}
+            alt=""
+            className="h-3.5 w-3.5 object-contain"
+            decoding="async"
+          />
+        </span>
+      </div>
     </Link>
   );
 }
