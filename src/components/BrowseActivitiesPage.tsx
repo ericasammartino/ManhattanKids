@@ -16,6 +16,8 @@ type Props = {
   emptyLabel: string;
   resultsPath: string;
   searchMode: CompactSearchMode;
+  /** Default browse order. School break camps use date; other lists shuffle. */
+  listOrder?: "shuffle" | "date";
 };
 
 export default function BrowseActivitiesPage({
@@ -26,6 +28,7 @@ export default function BrowseActivitiesPage({
   emptyLabel,
   resultsPath,
   searchMode,
+  listOrder = "shuffle",
 }: Props) {
   const initialFilters = resolveActivityFilters(searchParams, {
     defaultType: "all",
@@ -74,6 +77,7 @@ export default function BrowseActivitiesPage({
           hideMobileFilterButton
           hideHeading
           heroAligned
+          listOrder={listOrder}
         />
       </Suspense>
     </div>

@@ -20,6 +20,7 @@ import {
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
 import { getOrganizationProfileForActivity } from "@/lib/organization-profiles";
 import { FEEDBACK_FORM_URL } from "@/lib/constants";
+import AtAGlanceGrid from "@/components/AtAGlanceGrid";
 import BackNavLink from "@/components/BackNavLink";
 import HandDrawnIcon, {
   venueTypeIconName,
@@ -300,37 +301,16 @@ export default async function ActivityDetailPage({ params }: Props) {
       {model.facts.length > 0 && (
         <section className="mt-10">
           <SectionHeading title="At a glance" />
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {model.facts.map((fact) => {
-              const iconName = factIconName(fact.label, fact.value);
-              return (
-                <div
-                  key={`${fact.label}-${fact.value}`}
-                  className="flex items-center gap-3 rounded-2xl border border-[#EAE1D4]/55 bg-white px-3.5 py-3"
-                >
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: factIconWash(fact.label) }}
-                  >
-                    <HandDrawnIcon name={iconName} className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[11px] font-bold uppercase tracking-wide text-[#6B6578]">
-                      {fact.label}
-                    </div>
-                    <div className="text-[14px] font-bold leading-snug text-[#292336]">
-                      {fact.value}
-                    </div>
-                    {fact.hint && (
-                      <div className="mt-0.5 text-[11.5px] leading-snug text-[#6B6578]">
-                        {fact.hint}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <AtAGlanceGrid
+            facts={model.facts.map((fact) => ({
+              id: `${fact.label}-${fact.value}`,
+              label: fact.label,
+              value: fact.value,
+              hint: fact.hint,
+              icon: factIconName(fact.label, fact.value),
+              wash: factIconWash(fact.label),
+            }))}
+          />
         </section>
       )}
 

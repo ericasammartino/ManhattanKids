@@ -51,6 +51,7 @@ LOGO_MAP: dict[str, tuple[str, str]] = {
     "goddard-riverside-beacon": ("/__cursor/assets/logos/goddard-riverside.png", "Goddard Riverside logo"),
     "supermud-pottery": ("/__cursor/assets/logos/supermud.png", "Supermud Pottery logo"),
     "bloomingdale-library": ("/__cursor/assets/logos/bloomingdale-library.png", "Bloomingdale Library logo"),
+    "wollman-rink": ("/__cursor/assets/logos/nyc-parks.png", "NYC Parks logo"),
     "riverside-library": ("/__cursor/assets/logos/riverside-library.png", "Riverside Library logo"),
     "zplayschool": ("/__cursor/assets/logos/z-play.png", "ZPlaySchool logo"),
     "writopia-lab-upper-west-side": ("/__cursor/assets/logos/writopia-lab.png", "Writopia Lab logo"),

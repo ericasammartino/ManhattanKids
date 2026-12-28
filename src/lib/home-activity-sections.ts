@@ -3,6 +3,7 @@ import {
   isAfterschoolSearchActivity,
 } from "@/lib/data";
 import { sortActivities } from "@/lib/activity-filters";
+import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import { isSummerCampActivity } from "@/lib/summer-camps";
 import type { EnrichedActivity } from "@/types";
 
@@ -103,11 +104,10 @@ export function isOpenOnChristmas(activity: EnrichedActivity): boolean {
 
 /** Active holiday camp listings for the home Holiday Camps strip. */
 export function getHomeHolidayCamps(): EnrichedActivity[] {
-  return sortActivities(
+  return sortHolidayCampsByDate(
     getEnrichedActivities().filter(
       (activity) => isActive(activity) && isHolidayCamp(activity)
-    ),
-    "name-asc"
+    )
   );
 }
 

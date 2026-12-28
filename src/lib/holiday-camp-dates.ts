@@ -1,0 +1,330 @@
+import { calendarDayKey } from "@/lib/daily-shuffle";
+import type { EnrichedActivity, Session } from "@/types";
+
+type DateInterval = {
+  start: string;
+  end: string;
+};
+
+const MONTHS: Record<string, number> = {
+  jan: 1,
+  january: 1,
+  feb: 2,
+  february: 2,
+  mar: 3,
+  march: 3,
+  apr: 4,
+  april: 4,
+  may: 5,
+  jun: 6,
+  june: 6,
+  jul: 7,
+  july: 7,
+  aug: 8,
+  august: 8,
+  sep: 9,
+  sept: 9,
+  september: 9,
+  oct: 10,
+  october: 10,
+  nov: 11,
+  november: 11,
+  dec: 12,
+  december: 12,
+};
+
+const MONTH =
+  "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+
+const DASH = "[\\u2013\\u2014-]";
+
+function pad(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+function toDayKey(year: number, month: number, day: number): string | null {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
+    return null;
+  }
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return `${year}-${pad(month)}-${pad(day)}`;
+}
+
+function expandYear(raw: string): number {
+  const year = Number(raw);
+  return raw.length === 2 ? 2000 + year : year;
+}
+
+function monthNumber(raw: string): number | null {
+  return MONTHS[raw.trim().toLowerCase().replace(/\.$/, "")] ?? null;
+}
+
+function interval(
+  startYear: number,
+  startMonth: number,
+  startDay: number,
+  endYear: number,
+  endMonth: number,
+  endDay: number
+): DateInterval | null {
+  const start = toDayKey(startYear, startMonth, startDay);
+  const end = toDayKey(endYear, endMonth, endDay);
+  if (!start || !end) return null;
+  return start <= end ? { start, end } : { start: end, end: start };
+}
+
+/**
+ * Camp dates live in session Price Notes, session names, and activity names.
+ * Registration deadlines in Notes are ignored. A year is required so unverified
+ * month/day leftovers do not jump the list.
+ */
+export function parseCampDateIntervals(text: string): DateInterval[] {
+  if (!text.trim()) return [];
+  const found: { index: number; endIndex: number; value: DateInterval }[] = [];
+
+  const add = (match: RegExpExecArray, value: DateInterval | null) => {
+    if (!value) return;
+    const start = match.index;
+    const endIndex = start + match[0].length;
+    if (found.some((item) => start < item.endIndex && endIndex > item.index)) {
+      return;
+    }
+    found.push({ index: start, endIndex, value });
+  };
+
+  const rangedMonthYear = new RegExp(
+    `\\b(${MONTH})\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\s*${DASH}\\s*(${MONTH})\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\b`,
+    "gi"
+  );
+  for (const match of text.matchAll(rangedMonthYear)) {
+    const startMonth = monthNumber(match[1]);
+    const endMonth = monthNumber(match[4]);
+    if (!startMonth || !endMonth) continue;
+    add(
+      match as RegExpExecArray,
+      interval(
+        Number(match[3]),
+        startMonth,
+        Number(match[2]),
+        Number(match[6]),
+        endMonth,
+        Number(match[5])
+      )
+    );
+  }
+
+  const crossMonth = new RegExp(
+    `\\b(${MONTH})\\.?\\s+(\\d{1,2})\\s*${DASH}\\s*(${MONTH})\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\b`,
+    "gi"
+  );
+  for (const match of text.matchAll(crossMonth)) {
+    const startMonth = monthNumber(match[1]);
+    const endMonth = monthNumber(match[3]);
+    if (!startMonth || !endMonth) continue;
+    const endYear = Number(match[5]);
+    const startYear = startMonth > endMonth ? endYear - 1 : endYear;
+    add(
+      match as RegExpExecArray,
+      interval(
+        startYear,
+        startMonth,
+        Number(match[2]),
+        endYear,
+        endMonth,
+        Number(match[4])
+      )
+    );
+  }
+
+  const sameMonth = new RegExp(
+    `\\b(${MONTH})\\.?\\s+(\\d{1,2})\\s*${DASH}\\s*(\\d{1,2}),\\s*(\\d{4})\\b`,
+    "gi"
+  );
+  for (const match of text.matchAll(sameMonth)) {
+    const month = monthNumber(match[1]);
+    if (!month) continue;
+    add(
+      match as RegExpExecArray,
+      interval(
+        Number(match[4]),
+        month,
+        Number(match[2]),
+        Number(match[4]),
+        month,
+        Number(match[3])
+      )
+    );
+  }
+
+  const singleMonth = new RegExp(
+    `\\b(${MONTH})\\.?\\s+(\\d{1,2}),\\s*(\\d{4})\\b`,
+    "gi"
+  );
+  for (const match of text.matchAll(singleMonth)) {
+    const month = monthNumber(match[1]);
+    if (!month) continue;
+    add(
+      match as RegExpExecArray,
+      interval(
+        Number(match[3]),
+        month,
+        Number(match[2]),
+        Number(match[3]),
+        month,
+        Number(match[2])
+      )
+    );
+  }
+
+  const numericRange =
+    /\b(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\s*[\u2013\u2014-]\s*(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\b/g;
+  for (const match of text.matchAll(numericRange)) {
+    add(
+      match as RegExpExecArray,
+      interval(
+        expandYear(match[3]),
+        Number(match[1]),
+        Number(match[2]),
+        expandYear(match[6]),
+        Number(match[4]),
+        Number(match[5])
+      )
+    );
+  }
+
+  const numeric = /\b(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\b/g;
+  for (const match of text.matchAll(numeric)) {
+    const year = expandYear(match[3]);
+    add(
+      match as RegExpExecArray,
+      interval(
+        year,
+        Number(match[1]),
+        Number(match[2]),
+        year,
+        Number(match[1]),
+        Number(match[2])
+      )
+    );
+  }
+
+  const iso = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+  for (const match of text.matchAll(iso)) {
+    add(
+      match as RegExpExecArray,
+      interval(
+        Number(match[1]),
+        Number(match[2]),
+        Number(match[3]),
+        Number(match[1]),
+        Number(match[2]),
+        Number(match[3])
+      )
+    );
+  }
+
+  return found
+    .sort((a, b) => a.index - b.index)
+    .map((item) => item.value);
+}
+
+function sessionTexts(session: Session): string[] {
+  return [
+    session["Start Date"],
+    session["End Date"],
+    session["Session Name"],
+    session["Price Notes"],
+  ]
+    .map((value) => (value ?? "").toString().trim())
+    .filter(Boolean);
+}
+
+export function campDateIntervals(activity: EnrichedActivity): DateInterval[] {
+  const texts = [
+    activity["Activity Name"],
+    ...(activity.sessions ?? []).flatMap(sessionTexts),
+  ]
+    .map((value) => (value ?? "").toString())
+    .filter(Boolean);
+
+  const intervals: DateInterval[] = [];
+  const seen = new Set<string>();
+  for (const text of texts) {
+    for (const item of parseCampDateIntervals(text)) {
+      const key = `${item.start}:${item.end}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      intervals.push(item);
+    }
+  }
+
+  // Start/End Date pairs on a session are one interval when both exist.
+  for (const session of activity.sessions ?? []) {
+    const start = (session["Start Date"] ?? "").toString().trim();
+    const end = (session["End Date"] ?? "").toString().trim() || start;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) {
+      continue;
+    }
+    const key = `${start}:${end}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    intervals.push(start <= end ? { start, end } : { start: end, end: start });
+  }
+
+  return intervals;
+}
+
+function compareNames(a: EnrichedActivity, b: EnrichedActivity): number {
+  return (a["Activity Name"] ?? "").localeCompare(b["Activity Name"] ?? "", "en", {
+    sensitivity: "base",
+    numeric: true,
+  });
+}
+
+/**
+ * Current and upcoming camps first, soonest next date first.
+ * Fully past camps follow, then camps with no reliable date.
+ */
+export function sortHolidayCampsByDate(
+  activities: readonly EnrichedActivity[],
+  today: string = calendarDayKey()
+): EnrichedActivity[] {
+  return [...activities].sort((a, b) => {
+    const left = campSortParts(a, today);
+    const right = campSortParts(b, today);
+    if (left.bucket !== right.bucket) return left.bucket - right.bucket;
+    if (left.date !== right.date) {
+      if (!left.date) return 1;
+      if (!right.date) return -1;
+      return left.date < right.date ? -1 : 1;
+    }
+    return compareNames(a, b);
+  });
+}
+
+function campSortParts(
+  activity: EnrichedActivity,
+  today: string
+): { bucket: number; date: string | null } {
+  const intervals = campDateIntervals(activity);
+  if (intervals.length === 0) return { bucket: 2, date: null };
+
+  let nextDate: string | null = null;
+  let lastEnd: string | null = null;
+  for (const item of intervals) {
+    if (!lastEnd || item.end > lastEnd) lastEnd = item.end;
+    if (item.end < today) continue;
+    const relevant = item.start > today ? item.start : today;
+    if (!nextDate || relevant < nextDate) nextDate = relevant;
+  }
+
+  if (nextDate) return { bucket: 0, date: nextDate };
+  return { bucket: 1, date: lastEnd };
+}

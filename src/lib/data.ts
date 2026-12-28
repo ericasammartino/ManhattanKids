@@ -123,7 +123,6 @@ const KNOWN_UWS_ORG_NAMES = [
   "bloomingdale library",
   "riverside library",
   "goddard riverside",
-  "strycker",
   "children’s aid",
   "children's aid",
   "west side ymca",

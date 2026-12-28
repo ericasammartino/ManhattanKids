@@ -1820,78 +1820,6 @@
     "notes": null
   },
   {
-    "slug": "alices-tea-cup",
-    "organizationId": "ORG-0073",
-    "name": "Alice's Tea Cup",
-    "organizationType": "Business",
-    "venueType": "Restaurant / Café",
-    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children’s menu.",
-    "categories": [
-      "Entertainment"
-    ],
-    "subcategories": [
-      "Dining"
-    ],
-    "activityTypes": [
-      "Birthday Party",
-      "Event",
-      "Ongoing Attraction"
-    ],
-    "locationId": null,
-    "locationName": "Chapter I",
-    "address": "102 W 73rd St",
-    "crossStreets": "73rd & Columbus",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10023",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": null,
-    "hoursOfOperation": "Mon–Fri 11am–6pm; Sat–Sun 10am–6pm",
-    "hoursNotes": null,
-    "daysOpen": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "hoursUrl": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
-    "admission": "Wee Tea (kids) $39",
-    "admissionNotes": "$15 per person minimum on Sat–Sun; last dining-room seating 5:30pm.",
-    "costStructure": "Visit",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Recommended",
-    "amenities": [
-      "Food Available",
-      "Seating"
-    ],
-    "kidFriendlyFeatures": [
-      "Children's Menu"
-    ],
-    "seasonalTags": [],
-    "website": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
-    "contactEmail": null,
-    "phone": "212-799-3006",
-    "instagramUrl": "https://www.instagram.com/alicesteacupnyc",
-    "facebookUrl": "https://www.facebook.com/alicesteacup",
-    "featuredImage": "/__cursor/assets/images/organizations/alices-tea-cup.jpg",
-    "featuredImageAlt": "Alice's Tea Cup Chapter I storefront on the Upper West Side",
-    "logoUrl": "/__cursor/assets/logos/alices-tea-cup.png",
-    "logoAlt": "Alice's Tea Cup logo",
-    "logoCaption": null,
-    "status": "Needs Review",
-    "sourceUrls": [
-      "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/"
-    ],
-    "lastVerified": "2026-11-30",
-    "notes": null
-  },
-  {
     "slug": "columbus-gym",
     "organizationId": "ORG-0074",
     "name": "Columbus Gym",
@@ -4692,67 +4620,6 @@
     "sourceUrls": [
       "https://www.centralparktenniscenter.com/",
       "https://www.centralpark.com/things-to-do/sports/tennis; https://php1-84.nycgovparks.org/opportunities/concessions/listing?id=197; https://www.westsiderag.com/2025/03/29/central-park-tennis-readies-for-a-new-season-what-to-know; https://php1-84.nycgovparks.org/permits/tennis-permits; https://www.centralparktenniscenter.com/pages/about; https://www.centralparktenniscenter.com/pages/rates; https://www.centralparktenniscenter.com/collections/junior-programs"
-    ],
-    "lastVerified": "2026-12-02",
-    "notes": null
-  },
-  {
-    "slug": "central-park-tutors",
-    "organizationId": "ORG-0073",
-    "name": "Central Park Tutors",
-    "organizationType": "Business",
-    "venueType": null,
-    "description": "One-to-one academic tutoring, test prep, dyslexia (Orton-Gillingham) and executive-function support, admissions prep and homeschool support.",
-    "categories": [
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "Tutoring",
-      "Test Prep",
-      "Homework Help",
-      "Reading"
-    ],
-    "activityTypes": [
-      "Private Lesson"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": null,
-    "crossStreets": null,
-    "neighborhood": null,
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": null,
-    "locationNotes": "In-home or other agreed location; online available. Serves Upper West Side. Office is not a teaching venue.",
-    "hoursOfOperation": null,
-    "hoursNotes": "In-home tutoring across Manhattan and Brooklyn; online sessions also available. Flexible scheduling.",
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": "$165/hour",
-    "admissionNotes": "Academic tutoring and test prep $165/hour; Orton-Gillingham literacy $200/hour. Materials included; billed monthly after sessions; no advance purchase or contract.",
-    "costStructure": "Class",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://www.centralparktutors.com/",
-    "contactEmail": "tutors@centralparktutors.com",
-    "phone": "917-502-9108",
-    "instagramUrl": null,
-    "facebookUrl": "https://www.facebook.com/centralpark.tutors/",
-    "featuredImage": "/__cursor/assets/images/organizations/central-park-tutors.png",
-    "featuredImageAlt": "Central Park Tutors team",
-    "logoUrl": "/__cursor/assets/logos/central-park-tutors.png",
-    "logoAlt": "Central Park Tutors logo",
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://www.centralparktutors.com/",
-      "https://centralparktutors.com/rates-faq/"
     ],
     "lastVerified": "2026-12-02",
     "notes": null
@@ -8322,63 +8189,6 @@
     "notes": null
   },
   {
-    "slug": "paris-to-nyc-tutoring",
-    "organizationId": "ORG-0213",
-    "name": "Paris to NYC Tutoring",
-    "organizationType": "Nonprofit",
-    "venueType": "School / Education Center",
-    "description": "French language instruction and children’s enrichment.",
-    "categories": [
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "French",
-      "Tutoring"
-    ],
-    "activityTypes": [
-      "Weekly Class",
-      "Private Lesson"
-    ],
-    "locationId": "LOC-0216",
-    "locationName": null,
-    "address": "150 West 100th Street",
-    "crossStreets": "100th & Amsterdam",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": null,
-    "hoursOfOperation": null,
-    "hoursNotes": null,
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": null,
-    "costStructure": "Class / Semester",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Advance Registration Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": null,
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [],
-    "lastVerified": "2026-12-26",
-    "notes": null
-  },
-  {
     "slug": "wollman-rink",
     "organizationId": "ORG-0214",
     "name": "Wollman Rink",
@@ -8441,8 +8251,8 @@
     "facebookUrl": "https://www.facebook.com/WollmanRinkNYC/",
     "featuredImage": "/__cursor/assets/images/organizations/wollman-rink.png",
     "featuredImageAlt": "Night view of skaters on Wollman Rink with the Manhattan skyline",
-    "logoUrl": null,
-    "logoAlt": null,
+    "logoUrl": "/__cursor/assets/logos/nyc-parks.png",
+    "logoAlt": "NYC Parks logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
@@ -8589,65 +8399,6 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.crossbar.nyc/soccer-birthday-parties"
-    ],
-    "lastVerified": "2026-12-26",
-    "notes": null
-  },
-  {
-    "slug": "stryckers-bay-neighborhood-council",
-    "organizationId": "ORG-0002",
-    "name": "Strycker’s Bay Neighborhood Council",
-    "organizationType": "Nonprofit",
-    "venueType": "Community Center",
-    "description": "Nonprofit that supports local children, families and residents through affordable afterschool programs, summer camps, youth development initiatives and community services. Its programs promote academic, social and emotional growth.",
-    "categories": [
-      "Learning & Enrichment"
-    ],
-    "subcategories": [
-      "Afterschool & Enrichment"
-    ],
-    "activityTypes": [
-      "Afterschool Program",
-      "Summer Camp",
-      "Event"
-    ],
-    "locationId": null,
-    "locationName": null,
-    "address": "696 Amsterdam Ave, 93rd St",
-    "crossStreets": "93rd & Amsterdam",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": null,
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": null,
-    "hoursOfOperation": null,
-    "hoursNotes": null,
-    "daysOpen": [],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": null,
-    "costStructure": null,
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Advance Registration Required",
-    "amenities": [],
-    "kidFriendlyFeatures": [],
-    "seasonalTags": [],
-    "website": "https://robhen.com/new-york/manhattan/dehostos-community-center/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://robhen.com/new-york/manhattan/dehostos-community-center/"
     ],
     "lastVerified": "2026-12-26",
     "notes": null
