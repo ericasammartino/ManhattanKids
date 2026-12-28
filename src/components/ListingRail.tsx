@@ -7,10 +7,30 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
+import { resolveBundledImageSrc } from "@/lib/static-assets";
 
 const ARROW_BUTTON_CLASS =
-  "absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#EAE1D4]/80 bg-[#FDFBF7] shadow-[0_1px_4px_rgba(41,35,54,0.08)] transition hover:bg-white";
+  "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full border border-[#D9CBB8] bg-white shadow-[0_2px_8px_rgba(30,48,80,0.16)] transition hover:bg-[#FDFBF7]";
+
+const CHEVRON_SRC = {
+  left: resolveBundledImageSrc("/icons/rail-chevron-left.png") ?? "/icons/rail-chevron-left.png",
+  right: resolveBundledImageSrc("/icons/rail-chevron-right.png") ?? "/icons/rail-chevron-right.png",
+} as const;
+
+function RailChevron({ direction }: { direction: "left" | "right" }) {
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={CHEVRON_SRC[direction]}
+      alt=""
+      aria-hidden="true"
+      width={52}
+      height={52}
+      className="h-[52px] w-[52px] max-w-none shrink-0 object-contain"
+      decoding="async"
+    />
+  );
+}
 
 export default function ListingRail({
   frameClassName,
@@ -83,7 +103,7 @@ export default function ListingRail({
           onClick={() => scrollByPage(-1)}
           className={`${ARROW_BUTTON_CLASS} left-1 md:left-0`}
         >
-          <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
+          <RailChevron direction="left" />
         </button>
       ) : null}
       {canScrollRight ? (
@@ -93,7 +113,7 @@ export default function ListingRail({
           onClick={() => scrollByPage(1)}
           className={`${ARROW_BUTTON_CLASS} right-1 md:right-0`}
         >
-          <HandDrawnIcon name="arrow-right" className="h-4 w-4" />
+          <RailChevron direction="right" />
         </button>
       ) : null}
     </div>
