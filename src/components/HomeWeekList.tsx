@@ -68,7 +68,7 @@ type Props = {
   initialKind?: "timed" | "all-day" | null;
   /** Render mobile listings as square cards (< md). */
   mobileSquareCards?: boolean;
-  /** Mobile square cards layout: 2-column grid (homepage) or horizontal scrollable rail (/calendar style). */
+  /** Mobile square cards layout: 2-column grid or 280px horizontal scrollable rail. */
   mobileLayout?: "grid" | "rail";
 };
 
@@ -266,7 +266,7 @@ export default function HomeWeekList({
   return (
     <section
       className={`mx-auto max-w-6xl md:px-6 ${
-        isGridSection ? "px-4" : "px-5"
+        isGridSection ? "px-2" : "px-5"
       }`}
       aria-labelledby={headingId}
     >
@@ -559,7 +559,7 @@ function WeekGroupSection({
           sizes={
             isRail
               ? MOBILE_RAIL_IMAGE_SIZES
-              : "(max-width: 767px) 48vw, 200px"
+              : "(max-width: 767px) 50vw, 200px"
           }
         />
       </li>
@@ -593,7 +593,7 @@ function WeekGroupSection({
           </div>
         ) : (
           <ul
-            className="grid grid-cols-2 gap-2.5 md:hidden"
+            className="grid grid-cols-2 gap-2 md:hidden"
             aria-label={`${title} listings on ${activeDayAria}`}
           >
             {squareItems}
