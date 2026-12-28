@@ -11,7 +11,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Birthday Party",
@@ -39,7 +40,7 @@
       "Saturday",
       "Sunday"
     ],
-    "hoursUrl": null,
+    "hoursUrl": "https://www.nycgovparks.org/facilities/playgrounds/358",
     "admission": "Free",
     "admissionNotes": null,
     "costStructure": "Free",
@@ -77,7 +78,9 @@
       "https://riversideparknyc.org/parks/hippo-playground/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "play-street-museum",
@@ -156,7 +159,9 @@
       "https://www.uws.playstreetmuseum.com/contact"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "american-museum-of-natural-history",
@@ -238,7 +243,9 @@
       "https://www.amnh.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "childrens-museum-of-manhattan",
@@ -324,7 +331,9 @@
       "https://cmom.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "kidville",
@@ -411,7 +420,9 @@
       "https://kidville.com/westside/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "marlene-meyerson-jcc-manhattan",
@@ -507,7 +518,9 @@
       "https://www.mmjccm.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "funfit-kids",
@@ -592,7 +605,9 @@
       "https://www.funfitnyc.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "my-gym-upper-west-79th",
@@ -611,7 +626,7 @@
       "Weekly Class",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0006",
     "locationName": "My Gym Upper West 79th",
     "address": "209 W 79th St",
     "crossStreets": "79th & Amsterdam",
@@ -658,7 +673,9 @@
       "https://www.mygym.com/"
     ],
     "lastVerified": null,
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "robofun",
@@ -730,7 +747,9 @@
       "https://www.robofun.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "spark",
@@ -753,7 +772,7 @@
       "Private Lesson",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0008",
     "locationName": "Upper West Side",
     "address": "162 W 72nd St",
     "crossStreets": "72nd & Broadway",
@@ -765,7 +784,7 @@
     "setting": "Both",
     "locationNotes": null,
     "hoursOfOperation": "Mon-Fri 9AM-4PM, Sat 9AM-3PM, Sun 9AM-5PM",
-    "hoursNotes": null,
+    "hoursNotes": "Afterschool programs follow the NYC DOE calendar and do not run on public school holidays or school breaks. Separate holiday and summer camps may be available.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -812,7 +831,9 @@
       "https://www.thespark.nyc/camps/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "discovery-programs",
@@ -847,7 +868,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "Mon-Thu 9AM-8PM, Fri 9AM-6PM, Sat 9:30AM-1PM",
-    "hoursNotes": null,
+    "hoursNotes": "Hours follow the semester calendar. Closed Dec 20–Jan 3. No regular classes in 2027 on Jan 18; Feb 6, 15, 20; Mar 22; Apr 3, 10, 21–23, 26–30; May 15, 29, 31. Summer programming follows a separate schedule.",
     "daysOpen": [
       "Monday",
       "Tuesday",
@@ -895,7 +916,9 @@
       "https://www.discoveryprograms.com/special-events/birthday-parties-discovery-programs-upper-westside/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "new-york-historical-society",
@@ -916,7 +939,7 @@
       "Exhibit",
       "Ongoing Attraction"
     ],
-    "locationId": null,
+    "locationId": "LOC-0010",
     "locationName": "The New York Historical Society",
     "address": "170 Central Park West",
     "crossStreets": "77th & Central Park West",
@@ -928,7 +951,7 @@
     "setting": "Indoor",
     "locationNotes": null,
     "hoursOfOperation": "Tue–Thu and Sat–Sun 11am–5pm; Fri 11am–8pm",
-    "hoursNotes": null,
+    "hoursNotes": "Normally closed Mondays, Thanksgiving Day and Christmas Day. Special holiday hours and events may vary.",
     "daysOpen": [
       "Tuesday",
       "Wednesday",
@@ -966,7 +989,9 @@
       "https://www.nyhistory.org/"
     ],
     "lastVerified": null,
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "playday-uws",
@@ -1042,7 +1067,9 @@
       "https://www.playday.com/kids-art-classes-nyc"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "swedish-cottage-marionette-theater",
@@ -1062,7 +1089,7 @@
     "activityTypes": [
       "Performance"
     ],
-    "locationId": null,
+    "locationId": "LOC-0014",
     "locationName": "Swedish Cottage Marionette Theater",
     "address": "Central Park",
     "crossStreets": "79th & West Drive",
@@ -1111,7 +1138,9 @@
       "https://cityparksfoundation.org/swedish-cottage-marionette-theatre/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "little-shop-of-crafts",
@@ -1132,7 +1161,7 @@
       "Drop-in Class",
       "Workshop"
     ],
-    "locationId": null,
+    "locationId": "LOC-0015",
     "locationName": "Little Shop of Crafts",
     "address": "711 Amsterdam Ave",
     "crossStreets": "94th & Amsterdam",
@@ -1182,7 +1211,9 @@
       "https://www.yellowpages.com/new-york-ny/mip/little-shop-of-crafts-1078022"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "color-me-mine",
@@ -1204,7 +1235,7 @@
       "Weekly Class",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0016",
     "locationName": "Color Me Mine",
     "address": "177 Amsterdam Ave",
     "crossStreets": "68th & Amsterdam",
@@ -1254,7 +1285,9 @@
       "https://upperwestside.colormemine.com/kids-fall-classes/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "childrens-art-classes-nyc",
@@ -1317,7 +1350,9 @@
       "https://ny-new-york.childrensartclasses.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "the-art-studio-ny",
@@ -1391,7 +1426,9 @@
       "https://www.theartstudiony.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "art-on-the-block",
@@ -1412,7 +1449,7 @@
       "Exhibit",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0019",
     "locationName": "Art on the Block",
     "address": "107 W 86th St",
     "crossStreets": "86th & Columbus",
@@ -1464,7 +1501,9 @@
       "https://artontheblocknyc.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "juliette-ellas-playdate",
@@ -1485,7 +1524,7 @@
       "Event",
       "Afterschool Program"
     ],
-    "locationId": null,
+    "locationId": "LOC-0020",
     "locationName": "Juliette & Ella's Playdate",
     "address": "246 Columbus Ave",
     "crossStreets": "72nd & Columbus",
@@ -1528,7 +1567,9 @@
       "https://kindredvillages.com/things-to-do/upper-west-side/music"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "symphony-space",
@@ -1552,7 +1593,7 @@
       "Movie Screening",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0021",
     "locationName": "Peter Norton Symphony Space",
     "address": "2537 Broadway",
     "crossStreets": "95th & Broadway",
@@ -1603,7 +1644,9 @@
       "https://symphonyspace.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "paint-play",
@@ -1622,7 +1665,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0022",
     "locationName": null,
     "address": "1 Riverside Dr",
     "crossStreets": "72nd & Riverside",
@@ -1670,7 +1713,9 @@
       "https://paintplaynyc.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "riverrun-playground",
@@ -1690,8 +1735,8 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": null,
-    "locationName": null,
+    "locationId": "LOC-0023",
+    "locationName": "River Run Playground",
     "address": "W 83 St & Riverside Dr",
     "crossStreets": "83rd & Riverside",
     "neighborhood": "Upper West Side",
@@ -1744,7 +1789,9 @@
       "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "adventure-playground",
@@ -1764,8 +1811,8 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": null,
-    "locationName": null,
+    "locationId": "LOC-0024",
+    "locationName": "Adventure Playground",
     "address": "68 St & Central Park West (W)",
     "crossStreets": "67th & Central Park West",
     "neighborhood": "Upper West Side",
@@ -1817,7 +1864,9 @@
       "https://www.centralparknyc.org/locations/adventure-playground"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "columbus-gym",
@@ -1836,7 +1885,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0026",
     "locationName": null,
     "address": "606 Columbus Ave",
     "crossStreets": "89th & Columbus",
@@ -1878,7 +1927,9 @@
       "https://columbusgymnyc.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "tarr-coyne-wild-west-playground",
@@ -1898,8 +1949,8 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": null,
-    "locationName": null,
+    "locationId": "LOC-0027",
+    "locationName": "Tarr-Coyne Wild West Playground",
     "address": "93 St & Central Park West",
     "crossStreets": "93rd & Central Park West",
     "neighborhood": "Upper West Side",
@@ -1953,7 +2004,9 @@
       "https://nycgovparks.org/facilities/playgrounds/306"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "dinosaur-playground",
@@ -1967,14 +2020,15 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": null,
-    "locationName": null,
+    "locationId": "LOC-0030",
+    "locationName": "Dinosaur Playground",
     "address": "W 97 St & Riverside Dr",
     "crossStreets": "97th & Riverside",
     "neighborhood": "Upper West Side",
@@ -2028,7 +2082,9 @@
       "https://nycgovparks.org/parks/riverside-park/facilities/playgrounds"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "ellington-in-the-park",
@@ -2042,12 +2098,13 @@
     ],
     "subcategories": [
       "Outdoor Activities",
-      "Parks & Playgrounds"
+      "Parks & Playgrounds",
+      "Public Restroo"
     ],
     "activityTypes": [
       "Ongoing Attraction"
     ],
-    "locationId": null,
+    "locationId": "LOC-0032",
     "locationName": null,
     "address": "Riverside Park",
     "crossStreets": "105th & Riverside",
@@ -2103,7 +2160,9 @@
       "https://www.ellingtoninthepark.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "launch",
@@ -2171,7 +2230,9 @@
       "https://launchmath.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "the-little-gym",
@@ -2240,7 +2301,9 @@
       "https://www.thelittlegym.com/new-york-upper-westside/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "pier-i",
@@ -2260,7 +2323,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0031",
     "locationName": "Pier I",
     "address": "Riverside Park",
     "crossStreets": "70th & Hudson River",
@@ -2308,7 +2371,9 @@
       "https://riversideparknyc.org/park-faqs/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "central-park",
@@ -2328,7 +2393,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0033",
     "locationName": null,
     "address": "Central Park",
     "crossStreets": "59th - 110th & Central Park West",
@@ -2382,7 +2447,9 @@
       "https://www.centralparknyc.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "riverside-park",
@@ -2402,7 +2469,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0034",
     "locationName": null,
     "address": "Riverside Park",
     "crossStreets": "59th - 110th & Riverside",
@@ -2456,7 +2523,9 @@
       "https://riversideparknyc.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "central-rock-gym",
@@ -2475,7 +2544,7 @@
       "Weekly Class",
       "Ongoing Attraction"
     ],
-    "locationId": null,
+    "locationId": "LOC-0036",
     "locationName": "Manhattan",
     "address": "21 West End Ave",
     "crossStreets": "60th & West End",
@@ -2528,7 +2597,9 @@
       "https://centralrockgym.com/membership/?location=Manhattan"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "playon-studios",
@@ -2601,7 +2672,9 @@
       "https://www.playonstudios.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "bloomingdale-playground",
@@ -2620,7 +2693,7 @@
       "Open Play",
       "Ongoing Attraction"
     ],
-    "locationId": null,
+    "locationId": "LOC-0038",
     "locationName": null,
     "address": "905 Amsterdam Ave",
     "crossStreets": "104th & Amsterdam",
@@ -2668,7 +2741,9 @@
       "https://nycgovparks.org/facilities/playgrounds"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "kids-tennis-co",
@@ -2686,7 +2761,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0039",
     "locationName": "Church of St Matthew and St Timothy",
     "address": "26 W 84th St",
     "crossStreets": "84th & Central Park West",
@@ -2729,7 +2804,9 @@
       "https://kidsgolfandtennis.com/contact"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "chaotic-good",
@@ -2750,7 +2827,7 @@
       "Weekly Class",
       "Camp"
     ],
-    "locationId": null,
+    "locationId": "LOC-0041",
     "locationName": null,
     "address": "200 W 84th St",
     "crossStreets": "84th & Amsterdam",
@@ -2800,7 +2877,9 @@
       "https://boardgamegeek.com/collection/user/ChaoticGoodCafe?own=1&subtype=boardgame&ff=1"
     ],
     "lastVerified": "2026-12-20",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "hex-and-co",
@@ -2822,7 +2901,7 @@
       "Birthday Party",
       "Open Play"
     ],
-    "locationId": null,
+    "locationId": "LOC-0042",
     "locationName": null,
     "address": "2911 Broadway",
     "crossStreets": "113th & Broadway",
@@ -2873,7 +2952,9 @@
       "https://www.hexnyc.com/bookings/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "dazzling-discoveries",
@@ -2944,7 +3025,9 @@
       "https://www.dazzlingdiscoveries.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "the-baseball-center",
@@ -2964,7 +3047,7 @@
       "Weekly Class",
       "Camp"
     ],
-    "locationId": null,
+    "locationId": "LOC-0047",
     "locationName": null,
     "address": "202 W 74th St",
     "crossStreets": "74th & Broadway",
@@ -3017,7 +3100,9 @@
       "https://thebaseballcenter.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "ny-kids-club",
@@ -3046,7 +3131,7 @@
       "Event",
       "Open Play"
     ],
-    "locationId": null,
+    "locationId": "LOC-0048",
     "locationName": "68th Street",
     "address": "168 Amsterdam Ave",
     "crossStreets": "68th & Amsterdam",
@@ -3093,7 +3178,9 @@
       "https://newyorkpreschool.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "super-soccer-stars",
@@ -3157,7 +3244,9 @@
       "https://www.soccerstars.com/NY/nyc/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "west-side-community-garden",
@@ -3176,7 +3265,7 @@
       "Ongoing Attraction",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0052",
     "locationName": null,
     "address": "123 W 89th St",
     "crossStreets": "89th & Amsterdam",
@@ -3228,7 +3317,9 @@
       "https://www.westsidecommunitygarden.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "ramblin-dan",
@@ -3248,7 +3339,7 @@
       "Drop-in Class",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0053",
     "locationName": "The Jewish Center",
     "address": "30 W 68th St",
     "crossStreets": "68th & Columbus",
@@ -3291,7 +3382,9 @@
       "https://www.ramblindanmusic.com/calendar"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "muse-arts",
@@ -3310,7 +3403,7 @@
       "Weekly Class",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0054",
     "locationName": "Center for Family Music",
     "address": "102 W 75th St",
     "crossStreets": "75th & Columbus",
@@ -3353,7 +3446,9 @@
       "https://www.museartsnyc.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "silver-music",
@@ -3415,7 +3510,9 @@
       "https://www.google.com/maps/search/?api=1&query=Silver+Music+218+W+72nd+St"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "bloomingdale-school-of-music",
@@ -3484,7 +3581,9 @@
       "https://www.bsmny.org/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "gymboree",
@@ -3504,7 +3603,7 @@
       "Weekly Class",
       "Open Play"
     ],
-    "locationId": null,
+    "locationId": "LOC-0057",
     "locationName": null,
     "address": "120 Riverside Blvd",
     "crossStreets": "66th & Riverside",
@@ -3547,7 +3646,9 @@
       "https://www.care.com/connect/gymboupperwestside/activities/7973803-open-gym"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "katie-dwyer-music",
@@ -3565,7 +3666,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0058",
     "locationName": "Adventure Lawn",
     "address": "48 W 68th St",
     "crossStreets": "68th & Columbus",
@@ -3611,7 +3712,9 @@
       "https://www.katiedwyermusic.com/"
     ],
     "lastVerified": "2026-11-30",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "abigail-lumsden-piano-studio",
@@ -3632,7 +3735,7 @@
     ],
     "locationId": "LOC-0128",
     "locationName": "Abigail Lumsden Piano Studio",
-    "address": "817 West End Ave",
+    "address": null,
     "crossStreets": "100th & West End",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -3677,7 +3780,9 @@
       "https://pianolessonsnyc7.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "aops-academy",
@@ -3699,7 +3804,7 @@
       "Weekly Class",
       "Camp"
     ],
-    "locationId": "LOC-0089",
+    "locationId": "LOC-0312",
     "locationName": "AoPS Academy Upper West Side",
     "address": "2505 Broadway",
     "crossStreets": "93rd & Broadway",
@@ -3742,10 +3847,15 @@
     "status": "Active",
     "sourceUrls": [
       "https://aopsacademy.org/campus/upperwestside",
-      "https://aopsacademy.org/campus/upper-west-side; https://www.atly.com/location/AoPSAcademyUpperWestSide; https://artofproblemsolving.com/careers/job/7784024003; https://aopsacademy.org/campus/upperwestside?campus=upperwestside"
+      "https://aopsacademy.org/campus/upper-west-side",
+      "https://www.atly.com/location/AoPSAcademyUpperWestSide",
+      "https://artofproblemsolving.com/careers/job/7784024003",
+      "https://aopsacademy.org/campus/upperwestside?campus=upperwestside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "arts-in-action-visual-program",
@@ -3807,10 +3917,15 @@
     "status": "Active",
     "sourceUrls": [
       "https://aiavap.squarespace.com/",
-      "https://www.timeout.com/new-york-kids/things-to-do/arts-in-action; https://eastsidefeed.com/?p=30413; https://lessons.com/ny/new-york/craft-classes/arts-in-action-vap; https://aiavap.squarespace.com/programs"
+      "https://www.timeout.com/new-york-kids/things-to-do/arts-in-action",
+      "https://eastsidefeed.com/?p=30413",
+      "https://lessons.com/ny/new-york/craft-classes/arts-in-action-vap",
+      "https://aiavap.squarespace.com/programs"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "baby-fingers",
@@ -3833,7 +3948,7 @@
       "Private Lesson",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0061",
     "locationName": "Prenatal Yoga Center",
     "address": "141 W 72nd St",
     "crossStreets": "72nd & Amsterdam",
@@ -3875,10 +3990,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://mybabyfingers.com/",
-      "https://mybabyfingers.com/class-schedule/; https://mybabyfingers.com/locations/; https://prenatalyogacenter.com/baby-fingers-sing-sign/"
+      "https://mybabyfingers.com/class-schedule/",
+      "https://mybabyfingers.com/locations/",
+      "https://prenatalyogacenter.com/baby-fingers-sing-sign/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "baker-piano-studio",
@@ -3899,7 +4018,7 @@
     ],
     "locationId": "LOC-0109",
     "locationName": null,
-    "address": "31 W 69th St",
+    "address": null,
     "crossStreets": "69th & Central Park West",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
@@ -3933,10 +4052,14 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
-      "https://www.musiclessonteachers.com/2623/baker-piano-studio; https://phoenix.aws.mapquest.com/us/new-york/jonathan-baker-365536029; https://bridgetomusic.com/teacherdetail.php_teacher562"
+      "https://www.musiclessonteachers.com/2623/baker-piano-studio",
+      "https://phoenix.aws.mapquest.com/us/new-york/jonathan-baker-365536029",
+      "https://bridgetomusic.com/teacherdetail.php_teacher562"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "blooming-bebe",
@@ -3957,7 +4080,7 @@
       "Weekly Class",
       "Birthday Party"
     ],
-    "locationId": null,
+    "locationId": "LOC-0062",
     "locationName": "Piano Pianos",
     "address": "37 W 65th St",
     "crossStreets": "65th & Broadway",
@@ -4000,10 +4123,13 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.bloomingbebe.org/",
-      "https://www.bloomingbebe.org/classes; https://www.bloomingbebe.org/contact-us"
+      "https://www.bloomingbebe.org/classes",
+      "https://www.bloomingbebe.org/contact-us"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "bloomingdale-family-program",
@@ -4019,7 +4145,7 @@
       "Educational"
     ],
     "activityTypes": [],
-    "locationId": "LOC-0080",
+    "locationId": "LOC-0306",
     "locationName": "Bloomingdale Family Program",
     "address": "987 Columbus Ave",
     "crossStreets": "108th & Columbus",
@@ -4058,7 +4184,9 @@
       "https://bloomingdalefamilyprogram.org/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "bloomingdale-library",
@@ -4071,7 +4199,8 @@
       "Learning & Enrichment"
     ],
     "subcategories": [
-      "Reading"
+      "Reading",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Afterschool Program"
@@ -4127,10 +4256,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.nypl.org/locations/bloomingdale",
-      "https://live-legacy-admin.nypl.org/locations/bloomingdale; https://www.columbusamsterdambid.org/community-resources/library-d88ba; https://m.nypl.org/locations/bloomingdale"
+      "https://live-legacy-admin.nypl.org/locations/bloomingdale",
+      "https://www.columbusamsterdambid.org/community-resources/library-d88ba",
+      "https://m.nypl.org/locations/bloomingdale"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "bonjour",
@@ -4192,7 +4325,9 @@
       "https://activityhero.com/biz/bonjour-ny; https://newyorkinfrench.net/d/15396-private-and-semi-private-classes-with-bonjour-ny; https://bonjourny.com/after-school/; https://bonjourny.com/french-camp/; https://bonjourny.com/french-dates-and-fees/; https://bonjourny.com/mini-camps/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "born-kickers",
@@ -4211,7 +4346,7 @@
       "Weekly Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0085",
+    "locationId": "LOC-0309",
     "locationName": "Crossbar",
     "address": "250 W 86th St",
     "crossStreets": "86th & Broadway",
@@ -4264,10 +4399,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.bornkickers.com/",
-      "https://www.ilovetheupperwestside.com/?p=128657; https://www.mapquest.com/us/new-york/crossbar-456655184; https://bornkickers.com/crossbar-uws/"
+      "https://www.ilovetheupperwestside.com/?p=128657",
+      "https://www.mapquest.com/us/new-york/crossbar-456655184",
+      "https://bornkickers.com/crossbar-uws/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "brain-grow-tutoring",
@@ -4289,7 +4428,7 @@
     "activityTypes": [
       "Private Lesson"
     ],
-    "locationId": null,
+    "locationId": "LOC-0070",
     "locationName": "The Avery",
     "address": "100 Riverside Blvd",
     "crossStreets": "65th & Riverside",
@@ -4334,10 +4473,13 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.brain-grow.com/",
-      "https://www.brain-grow.com/; https://www.brain-grow.com/academic-tutoring; https://www.brain-grow.com/payment"
+      "https://www.brain-grow.com/academic-tutoring",
+      "https://www.brain-grow.com/payment"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "broadway-dance-center-children-and-teens",
@@ -4416,7 +4558,9 @@
       "https://broadwaydancecenter.com/node/45624; https://broadwaydancecenter.com/node/157366; https://www.care.com/explore/providers/93120-broadway-dance-center-children-and-teens; https://broadwaydancecenter.com/children-teens/about/our-locations; https://broadwaydancecenter.com/children-teens/semester-program/semester-program; https://broadwaydancecenter.com/children-teens/winter-dance-camp; https://broadwaydancecenter.com/children-teens/children-teens-parties"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "broadway-rise",
@@ -4474,10 +4618,13 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.broadwayrise.com/",
-      "https://broadwayrise.com/spring-2027-programs; https://broadwayrise.com/spring-2027-pricing"
+      "https://broadwayrise.com/spring-2027-programs",
+      "https://broadwayrise.com/spring-2027-pricing"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "broadway-taekwondo",
@@ -4547,7 +4694,9 @@
       "https://www.atly.com/location/BroadwayTaeKwonDoMartialArts; https://www.atly.com/united-states/new-york/best-martial-arts-taekwondo; https://startpage.mapquest.com/us/new-york/broadway-taekwondo-495774776; https://broadwaytkd.com/locations; https://broadwaytkd.com/schedule; https://broadwaytkd.com/broadwaytkd-1"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "central-park-tennis-center",
@@ -4622,7 +4771,9 @@
       "https://www.centralpark.com/things-to-do/sports/tennis; https://php1-84.nycgovparks.org/opportunities/concessions/listing?id=197; https://www.westsiderag.com/2025/03/29/central-park-tennis-readies-for-a-new-season-what-to-know; https://php1-84.nycgovparks.org/permits/tennis-permits; https://www.centralparktenniscenter.com/pages/about; https://www.centralparktenniscenter.com/pages/rates; https://www.centralparktenniscenter.com/collections/junior-programs"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "chess-max-academy",
@@ -4679,10 +4830,16 @@
     "status": "Active",
     "sourceUrls": [
       "https://chessmaxacademy.com/",
-      "https://chessmaxacademy.com/uws/fall-semester/; https://chessmaxacademy.com/uws/summer-semester/; https://new.uschess.org/chess-max-academy-monday-rapid-open-0; https://chessmaxacademy.com/contacts/; https://chessmaxacademy.com/learn-chess/locations/"
+      "https://chessmaxacademy.com/uws/fall-semester/",
+      "https://chessmaxacademy.com/uws/summer-semester/",
+      "https://new.uschess.org/chess-max-academy-monday-rapid-open-0",
+      "https://chessmaxacademy.com/contacts/",
+      "https://chessmaxacademy.com/learn-chess/locations/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "childrens-acting-academy",
@@ -4703,7 +4860,7 @@
       "Private Lesson",
       "Camp"
     ],
-    "locationId": "LOC-0075",
+    "locationId": "LOC-0302",
     "locationName": null,
     "address": "131 W 72nd St",
     "crossStreets": "72nd & Columbus",
@@ -4742,7 +4899,9 @@
       "https://www.childrensactingacademy.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "childrens-aid-frederick-douglass-community-center",
@@ -4804,7 +4963,9 @@
       "https://www.childrensaidnyc.org/programs/location/frederick-douglass-center; https://hs.ocfs.ny.gov/dcfs/Profile/Index/73540; https://insideschools.org/school/03MAVK; https://jobs.recruiter.com/jobs/10537707792-program-facilitator"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "dance-with-miss-rachel",
@@ -4877,7 +5038,9 @@
       "https://newyorkloveskids.com/?p=146632; https://www.westsiderag.com/2020/01/02/dance-with-miss-rachel-comes-to-the-uws-special-january-enrollment-offer; https://dance-teacher.com/dance-with-miss-rachel/; https://www.dancewithmissrachel.com/upper-west-side.html; https://www.dancewithmissrachel.com/contact.html"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "elliotts-classes",
@@ -4938,7 +5101,9 @@
       "https://kidpass.com/providers/1364/elliotts-classes; https://www.timeout.com/new-york-kids/play-spaces/elliotts-gymnastics-classes; https://new.nymetroparents.com/article/elliotts-classes-now-offers-an-alternative-preschool-program; https://www.elliottsclasses.com/contact"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "goddard-riverside-beacon",
@@ -4997,10 +5162,13 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://goddard.org/programs/children-and-youth/beacon/",
-      "https://goddard.org/programs/children-and-youth/beacon/; https://goddard.org/beacon-schedule/; https://hs.ocfs.ny.gov/DCFS/Map/Index/388170"
+      "https://goddard.org/beacon-schedule/",
+      "https://hs.ocfs.ny.gov/DCFS/Map/Index/388170"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "goddard-riverside-lincoln-center",
@@ -5057,10 +5225,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://goddard.org/lsnc/",
-      "https://goddard.org/lsnc/; https://goddard.org/wp-content/uploads/2026/08/LSNC-ASP-26-27-Registration-Form.pdf; https://goddard.org/programs/children-and-youth/summer-camp/; https://insideschools.org/school/03MAVQ"
+      "https://goddard.org/wp-content/uploads/2026/08/LSNC-ASP-26-27-Registration-Form.pdf",
+      "https://goddard.org/programs/children-and-youth/summer-camp/",
+      "https://insideschools.org/school/03MAVQ"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "harmony-by-karate",
@@ -5122,10 +5294,15 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://harmonybykarate.com/",
-      "https://www.westsiderag.com/2025/04/23/openings-harmony-by-karate-kine-musubi-jewish-voters-unite-aves-pier-i; https://www.westsiderag.com/?p=36811; https://www.atly.com/location/Harmony-By-Karate---Upper-West-Side; https://harmonybykarate.com/contact/"
+      "https://www.westsiderag.com/2025/04/23/openings-harmony-by-karate-kine-musubi-jewish-voters-unite-aves-pier-i",
+      "https://www.westsiderag.com/?p=36811",
+      "https://www.atly.com/location/Harmony-By-Karate---Upper-West-Side",
+      "https://harmonybykarate.com/contact/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "ibidprep",
@@ -5146,7 +5323,7 @@
       "Private Lesson",
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0068",
     "locationName": null,
     "address": "155 W 72nd St",
     "crossStreets": "72nd & Amsterdam",
@@ -5185,7 +5362,9 @@
       "https://www.ibidprep.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "imagine-skateboarding",
@@ -5244,10 +5423,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.imagineskateboarding.com/",
-      "https://old.imagineswimming.com/lessons; https://www.imagineswimming.com/lessons?gad=1; https://www.imagineskateboarding.com/; https://www.imagineswimming.com/our-offerings/skateboarding"
+      "https://old.imagineswimming.com/lessons",
+      "https://www.imagineswimming.com/lessons?gad=1",
+      "https://www.imagineswimming.com/our-offerings/skateboarding"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "kids-in-the-game",
@@ -5265,7 +5448,7 @@
     "activityTypes": [
       "Camp"
     ],
-    "locationId": "LOC-0081",
+    "locationId": "LOC-0307",
     "locationName": "Blessed Sacrament School",
     "address": "147 W 70th St",
     "crossStreets": "70th & Columbus",
@@ -5305,10 +5488,13 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.kidsinthegame.com/",
-      "https://www.kidsinthegame.com/; https://winnie.com/place/kids-in-the-game-camps-new-york; https://www.westsiderag.com/?p=66103"
+      "https://winnie.com/place/kids-in-the-game-camps-new-york",
+      "https://www.westsiderag.com/?p=66103"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "kids-of-summer-sports-nyc",
@@ -5330,7 +5516,7 @@
       "Weekly Class",
       "Camp"
     ],
-    "locationId": "LOC-0083",
+    "locationId": "LOC-0308",
     "locationName": "PS 75 gym",
     "address": "735 West End Ave",
     "crossStreets": "95th & West End",
@@ -5370,10 +5556,14 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
-      "https://kidvoyage.com/camps/usa/kids-of-summer-sports-nyc; https://enrichment.kids/ny/new-york/kids-of-summer-sports-nyc-school-break-camps; https://mommypoppins.com/index%2Ephp/new-york-city-kids/directory/camps/kids-of-summer-sports-camps"
+      "https://kidvoyage.com/camps/usa/kids-of-summer-sports-nyc",
+      "https://enrichment.kids/ny/new-york/kids-of-summer-sports-nyc-school-break-camps",
+      "https://mommypoppins.com/index%2Ephp/new-york-city-kids/directory/camps/kids-of-summer-sports-camps"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "launch-funfit-kids",
@@ -5430,10 +5620,14 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://launchmath.com/",
-      "https://kidpass.com/activities/2285/9636/open-play-old/funfit-kids; https://w.nymetroparents.com/article/fun-fit-kids-upper-west-side-programs-for-kids-with-special-needs; https://www.hisawyer.com/funfit/schedules/membership-plans/3823; https://launchmath.com/"
+      "https://kidpass.com/activities/2285/9636/open-play-old/funfit-kids",
+      "https://w.nymetroparents.com/article/fun-fit-kids-upper-west-side-programs-for-kids-with-special-needs",
+      "https://www.hisawyer.com/funfit/schedules/membership-plans/3823"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "little-maestros",
@@ -5453,7 +5647,7 @@
       "Birthday Party",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0063",
     "locationName": "Marlene Meyerson JCC Manhattan",
     "address": "334 Amsterdam Ave",
     "crossStreets": "76th & Amsterdam",
@@ -5493,10 +5687,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.littlemaestros.com/",
-      "https://www.littlemaestros.com/faq; https://tinyout.com/studios/jcc-manhattan; https://www.littlemaestros.com/contact-us"
+      "https://www.littlemaestros.com/faq",
+      "https://tinyout.com/studios/jcc-manhattan",
+      "https://www.littlemaestros.com/contact-us"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "mathnasium",
@@ -5518,7 +5716,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0064",
     "locationName": "Mathnasium Upper West Side",
     "address": "506 Amsterdam Ave",
     "crossStreets": "84th & Amsterdam",
@@ -5565,7 +5763,9 @@
       "https://www.mathnasium.com/math-centers/upperwestside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "modern-martial-arts",
@@ -5631,7 +5831,9 @@
       "https://www.wellnessliving.com/explore/locations/martial-arts/us-new_york/modern-martial-arts-upper-west-side/; https://sideways.nyc/discover/3LwQffok1Mc8qkkFVW0TwR/modern-martial-arts; https://magicpin.com/usa/New-York/Tribeca/Other/Modern-Martial-Arts-Tribeca/store/2445c37; https://www.mmanewyorkcity.com/locations"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "music-with-rivka",
@@ -5640,8 +5842,12 @@
     "organizationType": "Individual Provider",
     "venueType": "Studio",
     "description": "Offers personalized private and small-group music lessons for children of all ages and abilities. Lessons include piano, guitar, ukulele and voice, with an inclusive approach tailored to each child’s interests, strengths and learning style.",
-    "categories": [],
-    "subcategories": [],
+    "categories": [
+      "Arts & Creativity"
+    ],
+    "subcategories": [
+      "Music"
+    ],
     "activityTypes": [
       "Weekly Class"
     ],
@@ -5682,7 +5888,9 @@
     "status": "Needs Review",
     "sourceUrls": [],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "new-york-empire-baseball",
@@ -5737,10 +5945,15 @@
     "status": "Active",
     "sourceUrls": [
       "https://newyorkempirebaseball.org/",
-      "https://nyeb.squarespace.com/youth-developmental-baseball-1; https://empire.tagup.com/?p=1482; https://nyeb.squarespace.com/travel-baseball; https://newyorkempirebaseball.org/about-us/contact-us/"
+      "https://nyeb.squarespace.com/youth-developmental-baseball-1",
+      "https://empire.tagup.com/?p=1482",
+      "https://nyeb.squarespace.com/travel-baseball",
+      "https://newyorkempirebaseball.org/about-us/contact-us/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "nory",
@@ -5762,7 +5975,7 @@
       "Weekly Class",
       "Afterschool Program"
     ],
-    "locationId": "LOC-0086",
+    "locationId": "LOC-0310",
     "locationName": "BASIS Independent Manhattan",
     "address": "795 Columbus Ave",
     "crossStreets": "98th & Columbus",
@@ -5803,10 +6016,12 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.nory.co/",
-      "https://www.nory.co/; https://www.westsiderag.com/2024/11/19/winter-soccer-uws-style"
+      "https://www.westsiderag.com/2024/11/19/winter-soccer-uws-style"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "nyc-elite-gymnastics",
@@ -5878,7 +6093,9 @@
       "https://www.newyorkfamily.com/gymnastics-for-kids; https://classcub.com/provider/nyc-elite-gym-upper-west-side-new-york-ny; https://tinybeans.com/new-york/tumbling-tots-gymnastics-classes-for-your-little-olympian/; https://nycelite.com/upper-west-side/contact/; https://nycelite.com/upper-west-side/classes/; https://nycelite.com/upper-west-side/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "riverside-library",
@@ -5891,7 +6108,8 @@
       "Learning & Enrichment"
     ],
     "subcategories": [
-      "Reading"
+      "Reading",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Afterschool Program"
@@ -5940,10 +6158,14 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.nypl.org/locations/riverside",
-      "https://live-legacy-admin.nypl.org/locations/riverside; https://librarytechnology.org/library/10318; https://web.nypl.org/locations/riverside"
+      "https://live-legacy-admin.nypl.org/locations/riverside",
+      "https://librarytechnology.org/library/10318",
+      "https://web.nypl.org/locations/riverside"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "riverside-tennis-association",
@@ -5963,7 +6185,7 @@
       "Camp",
       "Private Lesson"
     ],
-    "locationId": "LOC-0090",
+    "locationId": "LOC-0313",
     "locationName": "96th Street Red Clay Courts",
     "address": "Riverside Park",
     "crossStreets": "96th & Riverside",
@@ -6003,10 +6225,16 @@
     "status": "Active",
     "sourceUrls": [
       "https://riversidetennis.org/",
-      "https://riversideparknyc.org/?p=14; https://riversideparknyc.org/sport-camp/riverside-park-tennis/; https://rcta.info/tennis-lessons-for-juniors.cfm; https://www.rcta.info/rcta-advanced-junior-tennis-clinics.cfm; https://riversidetennis.org/96th-rcta/junior-programs/"
+      "https://riversideparknyc.org/?p=14",
+      "https://riversideparknyc.org/sport-camp/riverside-park-tennis/",
+      "https://rcta.info/tennis-lessons-for-juniors.cfm",
+      "https://www.rcta.info/rcta-advanced-junior-tennis-clinics.cfm",
+      "https://riversidetennis.org/96th-rcta/junior-programs/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "rocket-club-math",
@@ -6024,7 +6252,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0067",
     "locationName": "Rocket Club Math Upper West Side",
     "address": "522 Amsterdam Ave",
     "crossStreets": "86th & Amsterdam",
@@ -6061,10 +6289,13 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.rocketclub.com/",
-      "https://www.rocketclub.com/uws-landing; https://www.rocketclub.com/uws-kindergarten-readiness"
+      "https://www.rocketclub.com/uws-landing",
+      "https://www.rocketclub.com/uws-kindergarten-readiness"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "russian-children-studio",
@@ -6125,10 +6356,14 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.russianchildrenstudio.org/",
-      "https://hs.ocfs.ny.gov/dcfs/Search/GetProgramInfo/895454; https://startpage.mapquest.com/us/new-york/russian-children-studio-778361429; https://www.russianchildrenstudio.org/; https://russianchildrenstudio.org/our_space"
+      "https://hs.ocfs.ny.gov/dcfs/Search/GetProgramInfo/895454",
+      "https://startpage.mapquest.com/us/new-york/russian-children-studio-778361429",
+      "https://russianchildrenstudio.org/our_space"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "russian-school-of-mathematics",
@@ -6148,7 +6383,7 @@
     "activityTypes": [
       "Weekly Class"
     ],
-    "locationId": "LOC-0088",
+    "locationId": "LOC-0311",
     "locationName": "RSM Upper West Side",
     "address": "237 W 72nd St",
     "crossStreets": "72nd & Broadway",
@@ -6185,10 +6420,12 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.mathschool.com/locations/upper-west-side",
-      "https://www.mathschool.com/locations/upper-west-side; https://www.mathschool.com/locations"
+      "https://www.mathschool.com/locations"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "sayninja",
@@ -6252,7 +6489,9 @@
       "https://www.sayninja.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "school-of-math-new-york",
@@ -6318,10 +6557,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.schoolofmath.us/",
-      "https://www.schoolofmath.us/contact; https://www.schoolofmath.us/visit; https://www.schoolofmath.us/math-tutor-nyc"
+      "https://www.schoolofmath.us/contact",
+      "https://www.schoolofmath.us/visit",
+      "https://www.schoolofmath.us/math-tutor-nyc"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "shuffles",
@@ -6346,7 +6589,7 @@
       "Event",
       "Camp"
     ],
-    "locationId": "LOC-0078",
+    "locationId": "LOC-0305",
     "locationName": "Studio Maestro",
     "address": "48 W 68th St",
     "crossStreets": "68th & Columbus",
@@ -6385,10 +6628,12 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.shufflesnyc.com/",
-      "https://www.shufflesnyc.com/; https://shufflesnyc.blogspot.com/2025/07/discover-magic-of-musical-theater-kids.html"
+      "https://shufflesnyc.blogspot.com/2025/07/discover-magic-of-musical-theater-kids.html"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "spotlight-kids-ny",
@@ -6448,10 +6693,15 @@
     "status": "Active",
     "sourceUrls": [
       "https://spotlightkidsny.com/",
-      "https://tribecacitizen.com/?p=157223; https://lowermanhattan.macaronikid.com/articles/5c02d8193829db77e1d2efec/discover-spotlight-kids-ny; https://spotlightkidsny.com/contact/; https://spotlightkidsny.com/classes-3/"
+      "https://tribecacitizen.com/?p=157223",
+      "https://lowermanhattan.macaronikid.com/articles/5c02d8193829db77e1d2efec/discover-spotlight-kids-ny",
+      "https://spotlightkidsny.com/contact/",
+      "https://spotlightkidsny.com/classes-3/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "steps-on-broadway-academy",
@@ -6509,10 +6759,14 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.stepsnyc.com/academy/",
-      "https://www.stepsnyc.com/academy/about-us; https://www.newyorkfamily.com/steps-academy; https://stepsnyc.com/academy/academy-classes/youth-division/"
+      "https://www.stepsnyc.com/academy/about-us",
+      "https://www.newyorkfamily.com/steps-academy",
+      "https://stepsnyc.com/academy/academy-classes/youth-division/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "supermud-pottery",
@@ -6575,10 +6829,15 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.supermudpottery.com/",
-      "https://www.supermudpottery.com/; https://www.timeout.com/new-york-kids/education/supermud-pottery-studio; https://www.ceramicsnow.org/?p=13241; https://www.supermudpottery.com/childrensclasses; https://www.supermudpottery.com/in-person-class-registration"
+      "https://www.timeout.com/new-york-kids/education/supermud-pottery-studio",
+      "https://www.ceramicsnow.org/?p=13241",
+      "https://www.supermudpottery.com/childrensclasses",
+      "https://www.supermudpottery.com/in-person-class-registration"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "teddys-tutoring",
@@ -6602,7 +6861,7 @@
       "Private Lesson",
       "Weekly Class"
     ],
-    "locationId": null,
+    "locationId": "LOC-0259",
     "locationName": null,
     "address": "471 Central Park West",
     "crossStreets": "107th & Central Park West",
@@ -6641,7 +6900,9 @@
       "https://teddystutoring.com/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "the-center-at-west-park",
@@ -6662,7 +6923,7 @@
       "Event",
       "Weekly Class"
     ],
-    "locationId": "LOC-0077",
+    "locationId": "LOC-0304",
     "locationName": "St. Paul & St. Andrew’s UMC",
     "address": "263 W 86th St",
     "crossStreets": "86th & West End",
@@ -6710,10 +6971,13 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.centeratwestpark.org/",
-      "https://www.centeratwestpark.org/spsa-sanctuary; https://www.centeratwestpark.org/calendar"
+      "https://www.centeratwestpark.org/spsa-sanctuary",
+      "https://www.centeratwestpark.org/calendar"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "the-marjorie-s-deane-little-theater",
@@ -6775,7 +7039,9 @@
       "https://ymcanyc.org/MSDLTheater; https://ymcanyc.org/node/2236"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "tim-morehouse-fencing-club",
@@ -6833,7 +7099,9 @@
       "https://www.timmorehousefencing.com/manhattan-west-side-2-broadway-104th-st; https://www.timmorehousefencing.com/locations; https://www.timmorehousefencing.com/login-account; https://timmorehousefencing.com/contact; https://www.timmorehousefencing.com/nyc-west-side-104th-broadway; https://www.timmorehousefencing.com/contact"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "upper-west-side-brazilian-jiu-jitsu-kenshikai",
@@ -6887,10 +7155,14 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
-      "https://mommypoppins.com/new-york-city-kids/directory/classes/uws-kenshikai-karate-bjj-1; https://startpage.mapquest.com/us/new-york/uws-kenshikai-karate-and-brazilian-jiu-jitsu-264922464; https://wellhub.com/en-us/search/partners/upper-west-side-brazilian-jiu-jitsu-manhattan/"
+      "https://mommypoppins.com/new-york-city-kids/directory/classes/uws-kenshikai-karate-bjj-1",
+      "https://startpage.mapquest.com/us/new-york/uws-kenshikai-karate-and-brazilian-jiu-jitsu-264922464",
+      "https://wellhub.com/en-us/search/partners/upper-west-side-brazilian-jiu-jitsu-manhattan/"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "uws-piano-school",
@@ -6948,10 +7220,13 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.uwspianoschool.com/",
-      "https://startpage.mapquest.com/us/new-york/uws-piano-school-377979551; https://lessons.com/nj/west-new-york/piano-lessons/upper-west-side-piano-school-TTF8jEeuK; https://www.uwspianoschool.com/"
+      "https://startpage.mapquest.com/us/new-york/uws-piano-school-377979551",
+      "https://lessons.com/nj/west-new-york/piano-lessons/upper-west-side-piano-school-TTF8jEeuK"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "west-amadeus-music-studio",
@@ -7008,10 +7283,13 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
-      "https://startpage.mapquest.com/us/new-york/west-amadeus-music-studio-453904618; https://z1biz.com/?p=164007"
+      "https://startpage.mapquest.com/us/new-york/west-amadeus-music-studio-453904618",
+      "https://z1biz.com/?p=164007"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "west-side-dance-studio",
@@ -7078,7 +7356,9 @@
       "https://www.westsidedancestudio.com/; https://www.westsidedancestudio.com/contact; https://www.dancewithmissrachel.com/upper-west-side.html"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "west-side-soccer-league",
@@ -7134,10 +7414,13 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.wssl.org/",
-      "https://www.newyorkredbulls.com/news/youth-partner-spotlight-west-side-soccer-league; https://sites.google.com/wssl.org/west-side-soccer-travel/red-bulls-partner/red-bulls-development"
+      "https://www.newyorkredbulls.com/news/youth-partner-spotlight-west-side-soccer-league",
+      "https://sites.google.com/wssl.org/west-side-soccer-travel/red-bulls-partner/red-bulls-development"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "west-side-ymca",
@@ -7212,7 +7495,9 @@
       "https://ymcanyc.org/locations/west-side-ymca; https://www.timeout.com/newyork/things-to-do/west-side-ymca-summer-camp; https://ymcanyc.org/locations/west-side-ymca/membership; https://ymcanyc.org/locations/west-side-ymca/programs-and-classes; https://ymcanyc.org/locations/west-side-ymca/schedules"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "wise-wonder-enrichment",
@@ -7232,7 +7517,7 @@
       "Weekly Class",
       "Event"
     ],
-    "locationId": "LOC-0071",
+    "locationId": "LOC-0301",
     "locationName": "Wise Wonder Upper West Side",
     "address": "167 W 81st St",
     "crossStreets": "81st & Amsterdam",
@@ -7278,10 +7563,12 @@
     "status": "Active",
     "sourceUrls": [
       "https://wisewonder.com/learning-centers-near-me/upper-west-side/",
-      "https://wisewonder.com/learning-centers-near-me/upper-west-side/; https://wisewonder.com/wp-content/uploads/2026/03/2026-2027-School-Year-Schedule-UWS.pdf"
+      "https://wisewonder.com/wp-content/uploads/2026/03/2026-2027-School-Year-Schedule-UWS.pdf"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "writopia-lab-upper-west-side",
@@ -7338,10 +7625,13 @@
     "status": "Active",
     "sourceUrls": [
       "https://www.writopialab.org/regions/nyc-metro/regions-nyc-manhattan",
-      "https://www.writopialab.org/regions/nyc-metro/regions-nyc-manhattan; https://www.timeout.com/newyork/education/writopia-lab; https://en.wikipedia.org/wiki/Writopia_Lab"
+      "https://www.timeout.com/newyork/education/writopia-lab",
+      "https://en.wikipedia.org/wiki/Writopia_Lab"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "zplayschool",
@@ -7402,10 +7692,14 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
-      "https://lessons.com/nj/west-new-york/other/zplay-school-R8jaVTYn7; https://kidpass.com/activities/535/1951/mini-monet-art-class-russian-immersion/zplayschool; https://www.atly.com/location/ZPlaySchool"
+      "https://lessons.com/nj/west-new-york/other/zplay-school-R8jaVTYn7",
+      "https://kidpass.com/activities/535/1951/mini-monet-art-class-russian-immersion/zplayschool",
+      "https://www.atly.com/location/ZPlaySchool"
     ],
     "lastVerified": "2026-12-02",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "organizationType": "Government/Public",
@@ -7479,7 +7773,9 @@
     "zipCode": "10023",
     "locationNotes": "Riverside Park South.",
     "featuredImage": "/__cursor/assets/images/organizations/little-engine-playground.jpg",
-    "featuredImageAlt": "Train-themed play structures at Little Engine Playground in Riverside Park South"
+    "featuredImageAlt": "Train-themed play structures at Little Engine Playground in Riverside Park South",
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "organizationType": "Government/Public",
@@ -7489,7 +7785,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -7553,7 +7850,9 @@
     "zipCode": "10023",
     "locationNotes": "Hudson River Greenway. Public restroom hours: 8 AM–4 PM.",
     "featuredImage": "/__cursor/assets/images/organizations/classic-playground.jpg",
-    "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground"
+    "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground",
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "organizationType": "Government/Public",
@@ -7563,7 +7862,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -7628,7 +7928,9 @@
     "zipCode": "10024",
     "locationNotes": "40 Riverside Dr. Restroom nearby.",
     "featuredImage": "/__cursor/assets/images/organizations/elephant-playground.jpg",
-    "featuredImageAlt": "Stone elephant sculpture and play structures at Neufeld (Elephant) Playground"
+    "featuredImageAlt": "Stone elephant sculpture and play structures at Neufeld (Elephant) Playground",
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "organizationType": "Government/Public",
@@ -7702,7 +8004,9 @@
     "zipCode": "10025",
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/__cursor/assets/images/organizations/105th-street-tot-lot.jpg",
-    "featuredImageAlt": "Tot Lot One Hundred Five play structures and entrance sign in Riverside Park"
+    "featuredImageAlt": "Tot Lot One Hundred Five play structures and entrance sign in Riverside Park",
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "organizationType": "Government/Public",
@@ -7776,7 +8080,9 @@
     "zipCode": "10025",
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/__cursor/assets/images/organizations/110th-street-tot-lot.jpg",
-    "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park"
+    "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park",
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "organizationType": "Government/Public",
@@ -7851,7 +8157,9 @@
     "zipCode": "10025",
     "locationNotes": "Riverside Dr.",
     "featuredImage": "/__cursor/assets/images/organizations/112th-street-tot-lot.jpg",
-    "featuredImageAlt": "Climbing structure and spray area at 112th Street Tot Lot in Riverside Park"
+    "featuredImageAlt": "Climbing structure and spray area at 112th Street Tot Lot in Riverside Park",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "amazing-athletes",
@@ -7921,7 +8229,9 @@
       "https://registration.youthathletesunited.com/events/calhoun-school-winter-2027-holiday-camps"
     ],
     "lastVerified": "2026-12-19",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "st-agnes-library",
@@ -7934,13 +8244,14 @@
       "Learning & Enrichment"
     ],
     "subcategories": [
-      "Reading"
+      "Reading",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Weekly Class",
       "Event"
     ],
-    "locationId": null,
+    "locationId": "LOC-0205",
     "locationName": "St. Agnes Library",
     "address": "444 Amsterdam Ave",
     "crossStreets": "81st & Amsterdam",
@@ -7984,7 +8295,9 @@
       "https://www.nypl.org/events/calendar?audience_interest=1460%2C1447%2C1448%2C1449%2C1450%2C1451"
     ],
     "lastVerified": "2026-12-20",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "swimjim",
@@ -8003,7 +8316,7 @@
       "Weekly Class",
       "Private Lesson"
     ],
-    "locationId": "LOC-0128",
+    "locationId": "LOC-0314",
     "locationName": "Upper West Side – Columbus Avenue",
     "address": "808 Columbus Ave",
     "crossStreets": "98th & Columbus",
@@ -8049,14 +8362,16 @@
     "featuredImage": "/__cursor/assets/images/organizations/swimjim.png",
     "featuredImageAlt": "SwimJim Swim Lessons logo over an indoor swimming pool",
     "logoUrl": "/__cursor/assets/logos/swimjim.png",
-    "logoAlt": null,
+    "logoAlt": "SwimJim logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
       "https://www.swimjim.com/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "take-me-to-the-water-swim-school",
@@ -8111,14 +8426,16 @@
     "featuredImage": "/__cursor/assets/images/organizations/take-me-to-the-water-swim-school.jpg",
     "featuredImageAlt": "Indoor swimming pool at Take Me To The Water Swim School",
     "logoUrl": "/__cursor/assets/logos/take-me-to-the-water-swim-school.png",
-    "logoAlt": null,
+    "logoAlt": "Take Me To The Water Swim School logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
       "https://takemetothewater.com/the-montana/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "amc-84th-street-6",
@@ -8186,7 +8503,9 @@
       "https://www.amctheatres.com/movie-theatres/new-york-city/amc-84th-street-6"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "wollman-rink",
@@ -8259,7 +8578,9 @@
       "https://wollmanrinknyc.com/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": true
   },
   {
     "slug": "central-park-zoo",
@@ -8331,7 +8652,9 @@
       "https://centralparkzoo.com/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "crossbar-coffee-food-soccer",
@@ -8401,7 +8724,9 @@
       "https://www.crossbar.nyc/soccer-birthday-parties"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "gertrude-ederle-playground",
@@ -8466,7 +8791,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/349"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "samuel-n-bennerson-2nd-playground",
@@ -8529,7 +8856,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/413"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "matthew-p-sapolin-playground",
@@ -8543,12 +8872,10 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
-    "activityTypes": [
-      "Open Play",
-      "Ongoing Attraction"
-    ],
+    "activityTypes": [],
     "locationId": null,
     "locationName": "Matthew P. Sapolin Playground",
     "address": "W. 70 St between W. End Ave and Amsterdam Ave",
@@ -8593,7 +8920,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/452"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "tecumseh-playground",
@@ -8607,7 +8936,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -8657,7 +8987,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/443"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "playground-89-lxxxix",
@@ -8720,7 +9052,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/470"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "st-gregorys-playground",
@@ -8783,7 +9117,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/485"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "sol-bloom-playground",
@@ -8797,7 +9133,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -8847,7 +9184,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/461"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "happy-warrior-playground",
@@ -8861,7 +9200,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -8911,7 +9251,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/450"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "frederick-douglass-playground",
@@ -8921,7 +9263,8 @@
     "venueType": "Playground",
     "description": "Frederick Douglass Playground is a public outdoor playground on Manhattan’s Upper West Side.",
     "categories": [
-      "Play & Exploration"
+      "Play & Exploration",
+      "Public Restroom"
     ],
     "subcategories": [
       "Parks & Playgrounds",
@@ -8974,7 +9317,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/444"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "anibal-aviles-playground",
@@ -8988,7 +9333,8 @@
     ],
     "subcategories": [
       "Parks & Playgrounds",
-      "Outdoor Activities"
+      "Outdoor Activities",
+      "Public Restroom"
     ],
     "activityTypes": [
       "Open Play",
@@ -9038,7 +9384,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/425"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "heckscher-playground",
@@ -9102,7 +9450,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/296"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "tarr-coyne-tots-playground",
@@ -9166,7 +9516,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/307"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "diana-ross-playground",
@@ -9229,7 +9581,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/302"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "toll-family-playground",
@@ -9293,7 +9647,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/292"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "abraham-and-joseph-spector-playground",
@@ -9356,7 +9712,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/311"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "ross-pinetum-playground",
@@ -9417,7 +9775,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/1028"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "safari-playground",
@@ -9481,7 +9841,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/299"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "rudin-family-playground",
@@ -9544,7 +9906,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/308"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "tarr-family-playground",
@@ -9607,7 +9971,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/297"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "west-110th-street-playground",
@@ -9671,7 +10037,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/304"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "big-river-playground",
@@ -9732,7 +10100,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/1032"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "big-river-playground-swing-area",
@@ -9793,7 +10163,9 @@
       "https://www.nycgovparks.org/facilities/playgrounds/1066"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   },
   {
     "slug": "stellar-soccer",
@@ -9853,7 +10225,9 @@
       "https://www.stellarsoccer.org/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": null
+    "notes": null,
+    "showInPlaces": false,
+    "showInClasses": true
   },
   {
     "slug": "gertrude-ederle-recreation-center",
@@ -9918,7 +10292,9 @@
       "https://nycgovparks.org/facilities/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "Existing organization ID; restroom-specific record. Confirm public entrance via playground and recreation center access. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "Existing organization ID; restroom-specific record. Confirm public entrance via playground and recreation center access. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "west-61st-street-public-restroom",
@@ -9984,7 +10360,9 @@
       "https://www.centralparknyc.org/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Separate from Heckscher Playground. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Separate from Heckscher Playground. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "damrosch-park",
@@ -10049,7 +10427,9 @@
       "https://nycgovparks.org/facilities/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Restroom at Guggenheim Bandshell. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Restroom at Guggenheim Bandshell. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "lincoln-center-for-the-performing-arts",
@@ -10116,7 +10496,9 @@
       "https://publicrestroomslist.com/new-york/new-york/61-west-62nd-street-pops/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "Existing organization ID; restroom-specific record. Privately owned public space (POPS), hosted at Lincoln Center. Existing organization ID, separate location; entrance address also listed as 1887 Broadway. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "Existing organization ID; restroom-specific record. Privately owned public space (POPS), hosted at Lincoln Center. Existing organization ID, separate location; entrance address also listed as 1887 Broadway. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "american-folk-art-museum",
@@ -10179,7 +10561,9 @@
       "https://folkartmuseum.org/news/visitor-guidelines/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "Existing organization ID; restroom-specific record. POPS at American Folk Art Museum. 2024 report described a wheelchair-accessible, gender-neutral single-stall restroom. Confirm current access. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "Existing organization ID; restroom-specific record. POPS at American Folk Art Museum. 2024 report described a wheelchair-accessible, gender-neutral single-stall restroom. Confirm current access. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "new-york-public-library-for-the-performing-arts",
@@ -10236,7 +10620,9 @@
       "https://www.nypl.org/locations/lpa"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "Existing organization ID; restroom-specific record. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "Existing organization ID; restroom-specific record. 2024 West Side Rag map reported wheelchair accessibility; confirm current conditions. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "tavern-on-the-green",
@@ -10302,7 +10688,9 @@
       "https://www.centralparknyc.org/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Public restroom accessed from the bridle path outside the restaurant; not restaurant dining admission. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Public restroom accessed from the bridle path outside the restaurant; not restaurant dining admission. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "north-riverside-boulevard-and-slopes",
@@ -10368,7 +10756,9 @@
       "https://publicrestroomslist.com/new-york/new-york/north-riverside-blvd-and-slopes/"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Secondary directory reports partial wheelchair accessibility; cross street is an approximate access point. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Secondary directory reports partial wheelchair accessibility; cross street is an approximate access point. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "101st-street-soccer-field-restroom",
@@ -10433,7 +10823,9 @@
       "https://nycgovparks.org/parks/riverside-park/facilities/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Current parks directory identifies restroom north of West 102nd Street soccer field stairs; supplied list calls it 101st Street Soccer Field. 2024 West Side Rag map reported this restroom as not wheelchair accessible; current accessibility needs confirmation. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Current parks directory identifies restroom north of West 102nd Street soccer field stairs; supplied list calls it 101st Street Soccer Field. 2024 West Side Rag map reported this restroom as not wheelchair accessible; current accessibility needs confirmation. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
   },
   {
     "slug": "great-hill",
@@ -10499,6 +10891,82 @@
       "https://www.centralparknyc.org/restrooms"
     ],
     "lastVerified": "2026-12-26",
-    "notes": "New organization ID. Updated Central Park Conservancy details differ from 2024 map. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map"
+    "notes": "New organization ID. Updated Central Park Conservancy details differ from 2024 map. Supplied source: https://www.westsiderag.com/2024/06/05/here-are-all-the-public-bathrooms-on-the-upper-west-side-new-map",
+    "showInPlaces": false,
+    "showInClasses": false
+  },
+  {
+    "slug": "alices-tea-cup",
+    "organizationId": "ORG-0254",
+    "name": "Alice's Tea Cup",
+    "organizationType": "Business",
+    "venueType": "Restaurant / Café",
+    "description": "Wonderland-themed tea room serving afternoon tea, brunch, sweets and a dedicated children’s menu.",
+    "categories": [
+      "Entertainment"
+    ],
+    "subcategories": [
+      "Dining"
+    ],
+    "activityTypes": [
+      "Birthday Party",
+      "Event",
+      "Ongoing Attraction"
+    ],
+    "locationId": "LOC-0025",
+    "locationName": "Chapter I",
+    "address": "102 W 73rd St",
+    "crossStreets": "73rd & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": null,
+    "hoursOfOperation": "Mon–Fri 11am–6pm; Sat–Sun 10am–6pm",
+    "hoursNotes": null,
+    "daysOpen": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "hoursUrl": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
+    "admission": "Wee Tea (kids) $39",
+    "admissionNotes": "$15 per person minimum on Sat–Sun; last dining-room seating 5:30pm.",
+    "costStructure": "Visit",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "Recommended",
+    "amenities": [
+      "Food Available",
+      "Seating"
+    ],
+    "kidFriendlyFeatures": [
+      "Children's Menu"
+    ],
+    "seasonalTags": [],
+    "website": "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/",
+    "contactEmail": null,
+    "phone": "212-799-3006",
+    "instagramUrl": "https://www.instagram.com/alicesteacupnyc",
+    "facebookUrl": "https://www.facebook.com/alicesteacup",
+    "featuredImage": "/__cursor/assets/images/organizations/alices-tea-cup.jpg",
+    "featuredImageAlt": "Alice's Tea Cup Chapter I storefront on the Upper West Side",
+    "logoUrl": "/__cursor/assets/logos/alices-tea-cup.png",
+    "logoAlt": "Alice's Tea Cup logo",
+    "logoCaption": null,
+    "status": "Needs Review",
+    "sourceUrls": [
+      "https://www.alicesteacup.com/location/alices-tea-cup-chapter-1/"
+    ],
+    "lastVerified": "2026-11-30",
+    "notes": null,
+    "showInPlaces": true,
+    "showInClasses": false
   }
 ]
