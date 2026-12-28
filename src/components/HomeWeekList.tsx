@@ -5,8 +5,16 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MobileGroupOptionsSheet,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
+import {
+  displayPrimaryCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { normalizeRegistrationLabel } from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
@@ -53,6 +61,8 @@ type Props = {
   /** Weekend page filter between timed listings and all-day drop-ins. */
   showKindFilter?: boolean;
   initialKind?: "timed" | "all-day" | null;
+  /** Render mobile listings as a 2-column grid of square cards (< md). */
+  mobileSquareCards?: boolean;
 };
 
 type WeekendKind = "timed" | "all-day";
@@ -107,6 +117,7 @@ export default function HomeWeekList({
   headingAs = "h2",
   showKindFilter = false,
   initialKind = null,
+  mobileSquareCards = false,
 }: Props) {
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
@@ -114,6 +125,7 @@ export default function HomeWeekList({
   const [kind, setKind] = useState<WeekendKind | null>(initialKind);
   const [clock, setClock] = useState(() => nyClock());
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const [mobileSheetKey, setMobileSheetKey] = useState<string | null>(null);
   const router = useRouter();
   const pathname = usePathname();
 
@@ -174,16 +186,24 @@ export default function HomeWeekList({
 
   const showTimed = !showKindFilter || kind !== "all-day";
   const showAllDay = !showKindFilter || kind !== "timed";
-  const visibleTimed = !showTimed
-    ? []
-    : showAll
-      ? timedGroups
-      : timedGroups.slice(0, previewCount);
-  const visibleAllDay = !showAllDay
-    ? []
-    : showAll
-      ? allDayGroups
-      : allDayGroups.slice(0, previewCount);
+  const visibleTimed = useMemo(
+    () =>
+      !showTimed
+        ? []
+        : showAll
+          ? timedGroups
+          : timedGroups.slice(0, previewCount),
+    [showTimed, showAll, timedGroups, previewCount]
+  );
+  const visibleAllDay = useMemo(
+    () =>
+      !showAllDay
+        ? []
+        : showAll
+          ? allDayGroups
+          : allDayGroups.slice(0, previewCount),
+    [showAllDay, showAll, allDayGroups, previewCount]
+  );
   const todayKey = clock.sortKey;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
@@ -201,9 +221,12 @@ export default function HomeWeekList({
     ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
     : "selected day";
 
-  useEffect(() => {
-    setExpandedKey(null);
-  }, [activeSortKey]);
+  const [prevActiveSortKey, setPrevActiveSortKey] = useState(activeSortKey);
+  if (activeSortKey !== prevActiveSortKey) {
+    setPrevActiveSortKey(activeSortKey);
+    if (expandedKey !== null) setExpandedKey(null);
+    if (mobileSheetKey !== null) setMobileSheetKey(null);
+  }
 
   useEffect(() => {
     if (!showAll) return;
@@ -215,6 +238,15 @@ export default function HomeWeekList({
     if (next === current) return;
     router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
   }, [showAll, activeSortKey, kind, showKindFilter, pathname, router]);
+
+  const activeMobileSheetGroup = useMemo(() => {
+    if (!mobileSquareCards || !mobileSheetKey) return null;
+    const timedHit = visibleTimed.find((group) => group.key === mobileSheetKey);
+    if (timedHit) return { group: timedHit, allDay: false };
+    const allDayHit = visibleAllDay.find((group) => group.key === mobileSheetKey);
+    if (allDayHit) return { group: allDayHit, allDay: true };
+    return null;
+  }, [mobileSquareCards, mobileSheetKey, visibleTimed, visibleAllDay]);
 
   if (
     events.length === 0 &&
@@ -241,7 +273,7 @@ export default function HomeWeekList({
           ) : (
             <h2
               id={headingId}
-              className="sketch-underline font-heading text-[1.65rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.85rem]"
+              className="sketch-underline font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
             >
               {heading}
             </h2>
@@ -255,7 +287,7 @@ export default function HomeWeekList({
         {showCalendarLink ? (
           <Link
             href={calendarLinkHref}
-            className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
           >
             View full calendar
             <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
@@ -341,6 +373,9 @@ export default function HomeWeekList({
               showAll={showAll}
               expandedKey={expandedKey}
               setExpandedKey={setExpandedKey}
+              mobileSquareCards={mobileSquareCards}
+              mobileSheetKey={mobileSheetKey}
+              setMobileSheetKey={setMobileSheetKey}
               allDay={false}
             />
           )}
@@ -354,6 +389,9 @@ export default function HomeWeekList({
               showAll={showAll}
               expandedKey={expandedKey}
               setExpandedKey={setExpandedKey}
+              mobileSquareCards={mobileSquareCards}
+              mobileSheetKey={mobileSheetKey}
+              setMobileSheetKey={setMobileSheetKey}
               allDay
             />
           )}
@@ -373,6 +411,50 @@ export default function HomeWeekList({
           </Link>
         </div>
       )}
+
+      {activeMobileSheetGroup && (
+        <MobileGroupOptionsSheet
+          open
+          title={activeMobileSheetGroup.group.title}
+          subtitle={
+            [
+              activeMobileSheetGroup.allDay
+                ? "All day"
+                : (() => {
+                    const formatted = formatListingStartTime(
+                      weekGroupTimeBounds(activeMobileSheetGroup.group)
+                    );
+                    return formatted === "—" ? null : formatted;
+                  })(),
+              eventOrgLabel(activeMobileSheetGroup.group.items[0]!),
+            ]
+              .filter(Boolean)
+              .join(" · ") || null
+          }
+          options={activeMobileSheetGroup.group.items.map((option) => {
+            const optionAge = formatOrganizationAgeRange(
+              option.activity["Age Minimum"],
+              option.activity["Age Maximum"]
+            );
+            const optionPrice = eventPriceLabel(option);
+            return {
+              id: `${option.activity["Activity ID"]}-${option.sessionId}`,
+              href: `/activities/${option.activity["Activity ID"]}`,
+              name: option.activity["Activity Name"],
+              meta: [
+                optionAge !== "All ages" ? optionAge : null,
+                optionPrice,
+                activeMobileSheetGroup.allDay
+                  ? "All day"
+                  : formatListingStartTime(option),
+              ]
+                .filter(Boolean)
+                .join(" · "),
+            };
+          })}
+          onClose={() => setMobileSheetKey(null)}
+        />
+      )}
     </section>
   );
 }
@@ -386,6 +468,9 @@ function WeekGroupSection({
   showAll,
   expandedKey,
   setExpandedKey,
+  mobileSquareCards,
+  mobileSheetKey,
+  setMobileSheetKey,
   allDay,
 }: {
   title: string;
@@ -398,6 +483,9 @@ function WeekGroupSection({
   setExpandedKey: (
     value: string | null | ((current: string | null) => string | null)
   ) => void;
+  mobileSquareCards: boolean;
+  mobileSheetKey: string | null;
+  setMobileSheetKey: (value: string | null) => void;
   allDay: boolean;
 }) {
   return (
@@ -408,19 +496,18 @@ function WeekGroupSection({
       >
         {title}
       </h3>
-      <ul
-        className="sketch-card sketch-divide-y overflow-hidden bg-white"
-        aria-label={`${title} listings on ${activeDayAria}`}
-      >
+
+      {mobileSquareCards && (
+        <ul
+          className="grid grid-cols-2 gap-3 md:hidden"
+          aria-label={`${title} listings on ${activeDayAria}`}
+        >
           {groups.map((group, index) => {
             const item = group.items[0]!;
             const activity = item.activity;
             const grouped = group.items.length > 1;
             const href = `/activities/${activity["Activity ID"]}`;
             const orgLabel = eventOrgLabel(item);
-            const src =
-              safeImageUrl(activity.organization?.["Logo URL"]) ??
-              safeImageUrl(logoForOrganization(orgLabel));
             const bounds = weekGroupTimeBounds(group);
             const ageLabel = grouped
               ? weekGroupAgeLabel(group)
@@ -431,71 +518,19 @@ function WeekGroupSection({
             const priceLabel = grouped
               ? weekGroupPriceLabel(group)
               : eventPriceLabel(item);
-            const registrationLabel = normalizeRegistrationLabel(
-              activity["Registration Requirement"]
-            );
-            const crossStreets =
-              activity.location?.["Cross Streets"]?.trim() || null;
             const passed = groupHasPassed(group, clock);
-            const expanded = expandedKey === group.key;
-            const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
-
-            const summary = (
-              <>
-                <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
-                  {timeLabel}
-                </p>
-                <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
-                  <OrgLogoMark
-                    src={src}
-                    alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}
-                    textFallback={orgLabel}
-                    isLogo={Boolean(src)}
-                    className="max-h-8 max-w-[2.25rem] object-contain"
-                    textClassName="text-[8px]"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-extrabold text-[#292336]">
-                    {group.title}
-                  </p>
-                  {(orgLabel || crossStreets) && (
-                    <p className="truncate text-[12px] font-medium text-[#8A8494]">
-                      {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
-                    </p>
-                  )}
-                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
-                    {ageLabel !== "All ages" && (
-                      <span className="inline-flex items-center gap-1">
-                        <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
-                        {ageLabel}
-                      </span>
-                    )}
-                    {priceLabel && <span>{priceLabel}</span>}
-                    {registrationLabel && <span>{registrationLabel}</span>}
-                    {grouped && (
-                      <span>
-                        {group.items.length} options
-                      </span>
-                    )}
-                    {passed && showAll && <span>Ended</span>}
-                  </div>
-                </div>
-                {grouped ? (
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform ${
-                      expanded ? "rotate-180" : ""
-                    }`}
-                    aria-hidden
-                  />
-                ) : (
-                  <ChevronRight
-                    className="h-4 w-4 shrink-0 text-[#C5BBA8]"
-                    aria-hidden
-                  />
-                )}
-              </>
+            const timeLabel = allDay
+              ? "All day"
+              : formatListingStartTime(bounds);
+            const category = displayPrimaryCategory(
+              activity["Primary Category"]
             );
+            const media = resolveActivitySquareMedia(activity, orgLabel);
+            const secondaryMeta = grouped
+              ? `${group.items.length} options`
+              : ageLabel !== "All ages"
+                ? ageLabel
+                : priceLabel || orgLabel;
 
             return (
               <li
@@ -505,74 +540,192 @@ function WeekGroupSection({
                   animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
                 }}
               >
-                {grouped ? (
-                  <div className={passed && showAll ? "opacity-45" : ""}>
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() =>
-                        setExpandedKey((current) =>
-                          current === group.key ? null : group.key
-                        )
-                      }
-                      className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
-                    >
-                      {summary}
-                    </button>
-                    {expanded && (
-                      <ul className="border-t border-[#EFE9DF] bg-[#FCFBF8] px-3.5 py-2 sm:px-5">
-                        {group.items.map((option) => {
-                          const optionAge = formatOrganizationAgeRange(
-                            option.activity["Age Minimum"],
-                            option.activity["Age Maximum"]
-                          );
-                          const optionPrice = eventPriceLabel(option);
-                          return (
-                            <li key={`${option.activity["Activity ID"]}-${option.sessionId}`}>
-                              <Link
-                                href={`/activities/${option.activity["Activity ID"]}`}
-                                className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
-                              >
-                                <div className="min-w-0">
-                                  <p className="truncate text-[13px] font-bold text-[#292336]">
-                                    {option.activity["Activity Name"]}
-                                  </p>
-                                  <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">
-                                    {[
-                                      optionAge !== "All ages" ? optionAge : null,
-                                      optionPrice,
-                                      allDay
-                                        ? "All day"
-                                        : formatListingStartTime(option),
-                                    ]
-                                      .filter(Boolean)
-                                      .join(" · ")}
-                                  </p>
-                                </div>
-                                <ChevronRight
-                                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
-                                  aria-hidden
-                                />
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    href={href}
-                    className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
-                      passed && showAll ? "opacity-45" : ""
-                    }`}
-                  >
-                    {summary}
-                  </Link>
-                )}
+                <MobileListingSquareCard
+                  title={group.title}
+                  href={href}
+                  category={category}
+                  imageSrc={media.src}
+                  imageFit={media.fit}
+                  imageAlt={media.alt}
+                  textFallback={media.textFallback}
+                  timeLabel={timeLabel}
+                  secondaryMeta={secondaryMeta}
+                  grouped={grouped}
+                  expanded={mobileSheetKey === group.key}
+                  onOpenGroup={
+                    grouped ? () => setMobileSheetKey(group.key) : undefined
+                  }
+                  dimmed={passed && showAll}
+                />
               </li>
             );
           })}
+        </ul>
+      )}
+
+      <ul
+        className={`sketch-card sketch-divide-y overflow-hidden bg-white ${
+          mobileSquareCards ? "hidden md:block" : ""
+        }`}
+        aria-label={`${title} listings on ${activeDayAria}`}
+      >
+        {groups.map((group, index) => {
+          const item = group.items[0]!;
+          const activity = item.activity;
+          const grouped = group.items.length > 1;
+          const href = `/activities/${activity["Activity ID"]}`;
+          const orgLabel = eventOrgLabel(item);
+          const src =
+            safeImageUrl(activity.organization?.["Logo URL"]) ??
+            safeImageUrl(logoForOrganization(orgLabel));
+          const bounds = weekGroupTimeBounds(group);
+          const ageLabel = grouped
+            ? weekGroupAgeLabel(group)
+            : formatOrganizationAgeRange(
+                activity["Age Minimum"],
+                activity["Age Maximum"]
+              );
+          const priceLabel = grouped
+            ? weekGroupPriceLabel(group)
+            : eventPriceLabel(item);
+          const registrationLabel = normalizeRegistrationLabel(
+            activity["Registration Requirement"]
+          );
+          const crossStreets =
+            activity.location?.["Cross Streets"]?.trim() || null;
+          const passed = groupHasPassed(group, clock);
+          const expanded = expandedKey === group.key;
+          const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
+
+          const summary = (
+            <>
+              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
+                {timeLabel}
+              </p>
+              <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
+                <OrgLogoMark
+                  src={src}
+                  alt={orgLabel ? `${orgLabel} logo` : "Organization logo"}
+                  textFallback={orgLabel}
+                  isLogo={Boolean(src)}
+                  className="max-h-8 max-w-[2.25rem] object-contain"
+                  textClassName="text-[8px]"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[14px] font-extrabold text-[#292336]">
+                  {group.title}
+                </p>
+                {(orgLabel || crossStreets) && (
+                  <p className="truncate text-[12px] font-medium text-[#8A8494]">
+                    {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
+                  {ageLabel !== "All ages" && (
+                    <span className="inline-flex items-center gap-1">
+                      <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
+                      {ageLabel}
+                    </span>
+                  )}
+                  {priceLabel && <span>{priceLabel}</span>}
+                  {registrationLabel && <span>{registrationLabel}</span>}
+                  {grouped && <span>{group.items.length} options</span>}
+                  {passed && showAll && <span>Ended</span>}
+                </div>
+              </div>
+              {grouped ? (
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform ${
+                    expanded ? "rotate-180" : ""
+                  }`}
+                  aria-hidden
+                />
+              ) : (
+                <ChevronRight
+                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                  aria-hidden
+                />
+              )}
+            </>
+          );
+
+          return (
+            <li
+              key={group.key}
+              className="animate-fade-up"
+              style={{
+                animationDelay: `${30 + Math.min(index, 8) * 25}ms`,
+              }}
+            >
+              {grouped ? (
+                <div className={passed && showAll ? "opacity-45" : ""}>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() =>
+                      setExpandedKey((current) =>
+                        current === group.key ? null : group.key
+                      )
+                    }
+                    className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
+                  >
+                    {summary}
+                  </button>
+                  {expanded && (
+                    <ul className="border-t border-[#EFE9DF] bg-[#FCFBF8] px-3.5 py-2 sm:px-5">
+                      {group.items.map((option) => {
+                        const optionAge = formatOrganizationAgeRange(
+                          option.activity["Age Minimum"],
+                          option.activity["Age Maximum"]
+                        );
+                        const optionPrice = eventPriceLabel(option);
+                        return (
+                          <li key={`${option.activity["Activity ID"]}-${option.sessionId}`}>
+                            <Link
+                              href={`/activities/${option.activity["Activity ID"]}`}
+                              className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
+                            >
+                              <div className="min-w-0">
+                                <p className="truncate text-[13px] font-bold text-[#292336]">
+                                  {option.activity["Activity Name"]}
+                                </p>
+                                <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">
+                                  {[
+                                    optionAge !== "All ages" ? optionAge : null,
+                                    optionPrice,
+                                    allDay
+                                      ? "All day"
+                                      : formatListingStartTime(option),
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" · ")}
+                                </p>
+                              </div>
+                              <ChevronRight
+                                className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                                aria-hidden
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  href={href}
+                  className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
+                    passed && showAll ? "opacity-45" : ""
+                  }`}
+                >
+                  {summary}
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

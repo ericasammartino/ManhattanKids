@@ -1,7 +1,8 @@
 "use client";
-import { useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { FEEDBACK_FORM_URL, LIST_ACTIVITY_URL } from "@/lib/constants";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
@@ -10,10 +11,43 @@ const NAV_LINK =
   "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors hover:bg-[#FFEEAE]/60 sm:text-[13px]";
 const NAV_LINK_ACTIVE = "bg-[#FFEEAE] text-[#292336]";
 
+const MOBILE_NAV_LINK =
+  "flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-[15px] font-bold text-[#292336] transition-colors hover:bg-[#FFEEAE]/45 active:bg-[#FFEEAE]/65";
+const MOBILE_NAV_LINK_ACTIVE = "bg-[#FFEEAE] text-[#292336]";
+
 export default function Nav() {
   const pathname = usePathname();
   const router = useRouter();
+  const navRef = useRef<HTMLElement>(null);
   const [navQuery, setNavQuery] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (mobileMenuOpen) setMobileMenuOpen(false);
+  }
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [mobileMenuOpen]);
+
   const isHome = pathname === "/";
   const isCalendarActive =
     pathname === "/week" ||
@@ -36,6 +70,7 @@ export default function Nav() {
     const params = new URLSearchParams();
     if (trimmed) params.set("search", trimmed);
     params.set("searched", "1");
+    setMobileMenuOpen(false);
     router.push(`/?${params.toString()}`);
   };
 
@@ -49,6 +84,7 @@ export default function Nav() {
     ) {
       return;
     }
+    setMobileMenuOpen(false);
     if (isHome) {
       const target = document.getElementById("browse");
       if (target) {
@@ -60,127 +96,272 @@ export default function Nav() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 sketch-border-b-storybook bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2.5 sm:gap-x-4 sm:px-5 md:flex-nowrap md:px-6 md:py-3">
-        <Link
-          href="/"
-          className="inline-flex flex-shrink-0 items-center"
-          aria-label="Little City Life home"
-          onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-            if (
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey ||
-              event.button !== 0
-            ) {
-              return;
-            }
-            const hasHomeState =
-              window.location.search.length > 0 ||
-              window.location.hash.length > 0;
-            if (isHome) {
-              event.preventDefault();
-              if (hasHomeState) router.push("/");
-              window.scrollTo({ top: 0, left: 0 });
-            }
-          }}
-        >
-          {/* Plain img + static import: hashed /_next/static/media ships with build */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={brandLogo.src}
-            alt="Little City Life"
-            width={109}
-            height={85}
-            className="h-12 w-auto sm:h-14 md:h-16"
-            decoding="async"
-          />
-        </Link>
+    <>
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#292336]/25 backdrop-blur-[1px] md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden
+        />
+      )}
+      <nav
+        ref={navRef}
+        className="sticky top-0 z-50 sketch-border-b-storybook bg-background/95 backdrop-blur"
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-x-3 px-4 py-2 sm:px-5 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
+          <Link
+            href="/"
+            className="inline-flex flex-shrink-0 items-center"
+            aria-label="Little City Life home"
+            onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+              ) {
+                return;
+              }
+              setMobileMenuOpen(false);
+              const hasHomeState =
+                window.location.search.length > 0 ||
+                window.location.hash.length > 0;
+              if (isHome) {
+                event.preventDefault();
+                if (hasHomeState) router.push("/");
+                window.scrollTo({ top: 0, left: 0 });
+              }
+            }}
+          >
+            {/* Plain img + static import: hashed /_next/static/media ships with build */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={brandLogo.src}
+              alt="Little City Life"
+              width={109}
+              height={85}
+              className="h-11 w-auto sm:h-12 md:h-16"
+              decoding="async"
+            />
+          </Link>
 
-        {!isHome && (
-          <form
-            role="search"
-            aria-label="Search Little City Life"
-            onSubmit={handleSearchSubmit}
-            className="order-3 w-full md:order-2 md:mx-2 md:max-w-xs md:flex-1 lg:max-w-sm"
-          >
-            <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#292336]">
-              <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
-              <label htmlFor="nav-site-search" className="sr-only">
-                Search activities or places
-              </label>
-              <input
-                id="nav-site-search"
-                type="search"
-                value={navQuery}
-                onChange={(event) => setNavQuery(event.target.value)}
-                placeholder="Search activities, places..."
-                autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent py-1 text-[13px] text-[#292336] placeholder:text-[#292336]/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full bg-[#292336] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#3A324B]"
-              >
-                Search
-              </button>
-            </div>
-          </form>
-        )}
+          {!isHome && (
+            <form
+              role="search"
+              aria-label="Search Little City Life"
+              onSubmit={handleSearchSubmit}
+              className="hidden md:order-2 md:mx-2 md:block md:max-w-xs md:flex-1 lg:max-w-sm"
+            >
+              <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#292336]">
+                <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
+                <label htmlFor="nav-site-search" className="sr-only">
+                  Search activities or places
+                </label>
+                <input
+                  id="nav-site-search"
+                  type="search"
+                  value={navQuery}
+                  onChange={(event) => setNavQuery(event.target.value)}
+                  placeholder="Search activities, places..."
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent py-1 text-[13px] text-[#292336] placeholder:text-[#292336]/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 rounded-full bg-[#292336] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#3A324B]"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+          )}
 
-        <div className="order-2 flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1.5 sm:gap-x-4 md:order-3 md:flex-nowrap">
-          <Link
-            href="/calendar"
-            aria-current={isCalendarActive ? "page" : undefined}
-            className={`${NAV_LINK} ${isCalendarActive ? NAV_LINK_ACTIVE : ""}`}
-          >
-            Calendar
-          </Link>
-          <Link
-            href="/about"
-            aria-current={isAboutActive ? "page" : undefined}
-            className={`${NAV_LINK} ${isAboutActive ? NAV_LINK_ACTIVE : ""}`}
-          >
-            About
-          </Link>
-          <Link
-            href="/#browse"
-            onClick={handleBrowseClick}
-            aria-current={isBrowseActive ? "page" : undefined}
-            className={`${NAV_LINK} ${isBrowseActive ? NAV_LINK_ACTIVE : ""}`}
-          >
-            Browse
-          </Link>
-          <a
-            href={FEEDBACK_FORM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Share feedback (opens in a new tab)"
-            className={NAV_LINK}
-          >
-            Share feedback
-          </a>
-          {LIST_ACTIVITY_URL ? (
+          <div className="hidden md:order-3 md:flex md:min-w-0 md:flex-nowrap md:items-center md:justify-end md:gap-x-4">
+            <Link
+              href="/calendar"
+              aria-current={isCalendarActive ? "page" : undefined}
+              className={`${NAV_LINK} ${isCalendarActive ? NAV_LINK_ACTIVE : ""}`}
+            >
+              Calendar
+            </Link>
+            <Link
+              href="/about"
+              aria-current={isAboutActive ? "page" : undefined}
+              className={`${NAV_LINK} ${isAboutActive ? NAV_LINK_ACTIVE : ""}`}
+            >
+              About
+            </Link>
+            <Link
+              href="/#browse"
+              onClick={handleBrowseClick}
+              aria-current={isBrowseActive ? "page" : undefined}
+              className={`${NAV_LINK} ${isBrowseActive ? NAV_LINK_ACTIVE : ""}`}
+            >
+              Browse
+            </Link>
             <a
-              href={LIST_ACTIVITY_URL}
+              href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="List your activity (opens in a new tab)"
+              aria-label="Share feedback (opens in a new tab)"
               className={NAV_LINK}
             >
-              List your activity
+              Share feedback
             </a>
-          ) : (
-            <span
-              className={`${NAV_LINK} cursor-default opacity-70`}
-              title="Listing link coming soon"
-            >
-              List your activity
-            </span>
-          )}
+            {LIST_ACTIVITY_URL ? (
+              <a
+                href={LIST_ACTIVITY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="List your activity (opens in a new tab)"
+                className={NAV_LINK}
+              >
+                List your activity
+              </a>
+            ) : (
+              <span
+                className={`${NAV_LINK} cursor-default opacity-70`}
+                title="Listing link coming soon"
+              >
+                List your activity
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#292336] transition-colors md:hidden ${
+              mobileMenuOpen
+                ? "sketch-pill-active bg-[#FFEEAE]/70"
+                : "sketch-pill bg-[#FEFDFB] hover:bg-[#FAF7F2]"
+            }`}
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" strokeWidth={2.2} aria-hidden />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={2.2} aria-hidden />
+            )}
+          </button>
         </div>
-      </div>
-    </nav>
+
+        {mobileMenuOpen && (
+          <div
+            id="mobile-nav-menu"
+            className="absolute inset-x-0 top-full z-50 sketch-border-b-storybook border-t border-[#EAE1D4]/75 bg-[#FDFBF7] px-4 pb-5 pt-3 shadow-[0_16px_36px_rgba(41,35,54,0.12)] md:hidden"
+          >
+            {!isHome && (
+              <form
+                role="search"
+                aria-label="Search Little City Life"
+                onSubmit={handleSearchSubmit}
+                className="mb-3"
+              >
+                <div className="sketch-pill flex items-center gap-1.5 bg-[#FEFDFB] py-1 pl-3.5 pr-1 focus-within:border-[#292336]">
+                  <HandDrawnIcon name="search" className="h-[18px] w-[18px]" />
+                  <label htmlFor="nav-site-search-mobile" className="sr-only">
+                    Search activities or places
+                  </label>
+                  <input
+                    id="nav-site-search-mobile"
+                    type="search"
+                    value={navQuery}
+                    onChange={(event) => setNavQuery(event.target.value)}
+                    placeholder="Search activities, places..."
+                    autoComplete="off"
+                    className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                  />
+                  <button
+                    type="submit"
+                    className="shrink-0 rounded-full bg-[#292336] px-3.5 py-1.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#3A324B]"
+                  >
+                    Search
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="flex flex-col gap-1">
+              <Link
+                href="/calendar"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isCalendarActive ? "page" : undefined}
+                className={`${MOBILE_NAV_LINK} ${
+                  isCalendarActive ? MOBILE_NAV_LINK_ACTIVE : ""
+                }`}
+              >
+                <span>Calendar</span>
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isAboutActive ? "page" : undefined}
+                className={`${MOBILE_NAV_LINK} ${
+                  isAboutActive ? MOBILE_NAV_LINK_ACTIVE : ""
+                }`}
+              >
+                <span>About</span>
+              </Link>
+              <Link
+                href="/#browse"
+                onClick={handleBrowseClick}
+                aria-current={isBrowseActive ? "page" : undefined}
+                className={`${MOBILE_NAV_LINK} ${
+                  isBrowseActive ? MOBILE_NAV_LINK_ACTIVE : ""
+                }`}
+              >
+                <span>Browse</span>
+              </Link>
+            </div>
+
+            <div className="mt-2.5 flex flex-col gap-1.5 sketch-border-t pt-3">
+              <a
+                href={FEEDBACK_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Share feedback (opens in a new tab)"
+                className={MOBILE_NAV_LINK}
+              >
+                <span>Share feedback</span>
+                <HandDrawnIcon
+                  name="external-link"
+                  className="h-3.5 w-3.5 opacity-60"
+                />
+              </a>
+              {LIST_ACTIVITY_URL ? (
+                <a
+                  href={LIST_ACTIVITY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="List your activity (opens in a new tab)"
+                  className="sketch-pill flex items-center justify-between bg-[#FAF7F2] px-3.5 py-2.5 text-[14.5px] font-bold text-[#292336] transition-colors hover:bg-[#FFEEAE]/60"
+                >
+                  <span>List your activity</span>
+                  <HandDrawnIcon
+                    name="external-link"
+                    className="h-3.5 w-3.5 opacity-65"
+                  />
+                </a>
+              ) : (
+                <span
+                  className="sketch-pill flex cursor-default items-center justify-between bg-[#FAF7F2] px-3.5 py-2.5 text-[14.5px] font-bold text-[#292336] opacity-70"
+                  title="Listing link coming soon"
+                >
+                  <span>List your activity</span>
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+      </nav>
+    </>
   );
 }
