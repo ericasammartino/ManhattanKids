@@ -77,7 +77,6 @@ export default function FreePage() {
               headingId="free-places-mobile-heading"
               count={freePlaces.length}
               ariaLabel="Free places"
-              itemCount={freePlaces.length}
             >
               {freePlaces.map((org) => {
                 const media = resolveOrganizationSquareMedia(org);

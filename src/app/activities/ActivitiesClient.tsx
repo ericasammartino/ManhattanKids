@@ -1451,12 +1451,6 @@ export default function ActivitiesClient({
               >
                 {previewOrgs.map(renderOrgMobileCard)}
               </ul>
-              {previewOrgs.length > 1 && (
-                <div
-                  className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
-                  aria-hidden
-                />
-              )}
             </div>
             <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
               {previewOrgs.map((org) => (
@@ -1489,7 +1483,6 @@ export default function ActivitiesClient({
                 headingId="activities-places-mobile-heading"
                 count={filteredOrgs.length}
                 ariaLabel="Places"
-                itemCount={filteredOrgs.length}
               >
                 {filteredOrgs.map(renderOrgMobileCard)}
               </MobileSquareCardRail>
@@ -1536,7 +1529,6 @@ export default function ActivitiesClient({
                     headingId={`activities-cat-${group.key}`}
                     count={group.items.length}
                     ariaLabel={`${group.label} programs`}
-                    itemCount={group.items.length}
                   >
                     {group.items.map((activity) => {
                       const org = activityOrgName(activity);

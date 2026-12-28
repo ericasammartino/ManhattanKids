@@ -760,7 +760,6 @@ export default function OrganizationsDirectory({
                 headingId={`orgs-cat-${group.key}`}
                 count={group.items.length}
                 ariaLabel={`${group.label} ${pluralLabel}`}
-                itemCount={group.items.length}
               >
                 {group.items.map((org) => {
                   const media = resolveOrganizationSquareMedia(org);

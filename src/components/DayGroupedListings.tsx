@@ -66,7 +66,6 @@ export default function DayGroupedListings({
                 headingId={`day-mobile-${group.sortKey}`}
                 count={group.events.length}
                 ariaLabel={`Listings on ${heading}`}
-                itemCount={group.events.length}
               >
                 {group.events.map((item) => {
                   const passed = listingHasPassed(item, clock);
