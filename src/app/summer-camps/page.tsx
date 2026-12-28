@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import PageBackLink from "@/components/PageBackLink";
 import SummerCampsBrowser from "@/components/SummerCampsBrowser";
-import { sortActivities } from "@/lib/activity-filters";
 import { toClientActivities } from "@/lib/client-catalog";
+import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import { getEnrichedActivities } from "@/lib/data";
 import { isSummerCampActivity } from "@/lib/summer-camps";
 
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function SummerCampsPage() {
-  const camps = sortActivities(
+  const camps = shuffleForDay(
     getEnrichedActivities().filter(isSummerCampActivity),
-    "name-asc"
+    `${calendarDayKey()}:summer-camps`
   );
   const clientCamps = toClientActivities(camps);
 

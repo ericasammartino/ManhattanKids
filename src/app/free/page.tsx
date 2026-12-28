@@ -9,6 +9,7 @@ import {
 } from "@/components/MobileListingSquareCard";
 import PageBackLink from "@/components/PageBackLink";
 import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
+import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import { isListedAsFree } from "@/lib/data";
 import { toListingCards } from "@/lib/listing-card";
 import {
@@ -42,15 +43,14 @@ export default function FreePage() {
       isListedAsFree(activity) &&
       isDailyListingRegistration(activity["Registration Requirement"])
   );
-  const freePlaces = getOrganizationProfiles()
-    .filter((org) => {
+  const freePlaces = shuffleForDay(
+    getOrganizationProfiles().filter((org) => {
       const status = (org.status ?? "").toString().trim().toLowerCase();
       if (status && status !== "active") return false;
       return orgIsFree(org.admission, org.costStructure);
-    })
-    .sort((a, b) =>
-      a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true })
-    );
+    }),
+    `${calendarDayKey()}:free-places`
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">

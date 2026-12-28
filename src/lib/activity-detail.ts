@@ -793,12 +793,12 @@ function buildFacts(
   today: CalendarDay
 ): ActivityFactTile[] {
   const tiles: ActivityFactTile[] = [ageTile(activity)];
-  const when = buildWhenTile(activity, sessions, today);
-  if (when) tiles.push(when);
   const price = priceTile(activity, sessions);
   if (price) tiles.push(price);
   const signup = signupTile(activity);
   if (signup) tiles.push(signup);
+  const when = buildWhenTile(activity, sessions, today);
+  if (when) tiles.push(when);
   return tiles;
 }
 

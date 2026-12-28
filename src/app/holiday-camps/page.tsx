@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BrowseActivitiesPage from "@/components/BrowseActivitiesPage";
 import { getEnrichedActivities } from "@/lib/data";
+import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import { isHolidayCamp } from "@/lib/home-activity-sections";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 
@@ -18,12 +19,14 @@ type Props = {
 
 export default async function HolidayCampsPage({ searchParams }: Props) {
   const params = await searchParams;
-  const activities = omitPastDatedEvents(
-    getEnrichedActivities().filter((activity) => {
-      const status = (activity.Status ?? "").toString().trim().toLowerCase();
-      if (status && status !== "active") return false;
-      return isHolidayCamp(activity);
-    })
+  const activities = sortHolidayCampsByDate(
+    omitPastDatedEvents(
+      getEnrichedActivities().filter((activity) => {
+        const status = (activity.Status ?? "").toString().trim().toLowerCase();
+        if (status && status !== "active") return false;
+        return isHolidayCamp(activity);
+      })
+    )
   );
 
   return (
@@ -35,6 +38,7 @@ export default async function HolidayCampsPage({ searchParams }: Props) {
       emptyLabel="school break camps"
       resultsPath="/holiday-camps"
       searchMode="camps"
+      listOrder="date"
     />
   );
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import OrganizationsDirectory from "@/components/OrganizationsDirectory";
 import PageBackLink from "@/components/PageBackLink";
 import { ORGANIZATION_PAGES_ENABLED, REVIEWS_ENABLED } from "@/lib/feature-flags";
+import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import { getVisitablePlaces } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 
@@ -30,11 +31,9 @@ export default async function OrganizationsDirectoryPage() {
     notFound();
   }
 
-  const organizations = [...getVisitablePlaces()].sort((a, b) =>
-    a.name.localeCompare(b.name, "en", {
-      sensitivity: "base",
-      numeric: true,
-    })
+  const organizations = shuffleForDay(
+    getVisitablePlaces(),
+    `${calendarDayKey()}:places`
   );
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>

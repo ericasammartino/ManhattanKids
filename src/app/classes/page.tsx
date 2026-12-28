@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import OrganizationsDirectory from "@/components/OrganizationsDirectory";
 import PageBackLink from "@/components/PageBackLink";
 import { ORGANIZATION_PAGES_ENABLED, REVIEWS_ENABLED } from "@/lib/feature-flags";
+import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import { getClassOrganizations } from "@/lib/organization-profiles";
 import { getOrganizationReviewSummaries } from "@/lib/reviews";
 
@@ -30,11 +31,9 @@ export default async function ClassesDirectoryPage() {
     notFound();
   }
 
-  const organizations = [...getClassOrganizations()].sort((a, b) =>
-    a.name.localeCompare(b.name, "en", {
-      sensitivity: "base",
-      numeric: true,
-    })
+  const organizations = shuffleForDay(
+    getClassOrganizations(),
+    `${calendarDayKey()}:classes`
   );
   let reviewSummaries: Awaited<
     ReturnType<typeof getOrganizationReviewSummaries>

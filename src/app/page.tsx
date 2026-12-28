@@ -92,8 +92,11 @@ export default async function Home({ searchParams }: Props) {
   });
   const homeCalendarEvents = getDailyActivityListings();
   const holidayCamps = getHomeHolidayCamps();
-  const afterschoolActivities = getHomeAfterschoolActivities();
   const dayKey = calendarDayKey();
+  const afterschoolActivities = shuffleForDay(
+    getHomeAfterschoolActivities(),
+    `${dayKey}:afterschool`
+  );
   const shuffledSummerCamps = shuffleForDay(
     getHomeSummerCamps(),
     `${dayKey}:summer-camps`

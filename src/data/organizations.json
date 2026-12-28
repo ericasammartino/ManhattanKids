@@ -154,24 +154,6 @@
     "Cross Streets": "97th & West End"
   },
   {
-    "Organization ID": "ORG-0002",
-    "Organization Name": "Strycker’s Bay Neighborhood Council",
-    "Organization Type": "Afterschool Provider",
-    "Description": "Nonprofit that supports local children, families and residents through affordable afterschool programs, summer camps, youth development initiatives and community services. Its programs promote academic, social and emotional growth.",
-    "Website": "https://robhen.com/new-york/manhattan/dehostos-community-center/",
-    "Contact Email": null,
-    "Phone": null,
-    "Logo URL": null,
-    "Instagram URL": null,
-    "Status": "Active",
-    "Source URL": "https://robhen.com/new-york/manhattan/dehostos-community-center/",
-    "Last Verified": null,
-    "Notes": null,
-    "External ID": null,
-    "Address": "696 Amsterdam Ave, 93rd St",
-    "Cross Streets": "93rd & Amsterdam"
-  },
-  {
     "Organization ID": "ORG-0003",
     "Organization Name": "West Side YMCA",
     "Organization Type": "Afterschool Provider",
@@ -1060,22 +1042,6 @@
     "External ID": null,
     "Address": "606 Columbus Ave",
     "Cross Streets": "89th & Columbus"
-  },
-  {
-    "Organization ID": "ORG-0073",
-    "Organization Name": "Central Park Tutors",
-    "Organization Type": "Afterschool Provider",
-    "Description": "One-to-one academic tutoring, test prep, dyslexia (Orton-Gillingham) and executive-function support, admissions prep and homeschool support.",
-    "Website": "https://centralparktutors.com/",
-    "Contact Email": "tutors@centralparktutors.com",
-    "Phone": "917-502-9108",
-    "Logo URL": "/__cursor/assets/logos/central-park-tutors.png",
-    "Instagram URL": null,
-    "Status": "Active",
-    "Source URL": "https://centralparktutors.com/",
-    "Last Verified": null,
-    "Notes": null,
-    "External ID": null
   },
   {
     "Organization ID": "ORG-0258",
@@ -3268,37 +3234,6 @@
     "Logo URL": null
   },
   {
-    "Organization ID": "ORG-0213",
-    "Organization Name": "Paris to NYC Tutoring",
-    "Organization Type": "Nonprofit",
-    "Venue Type": "School / Education Center",
-    "Description": "French language instruction and children’s enrichment.",
-    "Location ID": "LOC-0216",
-    "Location Name": "",
-    "Address": "150 West 100th Street",
-    "Cross Streets": "100th & Amsterdam",
-    "Neighborhoood": "Upper West Side",
-    "Borough": "Manhattan",
-    "Zip Code": "",
-    "Latitude": "",
-    "Longitude": "",
-    "Setting": "Indoor",
-    "Location Notes": null,
-    "Hours of Operation": null,
-    "Hours Notes": null,
-    "Days Open": null,
-    "Hours URL": null,
-    "Amenities/Accessibility": null,
-    "Kid-Friendly Features": null,
-    "Website": null,
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
-    "Facebook URL": null,
-    "Featured Image URL": null,
-    "Logo URL": null
-  },
-  {
     "Organization ID": "ORG-0214",
     "Organization Name": "Wollman Rink",
     "Organization Type": "Business",
@@ -3327,7 +3262,7 @@
     "Instagram URL": "https://www.instagram.com/wollmanrinknyc",
     "Facebook URL": "https://www.facebook.com/WollmanRinkNYC/",
     "Featured Image URL": "https://wollmanrinknyc.com/content/uploads/2026/10/wollman-rink-snowy-night-skyline.jpg",
-    "Logo URL": "https://wollmanrinknyc.com/content/uploads/2026/10/wollman-rink-logo-white.svg"
+    "Logo URL": "/__cursor/assets/logos/nyc-parks.png"
   },
   {
     "Organization ID": "ORG-0215",

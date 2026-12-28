@@ -55,6 +55,7 @@ import {
   resolveOrganizationSquareMedia,
 } from "@/lib/activity-card-media";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
+import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
@@ -139,6 +140,8 @@ interface Props {
   hideHeading?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
+  /** School break camps stay in date order; other browse lists shuffle. */
+  listOrder?: "shuffle" | "date";
 }
 
 function listKey(values: string[]): string {
@@ -278,6 +281,7 @@ export default function ActivitiesClient({
   heroAligned = false,
   hideHeading = false,
   initialFilters,
+  listOrder = "shuffle",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -483,10 +487,14 @@ export default function ActivitiesClient({
 
   // Daily-seeded shuffle of the full list, then filter (preserves relative
   // order) so filtered results stay mixed but stable across refreshes.
+  // School break camps keep date order instead.
   const dayKey = useMemo(() => calendarDayKey(), []);
   const shuffledActivities = useMemo(
-    () => shuffleForDay(activities, dayKey),
-    [activities, dayKey]
+    () =>
+      listOrder === "date"
+        ? sortHolidayCampsByDate(activities, dayKey)
+        : shuffleForDay(activities, dayKey),
+    [activities, dayKey, listOrder]
   );
   const shuffledOrganizations = useMemo(
     () => shuffleForDay(organizations, dayKey),
