@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   HOME_SQUARE_RAIL_CARD_CLASS,
   HOME_SQUARE_RAIL_FRAME_CLASS,
@@ -62,11 +63,11 @@ export default function HomePlacesStripSection({
         </Link>
       </div>
 
-      <div className={HOME_SQUARE_RAIL_FRAME_CLASS}>
-        <ul
-          className={HOME_SQUARE_RAIL_SCROLL_CLASS}
-          aria-label={title}
-        >
+      <ListingRail
+        frameClassName={HOME_SQUARE_RAIL_FRAME_CLASS}
+        scrollerClassName={HOME_SQUARE_RAIL_SCROLL_CLASS}
+        ariaLabel={title}
+      >
           {visible.map((org) => {
             const media = resolveOrganizationSquareMedia(org);
             const category =
@@ -115,8 +116,7 @@ export default function HomePlacesStripSection({
               squareOnDesktop
             />
           </li>
-        </ul>
-      </div>
+      </ListingRail>
     </section>
   );
 }

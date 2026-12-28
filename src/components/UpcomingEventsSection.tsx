@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
@@ -295,11 +296,11 @@ export default function UpcomingEventsSection({
         </p>
       ) : (
         <>
-          <div className="relative -mx-5 mt-5 overflow-hidden md:hidden">
-            <ul
-              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-              aria-label={`Listings on ${activeDayAria}`}
-            >
+          <ListingRail
+            frameClassName="relative -mx-5 mt-5 overflow-hidden md:hidden"
+            scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+            ariaLabel={`Listings on ${activeDayAria}`}
+          >
               {visibleEvents.map((item) => {
                 const activity = item.activity;
                 const href = `/activities/${activity["Activity ID"]}`;
@@ -338,8 +339,7 @@ export default function UpcomingEventsSection({
                   </li>
                 );
               })}
-            </ul>
-          </div>
+          </ListingRail>
 
           <ul
             className="mt-5 hidden gap-3 md:grid md:grid-cols-3 lg:grid-cols-4"

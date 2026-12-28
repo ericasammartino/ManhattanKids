@@ -59,6 +59,7 @@ import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
@@ -1444,14 +1445,13 @@ export default function ActivitiesClient({
                 <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
               </Link>
             </div>
-            <div className="relative -mx-5 overflow-hidden md:hidden">
-              <ul
-                className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-                aria-label="Organizations"
-              >
-                {previewOrgs.map(renderOrgMobileCard)}
-              </ul>
-            </div>
+            <ListingRail
+              frameClassName="relative -mx-5 overflow-hidden md:hidden"
+              scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              ariaLabel="Organizations"
+            >
+              {previewOrgs.map(renderOrgMobileCard)}
+            </ListingRail>
             <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
               {previewOrgs.map((org) => (
                 <PlaceResultCard

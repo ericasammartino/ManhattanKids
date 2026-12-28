@@ -9,6 +9,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
@@ -394,11 +395,11 @@ function CalendarGroupSection({
         {title}
       </h3>
 
-      <div className="relative -mx-5 overflow-hidden md:hidden">
-        <ul
-          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-          aria-label={`${title} listings on ${dayLabel}`}
-        >
+      <ListingRail
+        frameClassName="relative -mx-5 overflow-hidden md:hidden"
+        scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+        ariaLabel={`${title} listings on ${dayLabel}`}
+      >
           {groups.map((group) => {
             const grouped = group.options.length > 1;
             const secondaryMeta = grouped
@@ -432,8 +433,7 @@ function CalendarGroupSection({
               </li>
             );
           })}
-        </ul>
-      </div>
+      </ListingRail>
 
       <ul
         className="sketch-card sketch-divide-y hidden overflow-hidden bg-white md:block"

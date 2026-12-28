@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronRight, X } from "lucide-react";
+import ListingRail from "@/components/ListingRail";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
@@ -255,14 +256,13 @@ export function MobileSquareCardRail({
         )}
       </div>
 
-      <div className="relative -mx-5 overflow-hidden">
-        <ul
-          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-          aria-label={ariaLabel ?? title}
-        >
-          {children}
-        </ul>
-      </div>
+      <ListingRail
+        frameClassName="relative -mx-5 overflow-hidden"
+        scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+        ariaLabel={ariaLabel ?? title}
+      >
+        {children}
+      </ListingRail>
     </section>
   );
 }

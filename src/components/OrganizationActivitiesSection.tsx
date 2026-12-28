@@ -6,6 +6,7 @@ import { ChevronDown, X } from "lucide-react";
 import HandDrawnIcon, {
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
@@ -1481,11 +1482,11 @@ export default function OrganizationActivitiesSection({
           </div>
         ) : (
           <>
-            <div className="relative -mx-4 overflow-hidden md:hidden">
-              <ul
-                className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-4 pb-1.5 pt-0.5 scroll-px-4 snap-x snap-proximity"
-                aria-label={`${activeTab.label} programs`}
-              >
+            <ListingRail
+              frameClassName="relative -mx-4 overflow-hidden md:hidden"
+              scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-4 pb-1.5 pt-0.5 scroll-px-4 snap-x snap-proximity"
+              ariaLabel={`${activeTab.label} programs`}
+            >
                 {filteredCards.map((card) => {
                   if (card.kind === "camp-group") {
                     const activity = card.group.activities[0]!;
@@ -1569,8 +1570,7 @@ export default function OrganizationActivitiesSection({
                     </li>
                   );
                 })}
-              </ul>
-            </div>
+            </ListingRail>
 
             <div className="hidden gap-3.5 md:grid md:grid-cols-2">
               {filteredCards.map((card) =>
