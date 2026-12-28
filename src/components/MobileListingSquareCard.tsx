@@ -1,0 +1,231 @@
+"use client";
+
+import { useEffect } from "react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { ChevronRight, X } from "lucide-react";
+import OrgLogoMark from "@/components/OrgLogoMark";
+import SafeFillImage from "@/components/SafeFillImage";
+import { getCategoryPillStyle } from "@/lib/taxonomy";
+
+export interface MobileSquareCardProps {
+  title: string;
+  href: string;
+  category: string | null;
+  imageSrc: string | null;
+  imageFit: "cover" | "contain";
+  imageAlt: string;
+  textFallback: string | null;
+  timeLabel: string;
+  secondaryMeta: string | null;
+  grouped?: boolean;
+  expanded?: boolean;
+  onOpenGroup?: () => void;
+  dimmed?: boolean;
+  sizes?: string;
+}
+
+export function MobileListingSquareCard({
+  title,
+  href,
+  category,
+  imageSrc,
+  imageFit,
+  imageAlt,
+  textFallback,
+  timeLabel,
+  secondaryMeta,
+  grouped = false,
+  expanded = false,
+  onOpenGroup,
+  dimmed = false,
+  sizes = "(max-width: 767px) 46vw, 180px",
+}: MobileSquareCardProps) {
+  const categoryPillStyle = getCategoryPillStyle(category);
+  const hasTime = Boolean(timeLabel && timeLabel !== "—");
+
+  const cardInner = (
+    <>
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#F3ECE0]">
+        {imageSrc && imageFit === "cover" ? (
+          <SafeFillImage
+            src={imageSrc}
+            alt={imageAlt}
+            className="object-cover"
+            sizes={sizes}
+          />
+        ) : (
+          <div
+            className={`flex h-full items-center justify-center px-3 ${
+              category ? "pb-2 pt-7" : "py-3"
+            }`}
+          >
+            <OrgLogoMark
+              src={imageSrc}
+              alt={imageAlt}
+              textFallback={textFallback}
+              isLogo={imageFit === "contain"}
+              className="max-h-full max-w-full object-contain"
+              textClassName="text-[12px]"
+            />
+          </div>
+        )}
+        {category && (
+          <span
+            className="absolute left-2 top-2 z-[2] inline-flex max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)]"
+            style={{
+              backgroundColor: categoryPillStyle.background,
+              color: categoryPillStyle.color,
+            }}
+          >
+            {category}
+          </span>
+        )}
+      </div>
+      <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2">
+        <h4 className="line-clamp-2 text-[12.5px] font-extrabold leading-[1.22] text-[#292336]">
+          {title}
+        </h4>
+        {(hasTime || secondaryMeta) && (
+          <p className="mt-1 truncate text-[11px] font-semibold text-[#6B6578]">
+            {hasTime && (
+              <span className="font-bold tabular-nums text-[#292336]">
+                {timeLabel}
+              </span>
+            )}
+            {hasTime && secondaryMeta ? " · " : ""}
+            {secondaryMeta}
+          </p>
+        )}
+      </div>
+    </>
+  );
+
+  const sharedClass = `sketch-card sketch-card-hover flex aspect-square h-full w-full flex-col overflow-hidden bg-white text-left transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)] ${
+    dimmed ? "opacity-45" : ""
+  }`;
+
+  if (grouped && onOpenGroup) {
+    return (
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={expanded}
+        onClick={onOpenGroup}
+        className={sharedClass}
+      >
+        {cardInner}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={href} className={sharedClass}>
+      {cardInner}
+    </Link>
+  );
+}
+
+export interface MobileGroupOptionItem {
+  id: string;
+  href: string;
+  name: string;
+  meta: string;
+}
+
+export function MobileGroupOptionsSheet({
+  open,
+  title,
+  subtitle,
+  options,
+  onClose,
+}: {
+  open: boolean;
+  title: string;
+  subtitle: string | null;
+  options: MobileGroupOptionItem[];
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[70] flex flex-col justify-end md:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} options`}
+    >
+      <div
+        className="animate-sheet-backdrop absolute inset-0 bg-[#292336]/45 backdrop-blur-[1.5px]"
+        onClick={onClose}
+        aria-hidden
+      />
+      <div className="animate-sheet-up relative flex max-h-[80dvh] w-full flex-col rounded-t-[28px] bg-[#FAF7F2] shadow-[0_-12px_40px_rgba(41,35,54,0.2)]">
+        <div className="flex justify-center pb-1 pt-3">
+          <div className="h-1 w-10 rounded-full bg-[#D8D0C4]" aria-hidden />
+        </div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#EAE1D4]/80 px-5 pb-3.5 pt-1">
+          <div className="min-w-0">
+            <h3 className="font-heading text-[18px] font-extrabold leading-snug tracking-tight text-[#292336]">
+              {title}
+            </h3>
+            {subtitle && (
+              <p className="mt-0.5 truncate text-[12.5px] font-semibold text-[#6B6578]">
+                {subtitle}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close options"
+            className="-mr-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#EFEAE0] hover:text-[#292336]"
+          >
+            <X className="h-5 w-5" strokeWidth={2.25} />
+          </button>
+        </div>
+        <ul className="flex-1 divide-y divide-[#EFE9DF] overflow-y-auto overscroll-contain px-4 py-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          {options.map((option) => (
+            <li key={option.id}>
+              <Link
+                href={option.href}
+                onClick={onClose}
+                className="flex items-center justify-between gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-white"
+              >
+                <div className="min-w-0">
+                  <p className="text-[14px] font-bold leading-snug text-[#292336]">
+                    {option.name}
+                  </p>
+                  {option.meta && (
+                    <p className="mt-0.5 text-[12px] font-semibold text-[#6B6578]">
+                      {option.meta}
+                    </p>
+                  )}
+                </div>
+                <ChevronRight
+                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                  aria-hidden
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>,
+    document.body
+  );
+}

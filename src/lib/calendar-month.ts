@@ -1,4 +1,8 @@
 import { logoForOrganization } from "@/data/org-logos";
+import {
+  displayPrimaryCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
 import { formatListingStartTime } from "@/lib/listing-clock";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { normalizeRegistrationLabel } from "@/lib/registration";
@@ -35,6 +39,10 @@ export interface CalendarGroupSummary {
   orgLabel: string | null;
   crossStreets: string | null;
   logoSrc: string | null;
+  category: string | null;
+  imageSrc: string | null;
+  imageFit: "cover" | "contain";
+  imageAlt: string;
   ageLabel: string | null;
   priceLabel: string | null;
   registrationLabel: string | null;
@@ -88,6 +96,8 @@ function serializeGroup(
   const logoSrc =
     safeImageUrl(activity.organization?.["Logo URL"]) ??
     safeImageUrl(logoForOrganization(orgLabel));
+  const category = displayPrimaryCategory(activity["Primary Category"]);
+  const media = resolveActivitySquareMedia(activity, orgLabel);
   const bounds = weekGroupTimeBounds(group);
   const rawAge = grouped
     ? weekGroupAgeLabel(group)
@@ -111,6 +121,10 @@ function serializeGroup(
     orgLabel,
     crossStreets,
     logoSrc,
+    category,
+    imageSrc: media.src,
+    imageFit: media.fit,
+    imageAlt: media.alt,
     ageLabel: rawAge === "All ages" ? null : rawAge,
     priceLabel,
     registrationLabel,

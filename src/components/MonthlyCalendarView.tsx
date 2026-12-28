@@ -9,6 +9,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import {
+  MobileGroupOptionsSheet,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import type {
   CalendarGroupSummary,
@@ -69,10 +73,12 @@ export default function MonthlyCalendarView({
   const [loadingMonthKey, setLoadingMonthKey] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const [mobileSheetKey, setMobileSheetKey] = useState<string | null>(null);
 
   const selectDay = useCallback((sortKey: number) => {
     setSelectedSortKey(sortKey);
     setExpandedKey(null);
+    setMobileSheetKey(null);
   }, []);
 
   useEffect(() => {
@@ -160,6 +166,15 @@ export default function MonthlyCalendarView({
   const activeDayHeading = formatFullDayHeading(selectedSortKey);
   const isTodaySelected = selectedSortKey === todaySortKey;
   const isLoading = loadingMonthKey !== null;
+
+  const activeMobileSheetGroup = useMemo(() => {
+    if (!activeDay || !mobileSheetKey) return null;
+    return (
+      activeDay.timed.find((group) => group.key === mobileSheetKey) ??
+      activeDay.allDay.find((group) => group.key === mobileSheetKey) ??
+      null
+    );
+  }, [activeDay, mobileSheetKey]);
 
   return (
     <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
@@ -303,6 +318,8 @@ export default function MonthlyCalendarView({
                 dayLabel={activeDayHeading}
                 expandedKey={expandedKey}
                 setExpandedKey={setExpandedKey}
+                mobileSheetKey={mobileSheetKey}
+                setMobileSheetKey={setMobileSheetKey}
               />
             )}
             {activeDay.allDay.length > 0 && (
@@ -313,11 +330,34 @@ export default function MonthlyCalendarView({
                 dayLabel={activeDayHeading}
                 expandedKey={expandedKey}
                 setExpandedKey={setExpandedKey}
+                mobileSheetKey={mobileSheetKey}
+                setMobileSheetKey={setMobileSheetKey}
               />
             )}
           </div>
         )}
       </div>
+
+      {activeMobileSheetGroup && (
+        <MobileGroupOptionsSheet
+          open
+          title={activeMobileSheetGroup.title}
+          subtitle={
+            [activeMobileSheetGroup.timeLabel, activeMobileSheetGroup.orgLabel]
+              .filter(Boolean)
+              .join(" · ") || null
+          }
+          options={activeMobileSheetGroup.options.map((option) => ({
+            id: option.id,
+            href: option.href,
+            name: option.name,
+            meta: [option.ageLabel, option.priceLabel, option.timeLabel]
+              .filter(Boolean)
+              .join(" · "),
+          }))}
+          onClose={() => setMobileSheetKey(null)}
+        />
+      )}
     </div>
   );
 }
@@ -329,6 +369,8 @@ function CalendarGroupSection({
   dayLabel,
   expandedKey,
   setExpandedKey,
+  mobileSheetKey,
+  setMobileSheetKey,
 }: {
   title: string;
   headingId: string;
@@ -338,6 +380,8 @@ function CalendarGroupSection({
   setExpandedKey: (
     value: string | null | ((current: string | null) => string | null)
   ) => void;
+  mobileSheetKey: string | null;
+  setMobileSheetKey: (value: string | null) => void;
 }) {
   return (
     <section aria-labelledby={headingId}>
@@ -347,8 +391,54 @@ function CalendarGroupSection({
       >
         {title}
       </h3>
+
+      <div className="relative -mx-5 overflow-hidden md:hidden">
+        <ul
+          className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+          aria-label={`${title} listings on ${dayLabel}`}
+        >
+          {groups.map((group) => {
+            const grouped = group.options.length > 1;
+            const secondaryMeta = grouped
+              ? `${group.options.length} options`
+              : group.ageLabel || group.priceLabel || group.orgLabel;
+
+            return (
+              <li
+                key={group.key}
+                className="w-[154px] shrink-0 snap-start"
+              >
+                <MobileListingSquareCard
+                  title={group.title}
+                  href={group.href}
+                  category={group.category}
+                  imageSrc={group.imageSrc}
+                  imageFit={group.imageFit}
+                  imageAlt={group.imageAlt}
+                  textFallback={group.orgLabel}
+                  timeLabel={group.timeLabel}
+                  secondaryMeta={secondaryMeta}
+                  grouped={grouped}
+                  expanded={mobileSheetKey === group.key}
+                  onOpenGroup={
+                    grouped ? () => setMobileSheetKey(group.key) : undefined
+                  }
+                  sizes="154px"
+                />
+              </li>
+            );
+          })}
+        </ul>
+        {groups.length > 2 && (
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+            aria-hidden
+          />
+        )}
+      </div>
+
       <ul
-        className="sketch-card sketch-divide-y overflow-hidden bg-white"
+        className="sketch-card sketch-divide-y hidden overflow-hidden bg-white md:block"
         aria-label={`${title} listings on ${dayLabel}`}
       >
         {groups.map((group) => {

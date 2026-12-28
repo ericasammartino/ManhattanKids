@@ -219,6 +219,7 @@ export default async function Home({ searchParams }: Props) {
                 previewCount={6}
                 hidePast
                 calendarLinkHref="/calendar"
+                mobileSquareCards
               />
             </div>
           )}
