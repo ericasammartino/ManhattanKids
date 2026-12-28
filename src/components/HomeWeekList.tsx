@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import ListingRail from "@/components/ListingRail";
 import {
   HOME_SQUARE_RAIL_CARD_CLASS,
   HOME_SQUARE_RAIL_IMAGE_SIZES,
@@ -611,31 +612,28 @@ function WeekGroupSection({
 
       {mobileSquareCards &&
         (isRail ? (
-          <div
-            className={`relative -mx-5 overflow-hidden ${
+          <ListingRail
+            frameClassName={`relative -mx-5 overflow-hidden ${
               desktopSquareCards ? "md:mx-0" : "md:hidden"
             }`}
+            scrollerClassName={
+              desktopSquareCards
+                ? HOME_SQUARE_RAIL_SCROLL_CLASS
+                : "no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+            }
+            ariaLabel={`${title} listings on ${activeDayAria}`}
           >
-            <ul
-              className={
-                desktopSquareCards
-                  ? HOME_SQUARE_RAIL_SCROLL_CLASS
-                  : "no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-              }
-              aria-label={`${title} listings on ${activeDayAria}`}
-            >
-              {squareItems}
-              {!showAll && (
-                <li className={squareSeeAllClass}>
-                  <MobileRailSeeAllCard
-                    href={seeAllHref}
-                    label={seeAllLabel}
-                    squareOnDesktop={desktopSquareCards}
-                  />
-                </li>
-              )}
-            </ul>
-          </div>
+            {squareItems}
+            {!showAll && (
+              <li className={squareSeeAllClass}>
+                <MobileRailSeeAllCard
+                  href={seeAllHref}
+                  label={seeAllLabel}
+                  squareOnDesktop={desktopSquareCards}
+                />
+              </li>
+            )}
+          </ListingRail>
         ) : (
           <ul
             className="grid grid-cols-2 gap-2 md:hidden"
