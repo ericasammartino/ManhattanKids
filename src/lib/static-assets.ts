@@ -10,7 +10,8 @@ import { safeImageUrl } from "@/lib/url";
  * as JS chunks — unlike post-build copies into `lcl-public/` (#103) which the
  * Cursor publish host does not ship.
  *
- * Unknown local paths fall back to the original `/…` public URL.
+ * Unknown local paths, including app-storage files under `/__cursor/assets/`,
+ * fall back to the original `/…` public URL.
  */
 export function resolveBundledImageSrc(
   raw: string | null | undefined

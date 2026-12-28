@@ -37,8 +37,12 @@ yarn-error.log*
 # vercel
 .vercel
 
-# exported master workbook (regenerate with `npm run export-master`)
-data/master-database.xlsx
+# archival source spreadsheets (the live site reads src/data/*.json)
+data/*.csv
+data/*.xlsx
+
+# published app media, uploaded to app storage outside the 50 MB pack
+public/__cursor/assets/
 
 # typescript
 *.tsbuildinfo
