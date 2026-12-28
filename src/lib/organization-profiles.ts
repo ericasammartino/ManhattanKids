@@ -5,7 +5,6 @@ import {
   isAfterschoolProgram,
   normalizeSearchText,
 } from "@/lib/data";
-import { normalizeRegistrationLabel } from "@/lib/registration";
 import { DAYS_OF_WEEK, formatDayRange } from "@/lib/taxonomy";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
@@ -59,6 +58,10 @@ export interface OrganizationProfile {
   sourceUrls: string[];
   lastVerified: string | null;
   notes: string | null;
+  /** From the organization sheet: YES in Show in Drop-In. */
+  showInPlaces: boolean;
+  /** From the organization sheet: YES in Show in Classes. */
+  showInClasses: boolean;
 }
 
 const PROFILES: OrganizationProfile[] = (
@@ -74,158 +77,20 @@ const PROFILES: OrganizationProfile[] = (
   sourceUrls: profile.sourceUrls
     .map((url) => safeExternalUrl(url))
     .filter((url): url is string => Boolean(url)),
+  showInPlaces: profile.showInPlaces === true,
+  showInClasses: profile.showInClasses === true,
 }));
 
 export function getOrganizationProfiles(): OrganizationProfile[] {
   return PROFILES;
 }
 
-const VISIT_VENUE_TYPES = new Set([
-  "playground",
-  "park",
-  "museum",
-  "library",
-  "indoor play center",
-  "garden / nature center",
-  "historic / landmark site",
-  "cultural center",
-  "restaurant / café",
-  "restaurant / cafe",
-  "toy / game store",
-  "bookstore",
-  "movie theater",
-  "recreation center",
-  "pool / aquatic center",
-  "performance venue",
-  "theater",
-  "community center",
-]);
-
-const VISIT_ACTIVITY_TYPES = new Set([
-  "drop-in class",
-  "drop in class",
-  "drop-in",
-  "event",
-  "events",
-  "exhibit",
-  "facility rental",
-  "movie screening",
-  "ongoing attraction",
-  "open play",
-  "performance",
-  "tour",
-  "workshop",
-]);
-
-const ADVANCE_CLASS_ACTIVITY_TYPES = new Set([
-  "weekly class",
-  "class",
-  "classes",
-  "private lesson",
-  "private lessons",
-  "preschool program",
-  "afterschool program",
-  "afterschool",
-  "team / league",
-]);
-
-function splitProfileTags(value: string | string[] | null | undefined): string[] {
-  if (!value) return [];
-  const parts = Array.isArray(value) ? value : [value];
-  return parts
-    .flatMap((part) => String(part).split(","))
-    .map((part) => part.trim())
-    .filter(Boolean);
-}
-
-let cachedDropInActivitySlugs: Set<string> | null = null;
-let cachedClassOrganizationSlugs: Set<string> | null = null;
-
-function orgSlugsWithDropInActivities(): Set<string> {
-  if (cachedDropInActivitySlugs) return cachedDropInActivitySlugs;
-  const slugs = new Set<string>();
-  for (const activity of omitPastDatedEvents(getEnrichedActivities())) {
-    const status = (activity.Status ?? "").trim().toLowerCase();
-    if (status && status !== "active") continue;
-    const types = splitProfileTags(activity["Activity Type"]).map((item) =>
-      item.toLowerCase()
-    );
-    const reg = normalizeRegistrationLabel(activity["Registration Requirement"]);
-    const hasDropInOption =
-      types.some((type) => VISIT_ACTIVITY_TYPES.has(type)) ||
-      reg === "No Registration Required" ||
-      reg === "Drop-in Optional";
-    if (!hasDropInOption) continue;
-    const matched = getOrganizationProfileForActivity(activity);
-    if (matched) slugs.add(matched.slug);
-  }
-  cachedDropInActivitySlugs = slugs;
-  return slugs;
-}
-
-function getClassOrganizationSlugSet(): Set<string> {
-  if (cachedClassOrganizationSlugs) return cachedClassOrganizationSlugs;
-  const slugs = new Set<string>();
-
-  for (const profile of PROFILES) {
-    const status = (profile.status ?? "").toString().trim().toLowerCase();
-    if (status && status !== "active") continue;
-
-    const linked = getLinkedActivitiesForOrganization(profile);
-    const linkedActivities = [...linked.programs, ...linked.afterschool];
-
-    if (linkedActivities.length > 0) {
-      const hasAdvanceClass = linkedActivities.some((activity) => {
-        const types = splitProfileTags(activity["Activity Type"]).map((item) =>
-          item.toLowerCase()
-        );
-        if (!types.some((type) => ADVANCE_CLASS_ACTIVITY_TYPES.has(type))) {
-          return false;
-        }
-        const reg = normalizeRegistrationLabel(
-          activity["Registration Requirement"]
-        );
-        return (
-          reg !== "No Registration Required" && reg !== "Drop-in Optional"
-        );
-      });
-      if (hasAdvanceClass) slugs.add(profile.slug);
-    } else {
-      const types = splitProfileTags(profile.activityTypes).map((item) =>
-        item.toLowerCase()
-      );
-      if (types.some((type) => ADVANCE_CLASS_ACTIVITY_TYPES.has(type))) {
-        slugs.add(profile.slug);
-      }
-    }
-  }
-
-  cachedClassOrganizationSlugs = slugs;
-  return slugs;
-}
-
 /**
- * Places families can visit or drop in at — every active organization that
- * isn't exclusively for weekly/enrollment classes.
+ * Places families can visit or drop in at. The organization sheet marks these
+ * with YES in Show in Drop-In, including Needs Review rows.
  */
 export function isVisitablePlace(profile: OrganizationProfile): boolean {
-  const status = (profile.status ?? "").toString().trim().toLowerCase();
-  if (status && status !== "active") return false;
-
-  const venues = splitProfileTags(profile.venueType).map((item) =>
-    item.toLowerCase()
-  );
-  if (venues.some((venue) => VISIT_VENUE_TYPES.has(venue))) return true;
-
-  const types = splitProfileTags(profile.activityTypes).map((item) =>
-    item.toLowerCase()
-  );
-  if (types.some((type) => VISIT_ACTIVITY_TYPES.has(type))) return true;
-
-  const cost = (profile.costStructure ?? "").toLowerCase();
-  if (/\bvisit\b/.test(cost)) return true;
-
-  return orgSlugsWithDropInActivities().has(profile.slug);
+  return profile.showInPlaces === true;
 }
 
 export function getVisitablePlaces(): OrganizationProfile[] {
@@ -238,7 +103,7 @@ export function getVisitablePlaces(): OrganizationProfile[] {
  * organization offers both drop-in play/visits and advance-registration classes.
  */
 export function isClassOrganization(profile: OrganizationProfile): boolean {
-  return getClassOrganizationSlugSet().has(profile.slug);
+  return profile.showInClasses === true;
 }
 
 export function getClassOrganizations(): OrganizationProfile[] {
