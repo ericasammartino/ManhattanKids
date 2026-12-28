@@ -1381,17 +1381,6 @@ export default function ActivitiesClient({
       </form>
       )}
 
-      <div className="sketch-pill mb-3.5 flex items-start gap-2 bg-[#FAF7F2] px-3 py-2 text-[12px] leading-snug text-[#6B6578] sm:mb-4 sm:inline-flex sm:items-center sm:px-3.5 sm:py-1.5 sm:text-[12.5px]">
-        <HandDrawnIcon
-          name="question"
-          className="mt-0.5 h-4 w-4 flex-shrink-0 sm:mt-0"
-        />
-        <p>
-          Details may change. Always check the program’s website for the latest
-          info.
-        </p>
-      </div>
-
       {(() => {
         const renderOrgMobileCard = (org: OrganizationProfile) => {
           const media = resolveOrganizationSquareMedia(org);

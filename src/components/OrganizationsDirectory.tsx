@@ -15,6 +15,10 @@ import {
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
+import {
+  MobileMoreFiltersButton,
+  MobileMoreFiltersSheet,
+} from "@/components/MobileMoreFiltersSheet";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
@@ -90,6 +94,7 @@ export default function OrganizationsDirectory({
   const baseId = useId();
   const rootRef = useRef<HTMLElement>(null);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [ages, setAges] = useState<number[]>([]);
@@ -166,11 +171,21 @@ export default function OrganizationsDirectory({
 
   function clearFilters() {
     setOpenMenu(null);
+    setMobileMoreOpen(false);
     setSearch("");
     setSubmittedSearch("");
     setAges([]);
     setDays([]);
     setStartTimes([]);
+    setLocationBands([]);
+    setCategories([]);
+    setPrices([]);
+  }
+
+  const mobileMoreCount =
+    locationBands.length + categories.length + prices.length;
+
+  function clearMobileMoreFilters() {
     setLocationBands([]);
     setCategories([]);
     setPrices([]);
@@ -215,9 +230,9 @@ export default function OrganizationsDirectory({
 
   return (
     <div>
-      <section ref={rootRef} aria-label={searchAriaLabel} className="mt-6">
+      <section ref={rootRef} aria-label={searchAriaLabel} className="mt-5">
         <form
-          className="sketch-card-storybook bg-[#FBF8F3] p-3 sm:p-4"
+          className="sketch-card-storybook home-search-mobile-bare bg-transparent p-0 md:bg-[#FBF8F3] md:p-4"
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
@@ -228,7 +243,7 @@ export default function OrganizationsDirectory({
           <label className="sr-only" htmlFor={`${baseId}-search`}>
             {searchAriaLabel}
           </label>
-          <div className="sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-3.5 pr-1.5 focus-within:ring-2 focus-within:ring-[#FFEEAE] sm:gap-2 sm:pl-4">
+          <div className="sketch-pill flex flex-row items-center gap-1.5 bg-[#FEFDFB] py-1.5 pl-4 pr-1.5 shadow-[0_2px_10px_rgba(41,35,54,0.05)] focus-within:ring-2 focus-within:ring-[#FFEEAE] md:gap-2 md:shadow-none">
             <div className="flex min-w-0 flex-1 items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -242,7 +257,7 @@ export default function OrganizationsDirectory({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/65 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                className="min-w-0 flex-1 bg-transparent py-1.5 text-[14px] text-[#292336] placeholder:text-[#292336]/60 focus:outline-none sm:py-2 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
                 autoComplete="off"
               />
             </div>
@@ -254,7 +269,7 @@ export default function OrganizationsDirectory({
                   setSearch("");
                   setSubmittedSearch("");
                 }}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] sm:h-10 sm:w-10"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -267,9 +282,9 @@ export default function OrganizationsDirectory({
               <button
                 type="submit"
                 aria-label="Search"
-                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] sm:h-auto sm:w-auto sm:gap-2 sm:px-4 sm:py-2"
+                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
               >
-                <span className="sr-only sm:not-sr-only">Search</span>
+                <span className="sr-only md:not-sr-only">Search</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/icons/hero-search-arrow.png"
@@ -280,12 +295,13 @@ export default function OrganizationsDirectory({
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="relative mt-3 flex flex-wrap items-center gap-1.5 md:gap-2">
             <FilterChip
               id={`${baseId}-age`}
               label={ageLabel}
               open={openMenu === "age"}
               active={ages.length > 0}
+              fullWidthOnMobile
               onClick={() => toggleMenu("age")}
             >
               <MenuButton onClick={() => setAges([])}>All ages</MenuButton>
@@ -318,6 +334,7 @@ export default function OrganizationsDirectory({
               label={dayLabel}
               open={openMenu === "day"}
               active={days.length > 0}
+              fullWidthOnMobile
               onClick={() => toggleMenu("day")}
             >
               <MenuButton onClick={() => setDays([])}>Any day</MenuButton>
@@ -348,6 +365,7 @@ export default function OrganizationsDirectory({
               label={timeLabel}
               open={openMenu === "time"}
               active={startTimes.length > 0}
+              fullWidthOnMobile
               onClick={() => toggleMenu("time")}
               menuAlign="end"
             >
@@ -379,83 +397,221 @@ export default function OrganizationsDirectory({
               })}
             </FilterChip>
 
-            <FilterChip
-              id={`${baseId}-where`}
-              label={whereLabel}
-              open={openMenu === "where"}
-              active={locationBands.length > 0}
-              onClick={() => toggleMenu("where")}
-            >
-              <MenuButton onClick={() => setLocationBands([])}>
+            <div className="hidden md:contents">
+              <FilterChip
+                id={`${baseId}-where`}
+                label={whereLabel}
+                open={openMenu === "where"}
+                active={locationBands.length > 0}
+                onClick={() => toggleMenu("where")}
+              >
+                <MenuButton onClick={() => setLocationBands([])}>
+                  Entire UWS
+                </MenuButton>
+                <div className="flex flex-wrap gap-1.5 p-1">
+                  {LOCATION_BANDS.map((band) => {
+                    const active = locationBands.includes(band.id);
+                    return (
+                      <ChoicePill
+                        key={band.id}
+                        active={active}
+                        onClick={() =>
+                          setLocationBands((prev) =>
+                            active
+                              ? prev.filter((item) => item !== band.id)
+                              : [...prev, band.id]
+                          )
+                        }
+                      >
+                        {band.label}
+                      </ChoicePill>
+                    );
+                  })}
+                </div>
+              </FilterChip>
+
+              <FilterChip
+                id={`${baseId}-interest`}
+                label={interestLabel}
+                open={openMenu === "interest"}
+                active={categories.length > 0}
+                onClick={() => toggleMenu("interest")}
+              >
+                <MenuButton onClick={() => setCategories([])}>
+                  Any interest
+                </MenuButton>
+                <div className="flex flex-wrap gap-1.5 p-1">
+                  {interestOptions.map((category) => {
+                    const active = categories.includes(category);
+                    return (
+                      <ChoicePill
+                        key={category}
+                        active={active}
+                        onClick={() =>
+                          setCategories((prev) =>
+                            active
+                              ? prev.filter((item) => item !== category)
+                              : [...prev, category]
+                          )
+                        }
+                      >
+                        {category}
+                      </ChoicePill>
+                    );
+                  })}
+                </div>
+              </FilterChip>
+
+              <FilterChip
+                id={`${baseId}-price`}
+                label={priceLabel}
+                open={openMenu === "price"}
+                active={prices.length > 0}
+                onClick={() => toggleMenu("price")}
+                menuAlign="end"
+              >
+                <MenuButton onClick={() => setPrices([])}>Any price</MenuButton>
+                {PRICE_OPTIONS.map((option) => {
+                  const active = prices.includes(option.id);
+                  return (
+                    <MenuButton
+                      key={option.id}
+                      active={active}
+                      onClick={() =>
+                        setPrices((prev) =>
+                          active
+                            ? prev.filter((id) => id !== option.id)
+                            : [...prev, option.id as PriceBucket]
+                        )
+                      }
+                    >
+                      {option.label}
+                    </MenuButton>
+                  );
+                })}
+              </FilterChip>
+            </div>
+
+            <MobileMoreFiltersButton
+              count={mobileMoreCount}
+              open={mobileMoreOpen}
+              onClick={() => {
+                setOpenMenu(null);
+                setMobileMoreOpen(true);
+              }}
+            />
+
+            {hasFilters ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#292336]/45 md:px-3.5 md:py-2 md:text-[13px]"
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+        </form>
+
+        <MobileMoreFiltersSheet
+          open={mobileMoreOpen}
+          titleId={`${baseId}-mobile-more-title`}
+          activeCount={mobileMoreCount}
+          onClose={() => setMobileMoreOpen(false)}
+          onClear={clearMobileMoreFilters}
+        >
+          <section aria-label="Where">
+            <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+              Where (UWS)
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              <ChoicePill
+                surface="sheet"
+                active={locationBands.length === 0}
+                onClick={() => setLocationBands([])}
+              >
                 Entire UWS
-              </MenuButton>
-              <div className="flex flex-wrap gap-1.5 p-1">
-                {LOCATION_BANDS.map((band) => {
-                  const active = locationBands.includes(band.id);
-                  return (
-                    <ChoicePill
-                      key={band.id}
-                      active={active}
-                      onClick={() =>
-                        setLocationBands((prev) =>
-                          active
-                            ? prev.filter((item) => item !== band.id)
-                            : [...prev, band.id]
-                        )
-                      }
-                    >
-                      {band.label}
-                    </ChoicePill>
-                  );
-                })}
-              </div>
-            </FilterChip>
+              </ChoicePill>
+              {LOCATION_BANDS.map((band) => {
+                const active = locationBands.includes(band.id);
+                return (
+                  <ChoicePill
+                    key={band.id}
+                    surface="sheet"
+                    active={active}
+                    onClick={() =>
+                      setLocationBands((prev) =>
+                        active
+                          ? prev.filter((item) => item !== band.id)
+                          : [...prev, band.id]
+                      )
+                    }
+                  >
+                    {band.label}
+                  </ChoicePill>
+                );
+              })}
+            </div>
+          </section>
 
-            <FilterChip
-              id={`${baseId}-interest`}
-              label={interestLabel}
-              open={openMenu === "interest"}
-              active={categories.length > 0}
-              onClick={() => toggleMenu("interest")}
-            >
-              <MenuButton onClick={() => setCategories([])}>
+          <section
+            className="border-t border-[#EAE1D4]/70 pt-4"
+            aria-label="Interest"
+          >
+            <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+              Interest
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              <ChoicePill
+                surface="sheet"
+                active={categories.length === 0}
+                onClick={() => setCategories([])}
+              >
                 Any interest
-              </MenuButton>
-              <div className="flex flex-wrap gap-1.5 p-1">
-                {interestOptions.map((category) => {
-                  const active = categories.includes(category);
-                  return (
-                    <ChoicePill
-                      key={category}
-                      active={active}
-                      onClick={() =>
-                        setCategories((prev) =>
-                          active
-                            ? prev.filter((item) => item !== category)
-                            : [...prev, category]
-                        )
-                      }
-                    >
-                      {category}
-                    </ChoicePill>
-                  );
-                })}
-              </div>
-            </FilterChip>
+              </ChoicePill>
+              {interestOptions.map((category) => {
+                const active = categories.includes(category);
+                return (
+                  <ChoicePill
+                    key={category}
+                    surface="sheet"
+                    active={active}
+                    onClick={() =>
+                      setCategories((prev) =>
+                        active
+                          ? prev.filter((item) => item !== category)
+                          : [...prev, category]
+                      )
+                    }
+                  >
+                    {category}
+                  </ChoicePill>
+                );
+              })}
+            </div>
+          </section>
 
-            <FilterChip
-              id={`${baseId}-price`}
-              label={priceLabel}
-              open={openMenu === "price"}
-              active={prices.length > 0}
-              onClick={() => toggleMenu("price")}
-            >
-              <MenuButton onClick={() => setPrices([])}>Any price</MenuButton>
+          <section
+            className="border-t border-[#EAE1D4]/70 pt-4"
+            aria-label="Price"
+          >
+            <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+              Price
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              <ChoicePill
+                surface="sheet"
+                active={prices.length === 0}
+                onClick={() => setPrices([])}
+              >
+                Any price
+              </ChoicePill>
               {PRICE_OPTIONS.map((option) => {
                 const active = prices.includes(option.id);
                 return (
-                  <MenuButton
+                  <ChoicePill
                     key={option.id}
+                    surface="sheet"
                     active={active}
                     onClick={() =>
                       setPrices((prev) =>
@@ -466,22 +622,12 @@ export default function OrganizationsDirectory({
                     }
                   >
                     {option.label}
-                  </MenuButton>
+                  </ChoicePill>
                 );
               })}
-            </FilterChip>
-
-            {hasFilters ? (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3.5 py-2 text-[13px] font-bold text-[#292336] hover:border-[#292336]/45"
-              >
-                Clear filters
-              </button>
-            ) : null}
-          </div>
-        </form>
+            </div>
+          </section>
+        </MobileMoreFiltersSheet>
       </section>
 
       <p className="mt-5 text-[13px] font-semibold text-[#6B6578]">
@@ -760,6 +906,7 @@ function FilterChip({
   active,
   onClick,
   menuAlign = "start",
+  fullWidthOnMobile = false,
   children,
 }: {
   id: string;
@@ -768,18 +915,21 @@ function FilterChip({
   active: boolean;
   onClick: () => void;
   menuAlign?: "start" | "end";
+  fullWidthOnMobile?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="relative">
+    <div className={fullWidthOnMobile ? "static md:relative" : "relative"}>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#292336] sm:px-3.5 sm:py-2 sm:text-[13px] ${
-          active || open ? "sketch-pill-active" : "sketch-pill"
-        }`}
+        className={`inline-flex items-center gap-1.5 bg-white font-semibold text-[#292336] ${
+          fullWidthOnMobile
+            ? "px-3 py-1.5 text-[12.5px] md:px-3.5 md:py-2 md:text-[13px]"
+            : "px-3 py-1.5 text-[12.5px] sm:px-3.5 sm:py-2 sm:text-[13px]"
+        } ${active || open ? "sketch-pill-active" : "sketch-pill"}`}
       >
         <span>{label}</span>
         <ChevronDown className="h-3.5 w-3.5 text-[#292336]/65" aria-hidden />
@@ -787,8 +937,16 @@ function FilterChip({
       {open ? (
         <div
           id={id}
-          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] w-64 max-w-[calc(100vw-2rem)] overflow-auto bg-white p-2 shadow-[0_8px_20px_rgba(120,104,84,0.08)] ${
-            menuAlign === "end" ? "right-0" : "left-0"
+          className={`sketch-card absolute z-[60] mt-2 max-h-[min(24rem,70vh)] overflow-auto bg-white p-2 shadow-[0_8px_20px_rgba(120,104,84,0.08)] ${
+            fullWidthOnMobile
+              ? `left-0 right-0 w-full md:w-64 ${
+                  menuAlign === "end"
+                    ? "md:left-auto md:right-0"
+                    : "md:right-auto md:left-0"
+                }`
+              : `w-64 max-w-[calc(100vw-2rem)] ${
+                  menuAlign === "end" ? "right-0" : "left-0"
+                }`
           }`}
         >
           {children}
@@ -824,19 +982,24 @@ function ChoicePill({
   children,
   active,
   onClick,
+  surface = "popover",
 }: {
   children: ReactNode;
   active: boolean;
   onClick: () => void;
+  surface?: "popover" | "sheet";
 }) {
   return (
     <button
       type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={`px-2.5 py-1 text-xs font-bold ${
         active
           ? "sketch-pill-active bg-[#292336] text-white"
-          : "sketch-pill bg-[#FBF8F3] text-[#292336]"
+          : surface === "sheet"
+            ? "sketch-pill bg-white text-[#292336]"
+            : "sketch-pill bg-[#FBF8F3] text-[#292336]"
       }`}
     >
       {children}

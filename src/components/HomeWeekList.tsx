@@ -105,7 +105,7 @@ function groupHasPassed(
 export default function HomeWeekList({
   events,
   previewCount = 6,
-  calendarLinkHref = "/week",
+  calendarLinkHref = "/calendar",
   showAll = false,
   hidePast = false,
   initialSortKey = null,
@@ -114,7 +114,6 @@ export default function HomeWeekList({
   showCalendarLink = true,
   daySortKeys,
   tablistLabel = "This week",
-  listPath = "/week",
   subheading,
   headingAs = "h2",
   showKindFilter = false,
@@ -210,16 +209,16 @@ export default function HomeWeekList({
   const todayKey = clock.sortKey;
   const activeParts =
     activeSortKey != null ? upcomingEventDateParts(activeSortKey) : null;
-  const seeAllParams = new URLSearchParams();
-  if (activeSortKey != null) seeAllParams.set("day", String(activeSortKey));
-  const seeAllQuery = seeAllParams.toString();
-  const seeAllHref = seeAllQuery ? `${listPath}?${seeAllQuery}` : listPath;
-  const seeAllDayLabel =
-    activeSortKey != null && activeSortKey === todayKey
-      ? "today"
-      : activeParts
-        ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
-        : "this day";
+  const isTodaySelected = activeSortKey != null && activeSortKey === todayKey;
+  const seeAllHref =
+    activeSortKey != null && !isTodaySelected
+      ? `${calendarLinkHref}?day=${activeSortKey}`
+      : calendarLinkHref;
+  const seeAllDayLabel = isTodaySelected
+    ? "today"
+    : activeParts
+      ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
+      : "this day";
   const activeDayAria = activeParts
     ? `${activeParts.weekday}, ${activeParts.month} ${activeParts.day}`
     : "selected day";
