@@ -519,7 +519,7 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": null,
-    "showInPlaces": true,
+    "showInPlaces": false,
     "showInClasses": true
   },
   {
@@ -5102,7 +5102,7 @@
     ],
     "lastVerified": "2026-12-02",
     "notes": null,
-    "showInPlaces": true,
+    "showInPlaces": false,
     "showInClasses": true
   },
   {
@@ -6996,7 +6996,7 @@
       "Performance",
       "Event"
     ],
-    "locationId": "LOC-0076",
+    "locationId": "LOC-0303",
     "locationName": "West Side YMCA",
     "address": "10 W 64th St",
     "crossStreets": "64th & Central Park West",
@@ -7358,7 +7358,7 @@
     "lastVerified": "2026-12-02",
     "notes": null,
     "showInPlaces": false,
-    "showInClasses": false
+    "showInClasses": true
   },
   {
     "slug": "west-side-soccer-league",
@@ -8082,155 +8082,6 @@
     "featuredImage": "/__cursor/assets/images/organizations/110th-street-tot-lot.jpg",
     "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park",
     "showInPlaces": true,
-    "showInClasses": false
-  },
-  {
-    "organizationType": "Government/Public",
-    "venueType": "Playground",
-    "categories": [
-      "Play & Exploration"
-    ],
-    "subcategories": [
-      "Parks & Playgrounds",
-      "Outdoor Activities"
-    ],
-    "activityTypes": [
-      "Open Play",
-      "Ongoing Attraction"
-    ],
-    "locationName": "Riverside Park",
-    "address": "Riverside Park",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Outdoor",
-    "hoursOfOperation": "7am–dusk",
-    "hoursNotes": null,
-    "daysOpen": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "hoursUrl": null,
-    "admission": "Free",
-    "admissionNotes": null,
-    "costStructure": "Free",
-    "minimumAge": null,
-    "maximumAge": null,
-    "reservationRequired": "Walk-ins Welcome",
-    "amenities": [
-      "Seating",
-      "Stroller Accessible"
-    ],
-    "kidFriendlyFeatures": [
-      "Play Area",
-      "Toddler-Friendly"
-    ],
-    "seasonalTags": [
-      "Summer"
-    ],
-    "website": "https://riversideparknyc.org/map/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "logoAlt": "Riverside Park Conservancy logo",
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://riversideparknyc.org/map/"
-    ],
-    "lastVerified": "2026-12-17",
-    "notes": null,
-    "slug": "112th-street-tot-lot",
-    "organizationId": "ORG-0268",
-    "name": "112th Street Tot Lot",
-    "description": "Adventure play structure, swings and spray shower.",
-    "locationId": "LOC-0247",
-    "crossStreets": "112th–113th & Riverside",
-    "zipCode": "10025",
-    "locationNotes": "Riverside Dr.",
-    "featuredImage": "/__cursor/assets/images/organizations/112th-street-tot-lot.jpg",
-    "featuredImageAlt": "Climbing structure and spray area at 112th Street Tot Lot in Riverside Park",
-    "showInPlaces": false,
-    "showInClasses": false
-  },
-  {
-    "slug": "amazing-athletes",
-    "organizationId": "ORG-0268",
-    "name": "Amazing Athletes",
-    "organizationType": "Business",
-    "venueType": "Sports Facility / Gym",
-    "description": "Sports games and hands-on STEAM activities.",
-    "categories": [
-      "Sports & Movement"
-    ],
-    "subcategories": [
-      "Multi-Sport"
-    ],
-    "activityTypes": [
-      "School Break Camp"
-    ],
-    "locationId": "LOC-0297",
-    "locationName": "P.S. 166",
-    "address": "132 West 89th Street",
-    "crossStreets": "89th & Columbus",
-    "neighborhood": "Upper West Side",
-    "borough": "Manhattan",
-    "zipCode": "10024",
-    "latitude": null,
-    "longitude": null,
-    "setting": "Indoor",
-    "locationNotes": "Holiday camps also run at Calhoun School, 325 West 85th Street (85th & West End).",
-    "hoursOfOperation": null,
-    "hoursNotes": "Full-day holiday camps at P.S. 166, 132 West 89th Street, and Calhoun School, 325 West 85th Street. Confirm individual dates within the listed window.",
-    "daysOpen": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-    ],
-    "hoursUrl": null,
-    "admission": null,
-    "admissionNotes": "Tuition is not published here. Calhoun School registration fee is $25.",
-    "costStructure": "Camp Session",
-    "minimumAge": 3,
-    "maximumAge": 12,
-    "reservationRequired": "Yes",
-    "amenities": [],
-    "kidFriendlyFeatures": [
-      "Kids' Classes"
-    ],
-    "seasonalTags": [
-      "School Break"
-    ],
-    "website": "https://enrichment.amazingathletes.com/camps/",
-    "contactEmail": null,
-    "phone": null,
-    "instagramUrl": null,
-    "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
-    "logoCaption": null,
-    "status": "Active",
-    "sourceUrls": [
-      "https://enrichment.amazingathletes.com/camps/",
-      "https://registration.youthathletesunited.com/events/ps-166-winter-2027-holiday-camps",
-      "https://registration.youthathletesunited.com/events/ps-166-spring-2027-holiday-camps",
-      "https://registration.youthathletesunited.com/events/calhoun-school-winter-2027-holiday-camps"
-    ],
-    "lastVerified": "2026-12-19",
-    "notes": null,
-    "showInPlaces": false,
     "showInClasses": false
   },
   {
