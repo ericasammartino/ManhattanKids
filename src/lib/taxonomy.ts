@@ -19,17 +19,17 @@ export const PRIMARY_CATEGORIES = [
   "Entertainment",
 ] as const;
 
-/** Interest filter options shown in search. */
+/** Interest filter options shown in search. Learning & Enrichment stays last. */
 export const INTEREST_CATEGORIES = [
   "Arts & Crafts",
   "Dining",
   "Games & Strategy",
-  "Learning & Enrichment",
   "Museums & Culture",
   "Performing Arts",
   "Play & Exploration",
   "Sports & Movement",
   "STEM",
+  "Learning & Enrichment",
 ] as const;
 
 export type PrimaryCategory = (typeof PRIMARY_CATEGORIES)[number];
@@ -38,11 +38,11 @@ export type PrimaryCategory = (typeof PRIMARY_CATEGORIES)[number];
 export const RESULT_PILL_CATEGORIES = [
   "Arts & Crafts",
   "Games & Strategy",
-  "Learning & Enrichment",
   "Performing Arts",
   "Play & Exploration",
   "Sports & Movement",
   "STEM",
+  "Learning & Enrichment",
 ] as const;
 
 /** Subcategories typically offered under each primary category (Manual Entry Session 11). */

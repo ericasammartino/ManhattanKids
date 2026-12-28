@@ -151,6 +151,13 @@ export default function HomeCompactSearch({
   subcategoryActivities = [],
 }: Props) {
   const isBrowsePage = mode === "afterschool" || mode === "camps";
+  const interestCategories =
+    mode === "afterschool"
+      ? CATEGORIES.filter(
+          (category) =>
+            category !== "Dining" && category !== "Museums & Culture"
+        )
+      : CATEGORIES;
   const dayOptions = isBrowsePage ? WEEKDAY_OPTIONS : DAY_OPTIONS;
   const timeOptions =
     mode === "afterschool"
@@ -720,7 +727,7 @@ export default function HomeCompactSearch({
                 Any interest
               </MenuButton>
               <div className="flex flex-wrap gap-1.5 p-1">
-                {CATEGORIES.map((category) => (
+                {interestCategories.map((category) => (
                   <ChoicePill
                     key={category}
                     active={draft.categories.includes(category)}
@@ -1033,7 +1040,7 @@ export default function HomeCompactSearch({
             >
               Any interest
             </ChoicePill>
-            {CATEGORIES.map((category) => (
+            {interestCategories.map((category) => (
               <ChoicePill
                 key={category}
                 surface="sheet"

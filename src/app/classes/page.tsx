@@ -66,6 +66,7 @@ export default async function ClassesDirectoryPage() {
         searchAriaLabel="Search classes on the UWS"
         singularLabel="program"
         pluralLabel="programs"
+        hiddenCategories={["Afterschool Care", "Museums & Culture"]}
       />
     </div>
   );

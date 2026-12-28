@@ -19,7 +19,9 @@ export default async function AfterschoolPage({ searchParams }: Props) {
     getEnrichedActivities().filter((activity) => {
       const status = (activity.Status ?? "").toString().trim().toLowerCase();
       if (status && status !== "active") return false;
-      return isAfterschoolSearchActivity(activity);
+      if (!isAfterschoolSearchActivity(activity)) return false;
+      const category = (activity["Primary Category"] ?? "").trim();
+      return category !== "Dining" && category !== "Museums & Culture";
     })
   );
 

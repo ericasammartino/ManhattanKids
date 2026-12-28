@@ -108,7 +108,7 @@ export function activitySquareMeta(
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-/** Group items into labeled category sections ordered by size descending. */
+/** Group items into labeled category sections ordered by size, with Learning & Enrichment last. */
 export function groupItemsByCategory<T>(
   items: T[],
   getCategory: (item: T) => string | null
@@ -125,6 +125,12 @@ export function groupItemsByCategory<T>(
     .sort((a, b) => {
       if (a[0] === "More" && b[0] !== "More") return 1;
       if (b[0] === "More" && a[0] !== "More") return -1;
+      if (a[0] === "Learning & Enrichment" && b[0] !== "Learning & Enrichment") {
+        return 1;
+      }
+      if (b[0] === "Learning & Enrichment" && a[0] !== "Learning & Enrichment") {
+        return -1;
+      }
       if (b[1].length !== a[1].length) return b[1].length - a[1].length;
       return a[0].localeCompare(b[0], "en", { sensitivity: "base" });
     })

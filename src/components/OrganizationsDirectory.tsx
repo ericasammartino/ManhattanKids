@@ -56,9 +56,16 @@ type Props = {
   searchAriaLabel?: string;
   singularLabel?: string;
   pluralLabel?: string;
+  hiddenCategories?: string[];
+  showSettingFilter?: boolean;
 };
 
-type MenuId = "age" | "day" | "time" | "where" | "interest" | "price";
+type MenuId = "age" | "day" | "time" | "where" | "interest" | "price" | "setting";
+
+const PLACE_SETTING_OPTIONS = [
+  { id: "Indoor", label: "Indoors" },
+  { id: "Outdoor", label: "Outside" },
+] as const;
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: age,
@@ -92,6 +99,8 @@ export default function OrganizationsDirectory({
   searchAriaLabel = "Search places to visit",
   singularLabel = "place",
   pluralLabel = "places",
+  hiddenCategories = [],
+  showSettingFilter = false,
 }: Props) {
   const baseId = useId();
   const rootRef = useRef<HTMLElement>(null);
@@ -105,6 +114,11 @@ export default function OrganizationsDirectory({
   const [locationBands, setLocationBands] = useState<string[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [prices, setPrices] = useState<PriceBucket[]>([]);
+  const [settings, setSettings] = useState<string[]>([]);
+  const hiddenCategorySet = useMemo(
+    () => new Set(hiddenCategories),
+    [hiddenCategories]
+  );
 
   useEffect(() => {
     if (!openMenu) return;
@@ -124,8 +138,14 @@ export default function OrganizationsDirectory({
 
   const interestOptions = useMemo(() => {
     const present = new Set(organizations.flatMap((org) => org.categories));
-    return PRIMARY_CATEGORIES.filter((item) => present.has(item));
-  }, [organizations]);
+    const options = PRIMARY_CATEGORIES.filter(
+      (item) => present.has(item) && !hiddenCategorySet.has(item)
+    );
+    return [
+      ...options.filter((item) => item !== "Learning & Enrichment"),
+      ...options.filter((item) => item === "Learning & Enrichment"),
+    ];
+  }, [organizations, hiddenCategorySet]);
 
   const filtered = useMemo(() => {
     return filterOrganizations(organizations, {
@@ -136,6 +156,7 @@ export default function OrganizationsDirectory({
       locationBands,
       categories,
       prices,
+      settings: showSettingFilter ? settings : [],
     });
   }, [
     organizations,
@@ -146,19 +167,20 @@ export default function OrganizationsDirectory({
     locationBands,
     categories,
     prices,
+    settings,
+    showSettingFilter,
   ]);
 
   const mobileCategoryGroups = useMemo(
     () =>
-      groupItemsByCategory(
-        filtered,
-        (org) =>
-          normalizePrimaryCategory(org.categories[0]) ??
-          org.categories[0] ??
-          org.venueType ??
-          null
-      ),
-    [filtered]
+      groupItemsByCategory(filtered, (org) => {
+        for (const raw of org.categories) {
+          const category = normalizePrimaryCategory(raw) ?? raw;
+          if (category && !hiddenCategorySet.has(category)) return category;
+        }
+        return org.venueType ?? null;
+      }),
+    [filtered, hiddenCategorySet]
   );
 
   const hasFilters =
@@ -169,7 +191,8 @@ export default function OrganizationsDirectory({
     startTimes.length > 0 ||
     locationBands.length > 0 ||
     categories.length > 0 ||
-    prices.length > 0;
+    prices.length > 0 ||
+    (showSettingFilter && settings.length > 0);
 
   function clearFilters() {
     setOpenMenu(null);
@@ -182,15 +205,20 @@ export default function OrganizationsDirectory({
     setLocationBands([]);
     setCategories([]);
     setPrices([]);
+    setSettings([]);
   }
 
   const mobileMoreCount =
-    locationBands.length + categories.length + prices.length;
+    locationBands.length +
+    categories.length +
+    prices.length +
+    (showSettingFilter ? settings.length : 0);
 
   function clearMobileMoreFilters() {
     setLocationBands([]);
     setCategories([]);
     setPrices([]);
+    setSettings([]);
   }
 
   function toggleMenu(id: MenuId) {
@@ -227,6 +255,13 @@ export default function OrganizationsDirectory({
     "Price",
     prices.map(
       (id) => PRICE_OPTIONS.find((option) => option.id === id)?.label ?? id
+    )
+  );
+  const settingLabel = chipLabel(
+    "Indoors / Outside",
+    settings.map(
+      (id) =>
+        PLACE_SETTING_OPTIONS.find((option) => option.id === id)?.label ?? id
     )
   );
 
@@ -464,6 +499,40 @@ export default function OrganizationsDirectory({
                 </div>
               </FilterChip>
 
+              {showSettingFilter ? (
+                <FilterChip
+                  id={`${baseId}-setting`}
+                  label={settingLabel}
+                  open={openMenu === "setting"}
+                  active={settings.length > 0}
+                  onClick={() => toggleMenu("setting")}
+                >
+                  <MenuButton onClick={() => setSettings([])}>
+                    Indoors or outside
+                  </MenuButton>
+                  <div className="flex flex-wrap gap-1.5 p-1">
+                    {PLACE_SETTING_OPTIONS.map((option) => {
+                      const active = settings.includes(option.id);
+                      return (
+                        <ChoicePill
+                          key={option.id}
+                          active={active}
+                          onClick={() =>
+                            setSettings((prev) =>
+                              active
+                                ? prev.filter((item) => item !== option.id)
+                                : [...prev, option.id]
+                            )
+                          }
+                        >
+                          {option.label}
+                        </ChoicePill>
+                      );
+                    })}
+                  </div>
+                </FilterChip>
+              ) : null}
+
               <FilterChip
                 id={`${baseId}-price`}
                 label={priceLabel}
@@ -593,6 +662,45 @@ export default function OrganizationsDirectory({
             </div>
           </section>
 
+          {showSettingFilter ? (
+            <section
+              className="border-t border-[#EAE1D4]/70 pt-4"
+              aria-label="Indoors / Outside"
+            >
+              <h3 className="mb-2 text-[14px] font-extrabold text-[#292336]">
+                Indoors / Outside
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                <ChoicePill
+                  surface="sheet"
+                  active={settings.length === 0}
+                  onClick={() => setSettings([])}
+                >
+                  Indoors or outside
+                </ChoicePill>
+                {PLACE_SETTING_OPTIONS.map((option) => {
+                  const active = settings.includes(option.id);
+                  return (
+                    <ChoicePill
+                      key={option.id}
+                      surface="sheet"
+                      active={active}
+                      onClick={() =>
+                        setSettings((prev) =>
+                          active
+                            ? prev.filter((item) => item !== option.id)
+                            : [...prev, option.id]
+                        )
+                      }
+                    >
+                      {option.label}
+                    </ChoicePill>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+
           <section
             className="border-t border-[#EAE1D4]/70 pt-4"
             aria-label="Price"
@@ -657,8 +765,11 @@ export default function OrganizationsDirectory({
                 {group.items.map((org) => {
                   const media = resolveOrganizationSquareMedia(org);
                   const category =
-                    normalizePrimaryCategory(org.categories[0]) ??
-                    org.categories[0] ??
+                    org.categories
+                      .map((raw) => normalizePrimaryCategory(raw) ?? raw)
+                      .find(
+                        (item) => item && !hiddenCategorySet.has(item)
+                      ) ??
                     org.venueType ??
                     null;
                   const ageRange = formatOrganizationAgeRange(
@@ -789,26 +900,38 @@ export default function OrganizationsDirectory({
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap gap-1.5">
-                    {org.categories.slice(0, 2).map((cat) => {
-                      const style = getCategoryPillStyle(cat);
-                      return (
-                        <span
-                          key={cat}
-                          className="inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
-                          style={{
-                            backgroundColor: style.background,
-                            color: style.color,
-                          }}
-                        >
-                          {cat}
-                        </span>
+                    {(() => {
+                      const visibleCategories = org.categories.filter(
+                        (cat) =>
+                          !hiddenCategorySet.has(
+                            normalizePrimaryCategory(cat) ?? cat
+                          )
                       );
-                    })}
-                    {org.categories.length > 2 && (
-                      <span className="inline-flex rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-2 py-0.5 text-[10.5px] font-semibold text-[#5A5466]">
-                        +{org.categories.length - 2} more
-                      </span>
-                    )}
+                      return (
+                        <>
+                          {visibleCategories.slice(0, 2).map((cat) => {
+                            const style = getCategoryPillStyle(cat);
+                            return (
+                              <span
+                                key={cat}
+                                className="inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
+                                style={{
+                                  backgroundColor: style.background,
+                                  color: style.color,
+                                }}
+                              >
+                                {cat}
+                              </span>
+                            );
+                          })}
+                          {visibleCategories.length > 2 && (
+                            <span className="inline-flex rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-2 py-0.5 text-[10.5px] font-semibold text-[#5A5466]">
+                              +{visibleCategories.length - 2} more
+                            </span>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
 
                   <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#292336] transition-colors group-hover:text-[#9B6512]">

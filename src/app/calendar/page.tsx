@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
 import MonthlyCalendarView from "@/components/MonthlyCalendarView";
 import PageBackLink from "@/components/PageBackLink";
 import { buildCalendarMonthData } from "@/lib/calendar-month";
@@ -98,23 +96,14 @@ export default async function FullCalendarPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 md:px-6 md:pt-7">
       <PageBackLink />
-      <header className="mt-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
-            Full Calendar
-          </h1>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-            Pick any day to see drop-in classes, open play, events, exhibits,
-            workshops, performances, and tours on the Upper West Side.
-          </p>
-        </div>
-        <Link
-          href="/week"
-          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
-        >
-          <span>This week view</span>
-          <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
-        </Link>
+      <header className="mt-4">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#292336] sm:text-4xl">
+          Full Calendar
+        </h1>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
+          Pick any day to see drop-in classes, open play, events, exhibits,
+          workshops, performances, and tours on the Upper West Side.
+        </p>
       </header>
 
       <MonthlyCalendarView
