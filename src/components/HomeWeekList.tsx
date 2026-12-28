@@ -116,6 +116,24 @@ function groupHasPassed(
   return group.items.every((item) => listingHasPassed(item, clock));
 }
 
+function weekSeeAllCountLabel(
+  count: number,
+  allDay: boolean,
+  isToday: boolean,
+  dayLabel: string
+): string {
+  const noun = allDay
+    ? count === 1
+      ? "all-day drop-in"
+      : "all-day drop-ins"
+    : count === 1
+      ? "timed listing"
+      : "timed listings";
+  return isToday
+    ? `${count} ${noun} today`
+    : `${count} ${noun} on ${dayLabel}`;
+}
+
 export default function HomeWeekList({
   events,
   previewCount = 6,
@@ -401,7 +419,13 @@ export default function HomeWeekList({
               setMobileSheetKey={setMobileSheetKey}
               allDay={false}
               seeAllHref={seeAllHref}
-              seeAllLabel={calendarLinkLabel}
+              seeAllCount={timedGroups.length}
+              seeAllCountLabel={weekSeeAllCountLabel(
+                timedGroups.length,
+                false,
+                isTodaySelected,
+                activeDayAria
+              )}
             />
           )}
           {visibleAllDay.length > 0 && (
@@ -423,7 +447,13 @@ export default function HomeWeekList({
               setMobileSheetKey={setMobileSheetKey}
               allDay
               seeAllHref={seeAllHref}
-              seeAllLabel={calendarLinkLabel}
+              seeAllCount={allDayGroups.length}
+              seeAllCountLabel={weekSeeAllCountLabel(
+                allDayGroups.length,
+                true,
+                isTodaySelected,
+                activeDayAria
+              )}
             />
           )}
         </div>
@@ -495,7 +525,8 @@ function WeekGroupSection({
   setMobileSheetKey,
   allDay,
   seeAllHref,
-  seeAllLabel,
+  seeAllCount,
+  seeAllCountLabel,
 }: {
   title: string;
   headingId: string;
@@ -516,7 +547,8 @@ function WeekGroupSection({
   setMobileSheetKey: (value: string | null) => void;
   allDay: boolean;
   seeAllHref: string;
-  seeAllLabel: string;
+  seeAllCount: number;
+  seeAllCountLabel: string;
 }) {
   const isRail = mobileLayout === "rail";
   const railPreviewCount = desktopSquareCards
@@ -628,7 +660,9 @@ function WeekGroupSection({
               <li className={squareSeeAllClass}>
                 <MobileRailSeeAllCard
                   href={seeAllHref}
-                  label={seeAllLabel}
+                  variant="this-week"
+                  count={seeAllCount}
+                  countLabel={seeAllCountLabel}
                   squareOnDesktop={desktopSquareCards}
                 />
               </li>

@@ -16,12 +16,14 @@ import {
   displayPrimaryCategory,
   resolveActivitySquareMedia,
 } from "@/lib/activity-card-media";
+import type { RailSeeAllVariant } from "@/lib/rail-see-all";
 import type { EnrichedActivity } from "@/types";
 
 type Props = {
   title: string;
   seeAllHref: string;
   seeAllLabel?: string;
+  seeAllVariant: RailSeeAllVariant;
   activities: EnrichedActivity[];
   emptyLabel: string;
   headingId: string;
@@ -37,6 +39,7 @@ export default function HomeActivityStripSection({
   title,
   seeAllHref,
   seeAllLabel = "See all",
+  seeAllVariant,
   activities,
   emptyLabel,
   headingId,
@@ -109,7 +112,8 @@ export default function HomeActivityStripSection({
             <li className={HOME_SQUARE_RAIL_SEE_ALL_CLASS}>
               <MobileRailSeeAllCard
                 href={seeAllHref}
-                label={seeAllLabel}
+                variant={seeAllVariant}
+                count={activities.length}
                 squareOnDesktop
               />
             </li>

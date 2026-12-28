@@ -16,12 +16,14 @@ import {
   formatOrganizationAgeRange,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
+import type { RailSeeAllVariant } from "@/lib/rail-see-all";
 import { normalizePrimaryCategory } from "@/lib/taxonomy";
 
 type Props = {
   title?: string;
   seeAllHref?: string;
   seeAllLabel?: string;
+  seeAllVariant?: RailSeeAllVariant;
   places: OrganizationProfile[];
   headingId?: string;
   previewCount?: number;
@@ -32,6 +34,7 @@ export default function HomePlacesStripSection({
   title = "Explore places to visit on the UWS",
   seeAllHref = "/organizations",
   seeAllLabel = "See all",
+  seeAllVariant = "places",
   places,
   headingId = "home-places-heading",
   previewCount = 10,
@@ -112,7 +115,8 @@ export default function HomePlacesStripSection({
           <li className={HOME_SQUARE_RAIL_SEE_ALL_CLASS}>
             <MobileRailSeeAllCard
               href={seeAllHref}
-              label={seeAllLabel}
+              variant={seeAllVariant}
+              count={places.length}
               squareOnDesktop
             />
           </li>

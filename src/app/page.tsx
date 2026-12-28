@@ -238,6 +238,7 @@ export default async function Home({ searchParams }: Props) {
                   headingId="home-afterschool-heading"
                   seeAllHref="/afterschool"
                   seeAllLabel="See all"
+                  seeAllVariant="afterschool"
                   activities={afterschoolActivities}
                   emptyLabel="No afterschool programs listed yet."
                   previewCount={10}
@@ -254,6 +255,7 @@ export default async function Home({ searchParams }: Props) {
                   headingId="home-summer-camps-heading"
                   seeAllHref="/summer-camps"
                   seeAllLabel="See all"
+                  seeAllVariant="summer-camps"
                   activities={homeSummerCamps}
                   emptyLabel="No summer camps listed yet."
                   previewCount={10}
@@ -270,6 +272,7 @@ export default async function Home({ searchParams }: Props) {
                   headingId="home-holiday-camps-heading"
                   seeAllHref="/holiday-camps"
                   seeAllLabel="See all"
+                  seeAllVariant="holiday-camps"
                   activities={holidayCamps}
                   emptyLabel="No school break camps listed yet."
                   previewCount={10}
@@ -286,6 +289,7 @@ export default async function Home({ searchParams }: Props) {
                   headingId="home-places-heading"
                   seeAllHref="/organizations"
                   seeAllLabel="See all"
+                  seeAllVariant="places"
                   places={homePlaces}
                   previewCount={10}
                   mobilePreviewCount={10}
@@ -300,6 +304,7 @@ export default async function Home({ searchParams }: Props) {
                   headingId="home-classes-heading"
                   seeAllHref="/classes"
                   seeAllLabel="See all"
+                  seeAllVariant="classes"
                   places={homeClasses}
                   previewCount={10}
                   mobilePreviewCount={10}
