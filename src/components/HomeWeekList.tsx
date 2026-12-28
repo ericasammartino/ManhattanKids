@@ -8,8 +8,10 @@ import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
+  MOBILE_RAIL_SEE_ALL_CLASS,
   MobileGroupOptionsSheet,
   MobileListingSquareCard,
+  MobileRailSeeAllCard,
 } from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import { logoForOrganization } from "@/data/org-logos";
@@ -44,7 +46,7 @@ import {
 type Props = {
   events: UpcomingEventItem[];
   previewCount?: number;
-  /** Max square cards shown per subsection on mobile 2-column grid (defaults to previewCount). */
+  /** Max square cards shown per subsection on mobile (defaults to previewCount). */
   mobilePreviewCount?: number;
   calendarLinkHref?: string;
   calendarLinkLabel?: string;
@@ -389,6 +391,8 @@ export default function HomeWeekList({
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay={false}
+              seeAllHref={seeAllHref}
+              seeAllLabel={calendarLinkLabel}
             />
           )}
           {visibleAllDay.length > 0 && (
@@ -408,6 +412,8 @@ export default function HomeWeekList({
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay
+              seeAllHref={seeAllHref}
+              seeAllLabel={calendarLinkLabel}
             />
           )}
         </div>
@@ -476,6 +482,8 @@ function WeekGroupSection({
   mobileSheetKey,
   setMobileSheetKey,
   allDay,
+  seeAllHref,
+  seeAllLabel,
 }: {
   title: string;
   headingId: string;
@@ -494,10 +502,11 @@ function WeekGroupSection({
   mobileSheetKey: string | null;
   setMobileSheetKey: (value: string | null) => void;
   allDay: boolean;
+  seeAllHref: string;
+  seeAllLabel: string;
 }) {
   const isRail = mobileLayout === "rail";
-  const mobileGroups =
-    !showAll && !isRail ? groups.slice(0, mobilePreviewCount) : groups;
+  const mobileGroups = !showAll ? groups.slice(0, mobilePreviewCount) : groups;
   const desktopGroups = showAll ? groups : groups.slice(0, desktopPreviewCount);
 
   const squareItems = mobileGroups.map((group, index) => {
@@ -583,6 +592,11 @@ function WeekGroupSection({
               aria-label={`${title} listings on ${activeDayAria}`}
             >
               {squareItems}
+              {!showAll && (
+                <li className={MOBILE_RAIL_SEE_ALL_CLASS}>
+                  <MobileRailSeeAllCard href={seeAllHref} label={seeAllLabel} />
+                </li>
+              )}
             </ul>
             {mobileGroups.length > 1 && (
               <div

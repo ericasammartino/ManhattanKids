@@ -898,7 +898,35 @@ export default function OrganizationProfileView({
       {atAGlanceFacts.length > 0 && (
         <section className="mt-10">
           <SectionHeading title="At a glance" />
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 md:hidden">
+            {atAGlanceFacts.map((fact) => (
+              <div
+                key={fact.id}
+                className="flex aspect-square flex-col justify-between rounded-2xl border border-[#EAE1D4]/55 bg-white p-3"
+              >
+                <span
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                  style={{ backgroundColor: fact.wash }}
+                >
+                  <HandDrawnIcon name={fact.icon} className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wide text-[#6B6578]">
+                    {fact.label}
+                  </div>
+                  <div className="mt-0.5 line-clamp-3 text-[13px] font-bold leading-snug text-[#292336]">
+                    {fact.value}
+                  </div>
+                  {fact.hint && (
+                    <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#6B6578]">
+                      {fact.hint}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden gap-3.5 md:grid md:grid-cols-2 lg:grid-cols-4">
             {atAGlanceFacts.map((fact) => (
               <div
                 key={fact.id}
@@ -931,7 +959,7 @@ export default function OrganizationProfileView({
 
       {/* Main + sticky sidebar */}
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-12">
-        <div className="space-y-12">
+        <div className="min-w-0 space-y-12">
           {parkPlaces.length > 0 ? (
             <ParkPlacesSection parkName={profile.name} places={parkPlaces} />
           ) : (

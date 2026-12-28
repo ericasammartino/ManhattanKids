@@ -7,6 +7,17 @@ import HandDrawnIcon, {
   type HandDrawnIconName,
 } from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
+  MobileGroupOptionsSheet,
+  MobileListingSquareCard,
+} from "@/components/MobileListingSquareCard";
+import {
+  activitySquareMeta,
+  displayPrimaryCategory,
+  resolveActivitySquareMedia,
+} from "@/lib/activity-card-media";
+import {
   sessionMatchesStartTime,
   sortActivities,
   type StartTimeBucket,
@@ -1053,6 +1064,7 @@ export default function OrganizationActivitiesSection({
   const [days, setDays] = useState<DayOfWeek[]>([]);
   const [startTimes, setStartTimes] = useState<StartTimeBucket[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
+  const [mobileSheetKey, setMobileSheetKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (!openMenu) return;
@@ -1163,7 +1175,7 @@ export default function OrganizationActivitiesSection({
   const browseAllHref = `/?q=${encodeURIComponent(organizationName)}`;
 
   return (
-    <section>
+    <section className="min-w-0">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
           Programs
@@ -1468,22 +1480,144 @@ export default function OrganizationActivitiesSection({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {filteredCards.map((card) =>
-              card.kind === "camp-group" ? (
-                <CampTypeCard
-                  key={`camp:${card.group.typeName}`}
-                  group={card.group}
+          <>
+            <div className="relative -mx-4 overflow-hidden md:hidden">
+              <ul
+                className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-4 pb-1.5 pt-0.5 scroll-px-4 snap-x snap-proximity"
+                aria-label={`${activeTab.label} programs`}
+              >
+                {filteredCards.map((card) => {
+                  if (card.kind === "camp-group") {
+                    const activity = card.group.activities[0]!;
+                    const media = resolveActivitySquareMedia(
+                      activity,
+                      organizationName
+                    );
+                    const grouped = card.group.variants.length > 1;
+                    return (
+                      <li
+                        key={`camp:${card.group.typeName}`}
+                        className={MOBILE_RAIL_CARD_CLASS}
+                      >
+                        <MobileListingSquareCard
+                          title={card.group.typeName}
+                          href={card.group.href}
+                          orgName={organizationName}
+                          category={displayPrimaryCategory(
+                            activity["Primary Category"]
+                          )}
+                          imageSrc={media.src}
+                          imageFit={media.fit}
+                          imageAlt={media.alt}
+                          textFallback={media.textFallback}
+                          secondaryMeta={
+                            [
+                              card.group.ageLabel !== "All ages"
+                                ? card.group.ageLabel
+                                : null,
+                              grouped
+                                ? `${card.group.variants.length} schedules`
+                                : activitySquareMeta(activity, "schedule"),
+                            ]
+                              .filter(Boolean)
+                              .join(" · ") || null
+                          }
+                          grouped={grouped}
+                          expanded={
+                            mobileSheetKey === `camp:${card.group.typeName}`
+                          }
+                          onOpenGroup={
+                            grouped
+                              ? () =>
+                                  setMobileSheetKey(
+                                    `camp:${card.group.typeName}`
+                                  )
+                              : undefined
+                          }
+                          variant="rail"
+                          sizes={MOBILE_RAIL_IMAGE_SIZES}
+                        />
+                      </li>
+                    );
+                  }
+
+                  const activity = card.activity;
+                  const media = resolveActivitySquareMedia(
+                    activity,
+                    organizationName
+                  );
+                  return (
+                    <li
+                      key={activity["Activity ID"]}
+                      className={MOBILE_RAIL_CARD_CLASS}
+                    >
+                      <MobileListingSquareCard
+                        title={activity["Activity Name"]}
+                        href={`/activities/${activity["Activity ID"]}`}
+                        orgName={organizationName}
+                        category={displayPrimaryCategory(
+                          activity["Primary Category"]
+                        )}
+                        imageSrc={media.src}
+                        imageFit={media.fit}
+                        imageAlt={media.alt}
+                        textFallback={media.textFallback}
+                        secondaryMeta={activitySquareMeta(activity, "schedule")}
+                        variant="rail"
+                        sizes={MOBILE_RAIL_IMAGE_SIZES}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+              {filteredCards.length > 1 && (
+                <div
+                  className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                  aria-hidden
                 />
-              ) : (
-                <FeaturedProgramCard
-                  key={card.activity["Activity ID"]}
-                  activity={card.activity}
-                />
-              )
-            )}
-          </div>
+              )}
+            </div>
+
+            <div className="hidden gap-3.5 md:grid md:grid-cols-2">
+              {filteredCards.map((card) =>
+                card.kind === "camp-group" ? (
+                  <CampTypeCard
+                    key={`camp:${card.group.typeName}`}
+                    group={card.group}
+                  />
+                ) : (
+                  <FeaturedProgramCard
+                    key={card.activity["Activity ID"]}
+                    activity={card.activity}
+                  />
+                )
+              )}
+            </div>
+          </>
         )}
+
+        {(() => {
+          const openCamp = filteredCards.find(
+            (card) =>
+              card.kind === "camp-group" &&
+              mobileSheetKey === `camp:${card.group.typeName}`
+          );
+          if (!openCamp || openCamp.kind !== "camp-group") return null;
+          return (
+            <MobileGroupOptionsSheet
+              open
+              title={openCamp.group.typeName}
+              subtitle={`${openCamp.group.variants.length} schedules`}
+              options={openCamp.group.variants.map((variant) => ({
+                id: variant.activity["Activity ID"],
+                href: variant.href,
+                name: variant.label,
+                meta: variant.priceLabel,
+              }))}
+              onClose={() => setMobileSheetKey(null)}
+            />
+          );
+        })()}
 
         {afterschool.length > 0 && activeTab.id !== "afterschool" && (
           <div className="mt-4">
