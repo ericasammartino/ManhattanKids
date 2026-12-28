@@ -25,7 +25,7 @@
     "Website": "https://www.stellarsoccer.org/",
     "Contact Email": null,
     "Phone": "(917) 519-7982",
-    "Logo URL": null,
+    "Logo URL": "/__cursor/assets/logos/stellar-soccer.png",
     "Instagram URL": null,
     "Status": "Active",
     "Source URL": "https://www.stellarsoccer.org/",
@@ -773,7 +773,7 @@
     "Website": "https://aopsacademy.org/",
     "Contact Email": "upperwestside@aopsacademy.org",
     "Phone": "332-286-9590",
-    "Logo URL": null,
+    "Logo URL": "/__cursor/assets/logos/aops-academy.png",
     "Instagram URL": null,
     "Status": "Active",
     "Source URL": "https://aopsacademy.org/",
@@ -845,7 +845,7 @@
     "Website": "https://bloomingdalefamilyprogram.org/",
     "Contact Email": null,
     "Phone": null,
-    "Logo URL": null,
+    "Logo URL": "/__cursor/assets/logos/bloomingdale-family-program.png",
     "Instagram URL": "https://www.instagram.com/bloomingdale_family_program/",
     "Status": "Active",
     "Source URL": "https://bloomingdalefamilyprogram.org/",
@@ -879,7 +879,7 @@
     "Website": "https://bornkickers.leagueapps.com/",
     "Contact Email": "info@bornkickers.com",
     "Phone": null,
-    "Logo URL": null,
+    "Logo URL": "/__cursor/assets/logos/born-kickers.png",
     "Instagram URL": null,
     "Status": "Active",
     "Source URL": "https://bornkickers.leagueapps.com/",
@@ -1595,7 +1595,7 @@
     "Website": "https://www.mathschool.com/locations/upper-west-side/schedule",
     "Contact Email": "upperwestside@mathschool.com",
     "Phone": "646-741-0070",
-    "Logo URL": null,
+    "Logo URL": "/__cursor/assets/logos/russian-school-of-mathematics.png",
     "Instagram URL": null,
     "Status": "Active",
     "Source URL": "https://www.mathschool.com/locations/upper-west-side/schedule",
@@ -2087,7 +2087,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": null
+    "Logo URL": "/__cursor/assets/logos/rocket-club-math.png"
   },
   {
     "Organization ID": "ORG-0074",
@@ -2180,7 +2180,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": null
+    "Logo URL": "/__cursor/assets/logos/west-side-soccer-league.png"
   },
   {
     "Organization ID": "ORG-0086",
@@ -3730,7 +3730,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": null
+    "Logo URL": "/__cursor/assets/logos/stellar-soccer.png"
   },
   {
     "Organization ID": "ORG-0211",

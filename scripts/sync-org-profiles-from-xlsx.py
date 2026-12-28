@@ -89,6 +89,23 @@ LOGO_MAP: dict[str, tuple[str, str]] = {
         "/__cursor/assets/logos/abigail-lumsden-piano-studio.png",
         "Abigail Lumsden Piano Studio logo",
     ),
+    "aops-academy": ("/__cursor/assets/logos/aops-academy.png", "AoPS Academy logo"),
+    "bloomingdale-family-program": (
+        "/__cursor/assets/logos/bloomingdale-family-program.png",
+        "Bloomingdale Family Program logo",
+    ),
+    "born-kickers": ("/__cursor/assets/logos/born-kickers.png", "Born Kickers logo"),
+    "rocket-club-math": ("/__cursor/assets/logos/rocket-club-math.png", "Rocket Club logo"),
+    "russian-school-of-mathematics": (
+        "/__cursor/assets/logos/russian-school-of-mathematics.png",
+        "Russian School of Mathematics logo",
+    ),
+    "stellar-soccer": ("/__cursor/assets/logos/stellar-soccer.png", "Stellar Soccer logo"),
+    "west-side-soccer-league": (
+        "/__cursor/assets/logos/west-side-soccer-league.png",
+        "West Side Soccer League logo",
+    ),
+    "amc-84th-street-6": ("/__cursor/assets/logos/amc-84th-street-6.png", "AMC Theatres logo"),
 }
 
 # Featured photos already in public/ for new orgs (rare — most new orgs have logos only).
@@ -96,6 +113,46 @@ PHOTO_MAP: dict[str, tuple[str, str]] = {
     "broadway-taekwondo": (
         "/__cursor/assets/images/organizations/broadway-taekwondo.jpg",
         "Martial arts class at Broadway TaeKwonDo",
+    ),
+    "crossbar-coffee-food-soccer": (
+        "/__cursor/assets/images/organizations/crossbar-coffee-food-soccer.jpg",
+        "Toddlers playing soccer on indoor turf at Crossbar",
+    ),
+    "tim-morehouse-fencing-club": (
+        "/__cursor/assets/images/organizations/tim-morehouse-fencing-club.jpg",
+        "Young fencers and coaches from Tim Morehouse Fencing Club",
+    ),
+    "uws-piano-school": (
+        "/__cursor/assets/images/organizations/uws-piano-school.jpg",
+        "UWS Piano School students holding recital certificates",
+    ),
+    "west-side-dance-studio": (
+        "/__cursor/assets/images/organizations/west-side-dance-studio.png",
+        "Dance studio with a mirrored wall and gray floor",
+    ),
+    "wollman-rink": (
+        "/__cursor/assets/images/organizations/wollman-rink.png",
+        "Night view of skaters on Wollman Rink with the Manhattan skyline",
+    ),
+    "writopia-lab-upper-west-side": (
+        "/__cursor/assets/images/organizations/writopia-lab-upper-west-side.jpg",
+        "Writopia Lab logo on a pink illustrated background",
+    ),
+    "abraham-and-joseph-spector-playground": (
+        "/__cursor/assets/images/organizations/abraham-and-joseph-spector-playground.jpg",
+        "Aerial rendering of Abraham and Joseph Spector Playground",
+    ),
+    "amc-84th-street-6": (
+        "/__cursor/assets/images/organizations/amc-84th-street-6.jpg",
+        "AMC 84th Street 6 theater entrance at night",
+    ),
+    "school-of-math-new-york": (
+        "/__cursor/assets/images/organizations/school-of-math-new-york.png",
+        "School of Math storefront sign",
+    ),
+    "stellar-soccer": (
+        "/__cursor/assets/images/organizations/stellar-soccer.jpg",
+        "Young children practicing soccer outdoors with a coach",
     ),
 }
 
