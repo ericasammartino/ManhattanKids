@@ -5,13 +5,7 @@ export default function Footer() {
   return (
     <footer className="mt-16 sketch-border-t-storybook bg-[#FAF7F2] text-[#6B6578] md:mt-20">
       <div className="mx-auto max-w-6xl px-5 py-10 md:px-6 md:py-12">
-        <div
-          className="sketch-card-storybook overflow-hidden bg-white p-5 sm:p-6 md:px-8 md:py-7"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 60% 90% at 96% 0%, rgba(255, 238, 174, 0.55), transparent 64%)",
-          }}
-        >
+        <div className="sketch-card-storybook overflow-hidden bg-white p-5 sm:p-6 md:px-8 md:py-7">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
             <div className="flex items-start gap-3.5 sm:gap-4">
               <div
@@ -41,11 +35,10 @@ export default function Footer() {
                 href={FEEDBACK_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#292336] px-6 py-3.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(41,35,54,0.18)] transition-all hover:bg-[#3A324B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFEEAE] sm:w-auto sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#292336]/30 bg-transparent px-6 py-3 text-sm font-bold text-[#292336] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#292336]/40 sm:w-auto sm:text-[15px]"
               >
-                <HandDrawnIcon name="speech-bubble" className="h-4 w-4 shrink-0" inverted />
                 <span>Share feedback</span>
-                <HandDrawnIcon name="external-link" className="h-4 w-4 shrink-0" inverted />
+                <HandDrawnIcon name="external-link" className="h-4 w-4 shrink-0 opacity-75" />
               </a>
             </div>
           </div>
