@@ -8,6 +8,9 @@ import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 
+export const MOBILE_RAIL_CARD_CLASS = "w-[224px] shrink-0 snap-start";
+export const MOBILE_RAIL_IMAGE_SIZES = "224px";
+
 export interface MobileSquareCardProps {
   title: string;
   href: string;
@@ -25,6 +28,8 @@ export interface MobileSquareCardProps {
   onOpenGroup?: () => void;
   dimmed?: boolean;
   sizes?: string;
+  /** "rail" for 224px horizontal scrollable rails, "grid" for 2-column homepage grids. */
+  variant?: "grid" | "rail";
 }
 
 export function MobileListingSquareCard({
@@ -42,7 +47,8 @@ export function MobileListingSquareCard({
   expanded = false,
   onOpenGroup,
   dimmed = false,
-  sizes = "(max-width: 767px) 46vw, 180px",
+  sizes,
+  variant = "grid",
 }: MobileSquareCardProps) {
   const categoryPillStyle = getCategoryPillStyle(category);
   const hasTime = Boolean(timeLabel && timeLabel !== "—");
@@ -50,6 +56,10 @@ export function MobileListingSquareCard({
   const showOrgName =
     Boolean(cleanOrg) &&
     cleanOrg!.toLowerCase() !== title.trim().toLowerCase();
+  const isRail = variant === "rail";
+  const resolvedSizes =
+    sizes ??
+    (isRail ? MOBILE_RAIL_IMAGE_SIZES : "(max-width: 767px) 48vw, 200px");
 
   const cardInner = (
     <>
@@ -59,12 +69,18 @@ export function MobileListingSquareCard({
             src={imageSrc}
             alt={imageAlt}
             className="object-cover"
-            sizes={sizes}
+            sizes={resolvedSizes}
           />
         ) : (
           <div
-            className={`flex h-full items-center justify-center px-3 ${
-              category ? "pb-2 pt-7" : "py-2.5"
+            className={`flex h-full items-center justify-center ${
+              isRail
+                ? category
+                  ? "px-4 pb-3 pt-8"
+                  : "px-4 py-3.5"
+                : category
+                  ? "px-3 pb-2 pt-7"
+                  : "px-3 py-2.5"
             }`}
           >
             <OrgLogoMark
@@ -73,13 +89,17 @@ export function MobileListingSquareCard({
               textFallback={textFallback}
               isLogo={imageFit === "contain"}
               className="max-h-full max-w-full object-contain"
-              textClassName="text-[11.5px]"
+              textClassName={isRail ? "text-[13px]" : "text-[12px]"}
             />
           </div>
         )}
         {category && (
           <span
-            className="absolute left-2 top-2 z-[2] inline-flex max-w-[calc(100%-1rem)] truncate rounded-full px-2 py-0.5 text-[10px] font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)]"
+            className={`absolute z-[2] inline-flex truncate rounded-full font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)] ${
+              isRail
+                ? "left-2.5 top-2.5 max-w-[calc(100%-1.25rem)] px-2.5 py-0.5 text-[10.5px]"
+                : "left-2 top-2 max-w-[calc(100%-1rem)] px-2 py-0.5 text-[10px]"
+            }`}
             style={{
               backgroundColor: categoryPillStyle.background,
               color: categoryPillStyle.color,
@@ -89,20 +109,36 @@ export function MobileListingSquareCard({
           </span>
         )}
       </div>
-      <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2 pt-1.5">
-        <h4 className="line-clamp-2 text-[12px] font-extrabold leading-[1.2] text-[#292336]">
+      <div
+        className={`flex shrink-0 flex-col bg-white ${
+          isRail ? "px-3 pb-3 pt-2.5" : "px-2.5 pb-2.5 pt-2"
+        }`}
+      >
+        <h4
+          className={`line-clamp-2 font-extrabold text-[#292336] ${
+            isRail
+              ? "text-[14px] leading-[1.22]"
+              : "text-[13px] leading-[1.2]"
+          }`}
+        >
           {title}
         </h4>
         {showOrgName && (
           <p
-            className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#8A8494]"
+            className={`mt-0.5 truncate font-semibold leading-[1.25] text-[#8A8494] ${
+              isRail ? "text-[12px]" : "text-[11px]"
+            }`}
             title={cleanOrg!}
           >
             {cleanOrg}
           </p>
         )}
         {(hasTime || secondaryMeta) && (
-          <p className="mt-0.5 truncate text-[10.5px] font-semibold leading-[1.25] text-[#6B6578]">
+          <p
+            className={`truncate font-semibold leading-[1.25] text-[#6B6578] ${
+              isRail ? "mt-1 text-[11.5px]" : "mt-0.5 text-[11px]"
+            }`}
+          >
             {hasTime && (
               <span className="font-bold tabular-nums text-[#292336]">
                 {timeLabel}
@@ -179,14 +215,14 @@ export function MobileSquareCardRail({
 
       <div className="relative -mx-5 overflow-hidden">
         <ul
-          className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
           aria-label={ariaLabel ?? title}
         >
           {children}
         </ul>
-        {itemCount > 2 && (
+        {itemCount > 1 && (
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
             aria-hidden
           />
         )}

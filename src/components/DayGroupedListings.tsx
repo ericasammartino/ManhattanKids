@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
@@ -76,7 +78,7 @@ export default function DayGroupedListings({
                   return (
                     <li
                       key={`${item.activityId}-${item.sessionId}-${item.sortKey}`}
-                      className="w-[154px] shrink-0 snap-start"
+                      className={MOBILE_RAIL_CARD_CLASS}
                     >
                       <MobileListingSquareCard
                         title={item.activityName}
@@ -90,7 +92,8 @@ export default function DayGroupedListings({
                         timeLabel={timeLabel}
                         secondaryMeta={secondaryMeta}
                         dimmed={greyPast && passed}
-                        sizes="154px"
+                        variant="rail"
+                        sizes={MOBILE_RAIL_IMAGE_SIZES}
                       />
                     </li>
                   );

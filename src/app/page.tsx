@@ -145,7 +145,7 @@ export default async function Home({ searchParams }: Props) {
 
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-5 pb-5 pt-5 md:px-6 md:pb-8 md:pt-12">
+      <section className="mx-auto max-w-6xl px-4 pb-5 pt-5 md:px-6 md:pb-8 md:pt-12">
         <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10 md:gap-y-8">
           <div className="animate-fade-up min-w-0">
             <h1 className="font-heading text-[clamp(2.55rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
@@ -217,6 +217,7 @@ export default async function Home({ searchParams }: Props) {
               <HomeWeekList
                 events={homeCalendarEvents}
                 previewCount={6}
+                mobilePreviewCount={4}
                 hidePast
                 calendarLinkHref="/calendar"
                 mobileSquareCards
@@ -306,7 +307,7 @@ export default async function Home({ searchParams }: Props) {
 
       <section
         aria-labelledby="home-about-mom-heading"
-        className="mx-auto max-w-6xl px-5 pt-4 md:px-6"
+        className="mx-auto max-w-6xl px-4 pt-4 md:px-6"
       >
         <div className="sketch-card-storybook bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
           <h2

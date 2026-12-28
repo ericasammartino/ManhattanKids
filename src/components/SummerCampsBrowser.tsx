@@ -11,6 +11,8 @@ import {
 import { ChevronDown } from "lucide-react";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
@@ -631,7 +633,7 @@ export default function SummerCampsBrowser({ activities }: Props) {
                   return (
                     <li
                       key={activity["Activity ID"]}
-                      className="w-[154px] shrink-0 snap-start"
+                      className={MOBILE_RAIL_CARD_CLASS}
                     >
                       <MobileListingSquareCard
                         title={activity["Activity Name"]}
@@ -643,7 +645,8 @@ export default function SummerCampsBrowser({ activities }: Props) {
                         imageAlt={media.alt}
                         textFallback={media.textFallback}
                         secondaryMeta={activitySquareMeta(activity, "price")}
-                        sizes="154px"
+                        variant="rail"
+                        sizes={MOBILE_RAIL_IMAGE_SIZES}
                       />
                     </li>
                   );

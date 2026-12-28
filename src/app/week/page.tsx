@@ -42,6 +42,7 @@ export default async function WeekPage({ searchParams }: Props) {
           headingAs="h1"
           showCalendarLink
           calendarLinkHref="/calendar"
+          calendarLinkLabel="Full calendar"
           mobileSquareCards
           mobileLayout="rail"
         />

@@ -59,6 +59,8 @@ import ActivityCard from "@/components/ActivityCard";
 import GroupedActivityCard from "@/components/GroupedActivityCard";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
@@ -1403,7 +1405,7 @@ export default function ActivitiesClient({
               .join(" · ") || ageRange;
 
           return (
-            <li key={org.slug} className="w-[154px] shrink-0 snap-start">
+            <li key={org.slug} className={MOBILE_RAIL_CARD_CLASS}>
               <MobileListingSquareCard
                 title={org.name}
                 href={`/organizations/${org.slug}`}
@@ -1413,7 +1415,8 @@ export default function ActivitiesClient({
                 imageAlt={media.alt}
                 textFallback={media.textFallback}
                 secondaryMeta={meta}
-                sizes="154px"
+                variant="rail"
+                sizes={MOBILE_RAIL_IMAGE_SIZES}
               />
             </li>
           );
@@ -1435,19 +1438,19 @@ export default function ActivitiesClient({
             </div>
             <div className="relative -mx-5 overflow-hidden md:hidden">
               <ul
-                className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+                className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
                 aria-label="Organizations"
               >
                 {previewOrgs.map(renderOrgMobileCard)}
               </ul>
-              {previewOrgs.length > 2 && (
+              {previewOrgs.length > 1 && (
                 <div
-                  className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
                   aria-hidden
                 />
               )}
             </div>
-            <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
               {previewOrgs.map((org) => (
                 <PlaceResultCard
                   key={org.slug}
@@ -1488,7 +1491,7 @@ export default function ActivitiesClient({
                 Places
               </h2>
             )}
-            <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
               {filteredOrgs.map((org) => (
                 <PlaceResultCard
                   key={org.slug}
@@ -1536,7 +1539,7 @@ export default function ActivitiesClient({
                       return (
                         <li
                           key={activity["Activity ID"]}
-                          className="w-[154px] shrink-0 snap-start"
+                          className={MOBILE_RAIL_CARD_CLASS}
                         >
                           <MobileListingSquareCard
                             title={activity["Activity Name"]}
@@ -1551,7 +1554,8 @@ export default function ActivitiesClient({
                               activity,
                               "schedule"
                             )}
-                            sizes="154px"
+                            variant="rail"
+                            sizes={MOBILE_RAIL_IMAGE_SIZES}
                           />
                         </li>
                       );
@@ -1560,13 +1564,7 @@ export default function ActivitiesClient({
                 ))}
               </div>
 
-              <div
-                className={
-                  groupedCards
-                    ? "hidden gap-3 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                    : "hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3"
-                }
-              >
+              <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
                 {sorted.map((activity) => {
                   const activityId = activity["Activity ID"];
                   return groupedCards ? (

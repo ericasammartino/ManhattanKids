@@ -35,7 +35,7 @@ export default function HomePlacesStripSection({
 
   return (
     <section
-      className="mx-auto max-w-6xl px-5 md:px-6"
+      className="mx-auto max-w-6xl px-4 md:px-6"
       aria-labelledby={headingId}
     >
       <div className="flex items-end justify-between gap-3">
@@ -50,12 +50,12 @@ export default function HomePlacesStripSection({
           className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
         >
           <span>{seeAllLabel}</span>
-          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5" />
+          <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />
         </Link>
       </div>
 
       <ul
-        className="mt-4 grid grid-cols-2 gap-3 md:mt-5 md:gap-4 lg:grid-cols-3"
+        className="mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:gap-5 lg:grid-cols-3"
         aria-label={title}
       >
         {visible.map((org, index) => {
@@ -97,7 +97,7 @@ export default function HomePlacesStripSection({
                       src={org.featuredImage}
                       alt={org.featuredImageAlt || org.name}
                       className="object-cover"
-                      sizes="(max-width: 767px) 46vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 767px) 48vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center px-3 pb-2 pt-7 md:px-6 md:py-5">
@@ -123,7 +123,7 @@ export default function HomePlacesStripSection({
                     </span>
                   )}
                 </div>
-                <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2 md:flex-1 md:px-4 md:pb-4 md:pt-3.5">
+                <div className="flex shrink-0 flex-col bg-white px-2.5 pb-2.5 pt-2 md:flex-1 md:px-5 md:pb-5 md:pt-4">
                   {category && (
                     <span
                       className="hidden md:mb-2 md:inline-flex md:w-fit md:max-w-full md:truncate md:rounded-full md:px-2.5 md:py-1 md:text-[11px] md:font-semibold md:leading-none"
@@ -135,21 +135,21 @@ export default function HomePlacesStripSection({
                       {category}
                     </span>
                   )}
-                  <h3 className="line-clamp-2 text-[12.5px] font-extrabold leading-[1.22] text-[#292336] md:text-[15px] md:leading-snug">
+                  <h3 className="line-clamp-2 text-[13px] font-extrabold leading-[1.2] text-[#292336] md:text-[16px] md:leading-snug">
                     {org.name}
                   </h3>
                   {mobileMeta && (
-                    <p className="mt-1 truncate text-[11px] font-semibold text-[#6B6578] md:hidden">
+                    <p className="mt-0.5 truncate text-[11px] font-semibold leading-[1.25] text-[#6B6578] md:hidden">
                       {mobileMeta}
                     </p>
                   )}
-                  <p className="hidden md:mt-2 md:flex md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1 md:text-[12px] md:font-semibold md:text-[#6B6578]">
+                  <p className="hidden md:mt-2.5 md:flex md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
                     {ageLabel && <span>{ageLabel}</span>}
                     {ageLabel && daysSummary && <span aria-hidden>|</span>}
                     {daysSummary && <span>{daysSummary}</span>}
                   </p>
                   {location && (
-                    <p className="hidden md:mt-1.5 md:flex md:items-center md:gap-1.5 md:text-[12px] md:font-semibold md:text-[#6B6578]">
+                    <p className="hidden md:mt-1.5 md:flex md:items-center md:gap-1.5 md:text-[12.5px] md:font-semibold md:text-[#6B6578]">
                       <HandDrawnIcon name="pin" className="h-4 w-4" />
                       <span className="truncate">{location}</span>
                     </p>

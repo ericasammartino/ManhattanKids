@@ -24,11 +24,11 @@ const TILE_STYLES: Record<string, { bg: string }> = {
 export default function QuickShortcuts() {
   return (
     <section
-      className="mx-auto max-w-6xl px-5 md:px-6"
+      className="mx-auto max-w-6xl px-4 md:px-6"
       aria-label="Quick discovery shortcuts"
     >
       <div className="relative">
-        <div className="no-scrollbar -mx-5 flex flex-nowrap items-start justify-start gap-4 overflow-x-auto px-5 pb-1 scroll-px-5 snap-x snap-proximity md:mx-0 md:flex-wrap md:justify-center md:gap-x-14 md:gap-y-5 md:overflow-visible md:px-0 md:pb-0">
+        <div className="no-scrollbar -mx-4 flex flex-nowrap items-start justify-start gap-4 overflow-x-auto px-4 pb-1 scroll-px-4 snap-x snap-proximity md:mx-0 md:flex-wrap md:justify-center md:gap-x-14 md:gap-y-5 md:overflow-visible md:px-0 md:pb-0">
           {QUICK_SHORTCUTS.map((shortcut, i) => {
             const iconSrc = ICONS[shortcut.id];
             const style = TILE_STYLES[shortcut.id] ?? { bg: "#FAF7F2" };
@@ -60,7 +60,7 @@ export default function QuickShortcuts() {
           <span className="w-1 shrink-0 md:hidden" aria-hidden />
         </div>
         <div
-          className="pointer-events-none absolute inset-y-0 -right-5 w-8 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/65 to-transparent md:hidden"
+          className="pointer-events-none absolute inset-y-0 -right-4 w-8 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/65 to-transparent md:hidden"
           aria-hidden
         />
       </div>

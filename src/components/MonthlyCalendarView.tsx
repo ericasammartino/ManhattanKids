@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
+  MOBILE_RAIL_CARD_CLASS,
+  MOBILE_RAIL_IMAGE_SIZES,
   MobileGroupOptionsSheet,
   MobileListingSquareCard,
 } from "@/components/MobileListingSquareCard";
@@ -394,7 +396,7 @@ function CalendarGroupSection({
 
       <div className="relative -mx-5 overflow-hidden md:hidden">
         <ul
-          className="no-scrollbar flex flex-nowrap items-stretch gap-3 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
           aria-label={`${title} listings on ${dayLabel}`}
         >
           {groups.map((group) => {
@@ -406,7 +408,7 @@ function CalendarGroupSection({
             return (
               <li
                 key={group.key}
-                className="w-[154px] shrink-0 snap-start"
+                className={MOBILE_RAIL_CARD_CLASS}
               >
                 <MobileListingSquareCard
                   title={group.title}
@@ -424,15 +426,16 @@ function CalendarGroupSection({
                   onOpenGroup={
                     grouped ? () => setMobileSheetKey(group.key) : undefined
                   }
-                  sizes="154px"
+                  variant="rail"
+                  sizes={MOBILE_RAIL_IMAGE_SIZES}
                 />
               </li>
             );
           })}
         </ul>
-        {groups.length > 2 && (
+        {groups.length > 1 && (
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
+            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
             aria-hidden
           />
         )}
