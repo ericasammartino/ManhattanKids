@@ -21,7 +21,12 @@ function walk(dir: string, acc: string[] = []): string[] {
   if (!fs.existsSync(dir)) return acc;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full, acc);
+    if (entry.isDirectory()) {
+      // App-storage media is served at /__cursor/assets and must stay out of
+      // the Next static-import graph (and out of the 50 MB publish pack).
+      if (entry.name === "__cursor") continue;
+      walk(full, acc);
+    }
     else if (IMAGE_EXT.has(path.extname(entry.name).toLowerCase())) {
       acc.push(full);
     }

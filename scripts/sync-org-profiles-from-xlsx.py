@@ -32,61 +32,61 @@ XLSX_DEFAULT = Path(
 
 # Explicit logo wiring for new/updated orgs (local public paths only).
 LOGO_MAP: dict[str, tuple[str, str]] = {
-    "school-of-math-new-york": ("/logos/school-of-math.png", "School of Math logo"),
-    "wise-wonder-enrichment": ("/logos/wise-wonder.png", "Wise Wonder Enrichment logo"),
-    "broadway-rise": ("/logos/broadway-rise.png", "Broadway Rise logo"),
-    "the-marjorie-s-deane-little-theater": ("/logos/ymca.png", "West Side YMCA logo"),
-    "shuffles": ("/logos/shuffles-nyc.png", "Shuffles logo"),
+    "school-of-math-new-york": ("/__cursor/assets/logos/school-of-math.png", "School of Math logo"),
+    "wise-wonder-enrichment": ("/__cursor/assets/logos/wise-wonder.png", "Wise Wonder Enrichment logo"),
+    "broadway-rise": ("/__cursor/assets/logos/broadway-rise.png", "Broadway Rise logo"),
+    "the-marjorie-s-deane-little-theater": ("/__cursor/assets/logos/ymca.png", "West Side YMCA logo"),
+    "shuffles": ("/__cursor/assets/logos/shuffles-nyc.png", "Shuffles logo"),
     "riverside-tennis-association": (
-        "/logos/riverside-park-conservancy.png",
+        "/__cursor/assets/logos/riverside-park-conservancy.png",
         "Riverside Park Conservancy logo",
     ),
-    "arts-in-action-visual-program": ("/logos/arts-in-action.png", "Arts in Action Visual Program logo"),
-    "west-side-ymca": ("/logos/ymca.png", "West Side YMCA logo"),
+    "arts-in-action-visual-program": ("/__cursor/assets/logos/arts-in-action.png", "Arts in Action Visual Program logo"),
+    "west-side-ymca": ("/__cursor/assets/logos/ymca.png", "West Side YMCA logo"),
     "childrens-aid-frederick-douglass-community-center": (
-        "/logos/childrens-aid.png",
+        "/__cursor/assets/logos/childrens-aid.png",
         "Children's Aid logo",
     ),
-    "goddard-riverside-lincoln-center": ("/logos/goddard-riverside.png", "Goddard Riverside logo"),
-    "goddard-riverside-beacon": ("/logos/goddard-riverside.png", "Goddard Riverside logo"),
-    "supermud-pottery": ("/logos/supermud.png", "Supermud Pottery logo"),
-    "bloomingdale-library": ("/logos/bloomingdale-library.png", "Bloomingdale Library logo"),
-    "riverside-library": ("/logos/riverside-library.png", "Riverside Library logo"),
-    "zplayschool": ("/logos/z-play.png", "ZPlaySchool logo"),
-    "writopia-lab-upper-west-side": ("/logos/writopia-lab.png", "Writopia Lab logo"),
-    "tim-morehouse-fencing-club": ("/logos/tim-morehouse-fencing.png", "Tim Morehouse Fencing Club logo"),
-    "nyc-elite-gymnastics": ("/logos/nyc-elite-gymnastics.png", "NYC Elite Gymnastics logo"),
-    "elliotts-classes": ("/logos/elliotts-classes.png", "Elliott's Classes logo"),
-    "central-park-tennis-center": ("/logos/central-park-tennis.png", "Central Park Tennis Center logo"),
-    "harmony-by-karate": ("/logos/harmony-by-karate.png", "Harmony By Karate logo"),
-    "broadway-taekwondo": ("/logos/broadway-taekwondo.png", "Broadway TaeKwonDo logo"),
+    "goddard-riverside-lincoln-center": ("/__cursor/assets/logos/goddard-riverside.png", "Goddard Riverside logo"),
+    "goddard-riverside-beacon": ("/__cursor/assets/logos/goddard-riverside.png", "Goddard Riverside logo"),
+    "supermud-pottery": ("/__cursor/assets/logos/supermud.png", "Supermud Pottery logo"),
+    "bloomingdale-library": ("/__cursor/assets/logos/bloomingdale-library.png", "Bloomingdale Library logo"),
+    "riverside-library": ("/__cursor/assets/logos/riverside-library.png", "Riverside Library logo"),
+    "zplayschool": ("/__cursor/assets/logos/z-play.png", "ZPlaySchool logo"),
+    "writopia-lab-upper-west-side": ("/__cursor/assets/logos/writopia-lab.png", "Writopia Lab logo"),
+    "tim-morehouse-fencing-club": ("/__cursor/assets/logos/tim-morehouse-fencing.png", "Tim Morehouse Fencing Club logo"),
+    "nyc-elite-gymnastics": ("/__cursor/assets/logos/nyc-elite-gymnastics.png", "NYC Elite Gymnastics logo"),
+    "elliotts-classes": ("/__cursor/assets/logos/elliotts-classes.png", "Elliott's Classes logo"),
+    "central-park-tennis-center": ("/__cursor/assets/logos/central-park-tennis.png", "Central Park Tennis Center logo"),
+    "harmony-by-karate": ("/__cursor/assets/logos/harmony-by-karate.png", "Harmony By Karate logo"),
+    "broadway-taekwondo": ("/__cursor/assets/logos/broadway-taekwondo.png", "Broadway TaeKwonDo logo"),
     "broadway-dance-center-children-teens": (
-        "/logos/broadway-dance-center.png",
+        "/__cursor/assets/logos/broadway-dance-center.png",
         "Broadway Dance Center logo",
     ),
-    "spotlight-kids-ny": ("/logos/spotlight-kids-ny.png", "Spotlight Kids NY logo"),
-    "west-side-dance-studio": ("/logos/west-side-dance-studio.png", "West Side Dance Studio logo"),
-    "dance-with-miss-rachel": ("/logos/dance-with-miss-rachel.png", "Dance with Miss Rachel logo"),
-    "chess-max-academy": ("/logos/chess-max-academy.png", "Chess Max Academy logo"),
-    "somath": ("/logos/school-of-math.png", "School of Math / SOMATH logo"),
-    "bonjour": ("/logos/bonjour.png", "Bonjour logo"),
-    "new-york-empire-baseball": ("/logos/ny-empire-baseball.png", "New York Empire Baseball logo"),
-    "modern-martial-arts": ("/logos/modern-martial-arts.png", "Modern Martial Arts logo"),
-    "steps-on-broadway-academy": ("/logos/steps-on-broadway.png", "Steps on Broadway Academy logo"),
-    "baker-piano-studio": ("/logos/baker-piano-studio.png", "Baker Piano Studio logo"),
-    "uws-piano-school": ("/logos/uws-piano.png", "UWS Piano School logo"),
+    "spotlight-kids-ny": ("/__cursor/assets/logos/spotlight-kids-ny.png", "Spotlight Kids NY logo"),
+    "west-side-dance-studio": ("/__cursor/assets/logos/west-side-dance-studio.png", "West Side Dance Studio logo"),
+    "dance-with-miss-rachel": ("/__cursor/assets/logos/dance-with-miss-rachel.png", "Dance with Miss Rachel logo"),
+    "chess-max-academy": ("/__cursor/assets/logos/chess-max-academy.png", "Chess Max Academy logo"),
+    "somath": ("/__cursor/assets/logos/school-of-math.png", "School of Math / SOMATH logo"),
+    "bonjour": ("/__cursor/assets/logos/bonjour.png", "Bonjour logo"),
+    "new-york-empire-baseball": ("/__cursor/assets/logos/ny-empire-baseball.png", "New York Empire Baseball logo"),
+    "modern-martial-arts": ("/__cursor/assets/logos/modern-martial-arts.png", "Modern Martial Arts logo"),
+    "steps-on-broadway-academy": ("/__cursor/assets/logos/steps-on-broadway.png", "Steps on Broadway Academy logo"),
+    "baker-piano-studio": ("/__cursor/assets/logos/baker-piano-studio.png", "Baker Piano Studio logo"),
+    "uws-piano-school": ("/__cursor/assets/logos/uws-piano.png", "UWS Piano School logo"),
     "upper-west-side-brazilian-jiu-jitsu-kenshikai": (
-        "/logos/uws-brazilian-jiu-jitsu.png",
+        "/__cursor/assets/logos/uws-brazilian-jiu-jitsu.png",
         "Upper West Side Brazilian Jiu-Jitsu / Kenshikai logo",
     ),
-    "launch-funfit-kids": ("/logos/launch-math.png", "Launch Math logo"),
-    "west-amadeus-music-studio": ("/logos/west-amadeus.png", "West Amadeus Music Studio logo"),
-    "imagine-skateboarding": ("/logos/imagine-skateboarding.png", "Imagine Skateboarding logo"),
-    "sayninja": ("/logos/say-ninja.png", "SayNinja logo"),
-    "russian-children-studio": ("/logos/russian-children-studio.png", "Russian Children Studio logo"),
-    "music-with-rivka": ("/logos/music-with-rivka.png", "Music with Rivka logo"),
+    "launch-funfit-kids": ("/__cursor/assets/logos/launch-math.png", "Launch Math logo"),
+    "west-amadeus-music-studio": ("/__cursor/assets/logos/west-amadeus.png", "West Amadeus Music Studio logo"),
+    "imagine-skateboarding": ("/__cursor/assets/logos/imagine-skateboarding.png", "Imagine Skateboarding logo"),
+    "sayninja": ("/__cursor/assets/logos/say-ninja.png", "SayNinja logo"),
+    "russian-children-studio": ("/__cursor/assets/logos/russian-children-studio.png", "Russian Children Studio logo"),
+    "music-with-rivka": ("/__cursor/assets/logos/music-with-rivka.png", "Music with Rivka logo"),
     "abigail-lumsden-piano-studio": (
-        "/logos/abigail-lumsden-piano-studio.png",
+        "/__cursor/assets/logos/abigail-lumsden-piano-studio.png",
         "Abigail Lumsden Piano Studio logo",
     ),
 }
@@ -94,7 +94,7 @@ LOGO_MAP: dict[str, tuple[str, str]] = {
 # Featured photos already in public/ for new orgs (rare — most new orgs have logos only).
 PHOTO_MAP: dict[str, tuple[str, str]] = {
     "broadway-taekwondo": (
-        "/images/organizations/broadway-taekwondo.jpg",
+        "/__cursor/assets/images/organizations/broadway-taekwondo.jpg",
         "Martial arts class at Broadway TaeKwonDo",
     ),
 }
@@ -300,7 +300,7 @@ def apply_conservancy_logo(profile: dict) -> None:
         notes = (profile.get("notes") or "").lower()
         loc = (profile.get("address") or "").lower() + " " + (profile.get("locationNotes") or "").lower()
         if slug in CPC_PLAYGROUND_SLUGS or "central park" in loc or "central park" in notes:
-            profile["logoUrl"] = "/logos/central-park-conservancy.png"
+            profile["logoUrl"] = "/__cursor/assets/logos/central-park-conservancy.png"
             profile["logoAlt"] = "Central Park Conservancy logo"
     if slug in RPC_PLAYGROUND_SLUGS or (
         "playground" in slug
@@ -310,7 +310,7 @@ def apply_conservancy_logo(profile: dict) -> None:
             or "riverside" in (profile.get("website") or "").lower()
         )
     ):
-        profile["logoUrl"] = "/logos/riverside-park-conservancy.png"
+        profile["logoUrl"] = "/__cursor/assets/logos/riverside-park-conservancy.png"
         profile["logoAlt"] = "Riverside Park Conservancy logo"
 
     # Name-based playground ownership when address mentions parks
@@ -318,10 +318,10 @@ def apply_conservancy_logo(profile: dict) -> None:
     address = (profile.get("address") or "") + " " + (profile.get("website") or "")
     if "playground" in name.lower() or profile.get("venueType") == "Playground":
         if "central park" in address.lower() or "centralpark" in address.lower():
-            profile["logoUrl"] = "/logos/central-park-conservancy.png"
+            profile["logoUrl"] = "/__cursor/assets/logos/central-park-conservancy.png"
             profile["logoAlt"] = "Central Park Conservancy logo"
         elif "riverside" in address.lower():
-            profile["logoUrl"] = "/logos/riverside-park-conservancy.png"
+            profile["logoUrl"] = "/__cursor/assets/logos/riverside-park-conservancy.png"
             profile["logoAlt"] = "Riverside Park Conservancy logo"
 
 
@@ -359,13 +359,32 @@ def profile_from_sheet(row: dict, organization_id: str, slug: str) -> dict:
     featured_alt = None
     if slug in PHOTO_MAP and PHOTO_MAP[slug][0]:
         featured, featured_alt = PHOTO_MAP[slug]
-    # Prefer local featured image URL only if already under /images/ or /logos/
+    # Prefer local featured image URL only if already under /__cursor/assets/
     sheet_feat = clean_str(row.get("Featured Image URL"))
-    if sheet_feat and sheet_feat.startswith("/images/"):
-        featured = sheet_feat
+    if sheet_feat and (
+        sheet_feat.startswith("/__cursor/assets/images/")
+        or sheet_feat.startswith("/images/")
+    ):
+        featured = (
+            sheet_feat
+            if sheet_feat.startswith("/__cursor/assets/")
+            else f"/__cursor/assets{sheet_feat}"
+        )
         featured_alt = featured_alt or f"{name} photo"
     sheet_logo = clean_str(row.get("Logo URL"))
-    if sheet_logo and sheet_logo.startswith("/logos/") and not logo_url:
+    if (
+        sheet_logo
+        and (
+            sheet_logo.startswith("/__cursor/assets/logos/")
+            or sheet_logo.startswith("/logos/")
+        )
+        and not logo_url
+    ):
+        sheet_logo = (
+            sheet_logo
+            if sheet_logo.startswith("/__cursor/assets/")
+            else f"/__cursor/assets{sheet_logo}"
+        )
         logo_url = sheet_logo
         logo_alt = f"{name} logo"
 
