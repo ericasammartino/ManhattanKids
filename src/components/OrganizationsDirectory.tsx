@@ -8,10 +8,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import HandDrawnIcon, { venueTypeIconName } from "@/components/HandDrawnIcon";
 import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
@@ -21,9 +21,6 @@ import {
   MobileMoreFiltersButton,
   MobileMoreFiltersSheet,
 } from "@/components/MobileMoreFiltersSheet";
-import OrgLogoMark from "@/components/OrgLogoMark";
-import RatingStars from "@/components/RatingStars";
-import SafeFillImage from "@/components/SafeFillImage";
 import {
   groupItemsByCategory,
   resolveOrganizationSquareMedia,
@@ -44,7 +41,6 @@ import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
   DAYS_OF_WEEK,
-  getCategoryPillStyle,
   normalizePrimaryCategory,
   PRIMARY_CATEGORIES,
 } from "@/lib/taxonomy";
@@ -783,6 +779,7 @@ export default function OrganizationsDirectory({
                         daysSummary ||
                         org.venueType ||
                         null,
+                      org.admission || org.costStructure || null,
                     ]
                       .filter(Boolean)
                       .join(" · ") || ageRange;
@@ -798,6 +795,7 @@ export default function OrganizationsDirectory({
                         imageAlt={media.alt}
                         textFallback={media.textFallback}
                         secondaryMeta={meta}
+                        reviewSummary={reviewSummaries[org.slug]}
                         variant="rail"
                         sizes={MOBILE_RAIL_IMAGE_SIZES}
                       />
@@ -808,216 +806,54 @@ export default function OrganizationsDirectory({
             ))}
           </div>
 
-          <div className="mt-7 hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((org) => {
-            const ageRange = formatOrganizationAgeRange(
-              org.minimumAge,
-              org.maximumAge
-            );
-            const daysSummary = formatDaysOpenSummary(org.daysOpen);
-            const venueIcon = venueTypeIconName(org.setting, org.venueType);
-            const hasPhoto = Boolean(org.featuredImage);
-            const reviewSummary = reviewSummaries[org.slug];
-            const showRating =
-              reviewSummary != null && reviewSummary.reviewCount > 0;
+          <ul
+            className={`mt-7 ${DESKTOP_SQUARE_GRID_CLASS}`}
+            aria-label={pluralLabel}
+          >
+            {filtered.map((org) => {
+              const media = resolveOrganizationSquareMedia(org);
+              const category =
+                org.categories
+                  .map((raw) => normalizePrimaryCategory(raw) ?? raw)
+                  .find((item) => item && !hiddenCategorySet.has(item)) ??
+                org.venueType ??
+                null;
+              const ageRange = formatOrganizationAgeRange(
+                org.minimumAge,
+                org.maximumAge
+              );
+              const daysSummary = formatDaysOpenSummary(org.daysOpen);
+              const meta =
+                [
+                  ageRange !== "All ages" ? ageRange : null,
+                  org.crossStreets?.trim() ||
+                    daysSummary ||
+                    org.venueType ||
+                    null,
+                  org.admission || org.costStructure || null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || ageRange;
 
-            return (
-              <Link
-                key={org.slug}
-                href={`/organizations/${org.slug}`}
-                className="sketch-card sketch-card-hover group flex flex-col overflow-hidden bg-white transition-all hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(120,104,84,0.07)]"
-              >
-                {hasPhoto ? (
-                  <div className="relative h-48 w-full overflow-hidden bg-[#EFE9DF]">
-                    <SafeFillImage
-                      src={org.featuredImage!}
-                      alt={org.featuredImageAlt ?? org.name}
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#292336]/45 to-transparent"
-                    />
-                    <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
-                      {org.venueType && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#292336] shadow-sm backdrop-blur-sm">
-                          <HandDrawnIcon
-                            name={venueIcon}
-                            className="h-3.5 w-3.5 shrink-0"
-                          />
-                          {org.venueType}
-                        </span>
-                      )}
-                    </div>
-                    {org.logoUrl && (
-                      <div className="sketch-logo-box absolute bottom-3 left-3.5 flex h-11 max-w-[160px] items-center justify-center bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-sm">
-                        <OrgLogoMark
-                          src={org.logoUrl}
-                          alt={org.logoAlt ?? `${org.name} logo`}
-                          isLogo
-                          className="max-h-full w-auto max-w-full object-contain"
-                        />
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div
-                    className="relative flex h-48 w-full flex-col items-center justify-center border-b border-[#EFE9DF] bg-[#FAF7F2] px-6 py-5"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(ellipse 70% 80% at 92% 8%, rgba(255, 238, 174, 0.55), transparent 62%)",
-                    }}
-                  >
-                    <div
-                      aria-hidden
-                      className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FFEEAE] via-[#FFEEAE] to-[#292336]/15"
-                    />
-                    <div className="absolute left-3.5 top-3.5">
-                      {org.venueType && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#EAE1D4]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#292336]">
-                          <HandDrawnIcon
-                            name={venueIcon}
-                            className="h-3.5 w-3.5 shrink-0"
-                          />
-                          {org.venueType}
-                        </span>
-                      )}
-                    </div>
-                    {org.logoUrl && (
-                      <div className="mt-4 flex h-24 w-full max-w-[240px] items-center justify-center rounded-2xl border border-[#EAE1D4]/70 bg-white px-5 py-3.5 shadow-[0_6px_18px_rgba(41,35,54,0.06)] transition-transform duration-300 group-hover:scale-[1.02]">
-                        <OrgLogoMark
-                          src={org.logoUrl}
-                          alt={org.logoAlt ?? `${org.name} logo`}
-                          isLogo
-                          className="max-h-full w-auto max-w-full object-contain"
-                        />
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex flex-wrap gap-1.5">
-                    {(() => {
-                      const visibleCategories = org.categories.filter(
-                        (cat) =>
-                          !hiddenCategorySet.has(
-                            normalizePrimaryCategory(cat) ?? cat
-                          )
-                      );
-                      return (
-                        <>
-                          {visibleCategories.slice(0, 2).map((cat) => {
-                            const style = getCategoryPillStyle(cat);
-                            return (
-                              <span
-                                key={cat}
-                                className="inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-bold"
-                                style={{
-                                  backgroundColor: style.background,
-                                  color: style.color,
-                                }}
-                              >
-                                {cat}
-                              </span>
-                            );
-                          })}
-                          {visibleCategories.length > 2 && (
-                            <span className="inline-flex rounded-full border border-[#EAE1D4]/70 bg-[#FAF7F2] px-2 py-0.5 text-[10.5px] font-semibold text-[#5A5466]">
-                              +{visibleCategories.length - 2} more
-                            </span>
-                          )}
-                        </>
-                      );
-                    })()}
-                  </div>
-
-                  <h2 className="mt-2.5 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#292336] transition-colors group-hover:text-[#9B6512]">
-                    {org.name}
-                  </h2>
-
-                  {showRating && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <RatingStars
-                        value={reviewSummary.averageRating}
-                        size="xs"
-                      />
-                      <span className="text-[11px] font-bold text-[#292336]">
-                        {reviewSummary.averageRating.toFixed(1)}
-                      </span>
-                      <span className="text-[11px] font-semibold text-[#8A8494]">
-                        ({reviewSummary.reviewCount} review
-                        {reviewSummary.reviewCount === 1 ? "" : "s"})
-                      </span>
-                    </div>
-                  )}
-
-                  {org.description && (
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#5A5466]">
-                      {org.description}
-                    </p>
-                  )}
-
-                  <div className="mt-4 space-y-1.5 text-xs text-[#5A5466]">
-                    {org.crossStreets && (
-                      <div className="flex items-center gap-1.5">
-                        <HandDrawnIcon
-                          name="pin"
-                          className="h-4 w-4 shrink-0"
-                        />
-                        <span className="truncate font-medium text-[#292336]">
-                          {org.crossStreets}
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="inline-flex items-center gap-1">
-                        <HandDrawnIcon
-                          name="person"
-                          className="h-4 w-4 shrink-0"
-                        />
-                        <span>{ageRange}</span>
-                      </span>
-                      {daysSummary && (
-                        <span className="inline-flex items-center gap-1">
-                          <HandDrawnIcon
-                            name="clock"
-                            className="h-4 w-4 shrink-0"
-                          />
-                          <span>{daysSummary}</span>
-                        </span>
-                      )}
-                    </div>
-                    {(org.admission || org.costStructure) && (
-                      <div className="flex items-center gap-1.5">
-                        <HandDrawnIcon
-                          name="ticket"
-                          className="h-4 w-4 shrink-0"
-                        />
-                        <span className="truncate">
-                          {[org.admission, org.costStructure]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-auto pt-4">
-                    <div className="flex items-center justify-between sketch-border-t pt-3 text-xs font-bold text-[#292336]">
-                      <span>View full profile</span>
-                      <HandDrawnIcon
-                        name="arrow-right"
-                        className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+              return (
+                <li key={org.slug}>
+                  <MobileListingSquareCard
+                    title={org.name}
+                    href={`/organizations/${org.slug}`}
+                    category={category}
+                    imageSrc={media.src}
+                    imageFit={media.fit}
+                    imageAlt={media.alt}
+                    textFallback={media.textFallback}
+                    secondaryMeta={meta}
+                    reviewSummary={reviewSummaries[org.slug]}
+                    variant="rail"
+                    sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                  />
+                </li>
+              );
+            })}
+          </ul>
         </>
       )}
     </div>

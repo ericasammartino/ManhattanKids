@@ -9,8 +9,9 @@ import {
   type ReactNode,
 } from "react";
 import { ChevronDown } from "lucide-react";
-import GroupedActivityCard from "@/components/GroupedActivityCard";
 import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
@@ -63,7 +64,6 @@ export default function SummerCampsBrowser({ activities }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
@@ -654,21 +654,35 @@ export default function SummerCampsBrowser({ activities }: Props) {
             ))}
           </div>
 
-          <div className="mt-5 hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
+          <ul
+            className={`mt-5 ${DESKTOP_SQUARE_GRID_CLASS}`}
+            aria-label="Summer camps"
+          >
             {filtered.map((activity) => {
-              const id = activity["Activity ID"];
+              const org = activityOrgName(activity);
+              const category = displayPrimaryCategory(
+                activity["Primary Category"]
+              );
+              const media = resolveActivitySquareMedia(activity, org);
               return (
-                <GroupedActivityCard
-                  key={id}
-                  activity={activity}
-                  expanded={expandedId === id}
-                  onToggle={() =>
-                    setExpandedId((current) => (current === id ? null : id))
-                  }
-                />
+                <li key={activity["Activity ID"]}>
+                  <MobileListingSquareCard
+                    title={activity["Activity Name"]}
+                    href={`/activities/${activity["Activity ID"]}`}
+                    orgName={org}
+                    category={category}
+                    imageSrc={media.src}
+                    imageFit={media.fit}
+                    imageAlt={media.alt}
+                    textFallback={media.textFallback}
+                    secondaryMeta={activitySquareMeta(activity, "price")}
+                    variant="rail"
+                    sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                  />
+                </li>
               );
             })}
-          </div>
+          </ul>
         </>
       )}
     </div>

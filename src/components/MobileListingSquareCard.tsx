@@ -6,11 +6,13 @@ import Link from "next/link";
 import { ChevronRight, X } from "lucide-react";
 import ListingRail from "@/components/ListingRail";
 import OrgLogoMark from "@/components/OrgLogoMark";
+import RatingStars from "@/components/RatingStars";
 import SafeFillImage from "@/components/SafeFillImage";
 import {
   RAIL_SEE_ALL,
   type RailSeeAllVariant,
 } from "@/lib/rail-see-all";
+import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { resolveBundledImageSrc } from "@/lib/static-assets";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 
@@ -29,6 +31,16 @@ export const HOME_SQUARE_RAIL_SCROLL_CLASS =
 export const HOME_SQUARE_RAIL_FRAME_CLASS =
   "relative -mx-5 mt-4 overflow-hidden md:mx-0";
 
+/** Full listing pages: square cards in a desktop grid. */
+export const DESKTOP_SQUARE_GRID_CLASS =
+  "hidden gap-4 md:grid md:grid-cols-3 lg:grid-cols-4";
+export const DESKTOP_SQUARE_GRID_NARROW_CLASS =
+  "hidden gap-3 md:grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3";
+export const DESKTOP_SQUARE_GRID_ORG_CLASS =
+  "hidden gap-3.5 md:grid md:grid-cols-2 xl:grid-cols-3";
+export const DESKTOP_SQUARE_IMAGE_SIZES =
+  "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw";
+
 export interface MobileSquareCardProps {
   title: string;
   href: string;
@@ -41,6 +53,8 @@ export interface MobileSquareCardProps {
   textFallback: string | null;
   timeLabel?: string | null;
   secondaryMeta: string | null;
+  /** Shown when a review summary exists. Parent reviews stay off while reviews are disabled. */
+  reviewSummary?: OrganizationReviewSummary | null;
   grouped?: boolean;
   expanded?: boolean;
   onOpenGroup?: () => void;
@@ -61,6 +75,7 @@ export function MobileListingSquareCard({
   textFallback,
   timeLabel = null,
   secondaryMeta,
+  reviewSummary = null,
   grouped = false,
   expanded = false,
   onOpenGroup,
@@ -74,6 +89,8 @@ export function MobileListingSquareCard({
   const showOrgName =
     Boolean(cleanOrg) &&
     cleanOrg!.toLowerCase() !== title.trim().toLowerCase();
+  const showRating =
+    reviewSummary != null && reviewSummary.reviewCount > 0;
   const isRail = variant === "rail";
   const resolvedSizes =
     sizes ??
@@ -149,6 +166,21 @@ export function MobileListingSquareCard({
             title={cleanOrg!}
           >
             {cleanOrg}
+          </p>
+        )}
+        {showRating && reviewSummary && (
+          <p
+            className={`flex items-center gap-1 font-semibold leading-[1.25] text-[#6B6578] ${
+              isRail ? "mt-1 text-[12px]" : "mt-1 text-[11px]"
+            }`}
+          >
+            <RatingStars value={reviewSummary.averageRating} size="xs" />
+            <span className="font-bold text-[#292336]">
+              {reviewSummary.averageRating.toFixed(1)}
+            </span>
+            <span>
+              ({reviewSummary.reviewCount})
+            </span>
           </p>
         )}
         {(hasTime || secondaryMeta) && (

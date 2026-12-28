@@ -20,8 +20,6 @@ import {
 import {
   encodeFilterList,
   emptyExtendedFilters,
-  getActiveFilterDays,
-  getActiveStartTimes,
   resolveActivityFilters,
   SORT_OPTIONS,
   sortActivities,
@@ -56,17 +54,16 @@ import {
 } from "@/lib/activity-card-media";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
 import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
-import ActivityCard from "@/components/ActivityCard";
-import GroupedActivityCard from "@/components/GroupedActivityCard";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import ListingRail from "@/components/ListingRail";
 import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
   MobileSquareCardRail,
 } from "@/components/MobileListingSquareCard";
-import PlaceResultCard from "@/components/PlaceResultCard";
 import MobileFilterSheet from "@/components/MobileFilterSheet";
 import {
   ArrowUpDown,
@@ -295,10 +292,6 @@ export default function ActivitiesClient({
   const [recentWrittenQs, setRecentWrittenQs] = useState<string[]>([]);
   const [filters, setFilters] = useState<ActivityFilters>(initialFilters);
   const filtersRef = useRef<ActivityFilters>(initialFilters);
-  /** Accordion: only one grouped activity card expanded at a time. */
-  const [expandedActivityId, setExpandedActivityId] = useState<string | null>(
-    null
-  );
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(
     initialFilters.subcategories.length > 0 ||
@@ -521,14 +514,6 @@ export default function ActivitiesClient({
     [shuffledOrganizations, filters]
   );
   const totalResultCount = sorted.length + filteredOrgs.length;
-  const activeFilterDays = useMemo(
-    () => getActiveFilterDays(filters),
-    [filters]
-  );
-  const activeStartTimes = useMemo(
-    () => getActiveStartTimes(filters),
-    [filters]
-  );
 
   const availableSubcategories = useMemo(
     () => subcategoriesPresentOnActivities(activities, categories),
@@ -1409,6 +1394,7 @@ export default function ActivitiesClient({
             [
               ageRange !== "All ages" ? ageRange : null,
               org.crossStreets?.trim() || daysSummary || org.venueType || null,
+              org.admission || org.costStructure || null,
             ]
               .filter(Boolean)
               .join(" · ") || ageRange;
@@ -1424,6 +1410,7 @@ export default function ActivitiesClient({
                 imageAlt={media.alt}
                 textFallback={media.textFallback}
                 secondaryMeta={meta}
+                reviewSummary={reviewSummaries[org.slug]}
                 variant="rail"
                 sizes={MOBILE_RAIL_IMAGE_SIZES}
               />
@@ -1452,15 +1439,49 @@ export default function ActivitiesClient({
             >
               {previewOrgs.map(renderOrgMobileCard)}
             </ListingRail>
-            <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
-              {previewOrgs.map((org) => (
-                <PlaceResultCard
-                  key={org.slug}
-                  org={org}
-                  reviewSummary={reviewSummaries[org.slug]}
-                />
-              ))}
-            </div>
+            <ul className={DESKTOP_SQUARE_GRID_CLASS} aria-label="Organizations">
+              {previewOrgs.map((org) => {
+                const media = resolveOrganizationSquareMedia(org);
+                const category =
+                  normalizePrimaryCategory(org.categories[0]) ??
+                  org.categories[0] ??
+                  org.venueType ??
+                  null;
+                const ageRange = formatOrganizationAgeRange(
+                  org.minimumAge,
+                  org.maximumAge
+                );
+                const daysSummary = formatDaysOpenSummary(org.daysOpen);
+                const meta =
+                  [
+                    ageRange !== "All ages" ? ageRange : null,
+                    org.crossStreets?.trim() ||
+                      daysSummary ||
+                      org.venueType ||
+                      null,
+                    org.admission || org.costStructure || null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || ageRange;
+                return (
+                  <li key={org.slug}>
+                    <MobileListingSquareCard
+                      title={org.name}
+                      href={`/organizations/${org.slug}`}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={meta}
+                      reviewSummary={reviewSummaries[org.slug]}
+                      variant="rail"
+                      sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ) : null;
 
@@ -1492,15 +1513,49 @@ export default function ActivitiesClient({
                 Places
               </h2>
             )}
-            <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
-              {filteredOrgs.map((org) => (
-                <PlaceResultCard
-                  key={org.slug}
-                  org={org}
-                  reviewSummary={reviewSummaries[org.slug]}
-                />
-              ))}
-            </div>
+            <ul className={DESKTOP_SQUARE_GRID_CLASS} aria-label="Places">
+              {filteredOrgs.map((org) => {
+                const media = resolveOrganizationSquareMedia(org);
+                const category =
+                  normalizePrimaryCategory(org.categories[0]) ??
+                  org.categories[0] ??
+                  org.venueType ??
+                  null;
+                const ageRange = formatOrganizationAgeRange(
+                  org.minimumAge,
+                  org.maximumAge
+                );
+                const daysSummary = formatDaysOpenSummary(org.daysOpen);
+                const meta =
+                  [
+                    ageRange !== "All ages" ? ageRange : null,
+                    org.crossStreets?.trim() ||
+                      daysSummary ||
+                      org.venueType ||
+                      null,
+                    org.admission || org.costStructure || null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || ageRange;
+                return (
+                  <li key={org.slug}>
+                    <MobileListingSquareCard
+                      title={org.name}
+                      href={`/organizations/${org.slug}`}
+                      category={category}
+                      imageSrc={media.src}
+                      imageFit={media.fit}
+                      imageAlt={media.alt}
+                      textFallback={media.textFallback}
+                      secondaryMeta={meta}
+                      reviewSummary={reviewSummaries[org.slug]}
+                      variant="rail"
+                      sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ) : null;
 
@@ -1564,27 +1619,39 @@ export default function ActivitiesClient({
                 ))}
               </div>
 
-              <div className="hidden gap-5 md:grid md:grid-cols-2 lg:grid-cols-3">
+              <ul
+                className={DESKTOP_SQUARE_GRID_CLASS}
+                aria-label={
+                  isAfterschoolTypeOnly
+                    ? "Afterschool activities"
+                    : "Programs and activities"
+                }
+              >
                 {sorted.map((activity) => {
-                  const activityId = activity["Activity ID"];
-                  return groupedCards ? (
-                    <GroupedActivityCard
-                      key={activityId}
-                      activity={activity}
-                      selectedDays={activeFilterDays}
-                      selectedStartTimes={activeStartTimes}
-                      expanded={expandedActivityId === activityId}
-                      onToggle={() =>
-                        setExpandedActivityId((current) =>
-                          current === activityId ? null : activityId
-                        )
-                      }
-                    />
-                  ) : (
-                    <ActivityCard key={activityId} activity={activity} />
+                  const org = activityOrgName(activity);
+                  const category = displayPrimaryCategory(
+                    activity["Primary Category"]
+                  );
+                  const media = resolveActivitySquareMedia(activity, org);
+                  return (
+                    <li key={activity["Activity ID"]}>
+                      <MobileListingSquareCard
+                        title={activity["Activity Name"]}
+                        href={`/activities/${activity["Activity ID"]}`}
+                        orgName={org}
+                        category={category}
+                        imageSrc={media.src}
+                        imageFit={media.fit}
+                        imageAlt={media.alt}
+                        textFallback={media.textFallback}
+                        secondaryMeta={activitySquareMeta(activity, "schedule")}
+                        variant="rail"
+                        sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                      />
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </section>
           ) : null;
 

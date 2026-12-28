@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import DayGroupedListings from "@/components/DayGroupedListings";
 import {
+  DESKTOP_SQUARE_GRID_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileListingSquareCard,
@@ -126,29 +127,48 @@ export default function FreePage() {
           >
             Free places
           </h2>
-          <ul className="sketch-card sketch-divide-y mt-3 hidden overflow-hidden bg-white md:block">
-            {freePlaces.map((org) => (
-              <li key={org.slug}>
-                <Link
-                  href={`/organizations/${org.slug}`}
-                  className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[#FAF7F2]"
-                >
-                  <span>
-                    <span className="block text-[14px] font-extrabold text-[#292336]">
-                      {org.name}
-                    </span>
-                    <span className="block text-[12px] font-medium text-[#8A8494]">
-                      {[org.venueType, org.crossStreets]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  </span>
-                  <span className="text-[12px] font-bold text-[#292336]">
-                    Free
-                  </span>
-                </Link>
-              </li>
-            ))}
+          <ul
+            className={`mt-3 ${DESKTOP_SQUARE_GRID_CLASS}`}
+            aria-label="Free places"
+          >
+            {freePlaces.map((org) => {
+              const media = resolveOrganizationSquareMedia(org);
+              const category =
+                normalizePrimaryCategory(org.categories[0]) ??
+                org.categories[0] ??
+                org.venueType ??
+                null;
+              const ageRange = formatOrganizationAgeRange(
+                org.minimumAge,
+                org.maximumAge
+              );
+              const meta =
+                [
+                  "Free",
+                  org.crossStreets?.trim() ||
+                    (ageRange !== "All ages" ? ageRange : null) ||
+                    org.venueType ||
+                    null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+              return (
+                <li key={org.slug}>
+                  <MobileListingSquareCard
+                    title={org.name}
+                    href={`/organizations/${org.slug}`}
+                    category={category}
+                    imageSrc={media.src}
+                    imageFit={media.fit}
+                    imageAlt={media.alt}
+                    textFallback={media.textFallback}
+                    secondaryMeta={meta}
+                    variant="rail"
+                    sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

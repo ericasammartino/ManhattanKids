@@ -1,22 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import ListingRail from "@/components/ListingRail";
 import {
+  DESKTOP_SQUARE_GRID_NARROW_CLASS,
+  DESKTOP_SQUARE_IMAGE_SIZES,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MobileGroupOptionsSheet,
   MobileListingSquareCard,
 } from "@/components/MobileListingSquareCard";
-import OrgLogoMark from "@/components/OrgLogoMark";
 import type {
   CalendarGroupSummary,
   CalendarMonthPayload,
@@ -75,13 +70,11 @@ export default function MonthlyCalendarView({
   );
   const [loadingMonthKey, setLoadingMonthKey] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [expandedKey, setExpandedKey] = useState<string | null>(null);
-  const [mobileSheetKey, setMobileSheetKey] = useState<string | null>(null);
+  const [sheetKey, setSheetKey] = useState<string | null>(null);
 
   const selectDay = useCallback((sortKey: number) => {
     setSelectedSortKey(sortKey);
-    setExpandedKey(null);
-    setMobileSheetKey(null);
+    setSheetKey(null);
   }, []);
 
   useEffect(() => {
@@ -171,13 +164,13 @@ export default function MonthlyCalendarView({
   const isLoading = loadingMonthKey !== null;
 
   const activeMobileSheetGroup = useMemo(() => {
-    if (!activeDay || !mobileSheetKey) return null;
+    if (!activeDay || !sheetKey) return null;
     return (
-      activeDay.timed.find((group) => group.key === mobileSheetKey) ??
-      activeDay.allDay.find((group) => group.key === mobileSheetKey) ??
+      activeDay.timed.find((group) => group.key === sheetKey) ??
+      activeDay.allDay.find((group) => group.key === sheetKey) ??
       null
     );
-  }, [activeDay, mobileSheetKey]);
+  }, [activeDay, sheetKey]);
 
   return (
     <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8">
@@ -319,10 +312,8 @@ export default function MonthlyCalendarView({
                 headingId="calendar-timed-heading"
                 groups={activeDay.timed}
                 dayLabel={activeDayHeading}
-                expandedKey={expandedKey}
-                setExpandedKey={setExpandedKey}
-                mobileSheetKey={mobileSheetKey}
-                setMobileSheetKey={setMobileSheetKey}
+                sheetKey={sheetKey}
+                setSheetKey={setSheetKey}
               />
             )}
             {activeDay.allDay.length > 0 && (
@@ -331,10 +322,8 @@ export default function MonthlyCalendarView({
                 headingId="calendar-all-day-heading"
                 groups={activeDay.allDay}
                 dayLabel={activeDayHeading}
-                expandedKey={expandedKey}
-                setExpandedKey={setExpandedKey}
-                mobileSheetKey={mobileSheetKey}
-                setMobileSheetKey={setMobileSheetKey}
+                sheetKey={sheetKey}
+                setSheetKey={setSheetKey}
               />
             )}
           </div>
@@ -358,7 +347,8 @@ export default function MonthlyCalendarView({
               .filter(Boolean)
               .join(" · "),
           }))}
-          onClose={() => setMobileSheetKey(null)}
+          onClose={() => setSheetKey(null)}
+          showOnDesktop
         />
       )}
     </div>
@@ -370,22 +360,52 @@ function CalendarGroupSection({
   headingId,
   groups,
   dayLabel,
-  expandedKey,
-  setExpandedKey,
-  mobileSheetKey,
-  setMobileSheetKey,
+  sheetKey,
+  setSheetKey,
 }: {
   title: string;
   headingId: string;
   groups: CalendarGroupSummary[];
   dayLabel: string;
-  expandedKey: string | null;
-  setExpandedKey: (
-    value: string | null | ((current: string | null) => string | null)
-  ) => void;
-  mobileSheetKey: string | null;
-  setMobileSheetKey: (value: string | null) => void;
+  sheetKey: string | null;
+  setSheetKey: (value: string | null) => void;
 }) {
+  const renderCard = (group: CalendarGroupSummary, sizes: string) => {
+    const grouped = group.options.length > 1;
+    const secondaryMeta =
+      [
+        group.ageLabel,
+        group.priceLabel,
+        group.registrationLabel,
+        grouped ? `${group.options.length} options` : null,
+      ]
+        .filter(Boolean)
+        .join(" · ") || null;
+    const orgLine =
+      [group.orgLabel, group.crossStreets].filter(Boolean).join(" · ") ||
+      group.orgLabel;
+
+    return (
+      <MobileListingSquareCard
+        title={group.title}
+        href={group.href}
+        orgName={orgLine}
+        category={group.category}
+        imageSrc={group.imageSrc}
+        imageFit={group.imageFit}
+        imageAlt={group.imageAlt}
+        textFallback={group.orgLabel}
+        timeLabel={group.timeLabel}
+        secondaryMeta={secondaryMeta}
+        grouped={grouped}
+        expanded={sheetKey === group.key}
+        onOpenGroup={grouped ? () => setSheetKey(group.key) : undefined}
+        variant="rail"
+        sizes={sizes}
+      />
+    );
+  };
+
   return (
     <section aria-labelledby={headingId}>
       <h3
@@ -400,168 +420,20 @@ function CalendarGroupSection({
         scrollerClassName="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
         ariaLabel={`${title} listings on ${dayLabel}`}
       >
-          {groups.map((group) => {
-            const grouped = group.options.length > 1;
-            const secondaryMeta = grouped
-              ? `${group.options.length} options`
-              : group.ageLabel || group.priceLabel || null;
-
-            return (
-              <li
-                key={group.key}
-                className={MOBILE_RAIL_CARD_CLASS}
-              >
-                <MobileListingSquareCard
-                  title={group.title}
-                  href={group.href}
-                  orgName={group.orgLabel}
-                  category={group.category}
-                  imageSrc={group.imageSrc}
-                  imageFit={group.imageFit}
-                  imageAlt={group.imageAlt}
-                  textFallback={group.orgLabel}
-                  timeLabel={group.timeLabel}
-                  secondaryMeta={secondaryMeta}
-                  grouped={grouped}
-                  expanded={mobileSheetKey === group.key}
-                  onOpenGroup={
-                    grouped ? () => setMobileSheetKey(group.key) : undefined
-                  }
-                  variant="rail"
-                  sizes={MOBILE_RAIL_IMAGE_SIZES}
-                />
-              </li>
-            );
-          })}
+        {groups.map((group) => (
+          <li key={group.key} className={MOBILE_RAIL_CARD_CLASS}>
+            {renderCard(group, MOBILE_RAIL_IMAGE_SIZES)}
+          </li>
+        ))}
       </ListingRail>
 
       <ul
-        className="sketch-card sketch-divide-y hidden overflow-hidden bg-white md:block"
+        className={DESKTOP_SQUARE_GRID_NARROW_CLASS}
         aria-label={`${title} listings on ${dayLabel}`}
       >
-        {groups.map((group) => {
-          const grouped = group.options.length > 1;
-          const expanded = expandedKey === group.key;
-
-          const summary = (
-            <>
-              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
-                {group.timeLabel}
-              </p>
-              <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
-                <OrgLogoMark
-                  src={group.logoSrc}
-                  alt={
-                    group.orgLabel
-                      ? `${group.orgLabel} logo`
-                      : "Organization logo"
-                  }
-                  textFallback={group.orgLabel}
-                  isLogo={Boolean(group.logoSrc)}
-                  className="max-h-8 max-w-[2.25rem] object-contain"
-                  textClassName="text-[8px]"
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-extrabold text-[#292336]">
-                  {group.title}
-                </p>
-                {(group.orgLabel || group.crossStreets) && (
-                  <p className="truncate text-[12px] font-medium text-[#8A8494]">
-                    {[group.orgLabel, group.crossStreets]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                )}
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
-                  {group.ageLabel && (
-                    <span className="inline-flex items-center gap-1">
-                      <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
-                      {group.ageLabel}
-                    </span>
-                  )}
-                  {group.priceLabel && <span>{group.priceLabel}</span>}
-                  {group.registrationLabel && (
-                    <span>{group.registrationLabel}</span>
-                  )}
-                  {grouped && <span>{group.options.length} options</span>}
-                </div>
-              </div>
-              {grouped ? (
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform ${
-                    expanded ? "rotate-180" : ""
-                  }`}
-                  aria-hidden
-                />
-              ) : (
-                <ChevronRight
-                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
-                  aria-hidden
-                />
-              )}
-            </>
-          );
-
-          return (
-            <li key={group.key}>
-              {grouped ? (
-                <div>
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() =>
-                      setExpandedKey((current) =>
-                        current === group.key ? null : group.key
-                      )
-                    }
-                    className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
-                  >
-                    {summary}
-                  </button>
-                  {expanded && (
-                    <ul className="border-t border-[#EFE9DF] bg-[#FCFBF8] px-3.5 py-2 sm:px-5">
-                      {group.options.map((option) => (
-                        <li key={option.id}>
-                          <Link
-                            href={option.href}
-                            className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-[13px] font-bold text-[#292336]">
-                                {option.name}
-                              </p>
-                              <p className="mt-0.5 text-[11.5px] font-semibold text-[#6B6578]">
-                                {[
-                                  option.ageLabel,
-                                  option.priceLabel,
-                                  option.timeLabel,
-                                ]
-                                  .filter(Boolean)
-                                  .join(" · ")}
-                              </p>
-                            </div>
-                            <ChevronRight
-                              className="h-4 w-4 shrink-0 text-[#C5BBA8]"
-                              aria-hidden
-                            />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  href={group.href}
-                  className="flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
-                >
-                  {summary}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+        {groups.map((group) => (
+          <li key={group.key}>{renderCard(group, DESKTOP_SQUARE_IMAGE_SIZES)}</li>
+        ))}
       </ul>
     </section>
   );
