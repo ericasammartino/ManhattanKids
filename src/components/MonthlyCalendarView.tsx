@@ -433,12 +433,6 @@ function CalendarGroupSection({
             );
           })}
         </ul>
-        {groups.length > 1 && (
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
-            aria-hidden
-          />
-        )}
       </div>
 
       <ul

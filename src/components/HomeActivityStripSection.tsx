@@ -113,12 +113,6 @@ export default function HomeActivityStripSection({
               />
             </li>
           </ul>
-          {visible.length > 0 && (
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent md:w-10"
-              aria-hidden
-            />
-          )}
         </div>
       )}
     </section>

@@ -231,14 +231,12 @@ export function MobileSquareCardRail({
   headingId,
   count,
   ariaLabel,
-  itemCount,
   children,
 }: {
   title: string;
   headingId: string;
   count?: number;
   ariaLabel?: string;
-  itemCount: number;
   children: ReactNode;
 }) {
   return (
@@ -264,12 +262,6 @@ export function MobileSquareCardRail({
         >
           {children}
         </ul>
-        {itemCount > 1 && (
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
-            aria-hidden
-          />
-        )}
       </div>
     </section>
   );

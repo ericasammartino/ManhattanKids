@@ -622,7 +622,6 @@ export default function SummerCampsBrowser({ activities }: Props) {
                 headingId={`summer-camps-cat-${group.key}`}
                 count={group.items.length}
                 ariaLabel={`${group.label} summer camps`}
-                itemCount={group.items.length}
               >
                 {group.items.map((activity) => {
                   const org = activityOrgName(activity);
