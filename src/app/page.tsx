@@ -217,11 +217,10 @@ export default async function Home({ searchParams }: Props) {
               <HomeWeekList
                 events={homeCalendarEvents}
                 previewCount={6}
-                mobilePreviewCount={6}
+                mobilePreviewCount={4}
                 hidePast
                 calendarLinkHref="/calendar"
                 mobileSquareCards
-                mobileLayout="rail"
               />
             </div>
           )}

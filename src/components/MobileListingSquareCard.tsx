@@ -59,7 +59,7 @@ export function MobileListingSquareCard({
   const isRail = variant === "rail";
   const resolvedSizes =
     sizes ??
-    (isRail ? MOBILE_RAIL_IMAGE_SIZES : "(max-width: 767px) 48vw, 200px");
+    (isRail ? MOBILE_RAIL_IMAGE_SIZES : "(max-width: 767px) 50vw, 200px");
 
   const cardInner = (
     <>
@@ -79,8 +79,8 @@ export function MobileListingSquareCard({
                   ? "px-5 pb-3.5 pt-10"
                   : "px-5 py-4"
                 : category
-                  ? "px-3 pb-2 pt-7"
-                  : "px-3 py-2.5"
+                  ? "px-3.5 pb-2.5 pt-8"
+                  : "px-3.5 py-3"
             }`}
           >
             <OrgLogoMark
@@ -89,7 +89,7 @@ export function MobileListingSquareCard({
               textFallback={textFallback}
               isLogo={imageFit === "contain"}
               className="max-h-full max-w-full object-contain"
-              textClassName={isRail ? "text-[14.5px]" : "text-[12px]"}
+              textClassName={isRail ? "text-[14.5px]" : "text-[13px]"}
             />
           </div>
         )}
@@ -98,7 +98,7 @@ export function MobileListingSquareCard({
             className={`absolute z-[2] inline-flex truncate rounded-full font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)] ${
               isRail
                 ? "left-3 top-3 max-w-[calc(100%-1.5rem)] px-3 py-1 text-[11.5px]"
-                : "left-2 top-2 max-w-[calc(100%-1rem)] px-2 py-0.5 text-[10px]"
+                : "left-2.5 top-2.5 max-w-[calc(100%-1.25rem)] px-2.5 py-0.5 text-[10.5px]"
             }`}
             style={{
               backgroundColor: categoryPillStyle.background,
@@ -111,14 +111,14 @@ export function MobileListingSquareCard({
       </div>
       <div
         className={`flex shrink-0 flex-col bg-white ${
-          isRail ? "px-3.5 pb-3.5 pt-3" : "px-2.5 pb-2.5 pt-2"
+          isRail ? "px-3.5 pb-3.5 pt-3" : "px-3 pb-3 pt-2.5"
         }`}
       >
         <h4
           className={`line-clamp-2 font-extrabold text-[#292336] ${
             isRail
               ? "text-[16px] leading-[1.24]"
-              : "text-[13px] leading-[1.2]"
+              : "text-[14px] leading-[1.22]"
           }`}
         >
           {title}
@@ -126,7 +126,7 @@ export function MobileListingSquareCard({
         {showOrgName && (
           <p
             className={`truncate font-semibold leading-[1.25] text-[#8A8494] ${
-              isRail ? "mt-1 text-[13px]" : "mt-0.5 text-[11px]"
+              isRail ? "mt-1 text-[13px]" : "mt-1 text-[12px]"
             }`}
             title={cleanOrg!}
           >
@@ -136,7 +136,7 @@ export function MobileListingSquareCard({
         {(hasTime || secondaryMeta) && (
           <p
             className={`truncate font-semibold leading-[1.25] text-[#6B6578] ${
-              isRail ? "mt-1 text-[12.5px]" : "mt-0.5 text-[11px]"
+              isRail ? "mt-1 text-[12.5px]" : "mt-1 text-[12px]"
             }`}
           >
             {hasTime && (

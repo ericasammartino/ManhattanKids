@@ -1,10 +1,6 @@
 import Link from "next/link";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
-import {
-  MOBILE_RAIL_CARD_CLASS,
-  MOBILE_RAIL_IMAGE_SIZES,
-  MobileListingSquareCard,
-} from "@/components/MobileListingSquareCard";
+import { MobileListingSquareCard } from "@/components/MobileListingSquareCard";
 import OrgLogoMark from "@/components/OrgLogoMark";
 import SafeFillImage from "@/components/SafeFillImage";
 import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
@@ -41,7 +37,7 @@ export default function HomePlacesStripSection({
 
   return (
     <section
-      className="mx-auto max-w-6xl px-5 md:px-6"
+      className="mx-auto max-w-6xl px-2 md:px-6"
       aria-labelledby={headingId}
     >
       <div className="flex items-end justify-between gap-3">
@@ -60,60 +56,58 @@ export default function HomePlacesStripSection({
         </Link>
       </div>
 
-      <div className="relative -mx-5 mt-4 overflow-hidden md:hidden">
-        <ul
-          className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
-          aria-label={title}
-        >
-          {mobileVisible.map((org) => {
-            const media = resolveOrganizationSquareMedia(org);
-            const category =
-              normalizePrimaryCategory(org.categories[0]) ??
-              org.categories[0] ??
-              null;
-            const ageLabel = formatOrganizationAgeRange(
-              org.minimumAge,
-              org.maximumAge
-            );
-            const daysSummary = formatDaysOpenSummary(org.daysOpen);
-            const location =
-              org.crossStreets?.trim() ||
-              org.address?.trim() ||
-              org.venueType?.trim() ||
-              null;
-            const mobileMeta =
-              [
-                ageLabel !== "All ages" ? ageLabel : null,
-                location || daysSummary,
-              ]
-                .filter(Boolean)
-                .join(" · ") || ageLabel;
+      <ul
+        className="mt-4 grid grid-cols-2 gap-2 md:hidden"
+        aria-label={title}
+      >
+        {mobileVisible.map((org, index) => {
+          const media = resolveOrganizationSquareMedia(org);
+          const category =
+            normalizePrimaryCategory(org.categories[0]) ??
+            org.categories[0] ??
+            null;
+          const ageLabel = formatOrganizationAgeRange(
+            org.minimumAge,
+            org.maximumAge
+          );
+          const daysSummary = formatDaysOpenSummary(org.daysOpen);
+          const location =
+            org.crossStreets?.trim() ||
+            org.address?.trim() ||
+            org.venueType?.trim() ||
+            null;
+          const mobileMeta =
+            [
+              ageLabel !== "All ages" ? ageLabel : null,
+              location || daysSummary,
+            ]
+              .filter(Boolean)
+              .join(" · ") || ageLabel;
 
-            return (
-              <li key={org.slug} className={MOBILE_RAIL_CARD_CLASS}>
-                <MobileListingSquareCard
-                  title={org.name}
-                  href={`/organizations/${org.slug}`}
-                  category={category}
-                  imageSrc={media.src}
-                  imageFit={media.fit}
-                  imageAlt={media.alt}
-                  textFallback={media.textFallback}
-                  secondaryMeta={mobileMeta}
-                  variant="rail"
-                  sizes={MOBILE_RAIL_IMAGE_SIZES}
-                />
-              </li>
-            );
-          })}
-        </ul>
-        {mobileVisible.length > 1 && (
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#FDFBF7]/90 via-[#FDFBF7]/35 to-transparent"
-            aria-hidden
-          />
-        )}
-      </div>
+          return (
+            <li
+              key={org.slug}
+              className="animate-fade-up"
+              style={{
+                animationDelay: `${40 + Math.min(index, 8) * 30}ms`,
+              }}
+            >
+              <MobileListingSquareCard
+                title={org.name}
+                href={`/organizations/${org.slug}`}
+                category={category}
+                imageSrc={media.src}
+                imageFit={media.fit}
+                imageAlt={media.alt}
+                textFallback={media.textFallback}
+                secondaryMeta={mobileMeta}
+                variant="grid"
+                sizes="(max-width: 767px) 50vw, 200px"
+              />
+            </li>
+          );
+        })}
+      </ul>
 
       <ul
         className="mt-5 hidden gap-5 md:grid md:grid-cols-2"
