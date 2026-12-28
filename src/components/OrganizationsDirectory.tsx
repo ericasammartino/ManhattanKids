@@ -925,10 +925,10 @@ function FilterChip({
         aria-expanded={open}
         aria-controls={id}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 bg-white font-semibold text-[#292336] ${
+        className={`inline-flex items-center whitespace-nowrap bg-white font-semibold text-[#292336] ${
           fullWidthOnMobile
-            ? "px-3 py-1.5 text-[12.5px] md:px-3.5 md:py-2 md:text-[13px]"
-            : "px-3 py-1.5 text-[12.5px] sm:px-3.5 sm:py-2 sm:text-[13px]"
+            ? "gap-1 px-2.5 py-1.5 text-[12px] md:gap-1.5 md:px-3.5 md:py-2 md:text-[13px]"
+            : "gap-1.5 px-3 py-1.5 text-[12.5px] sm:px-3.5 sm:py-2 sm:text-[13px]"
         } ${active || open ? "sketch-pill-active" : "sketch-pill"}`}
       >
         <span>{label}</span>

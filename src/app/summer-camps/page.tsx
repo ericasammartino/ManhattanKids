@@ -29,9 +29,7 @@ export default function SummerCampsPage() {
           Summer Camps
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-          {clientCamps.length} summer camps on the Upper West Side. Filter by
-          your child&apos;s age at camp start, weeks, hours, type, location, and
-          weekly price.
+          {clientCamps.length} ways to fill the ten weeks school doesn&apos;t.
         </p>
       </header>
 

@@ -19,7 +19,7 @@ export function MobileMoreFiltersButton({
       aria-haspopup="dialog"
       aria-expanded={open}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#292336] md:hidden ${
+      className={`inline-flex items-center gap-1 whitespace-nowrap bg-white px-2.5 py-1.5 text-[12px] font-semibold text-[#292336] md:hidden ${
         count > 0 || open ? "sketch-pill-active" : "sketch-pill"
       }`}
     >
