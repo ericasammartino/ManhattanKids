@@ -28,6 +28,7 @@ import HomeCompactSearch from "@/components/HomeCompactSearch";
 import HomeActivityStripSection from "@/components/HomeActivityStripSection";
 import HomePlacesStripSection from "@/components/HomePlacesStripSection";
 import HomeWeekList from "@/components/HomeWeekList";
+import MobileHeroMap from "@/components/MobileHeroMap";
 import ActivitiesClient from "./activities/ActivitiesClient";
 import { toClientActivities } from "@/lib/client-catalog";
 import uwsMap from "../../public/uws-map.jpg";
@@ -117,7 +118,7 @@ export default async function Home({ searchParams }: Props) {
   }
   const homeSummerCamps = [...diverseSummerCamps, ...restSummerCamps];
   const homePlaces = shuffleForDay(getVisitablePlaces(), dayKey);
-  const previewPlaceSlugs = new Set(homePlaces.slice(0, 3).map((p) => p.slug));
+  const previewPlaceSlugs = new Set(homePlaces.slice(0, 4).map((p) => p.slug));
   const shuffledClasses = shuffleForDay(
     getClassOrganizations(),
     `${dayKey}:classes`
@@ -144,15 +145,15 @@ export default async function Home({ searchParams }: Props) {
 
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-5 pb-6 pt-8 md:px-6 md:pb-8 md:pt-12">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10">
+      <section className="mx-auto max-w-6xl px-5 pb-5 pt-5 md:px-6 md:pb-8 md:pt-12">
+        <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10 md:gap-y-8">
           <div className="animate-fade-up min-w-0">
-            <h1 className="font-heading text-[clamp(2.7rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
+            <h1 className="font-heading text-[clamp(2.55rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
               Upper West Side,
               <br />
               kid-sized
             </h1>
-            <p className="mt-4 max-w-lg text-[17px] leading-[1.55] text-[#292336]/65 md:mt-5 md:text-[20px] md:leading-relaxed">
+            <p className="mt-3 max-w-lg text-[16px] leading-[1.5] text-[#292336]/65 md:mt-5 md:text-[20px] md:leading-relaxed">
               Stop juggling tabs, group chats, and screenshots. Find the right
               activity by age, day, and time in seconds.
             </p>
@@ -171,9 +172,15 @@ export default async function Home({ searchParams }: Props) {
               decoding="async"
             />
           </div>
+
+          <div className="md:hidden">
+            <Suspense fallback={null}>
+              <MobileHeroMap mapSrc={uwsMap.src} />
+            </Suspense>
+          </div>
         </div>
 
-        <div className="mt-8 md:mt-10">
+        <div className="mt-4 md:mt-10">
           <Suspense fallback={null}>
             <HomeCompactSearch
               resultsPath="/"
@@ -199,7 +206,7 @@ export default async function Home({ searchParams }: Props) {
 
       {showResultsUnderSearch ? null : (
         <>
-          <div className="pb-8 md:pb-10">
+          <div className="pb-6 md:pb-10">
             <Suspense fallback={null}>
               <QuickShortcuts />
             </Suspense>
@@ -227,6 +234,7 @@ export default async function Home({ searchParams }: Props) {
                   activities={afterschoolActivities}
                   emptyLabel="No afterschool programs listed yet."
                   previewCount={3}
+                  mobilePreviewCount={4}
                   variant="photo"
                 />
               </div>
@@ -242,6 +250,7 @@ export default async function Home({ searchParams }: Props) {
                   activities={homeSummerCamps}
                   emptyLabel="No summer camps listed yet."
                   previewCount={3}
+                  mobilePreviewCount={4}
                   variant="photo"
                 />
               </div>
@@ -257,6 +266,7 @@ export default async function Home({ searchParams }: Props) {
                   activities={holidayCamps}
                   emptyLabel="No school break camps listed yet."
                   previewCount={3}
+                  mobilePreviewCount={4}
                   variant="photo"
                 />
               </div>
@@ -271,6 +281,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllLabel="See all"
                   places={homePlaces}
                   previewCount={3}
+                  mobilePreviewCount={4}
                 />
               </div>
             )}
@@ -284,6 +295,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllLabel="See all"
                   places={homeClasses}
                   previewCount={3}
+                  mobilePreviewCount={4}
                 />
               </div>
             )}

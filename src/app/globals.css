@@ -397,6 +397,13 @@ h6,
     border-image-repeat: round;
   }
 
+  /* Strip the outer storybook tray border below md for mobile single-bubble search */
+  @media (max-width: 767px) {
+    .home-search-mobile-bare::after {
+      display: none;
+    }
+  }
+
   /* Fine-Tip Pen dashed frame for empty states & secondary notices */
   .sketch-card-dashed::after {
     content: "";
