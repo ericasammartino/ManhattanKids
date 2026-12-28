@@ -172,6 +172,16 @@ export const ORG_LOGOS: Record<string, string> = {
   "Take Me To The Water Swim School":
     "/__cursor/assets/logos/take-me-to-the-water-swim-school.png",
   "Take Me To The Water": "/__cursor/assets/logos/take-me-to-the-water-swim-school.png",
+  "AoPS Academy": "/__cursor/assets/logos/aops-academy.png",
+  "Bloomingdale Family Program": "/__cursor/assets/logos/bloomingdale-family-program.png",
+  "Born Kickers": "/__cursor/assets/logos/born-kickers.png",
+  "Rocket Club Math": "/__cursor/assets/logos/rocket-club-math.png",
+  "Rocket Club": "/__cursor/assets/logos/rocket-club-math.png",
+  "Russian School of Mathematics":
+    "/__cursor/assets/logos/russian-school-of-mathematics.png",
+  "Stellar Soccer": "/__cursor/assets/logos/stellar-soccer.png",
+  "West Side Soccer League": "/__cursor/assets/logos/west-side-soccer-league.png",
+  "AMC 84th Street 6": "/__cursor/assets/logos/amc-84th-street-6.png",
 };
 
 function normalizeOrgName(name: string): string {
