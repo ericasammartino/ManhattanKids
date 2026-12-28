@@ -16,7 +16,7 @@ export default function ActivityDateList({ rows }: { rows: ClassDateRow[] }) {
         {visible.map((row) => (
           <div
             key={row.id}
-            className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-row items-center justify-between gap-3 py-3.5"
           >
             <div className="min-w-0">
               <div className="text-[15px] font-semibold text-[#292336]">
@@ -27,7 +27,7 @@ export default function ActivityDateList({ rows }: { rows: ClassDateRow[] }) {
               </div>
             </div>
             {row.statusLabel ? (
-              <span className="text-sm font-semibold text-[#292336]">
+              <span className="shrink-0 text-sm font-semibold text-[#292336]">
                 {row.statusLabel}
               </span>
             ) : row.signUpUrl ? (
@@ -35,7 +35,7 @@ export default function ActivityDateList({ rows }: { rows: ClassDateRow[] }) {
                 href={row.signUpUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 w-fit items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A]"
+                className="inline-flex h-9 w-fit shrink-0 items-center justify-center rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A]"
               >
                 Sign up
               </a>

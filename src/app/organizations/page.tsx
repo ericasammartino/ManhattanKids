@@ -62,6 +62,8 @@ export default async function OrganizationsDirectoryPage() {
       <OrganizationsDirectory
         organizations={organizations}
         reviewSummaries={reviewSummaries}
+        hiddenCategories={["Afterschool Care"]}
+        showSettingFilter
       />
     </div>
   );
