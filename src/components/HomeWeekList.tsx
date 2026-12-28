@@ -291,9 +291,9 @@ export default function HomeWeekList({
           ) : (
             <h2
               id={headingId}
-              className="sketch-underline font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
+              className="font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
             >
-              {heading}
+              <span className="sketch-underline">{heading}</span>
             </h2>
           )}
           {subheading ? (

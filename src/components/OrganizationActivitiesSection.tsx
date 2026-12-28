@@ -1177,8 +1177,8 @@ export default function OrganizationActivitiesSection({
   return (
     <section className="min-w-0">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-        <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
-          Programs
+        <h2 className="font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+          <span className="sketch-underline">Programs</span>
         </h2>
         <span className="text-xs font-semibold text-[#6B6578]">
           {listingCount} listing{listingCount === 1 ? "" : "s"} on Little City Life

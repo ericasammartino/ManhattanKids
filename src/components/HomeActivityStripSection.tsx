@@ -55,9 +55,9 @@ export default function HomeActivityStripSection({
       <div className="flex items-end justify-between gap-3">
         <h2
           id={headingId}
-          className="sketch-underline font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
+          className="font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
         >
-          {title}
+          <span className="sketch-underline">{title}</span>
         </h2>
         <Link
           href={seeAllHref}

@@ -20,9 +20,9 @@ export default function AboutPage() {
       </p>
       <h1
         id="my-story"
-        className="sketch-underline mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#292336] sm:text-4xl"
+        className="mt-2 scroll-mt-24 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#292336] sm:text-4xl"
       >
-        My story
+        <span className="sketch-underline">My story</span>
       </h1>
 
       <section className="mt-6 space-y-4">
@@ -61,7 +61,7 @@ export default function AboutPage() {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#292336] underline decoration-[#FFEEAE] decoration-2 underline-offset-4 hover:bg-[#FFEEAE]/60"
+              className="sketch-underline font-semibold text-[#292336] hover:bg-[#FFEEAE]/60"
             >
               tell me
             </a>

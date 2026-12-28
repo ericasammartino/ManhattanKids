@@ -79,8 +79,8 @@ function factIconWash(label: string): string {
 function SectionHeading({ title }: { title: string }) {
   return (
     <div className="mb-4">
-      <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
-        {title}
+      <h2 className="font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+        <span className="sketch-underline">{title}</span>
       </h2>
     </div>
   );

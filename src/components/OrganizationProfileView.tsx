@@ -253,8 +253,8 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-      <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
-        {title}
+      <h2 className="font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+        <span className="sketch-underline">{title}</span>
       </h2>
       {trailing && (
         <span className="text-xs font-semibold text-[#6B6578]">{trailing}</span>
@@ -1175,11 +1175,13 @@ export default function OrganizationProfileView({
       {otherOrganizations.length > 0 && (
         <section className="mt-16">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-            <h2 className="sketch-underline font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
-              More{" "}
-              {profile.neighborhood
-                ? `${profile.neighborhood} places`
-                : "places"}
+            <h2 className="font-heading text-[1.25rem] font-extrabold tracking-tight text-[#292336] sm:text-[1.35rem]">
+              <span className="sketch-underline">
+                More{" "}
+                {profile.neighborhood
+                  ? `${profile.neighborhood} places`
+                  : "places"}
+              </span>
             </h2>
             <Link
               href="/organizations"
