@@ -6,6 +6,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import {
+  HOME_SQUARE_RAIL_CARD_CLASS,
+  HOME_SQUARE_RAIL_IMAGE_SIZES,
+  HOME_SQUARE_RAIL_SCROLL_CLASS,
+  HOME_SQUARE_RAIL_SEE_ALL_CLASS,
   MOBILE_RAIL_CARD_CLASS,
   MOBILE_RAIL_IMAGE_SIZES,
   MOBILE_RAIL_SEE_ALL_CLASS,
@@ -72,6 +76,8 @@ type Props = {
   mobileSquareCards?: boolean;
   /** Mobile square cards layout: 2-column grid or 280px horizontal scrollable rail. */
   mobileLayout?: "grid" | "rail";
+  /** Homepage desktop: square cards in a 4-across rail instead of the list rows. */
+  desktopSquareCards?: boolean;
 };
 
 type WeekendKind = "timed" | "all-day";
@@ -129,6 +135,7 @@ export default function HomeWeekList({
   initialKind = null,
   mobileSquareCards = false,
   mobileLayout = "grid",
+  desktopSquareCards = false,
 }: Props) {
   const [selectedSortKey, setSelectedSortKey] = useState<number | null>(
     initialSortKey
@@ -388,6 +395,7 @@ export default function HomeWeekList({
               setExpandedKey={setExpandedKey}
               mobileSquareCards={mobileSquareCards}
               mobileLayout={mobileLayout}
+              desktopSquareCards={desktopSquareCards}
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay={false}
@@ -409,6 +417,7 @@ export default function HomeWeekList({
               setExpandedKey={setExpandedKey}
               mobileSquareCards={mobileSquareCards}
               mobileLayout={mobileLayout}
+              desktopSquareCards={desktopSquareCards}
               mobileSheetKey={mobileSheetKey}
               setMobileSheetKey={setMobileSheetKey}
               allDay
@@ -460,6 +469,7 @@ export default function HomeWeekList({
             };
           })}
           onClose={() => setMobileSheetKey(null)}
+          showOnDesktop={desktopSquareCards}
         />
       )}
     </section>
@@ -479,6 +489,7 @@ function WeekGroupSection({
   setExpandedKey,
   mobileSquareCards,
   mobileLayout,
+  desktopSquareCards,
   mobileSheetKey,
   setMobileSheetKey,
   allDay,
@@ -499,6 +510,7 @@ function WeekGroupSection({
   ) => void;
   mobileSquareCards: boolean;
   mobileLayout: "grid" | "rail";
+  desktopSquareCards: boolean;
   mobileSheetKey: string | null;
   setMobileSheetKey: (value: string | null) => void;
   allDay: boolean;
@@ -506,8 +518,19 @@ function WeekGroupSection({
   seeAllLabel: string;
 }) {
   const isRail = mobileLayout === "rail";
-  const mobileGroups = !showAll ? groups.slice(0, mobilePreviewCount) : groups;
+  const railPreviewCount = desktopSquareCards
+    ? Math.max(desktopPreviewCount, mobilePreviewCount)
+    : mobilePreviewCount;
+  const mobileGroups = !showAll ? groups.slice(0, railPreviewCount) : groups;
   const desktopGroups = showAll ? groups : groups.slice(0, desktopPreviewCount);
+  const squareCardClass = desktopSquareCards
+    ? HOME_SQUARE_RAIL_CARD_CLASS
+    : isRail
+      ? MOBILE_RAIL_CARD_CLASS
+      : "animate-fade-up";
+  const squareSeeAllClass = desktopSquareCards
+    ? HOME_SQUARE_RAIL_SEE_ALL_CLASS
+    : MOBILE_RAIL_SEE_ALL_CLASS;
 
   const squareItems = mobileGroups.map((group, index) => {
     const item = group.items[0]!;
@@ -538,7 +561,7 @@ function WeekGroupSection({
     return (
       <li
         key={group.key}
-        className={isRail ? MOBILE_RAIL_CARD_CLASS : "animate-fade-up"}
+        className={isRail || desktopSquareCards ? squareCardClass : "animate-fade-up"}
         style={
           isRail
             ? undefined
@@ -564,11 +587,13 @@ function WeekGroupSection({
             grouped ? () => setMobileSheetKey(group.key) : undefined
           }
           dimmed={passed && showAll}
-          variant={isRail ? "rail" : "grid"}
+          variant={isRail || desktopSquareCards ? "rail" : "grid"}
           sizes={
-            isRail
-              ? MOBILE_RAIL_IMAGE_SIZES
-              : "(max-width: 767px) 50vw, 200px"
+            desktopSquareCards
+              ? HOME_SQUARE_RAIL_IMAGE_SIZES
+              : isRail
+                ? MOBILE_RAIL_IMAGE_SIZES
+                : "(max-width: 767px) 50vw, 200px"
           }
         />
       </li>
@@ -586,15 +611,27 @@ function WeekGroupSection({
 
       {mobileSquareCards &&
         (isRail ? (
-          <div className="relative -mx-5 overflow-hidden md:hidden">
+          <div
+            className={`relative -mx-5 overflow-hidden ${
+              desktopSquareCards ? "md:mx-0" : "md:hidden"
+            }`}
+          >
             <ul
-              className="no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              className={
+                desktopSquareCards
+                  ? HOME_SQUARE_RAIL_SCROLL_CLASS
+                  : "no-scrollbar flex flex-nowrap items-stretch gap-3.5 overflow-x-auto px-5 pb-1.5 pt-0.5 scroll-px-5 snap-x snap-proximity"
+              }
               aria-label={`${title} listings on ${activeDayAria}`}
             >
               {squareItems}
               {!showAll && (
-                <li className={MOBILE_RAIL_SEE_ALL_CLASS}>
-                  <MobileRailSeeAllCard href={seeAllHref} label={seeAllLabel} />
+                <li className={squareSeeAllClass}>
+                  <MobileRailSeeAllCard
+                    href={seeAllHref}
+                    label={seeAllLabel}
+                    squareOnDesktop={desktopSquareCards}
+                  />
                 </li>
               )}
             </ul>
@@ -616,7 +653,11 @@ function WeekGroupSection({
 
       <ul
         className={`sketch-card sketch-divide-y overflow-hidden bg-white ${
-          mobileSquareCards ? "hidden md:block" : ""
+          desktopSquareCards
+            ? "hidden"
+            : mobileSquareCards
+              ? "hidden md:block"
+              : ""
         }`}
         aria-label={`${title} listings on ${activeDayAria}`}
       >

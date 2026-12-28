@@ -219,12 +219,13 @@ export default async function Home({ searchParams }: Props) {
             <div className="pb-8 md:pb-10">
               <HomeWeekList
                 events={homeCalendarEvents}
-                previewCount={6}
+                previewCount={10}
                 mobilePreviewCount={10}
                 hidePast
                 calendarLinkHref="/calendar"
                 mobileSquareCards
                 mobileLayout="rail"
+                desktopSquareCards
               />
             </div>
           )}
@@ -239,7 +240,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllLabel="See all"
                   activities={afterschoolActivities}
                   emptyLabel="No afterschool programs listed yet."
-                  previewCount={4}
+                  previewCount={10}
                   mobilePreviewCount={10}
                   variant="photo"
                 />
@@ -255,7 +256,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllLabel="See all"
                   activities={homeSummerCamps}
                   emptyLabel="No summer camps listed yet."
-                  previewCount={4}
+                  previewCount={10}
                   mobilePreviewCount={10}
                   variant="photo"
                 />
@@ -271,7 +272,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllLabel="See all"
                   activities={holidayCamps}
                   emptyLabel="No school break camps listed yet."
-                  previewCount={4}
+                  previewCount={10}
                   mobilePreviewCount={10}
                   variant="photo"
                 />
@@ -286,7 +287,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllHref="/organizations"
                   seeAllLabel="See all"
                   places={homePlaces}
-                  previewCount={4}
+                  previewCount={10}
                   mobilePreviewCount={10}
                 />
               </div>
@@ -300,7 +301,7 @@ export default async function Home({ searchParams }: Props) {
                   seeAllHref="/classes"
                   seeAllLabel="See all"
                   places={homeClasses}
-                  previewCount={4}
+                  previewCount={10}
                   mobilePreviewCount={10}
                 />
               </div>
