@@ -106,13 +106,13 @@ function SeeAllLineIcon({ variant }: { variant: RailSeeAllVariant }) {
       {variant === "holiday-camps" ? (
         <>
           <path
-            d="M60 32v56M36 46l48 28M36 74l48-28"
+            d="M60 34v52M37.5 47l45 26M37.5 73l45-26"
             stroke="currentColor"
             strokeWidth="2.15"
             strokeLinecap="round"
           />
           <path
-            d="M60 40l-7-5M60 40l7-5M60 80l-7 5M60 80l7 5M42 50l-8-1M42 50l-2 8M78 70l8 1M78 70l2-8M42 70l-8 1M42 70l-2-8M78 50l8-1M78 50l2 8"
+            d="M60 42l-6-5M60 42l6-5M60 78l-6 5M60 78l6 5M44.5 51.5l-7-1.5M44.5 51.5l-1.5 7M75.5 68.5l7 1.5M75.5 68.5l1.5-7M44.5 68.5l-7 1.5M44.5 68.5l-1.5-7M75.5 51.5l7-1.5M75.5 51.5l1.5 7"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
