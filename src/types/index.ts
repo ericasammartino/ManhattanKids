@@ -109,6 +109,8 @@ export interface Session {
   "Description": string | null;
   /** Parent-facing notes from Manual Entry Session "Notes" column. */
   "Notes": string | null;
+  /** Grouped summer-camp choice (week, age band, half/full day, theme, pass). */
+  "Option Label"?: string | null;
 }
 
 export interface IncomingActivity {

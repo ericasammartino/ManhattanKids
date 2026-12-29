@@ -36,6 +36,7 @@ function toClientSession(session: Session): Session {
     "Registration URL": session["Registration URL"],
     "Source URL": session["Source URL"],
     Notes: session.Notes,
+    "Option Label": session["Option Label"],
   }) as Session;
 }
 

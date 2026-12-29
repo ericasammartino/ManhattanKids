@@ -394,6 +394,7 @@ function activitySearchText(activity: EnrichedActivity): string {
     activity.location?.["Street Address"],
     activity.location?.["Zip Code"],
     activity.location?.["Description"],
+    ...(activity.sessions ?? []).map((session) => session["Option Label"]),
   ];
   return normalizeSearchText(
     parts

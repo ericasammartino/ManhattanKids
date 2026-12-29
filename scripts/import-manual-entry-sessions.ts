@@ -849,6 +849,7 @@ async function main() {
       validHttpUrl(row["Website URL"]) ??
       validHttpUrl(row["Source URL"]) ??
       validHttpUrl(row.Registration) ??
+      validHttpUrl(row.p) ??
       trailingUrl
     );
   }
@@ -968,7 +969,9 @@ async function main() {
       const dates = text(sess["Price Notes"]) ?? "";
       const id = text(sess["Session ID"]);
       if (!actId || !id) continue;
-      const key = [actId, locId, day, start, end, dates].join("|");
+      const ageMin = sess["Minimum Age Override"] ?? "";
+      const ageMax = sess["Maximum Age Override"] ?? "";
+      const key = [actId, locId, day, start, end, dates, ageMin, ageMax].join("|");
       if (!reusableSessIdsBySlot.has(key)) {
         reusableSessIdsBySlot.set(key, id);
       }
@@ -1017,7 +1020,9 @@ async function main() {
     const classDescription =
       text(row["Class Description"]) ?? text(row["Class description"]);
     const notes = text(row.Notes);
-    const registration = normalizeRegistrationLabel(text(row.Registration));
+    const registration = normalizeRegistrationLabel(
+      text(row.Registration) ?? text(row.p)
+    );
     const orgWebsite = websiteForOrg(orgName);
     const sourceUrl = rowWebsite(row) ?? orgWebsite;
     const sourceType = text(row["Source Type"]);
@@ -1226,6 +1231,8 @@ async function main() {
         startTime ?? "",
         endTime ?? "",
         sessionDates ?? "",
+        ageMin ?? "",
+        ageMax ?? "",
       ].join("|");
       const existingSlot = sessionBySlot.get(slotKey);
 

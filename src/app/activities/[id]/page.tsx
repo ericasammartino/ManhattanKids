@@ -166,7 +166,8 @@ export default async function ActivityDetailPage({ params }: Props) {
   const hasMainSchedule =
     (isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0)) ||
     (!isDropIn && model.ongoingClass && model.classSchedule.length > 0) ||
-    (!isDropIn && !model.ongoingClass && model.classDates.length > 0);
+    (!isDropIn && !model.ongoingClass && model.classDates.length > 0) ||
+    model.campOptions.length > 0;
   const categoryLeadWord = category.toLowerCase().split(/[\s&]+/)[0] ?? "";
   const firstSubcategory =
     splitSubcategories(activity["Subcategory"]).find((sub) => {
@@ -442,6 +443,41 @@ export default async function ActivityDetailPage({ params }: Props) {
                     ) : row.signUpUrl ? (
                       <a
                         href={row.signUpUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
+                      >
+                        Sign up
+                      </a>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {model.campOptions.length > 0 && (
+            <section>
+              <SectionHeading title="Camp options" />
+              <div className="mt-3 sketch-divide-y sketch-border-y">
+                {model.campOptions.map((option) => (
+                  <div
+                    key={option.id}
+                    className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[15px] font-semibold text-[#292336]">
+                        {option.label}
+                      </div>
+                      <div className="mt-0.5 text-sm text-[#6B6578]">
+                        {[option.dateLabel, option.timeLabel, option.priceLabel]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </div>
+                    </div>
+                    {option.signUpUrl ? (
+                      <a
+                        href={option.signUpUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
