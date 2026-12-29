@@ -13,8 +13,169 @@ import {
   type RailSeeAllVariant,
 } from "@/lib/rail-see-all";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
-import { resolveBundledImageSrc } from "@/lib/static-assets";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
+
+const SEE_ALL_LAVENDER = "#EEEAF5";
+const SEE_ALL_INK = "#8B8499";
+
+function SeeAllSparkle({ cx, cy, size = 7 }: { cx: number; cy: number; size?: number }) {
+  const arm = size / 2;
+  return (
+    <g
+      transform={`translate(${cx} ${cy})`}
+      stroke="currentColor"
+      strokeWidth="1.45"
+      strokeLinecap="round"
+    >
+      <path d={`M0 ${-arm}v${size}`} />
+      <path d={`M${-arm} 0h${size}`} />
+    </g>
+  );
+}
+
+function SeeAllLineIcon({ variant }: { variant: RailSeeAllVariant }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      className="h-[46%] w-[46%] max-h-[7.25rem] max-w-[7.25rem]"
+      fill="none"
+      aria-hidden
+      style={{ color: SEE_ALL_INK }}
+    >
+      {variant === "this-week" ? (
+        <>
+          <rect
+            x="28"
+            y="38"
+            width="54"
+            height="50"
+            rx="9"
+            stroke="currentColor"
+            strokeWidth="2.15"
+          />
+          <path d="M28 54h54" stroke="currentColor" strokeWidth="2.15" />
+          <path
+            d="M44 28v18"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinecap="round"
+          />
+          <path
+            d="M66 28v18"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinecap="round"
+          />
+          <circle cx="84" cy="34" r="9" stroke="currentColor" strokeWidth="2.15" />
+          <path
+            d="M84 18v5M84 45v5M68 34h5M95 34h5M73 23.2l3.5 3.5M91.5 41.8l3.5 3.5M73 44.8l3.5-3.5M91.5 26.2l3.5-3.5"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <SeeAllSparkle cx={22} cy={28} />
+          <SeeAllSparkle cx={98} cy={78} size={6} />
+        </>
+      ) : null}
+      {variant === "afterschool" ? (
+        <>
+          <path
+            d="M30 40c10-6 20-6 30 0 10-6 20-6 30 0v42c-10-6-20-6-30 0-10-6-20-6-30 0V40Z"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinejoin="round"
+          />
+          <path d="M60 40v42" stroke="currentColor" strokeWidth="2.15" />
+          <SeeAllSparkle cx={22} cy={28} />
+          <SeeAllSparkle cx={98} cy={78} size={6} />
+        </>
+      ) : null}
+      {variant === "summer-camps" ? (
+        <>
+          <circle cx="60" cy="60" r="16" stroke="currentColor" strokeWidth="2.15" />
+          <path
+            d="M60 30v8M60 82v8M30 60h8M82 60h8M38.7 38.7l5.7 5.7M75.6 75.6l5.7 5.7M38.7 81.3l5.7-5.7M75.6 44.4l5.7-5.7"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <SeeAllSparkle cx={26} cy={28} />
+          <SeeAllSparkle cx={96} cy={84} size={6} />
+        </>
+      ) : null}
+      {variant === "holiday-camps" ? (
+        <>
+          <path
+            d="M60 32v56M36 46l48 28M36 74l48-28"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinecap="round"
+          />
+          <path
+            d="M60 40l-7-5M60 40l7-5M60 80l-7 5M60 80l7 5M42 50l-8-1M42 50l-2 8M78 70l8 1M78 70l2-8M42 70l-8 1M42 70l-2-8M78 50l8-1M78 50l2 8"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <SeeAllSparkle cx={24} cy={28} />
+          <SeeAllSparkle cx={98} cy={82} size={6} />
+        </>
+      ) : null}
+      {variant === "places" ? (
+        <>
+          <path
+            d="M60 88s-22-18.4-22-34a22 22 0 1 1 44 0c0 15.6-22 34-22 34Z"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinejoin="round"
+          />
+          <circle cx="60" cy="54" r="8" stroke="currentColor" strokeWidth="2.15" />
+          <SeeAllSparkle cx={26} cy={28} />
+          <SeeAllSparkle cx={96} cy={80} size={6} />
+        </>
+      ) : null}
+      {variant === "classes" ? (
+        <>
+          <ellipse
+            cx="58"
+            cy="62"
+            rx="26"
+            ry="22"
+            stroke="currentColor"
+            strokeWidth="2.15"
+          />
+          <circle cx="46" cy="54" r="4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="60" cy="48" r="4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="72" cy="56" r="4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="64" cy="70" r="4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="48" cy="70" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+          <SeeAllSparkle cx={24} cy={28} />
+          <SeeAllSparkle cx={98} cy={78} size={6} />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
+function SeeAllArrowIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="h-3.5 w-3.5"
+      fill="none"
+      aria-hidden
+      style={{ color: SEE_ALL_INK }}
+    >
+      <path
+        d="M3 8h10M9.25 4.5 12.75 8 9.25 11.5"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export const MOBILE_RAIL_CARD_CLASS = "w-[min(280px,74vw)] shrink-0 snap-start";
 export const MOBILE_RAIL_IMAGE_SIZES = "280px";
@@ -251,9 +412,6 @@ export function MobileRailSeeAllCard({
   const countLabel =
     countLabelOverride?.trim() ||
     (typeof count === "number" ? config.countLabel(count, dayLabel) : null);
-  const arrowSrc =
-    resolveBundledImageSrc("/icons/ui/arrow-right.png") ??
-    "/icons/ui/arrow-right.png";
 
   return (
     <Link
@@ -261,28 +419,13 @@ export function MobileRailSeeAllCard({
       aria-label={countLabel ? `${title}. ${countLabel}` : title}
       className="sketch-card sketch-card-hover flex aspect-square h-full w-full flex-col overflow-hidden bg-white text-left transition hover:shadow-[0_4px_14px_rgba(120,104,84,0.06)]"
     >
-      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-1.5 px-2.5 pb-1.5 pt-2.5">
-        {config.tiles.map((tile) => {
-          const src = resolveBundledImageSrc(tile.src) ?? tile.src;
-          return (
-            <span
-              key={`${variant}-${tile.src}-${tile.bg}`}
-              className="flex items-center justify-center rounded-[14px]"
-              style={{ backgroundColor: tile.bg }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt=""
-                aria-hidden
-                className="h-[46%] w-[46%] object-contain"
-                decoding="async"
-              />
-            </span>
-          );
-        })}
+      <div
+        className="flex min-h-0 flex-1 items-center justify-center"
+        style={{ backgroundColor: SEE_ALL_LAVENDER }}
+      >
+        <SeeAllLineIcon variant={variant} />
       </div>
-      <div className="flex min-h-[4.35rem] shrink-0 items-center gap-2 px-3 pb-3 pt-1.5">
+      <div className="flex shrink-0 items-center gap-2 bg-white px-3.5 pb-3.5 pt-3">
         <div className="min-w-0 flex-1">
           <span className="block text-[15px] font-extrabold leading-[1.2] text-[#292336] md:text-[16px]">
             {title}
@@ -294,16 +437,11 @@ export function MobileRailSeeAllCard({
           ) : null}
         </div>
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FFEEAE] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+          style={{ backgroundColor: SEE_ALL_LAVENDER }}
           aria-hidden
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={arrowSrc}
-            alt=""
-            className="h-3.5 w-3.5 object-contain"
-            decoding="async"
-          />
+          <SeeAllArrowIcon />
         </span>
       </div>
     </Link>
