@@ -5,8 +5,8 @@ import {
 } from "@/components/MobileListingSquareCard";
 import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
 import {
-  formatDaysOpenSummary,
   formatOrganizationAgeRange,
+  locationHoursSummary,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import { normalizePrimaryCategory } from "@/lib/taxonomy";
@@ -52,7 +52,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
             place.minimumAge,
             place.maximumAge
           );
-          const daysSummary = formatDaysOpenSummary(place.daysOpen);
+          const daysSummary = locationHoursSummary(place);
           const meta =
             [
               ageLabel !== "All ages" ? ageLabel : null,
@@ -93,7 +93,7 @@ export default function ParkPlacesSection({ parkName, places }: Props) {
             place.minimumAge,
             place.maximumAge
           );
-          const daysSummary = formatDaysOpenSummary(place.daysOpen);
+          const daysSummary = locationHoursSummary(place);
           const meta =
             [
               ageLabel !== "All ages" ? ageLabel : null,

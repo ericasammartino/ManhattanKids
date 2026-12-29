@@ -609,6 +609,57 @@ export const DAILY_ACTIVITY_TYPES = [
   "Workshop",
 ] as const;
 
+/**
+ * Historical Society museum-hour listings. They are Ongoing Attractions, so
+ * the daily schedule would otherwise treat them as timed drop-ins.
+ */
+const HISTORICAL_SOCIETY_MUSEUM_LISTING_IDS = new Set([
+  "ACT-17696", // DiMenna Children’s History Museum
+  "ACT-17697", // History Detective Briefcases
+]);
+
+const HISTORICAL_SOCIETY_MUSEUM_LISTING_NAMES = new Set([
+  "dimenna children’s history museum",
+  "dimenna children's history museum",
+  "history detective briefcases",
+]);
+
+function listingOrganizationBlob(activity: EnrichedActivity): string {
+  return [
+    activity["Default Location Name"],
+    activity.organization?.["Organization Name"],
+  ]
+    .map((value) => (value ?? "").toString().trim().toLowerCase())
+    .join(" ");
+}
+
+/** True for the Historical Society museum listings that are not drop-in events. */
+export function isHistoricalSocietyMuseumListing(
+  activity: EnrichedActivity
+): boolean {
+  const id = (activity["Activity ID"] ?? "").trim();
+  if (HISTORICAL_SOCIETY_MUSEUM_LISTING_IDS.has(id)) return true;
+
+  const typeTokens = weekendActivityTypeTokens(activity["Activity Type"]);
+  if (!typeTokens.includes("ongoing attraction")) return false;
+
+  const org = listingOrganizationBlob(activity);
+  if (!org.includes("historical")) return false;
+
+  const name = (activity["Activity Name"] ?? "")
+    .normalize("NFKC")
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return HISTORICAL_SOCIETY_MUSEUM_LISTING_NAMES.has(name);
+}
+
+function isDailyScheduleActivity(activity: EnrichedActivity): boolean {
+  if (isHistoricalSocietyMuseumListing(activity)) return false;
+  return isDailyActivityType(activity["Activity Type"]);
+}
+
 /** True when an activity format belongs in Today / This week on the UWS. */
 export function isDailyActivityType(
   activityType: string | null | undefined
@@ -637,11 +688,7 @@ export function getDailyActivityListings(
   now = new Date()
 ): UpcomingEventItem[] {
   return dedupeSameTimeListings(
-    getUpcomingListings(
-      (activity) => isDailyActivityType(activity["Activity Type"]),
-      now,
-      7
-    )
+    getUpcomingListings(isDailyScheduleActivity, now, 7)
   );
 }
 
@@ -662,7 +709,7 @@ export function getDailyActivityListingsForMonth(
   const items: UpcomingEventItem[] = [];
   for (const activity of getEnrichedActivities()) {
     if (!isActiveActivity(activity)) continue;
-    if (!isDailyActivityType(activity["Activity Type"])) continue;
+    if (!isDailyScheduleActivity(activity)) continue;
     for (const session of activity.sessions ?? []) {
       for (const day of days) {
         if (!sessionOccursOnCalendarDay(session, day)) continue;
@@ -839,6 +886,7 @@ export function getThisWeekendListings(now = new Date()): UpcomingEventItem[] {
 
   for (const activity of getEnrichedActivities()) {
     if (!isActiveActivity(activity)) continue;
+    if (isHistoricalSocietyMuseumListing(activity)) continue;
     if (!isWeekendActivityType(activity["Activity Type"])) continue;
     for (const session of activity.sessions ?? []) {
       for (const day of days) {

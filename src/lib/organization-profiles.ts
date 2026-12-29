@@ -93,6 +93,24 @@ export function isVisitablePlace(profile: OrganizationProfile): boolean {
   return profile.showInPlaces === true;
 }
 
+/**
+ * Location hours are listed only for visitable places: Organization Profiles
+ * column AW, Show in Drop-In = Yes (`showInPlaces`).
+ */
+export function listsLocationHours(
+  profile: Pick<OrganizationProfile, "showInPlaces">
+): boolean {
+  return profile.showInPlaces === true;
+}
+
+/** Days-open label for cards, or null when hours should stay hidden. */
+export function locationHoursSummary(
+  profile: Pick<OrganizationProfile, "showInPlaces" | "daysOpen">
+): string | null {
+  if (!listsLocationHours(profile)) return null;
+  return formatDaysOpenSummary(profile.daysOpen);
+}
+
 export function getVisitablePlaces(): OrganizationProfile[] {
   return PROFILES.filter(isVisitablePlace);
 }

@@ -12,8 +12,8 @@ import {
 } from "@/components/MobileListingSquareCard";
 import { resolveOrganizationSquareMedia } from "@/lib/activity-card-media";
 import {
-  formatDaysOpenSummary,
   formatOrganizationAgeRange,
+  locationHoursSummary,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import type { RailSeeAllVariant } from "@/lib/rail-see-all";
@@ -81,7 +81,7 @@ export default function HomePlacesStripSection({
               org.minimumAge,
               org.maximumAge
             );
-            const daysSummary = formatDaysOpenSummary(org.daysOpen);
+            const daysSummary = locationHoursSummary(org);
             const location =
               org.crossStreets?.trim() ||
               org.address?.trim() ||

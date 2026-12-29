@@ -4,6 +4,7 @@ import {
   buildWeeklyHoursRows,
   formatOrganizationAgeRange,
   getOrganizationAddressParts,
+  listsLocationHours,
   type OrganizationAddressParts,
   type OrganizationLinkedActivities,
   type OrganizationProfile,
@@ -734,7 +735,8 @@ export default function OrganizationProfileView({
   const typeHref = heroMetaTypeHref(profile);
   const weeklyHoursRows = buildWeeklyHoursRows(profile);
   const hasWeeklyHours =
-    Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0;
+    listsLocationHours(profile) &&
+    (Boolean(profile.hoursOfOperation?.trim()) || profile.daysOpen.length > 0);
   const heroImages = collectHeroImages(profile, linkedActivities);
   const reservationCtaUrl = profile.hoursUrl ?? profile.website;
   const showReservationCta =
