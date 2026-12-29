@@ -1868,6 +1868,37 @@
     "Cross Streets": "98th & Columbus"
   },
   {
+    "Organization ID": "ORG-0002",
+    "Organization Name": "American Museum of Natural History",
+    "Organization Type": "Nonprofit",
+    "Venue Type": "Museum",
+    "Description": "Natural history and science museum with fossil halls, space shows and interactive exhibitions.",
+    "Location ID": "LOC-0002",
+    "Location Name": "American Museum of Natural History",
+    "Address": "200 Central Park West",
+    "Cross Streets": "79th & Central Park West",
+    "Neighborhoood": "Upper West Side",
+    "Borough": "Manhattan",
+    "Zip Code": "10024",
+    "Latitude": "",
+    "Longitude": "",
+    "Setting": "Indoor",
+    "Location Notes": "",
+    "Hours of Operation": "10am–5:30pm",
+    "Hours Notes": "Closed Thanksgiving and Christmas Day. Extended hours on select dates during December and January. Regular hours on New Year's Eve and New Year's Day.",
+    "Days Open": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+    "Hours URL": "https://www.amnh.org/plan-your-visit",
+    "Amenities/Accessibility": "Accessible Entrance, Changing Table, Elevator, Food Available, Restrooms, Seating, Stroller Accessible, Wheelchair Accessible",
+    "Kid-Friendly Features": "Hands-On Activities",
+    "Website": "https://www.amnh.org/",
+    "Contact Email": "",
+    "Phone": "212-769-5100",
+    "Instagram URL": null,
+    "Facebook URL": null,
+    "Featured Image URL": null,
+    "Logo URL": null
+  },
+  {
     "Organization ID": "ORG-0020",
     "Organization Name": "Juliette & Ella's Playdate",
     "Organization Type": "Business",
@@ -1896,8 +1927,7 @@
     "Instagram URL": "https://www.instagram.com/julietteandellasplaydate/",
     "Facebook URL": "https://www.facebook.com/JulietteAndElla/",
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/juliette-ellas-playdate.png",
-    "Status": "Needs Review"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0041",
@@ -1928,8 +1958,7 @@
     "Instagram URL": "https://www.instagram.com/chaoticgoodcafe/",
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/chaotic-good.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0053",
@@ -1960,8 +1989,7 @@
     "Instagram URL": "https://www.instagram.com/ramblindanmusic",
     "Facebook URL": "https://www.facebook.com/ramblindanmusic",
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/ramblin-dan.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0055",
@@ -2054,8 +2082,7 @@
     "Instagram URL": "https://www.instagram.com/littlemaestrosofficial/",
     "Facebook URL": "https://www.facebook.com/littlemaestros/",
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/little-maestros.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0066",
@@ -2086,8 +2113,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/school-of-math.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0067",
@@ -2118,8 +2144,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/rocket-club-math.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0074",
@@ -2181,8 +2206,7 @@
     "Instagram URL": "https://www.instagram.com/shufflesnyc/",
     "Facebook URL": "https://www.facebook.com/ShufflesNYC",
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/shuffles-nyc.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0084",
@@ -2213,8 +2237,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/west-side-soccer-league.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0086",
@@ -2245,8 +2268,7 @@
     "Instagram URL": "https://www.instagram.com/norycamp",
     "Facebook URL": "https://www.facebook.com/norycommunity",
     "Featured Image URL": null,
-    "Logo URL": null,
-    "Status": "Needs Review"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0091",
@@ -2277,8 +2299,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/arts-in-action.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0092",
@@ -3304,6 +3325,37 @@
     "Logo URL": null
   },
   {
+    "Organization ID": "ORG-0213",
+    "Organization Name": "Paris to NYC Tutoring",
+    "Organization Type": "Nonprofit",
+    "Venue Type": "School / Education Center",
+    "Description": "French language instruction and children’s enrichment.",
+    "Location ID": "LOC-0216",
+    "Location Name": "",
+    "Address": "150 West 100th Street",
+    "Cross Streets": "100th & Amsterdam",
+    "Neighborhoood": "Upper West Side",
+    "Borough": "Manhattan",
+    "Zip Code": "",
+    "Latitude": "",
+    "Longitude": "",
+    "Setting": "Indoor",
+    "Location Notes": null,
+    "Hours of Operation": null,
+    "Hours Notes": null,
+    "Days Open": null,
+    "Hours URL": null,
+    "Amenities/Accessibility": null,
+    "Kid-Friendly Features": null,
+    "Website": null,
+    "Contact Email": null,
+    "Phone": null,
+    "Instagram URL": null,
+    "Facebook URL": null,
+    "Featured Image URL": null,
+    "Logo URL": null
+  },
+  {
     "Organization ID": "ORG-0214",
     "Organization Name": "Wollman Rink",
     "Organization Type": "Business",
@@ -3332,8 +3384,7 @@
     "Instagram URL": "https://www.instagram.com/wollmanrinknyc",
     "Facebook URL": "https://www.facebook.com/WollmanRinkNYC/",
     "Featured Image URL": "https://wollmanrinknyc.com/content/uploads/2026/10/wollman-rink-snowy-night-skyline.jpg",
-    "Logo URL": "/__cursor/assets/logos/nyc-parks.png",
-    "Status": "Active"
+    "Logo URL": "https://wollmanrinknyc.com/content/uploads/2026/10/wollman-rink-logo-white.svg"
   },
   {
     "Organization ID": "ORG-0215",
@@ -3359,13 +3410,12 @@
     "Amenities/Accessibility": "Food Available",
     "Kid-Friendly Features": "Hands-On Activities, Toddler-Friendly",
     "Website": "https://centralparkzoo.com/",
-    "Contact Email": null,
+    "Contact Email": "",
     "Phone": "212-439-6500",
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": null,
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0249",
@@ -3396,8 +3446,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": null,
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0259",
@@ -3423,13 +3472,43 @@
     "Amenities/Accessibility": "Wheelchair Accessible, Restrooms",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/443",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": null,
-    "Status": "Active"
+    "Logo URL": null
+  },
+  {
+    "Organization ID": "ORG-0268",
+    "Organization Name": "Diana Ross Playground",
+    "Organization Type": "Government/Public",
+    "Venue Type": "Playground",
+    "Description": "Diana Ross Playground is a public outdoor playground in Central Park.",
+    "Location ID": "",
+    "Location Name": "Diana Ross Playground",
+    "Address": "81 St & Central Park West",
+    "Cross Streets": "81st & Central Park West",
+    "Neighborhoood": "Upper West Side",
+    "Borough": "Manhattan",
+    "Zip Code": "",
+    "Latitude": "",
+    "Longitude": "",
+    "Setting": "Outdoor",
+    "Location Notes": "",
+    "Hours of Operation": "8:00 AM – sunset",
+    "Hours Notes": "Weather permitting; check seasonal maintenance and closures",
+    "Days Open": "",
+    "Hours URL": "https://s3.amazonaws.com/assets.centralparknyc.org/media/documents/CPCWeb_DownloadableMaps_202601_Playground.pdf",
+    "Amenities/Accessibility": "Wheelchair Accessible",
+    "Kid-Friendly Features": "Play Area",
+    "Website": "https://www.nycgovparks.org/facilities/playgrounds/302",
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
+    "Facebook URL": "",
+    "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0272",
@@ -3455,13 +3534,12 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area, Toddler-Friendly",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/299",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/central-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0273",
@@ -3487,13 +3565,12 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/308",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/central-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0274",
@@ -3519,13 +3596,12 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/297",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/central-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0275",
@@ -3551,13 +3627,12 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area, Toddler-Friendly",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/304",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/central-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0276",
@@ -3583,13 +3658,12 @@
     "Amenities/Accessibility": "",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/1032",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0277",
@@ -3615,20 +3689,19 @@
     "Amenities/Accessibility": "",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/1066",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0280",
     "Organization Name": "Neufeld Playground",
     "Organization Type": "Government/Public",
     "Venue Type": "Playground",
-    "Description": "Sandpit, swings, slides and seasonal water play.",
+    "Description": "Neufeld Playground is a public outdoor playground in Riverside Park.",
     "Location ID": "",
     "Location Name": "Neufeld Playground",
     "Address": "W 76 St & Riverside Dr",
@@ -3647,20 +3720,19 @@
     "Amenities/Accessibility": "Wheelchair Accessible, Restrooms",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/361",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0281",
     "Organization Name": "105th Street Tot Lot",
     "Organization Type": "Government/Public",
     "Venue Type": "Playground",
-    "Description": "Tot lot near West 105th Street.",
+    "Description": "105th Street Tot Lot is a public outdoor playground in Riverside Park.",
     "Location ID": "",
     "Location Name": "105th Street Tot Lot",
     "Address": "W 105-106 Sts, Riverside Dr",
@@ -3679,20 +3751,19 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/365",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0282",
     "Organization Name": "110th Street Tot Lot",
     "Organization Type": "Government/Public",
     "Venue Type": "Playground",
-    "Description": "Tot lot near West 110th Street.",
+    "Description": "110th Street Tot Lot is a public outdoor playground in Riverside Park.",
     "Location ID": "",
     "Location Name": "110th Street Tot Lot",
     "Address": "W 110-111 Sts, Riverside Dr",
@@ -3711,13 +3782,12 @@
     "Amenities/Accessibility": "Wheelchair Accessible",
     "Kid-Friendly Features": "Play Area",
     "Website": "https://www.nycgovparks.org/facilities/playgrounds/363",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Contact Email": "",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "https://www.nycgovparks.org/facilities/playgrounds/manhattan#playgrounds-tabs",
-    "Logo URL": "/__cursor/assets/logos/riverside-park-conservancy.png",
-    "Status": "Active"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0234",
@@ -3748,7 +3818,7 @@
     "Instagram URL": null,
     "Facebook URL": null,
     "Featured Image URL": null,
-    "Logo URL": "/__cursor/assets/logos/stellar-soccer.png"
+    "Logo URL": null
   },
   {
     "Organization ID": "ORG-0211",
@@ -3773,13 +3843,12 @@
     "Hours URL": "https://nycgovparks.org/facilities/restrooms",
     "Amenities/Accessibility": "Free",
     "Kid-Friendly Features": "",
-    "Website": "https://nycgovparks.org/facilities/restrooms",
-    "Contact Email": null,
-    "Phone": null,
-    "Instagram URL": null,
+    "Website": "Free",
+    "Contact Email": "Free",
+    "Phone": "",
+    "Instagram URL": "",
     "Facebook URL": "",
     "Featured Image URL": "No registration needed",
-    "Logo URL": "Restrooms",
-    "Status": "Needs Review"
+    "Logo URL": "Restrooms"
   }
 ]
