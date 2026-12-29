@@ -29,8 +29,8 @@ import {
 } from "@/lib/activity-filters";
 import { filterOrganizations } from "@/lib/org-filters";
 import {
-  formatDaysOpenSummary,
   formatOrganizationAgeRange,
+  locationHoursSummary,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
@@ -1389,7 +1389,7 @@ export default function ActivitiesClient({
             org.minimumAge,
             org.maximumAge
           );
-          const daysSummary = formatDaysOpenSummary(org.daysOpen);
+          const daysSummary = locationHoursSummary(org);
           const meta =
             [
               ageRange !== "All ages" ? ageRange : null,
@@ -1451,7 +1451,7 @@ export default function ActivitiesClient({
                   org.minimumAge,
                   org.maximumAge
                 );
-                const daysSummary = formatDaysOpenSummary(org.daysOpen);
+                const daysSummary = locationHoursSummary(org);
                 const meta =
                   [
                     ageRange !== "All ages" ? ageRange : null,
@@ -1525,7 +1525,7 @@ export default function ActivitiesClient({
                   org.minimumAge,
                   org.maximumAge
                 );
-                const daysSummary = formatDaysOpenSummary(org.daysOpen);
+                const daysSummary = locationHoursSummary(org);
                 const meta =
                   [
                     ageRange !== "All ages" ? ageRange : null,
