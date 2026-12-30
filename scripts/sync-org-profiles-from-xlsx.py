@@ -156,6 +156,30 @@ PHOTO_MAP: dict[str, tuple[str, str]] = {
         "/__cursor/assets/images/organizations/stellar-soccer.jpg",
         "Young children practicing soccer outdoors with a coach",
     ),
+    "central-park-zoo": (
+        "/__cursor/assets/images/organizations/central-park-zoo.jpg",
+        "Peacock inside a hexagonal aviary window at the Central Park Zoo",
+    ),
+    "heckscher-playground": (
+        "/__cursor/assets/images/organizations/heckscher-playground.jpg",
+        "Children playing on rocks and climbing structures at Heckscher Playground",
+    ),
+    "sol-bloom-playground": (
+        "/__cursor/assets/images/organizations/sol-bloom-playground.jpg",
+        "Colorful climbing structure and play panels at Sol Bloom Playground",
+    ),
+    "diana-ross-playground": (
+        "/__cursor/assets/images/organizations/diana-ross-playground.jpg",
+        "Children climbing wooden play structures at Diana Ross Playground",
+    ),
+    "ross-pinetum-playground": (
+        "/__cursor/assets/images/organizations/ross-pinetum-playground.jpg",
+        "Swings and exercise bars among the trees at Ross Pinetum Playground",
+    ),
+    "west-110th-street-playground": (
+        "/__cursor/assets/images/organizations/west-110th-street-playground.jpg",
+        "Climbing nets, swings, and rock outcrops at West 110th Street Playground",
+    ),
 }
 
 # Slugs that are Central Park playgrounds → CPC logo.
