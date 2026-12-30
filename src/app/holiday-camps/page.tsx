@@ -8,9 +8,9 @@ import { omitPastDatedEvents } from "@/lib/upcoming-events";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "School's closed | Little City Life",
+  title: "School Break Camps | Little City Life",
   description:
-    "School break camps on the Upper West Side.",
+    "School's closed. School break camps on the Upper West Side.",
 };
 
 type Props = {
@@ -33,8 +33,8 @@ export default async function HolidayCampsPage({ searchParams }: Props) {
     <BrowseActivitiesPage
       activities={activities}
       searchParams={params}
-      title="School's closed"
-      subtitle={`We found ${activities.length} camps on the Upper West Side that aren't.`}
+      title="School Break Camps"
+      subtitle={`School's closed. We found ${activities.length} camps on the Upper West Side that aren't.`}
       emptyLabel="school break camps"
       resultsPath="/holiday-camps"
       searchMode="camps"

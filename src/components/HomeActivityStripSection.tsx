@@ -61,7 +61,12 @@ export default function HomeActivityStripSection({
           id={headingId}
           className="font-heading text-[1.35rem] font-extrabold leading-tight tracking-tight text-[#292336] sm:text-[1.85rem]"
         >
-          <span className="sketch-underline">{title}</span>
+          <Link
+            href={seeAllHref}
+            className="text-inherit transition-colors hover:text-[#B85B2D]"
+          >
+            <span className="sketch-underline">{title}</span>
+          </Link>
         </h2>
         <Link
           href={seeAllHref}

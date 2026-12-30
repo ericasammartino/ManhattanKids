@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "Classes on the UWS | Little City Life",
     description:
-      "Upper West Side studios, schools, and programs where you sign up for classes in advance.",
+      "Upper West Side spots to find their new favorite thing. Just book ahead.",
   };
 }
 
@@ -54,8 +54,8 @@ export default async function ClassesDirectoryPage() {
           Classes on the UWS
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#5A5466]">
-          {organizations.length} Upper West Side studios, schools, and programs
-          where you sign up for classes in advance.
+          {organizations.length} Upper West Side spots to find their new
+          favorite thing. Just book ahead.
         </p>
       </header>
 
