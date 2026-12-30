@@ -331,11 +331,14 @@ export default async function Home({ searchParams }: Props) {
             id="home-about-mom-heading"
             className="font-heading text-xl font-extrabold tracking-tight text-[#292336] sm:text-2xl"
           >
-            <span className="sketch-underline">Made by an Upper West Side mom</span>
+            <span className="sketch-underline">
+              Little City Life is made by an Upper West Side mom
+            </span>
           </h2>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#292336]/80 sm:text-[16px]">
-            I love how much there is to do here. I did not love trying to keep
-            track of it all. So I made this.
+            I love how much there is to do in the neighborhood, but I do not
+            love trying to keep track of it all. So I made this to make all of
+            our lives easier.
           </p>
           <p className="mt-3">
             <Link

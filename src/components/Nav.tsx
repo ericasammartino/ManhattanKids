@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { FEEDBACK_FORM_URL, LIST_ACTIVITY_URL } from "@/lib/constants";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import brandLogo from "../../public/little-city-life-logo-nav.png";
+import navMenuIcon from "../../public/icons/nav-menu.png";
+import navCloseIcon from "../../public/icons/hero-search-clear-gold.png";
 
 const NAV_LINK =
   "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors hover:bg-[#FFEEAE]/60 sm:text-[13px]";
@@ -237,16 +238,30 @@ export default function Nav() {
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#292336] transition-colors md:hidden ${
-              mobileMenuOpen
-                ? "sketch-pill-active bg-[#FFEEAE]/70"
-                : "sketch-pill bg-[#FEFDFB] hover:bg-[#FAF7F2]"
-            }`}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#292336] transition-opacity hover:opacity-70 md:hidden"
           >
             {mobileMenuOpen ? (
-              <X className="h-5 w-5" strokeWidth={2.2} aria-hidden />
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={navCloseIcon.src}
+                alt=""
+                width={20}
+                height={20}
+                className="h-5 w-5 object-contain"
+                decoding="async"
+                aria-hidden
+              />
             ) : (
-              <Menu className="h-5 w-5" strokeWidth={2.2} aria-hidden />
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={navMenuIcon.src}
+                alt=""
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
+                decoding="async"
+                aria-hidden
+              />
             )}
           </button>
         </div>
