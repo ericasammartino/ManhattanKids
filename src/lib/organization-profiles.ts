@@ -1,5 +1,5 @@
 import rawProfiles from "@/data/organization-profiles.json";
-import { sortActivities } from "@/lib/activity-filters";
+import { sortActivitiesByDateTimeAge } from "@/lib/listing-sort";
 import {
   getEnrichedActivities,
   isAfterschoolProgram,
@@ -754,13 +754,11 @@ export function getLinkedActivitiesForOrganization(
     })
   );
 
-  const afterschool = sortActivities(
-    matched.filter(isAfterschoolProgram),
-    "age-asc"
+  const afterschool = sortActivitiesByDateTimeAge(
+    matched.filter(isAfterschoolProgram)
   );
-  const programs = sortActivities(
-    matched.filter((a) => !isAfterschoolProgram(a)),
-    "age-asc"
+  const programs = sortActivitiesByDateTimeAge(
+    matched.filter((a) => !isAfterschoolProgram(a))
   );
   return { afterschool, programs };
 }

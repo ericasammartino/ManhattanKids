@@ -12,6 +12,7 @@ import {
 
 type Props = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export const revalidate = 3600;
@@ -48,7 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function OrganizationDetailPage({ params }: Props) {
+export default async function OrganizationDetailPage({
+  params,
+  searchParams,
+}: Props) {
   if (!ORGANIZATION_PAGES_ENABLED) {
     notFound();
   }
@@ -59,6 +63,12 @@ export default async function OrganizationDetailPage({ params }: Props) {
   if (!profile) {
     notFound();
   }
+
+  const query = await searchParams;
+  const rawProgram = query.program;
+  const initialProgram = Array.isArray(rawProgram)
+    ? rawProgram[0] ?? null
+    : rawProgram ?? null;
 
   const linkedActivities = getLinkedActivitiesForOrganization(profile);
   const parkPlaces = getRelatedPlacesForPark(profile);
@@ -72,6 +82,7 @@ export default async function OrganizationDetailPage({ params }: Props) {
       linkedActivities={linkedActivities}
       parkPlaces={parkPlaces}
       otherOrganizations={otherOrganizations}
+      initialProgram={initialProgram}
     />
   );
 }

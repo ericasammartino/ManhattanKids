@@ -416,19 +416,7 @@ export function mergeHomeCalendarItems(
   upcoming: UpcomingEventItem[],
   thingsToDo: UpcomingEventItem[]
 ): UpcomingEventItem[] {
-  return [...upcoming, ...thingsToDo].sort((a, b) => {
-    if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
-    const aMin = a.timeMinutes ?? Number.POSITIVE_INFINITY;
-    const bMin = b.timeMinutes ?? Number.POSITIVE_INFINITY;
-    if (aMin !== bMin) return aMin - bMin;
-    const nameCmp = (a.activity["Activity Name"] ?? "").localeCompare(
-      b.activity["Activity Name"] ?? "",
-      "en",
-      { sensitivity: "base", numeric: true }
-    );
-    if (nameCmp !== 0) return nameCmp;
-    return a.sessionId.localeCompare(b.sessionId);
-  });
+  return [...upcoming, ...thingsToDo].sort(compareUpcomingItems);
 }
 
 /** Build the next 7 consecutive calendar days with per-day event counts. */
@@ -494,6 +482,21 @@ function compareUpcomingItems(a: UpcomingEventItem, b: UpcomingEventItem): numbe
   const aMin = a.timeMinutes ?? Number.POSITIVE_INFINITY;
   const bMin = b.timeMinutes ?? Number.POSITIVE_INFINITY;
   if (aMin !== bMin) return aMin - bMin;
+  const aAge =
+    typeof a.activity["Age Minimum"] === "number" &&
+    Number.isFinite(a.activity["Age Minimum"])
+      ? a.activity["Age Minimum"]
+      : null;
+  const bAge =
+    typeof b.activity["Age Minimum"] === "number" &&
+    Number.isFinite(b.activity["Age Minimum"])
+      ? b.activity["Age Minimum"]
+      : null;
+  if (aAge !== bAge) {
+    if (aAge === null) return 1;
+    if (bAge === null) return -1;
+    return aAge - bAge;
+  }
   const nameCmp = (a.activity["Activity Name"] ?? "").localeCompare(
     b.activity["Activity Name"] ?? "",
     "en",

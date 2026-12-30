@@ -20,9 +20,13 @@ import {
 } from "@/lib/activity-card-media";
 import {
   sessionMatchesStartTime,
-  sortActivities,
   type StartTimeBucket,
 } from "@/lib/activity-filters";
+import {
+  activityDateTimeAgeKey,
+  activitySortAgeMin,
+  sortActivitiesByDateTimeAge,
+} from "@/lib/listing-sort";
 import { safeExternalUrl } from "@/lib/data";
 import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
 import {
@@ -30,7 +34,6 @@ import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
 import {
-  earliestSessionSortKey,
   formatPriceWithFrequency,
   minPriceAmount,
 } from "@/lib/session-display";
@@ -45,6 +48,8 @@ interface Props {
   organizationName: string;
   afterschool: EnrichedActivity[];
   programs: EnrichedActivity[];
+  /** Opens a program tab from the URL, e.g. summer-camp. */
+  initialProgram?: string | null;
 }
 
 interface ProgramTab {
@@ -135,85 +140,76 @@ function isCampActivityType(activityType: string | null | undefined): boolean {
   return Boolean(activityType && /camp/i.test(activityType));
 }
 
-/**
- * Events and similar one-off / dated listings — Workshops, Performances,
- * Birthday Parties, Open Play — browse better in calendar order than by age.
- */
-function isDateOrderedProgramType(activityTypeKey: string): boolean {
-  const lower = activityTypeKey.toLowerCase();
-  return (
-    lower.includes("event") ||
-    lower.includes("workshop") ||
-    lower.includes("performance") ||
-    lower.includes("birthday") ||
-    lower.includes("open play") ||
-    lower.includes("playspace") ||
-    lower.includes("drop-in") ||
-    lower.includes("exhibit")
-  );
-}
-
-function compareNullableAsc(a: number | null, b: number | null): number {
-  if (a === null && b === null) return 0;
-  if (a === null) return 1;
-  if (b === null) return -1;
-  return a - b;
-}
-
-function compareActivityNames(a: EnrichedActivity, b: EnrichedActivity): number {
-  return (a["Activity Name"] ?? "").localeCompare(
-    b["Activity Name"] ?? "",
-    "en",
-    { sensitivity: "base", numeric: true }
-  );
-}
-
-/** Chronological by earliest session/event date; undated last; then name. */
-function sortActivitiesBySessionDate(
-  activities: EnrichedActivity[]
-): EnrichedActivity[] {
-  const keyed = activities.map((activity) => ({
-    activity,
-    dateKey: earliestSessionSortKey(activity.sessions ?? []),
-  }));
-  keyed.sort((a, b) => {
-    const cmp = compareNullableAsc(a.dateKey, b.dateKey);
-    return cmp !== 0 ? cmp : compareActivityNames(a.activity, b.activity);
-  });
-  return keyed.map((k) => k.activity);
-}
-
-function sortProgramBucket(
-  activities: EnrichedActivity[],
-  activityTypeKey: string
-): EnrichedActivity[] {
+function sortProgramBucket(activities: EnrichedActivity[]): EnrichedActivity[] {
   if (activities.length <= 1) return activities;
-  if (isDateOrderedProgramType(activityTypeKey)) {
-    return sortActivitiesBySessionDate(activities);
-  }
-  return sortActivities(activities, "age-asc");
+  return sortActivitiesByDateTimeAge(activities);
 }
 
-function cardAgeBounds(card: ProgramCardModel): {
-  min: number | null;
-  max: number | null;
+function cardScheduleKey(card: ProgramCardModel): {
+  dateKey: number | null;
+  timeMinutes: number | null;
+  ageMin: number | null;
 } {
-  if (card.kind === "activity") {
-    return ageBoundsForActivities([card.activity]);
+  const activities =
+    card.kind === "activity" ? [card.activity] : card.group.activities;
+  let best: {
+    dateKey: number | null;
+    timeMinutes: number | null;
+    ageMin: number | null;
+  } | null = null;
+  for (const activity of activities) {
+    const key = activityDateTimeAgeKey(activity);
+    if (!best) {
+      best = key;
+      continue;
+    }
+    if ((key.dateKey ?? Number.POSITIVE_INFINITY) < (best.dateKey ?? Number.POSITIVE_INFINITY)) {
+      best = key;
+      continue;
+    }
+    if (key.dateKey !== best.dateKey) continue;
+    if (
+      (key.timeMinutes ?? Number.POSITIVE_INFINITY) <
+      (best.timeMinutes ?? Number.POSITIVE_INFINITY)
+    ) {
+      best = key;
+      continue;
+    }
+    if (key.timeMinutes !== best.timeMinutes) continue;
+    if ((key.ageMin ?? Number.POSITIVE_INFINITY) < (best.ageMin ?? Number.POSITIVE_INFINITY)) {
+      best = key;
+    }
   }
-  return ageBoundsForActivities(card.group.activities);
+  return (
+    best ?? {
+      dateKey: null,
+      timeMinutes: null,
+      ageMin: activitySortAgeMin(activities[0]!),
+    }
+  );
 }
 
-function compareProgramCardsByAge(
+function compareProgramCardsByDateTimeAge(
   a: ProgramCardModel,
   b: ProgramCardModel
 ): number {
-  const boundsA = cardAgeBounds(a);
-  const boundsB = cardAgeBounds(b);
-  const minCmp = compareNullableAsc(boundsA.min, boundsB.min);
-  if (minCmp !== 0) return minCmp;
-  const maxCmp = compareNullableAsc(boundsA.max, boundsB.max);
-  if (maxCmp !== 0) return maxCmp;
+  const left = cardScheduleKey(a);
+  const right = cardScheduleKey(b);
+  if (left.dateKey !== right.dateKey) {
+    if (left.dateKey === null) return 1;
+    if (right.dateKey === null) return -1;
+    return left.dateKey - right.dateKey;
+  }
+  if (left.timeMinutes !== right.timeMinutes) {
+    if (left.timeMinutes === null) return 1;
+    if (right.timeMinutes === null) return -1;
+    return left.timeMinutes - right.timeMinutes;
+  }
+  if (left.ageMin !== right.ageMin) {
+    if (left.ageMin === null) return 1;
+    if (right.ageMin === null) return -1;
+    return left.ageMin - right.ageMin;
+  }
   const nameA =
     a.kind === "activity" ? a.activity["Activity Name"] ?? "" : a.group.typeName;
   const nameB =
@@ -354,7 +350,7 @@ function consolidateCampCards(activities: EnrichedActivity[]): ProgramCardModel[
         group: buildCampTypeGroup(groupActivities),
       };
     })
-    .sort(compareProgramCardsByAge);
+    .sort(compareProgramCardsByDateTimeAge);
 }
 
 function cardsForActivities(
@@ -401,7 +397,7 @@ function buildTabs(
   ];
 
   for (const key of orderedKeys) {
-    const activities = sortProgramBucket(typeBuckets.get(key) ?? [], key);
+    const activities = sortProgramBucket(typeBuckets.get(key) ?? []);
     if (activities.length === 0) continue;
     const { label, hint } = tabLabelForType(key);
     tabs.push({
@@ -413,7 +409,7 @@ function buildTabs(
   }
 
   if (afterschool.length > 0) {
-    const sortedAfterschool = sortActivities(afterschool, "age-asc");
+    const sortedAfterschool = sortActivitiesByDateTimeAge(afterschool);
     tabs.push({
       id: "afterschool",
       label: "Afterschool",
@@ -621,10 +617,20 @@ function ProgramFilterChip({
   );
 }
 
+function tabIdForProgram(program: string | null | undefined): string | null {
+  const key = (program ?? "").trim().toLowerCase();
+  if (!key) return null;
+  if (key === "summer-camp" || key === "summer-camps" || key === "summer camp") {
+    return "type:Summer Camp";
+  }
+  return null;
+}
+
 export default function OrganizationActivitiesSection({
   organizationName,
   afterschool,
   programs,
+  initialProgram = null,
 }: Props) {
   const baseId = useId();
   const filterBarRef = useRef<HTMLDivElement>(null);
@@ -632,7 +638,8 @@ export default function OrganizationActivitiesSection({
     () => buildTabs(afterschool, programs),
     [afterschool, programs]
   );
-  const [activeTabId, setActiveTabId] = useState<string | null>(null);
+  const requestedTabId = tabIdForProgram(initialProgram);
+  const [activeTabId, setActiveTabId] = useState<string | null>(requestedTabId);
   const [openMenu, setOpenMenu] = useState<ProgramFilterMenuId | null>(null);
   const [ages, setAges] = useState<number[]>([]);
   const [days, setDays] = useState<DayOfWeek[]>([]);
@@ -658,8 +665,14 @@ export default function OrganizationActivitiesSection({
     };
   }, [openMenu]);
 
+  const requestedTab =
+    requestedTabId && tabs.some((tab) => tab.id === requestedTabId)
+      ? requestedTabId
+      : tabs.find((tab) => tab.label === "Summer Camps" && requestedTabId)?.id ??
+        null;
   const activeTab =
-    tabs.find((tab) => tab.id === (activeTabId ?? tabs[0]?.id)) ?? tabs[0];
+    tabs.find((tab) => tab.id === (activeTabId ?? requestedTab ?? tabs[0]?.id)) ??
+    tabs[0];
 
   const showFilters = Boolean(activeTab && activeTab.cards.length > 10);
 

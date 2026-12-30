@@ -16,7 +16,7 @@ type Props = {
   emptyLabel: string;
   resultsPath: string;
   searchMode: CompactSearchMode;
-  /** Default browse order. School break camps use date; other lists shuffle. */
+  /** Activity lists default to date, time, then age. */
   listOrder?: "shuffle" | "date";
 };
 

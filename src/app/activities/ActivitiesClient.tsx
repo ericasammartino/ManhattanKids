@@ -53,7 +53,6 @@ import {
   resolveOrganizationSquareMedia,
 } from "@/lib/activity-card-media";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
-import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import ListingRail from "@/components/ListingRail";
 import {
@@ -138,7 +137,7 @@ interface Props {
   hideHeading?: boolean;
   /** Filters resolved on the server from the URL so first paint matches the query. */
   initialFilters: ActivityFilters;
-  /** School break camps stay in date order; other browse lists shuffle. */
+  /** Kept for callers; activity lists default to date, time, then age. */
   listOrder?: "shuffle" | "date";
 }
 
@@ -279,7 +278,6 @@ export default function ActivitiesClient({
   heroAligned = false,
   hideHeading = false,
   initialFilters,
-  listOrder = "shuffle",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -479,24 +477,17 @@ export default function ActivitiesClient({
     [defaultType, writeUrl]
   );
 
-  // Daily-seeded shuffle of the full list, then filter (preserves relative
-  // order) so filtered results stay mixed but stable across refreshes.
-  // School break camps keep date order instead.
+  // Activity lists default to date, then time, then age. Organization
+  // strips in search results stay on the daily shuffle.
   const dayKey = useMemo(() => calendarDayKey(), []);
-  const shuffledActivities = useMemo(
-    () =>
-      listOrder === "date"
-        ? sortHolidayCampsByDate(activities, dayKey)
-        : shuffleForDay(activities, dayKey),
-    [activities, dayKey, listOrder]
-  );
+  const orderedActivities = useMemo(() => activities, [activities]);
   const shuffledOrganizations = useMemo(
     () => shuffleForDay(organizations, dayKey),
     [organizations, dayKey]
   );
   const filtered = useMemo(
-    () => filterActivities(shuffledActivities, filters),
-    [shuffledActivities, filters]
+    () => filterActivities(orderedActivities, filters),
+    [orderedActivities, filters]
   );
   const sorted = useMemo(
     () => sortActivities(filtered, filters.sort, filters),
