@@ -56,6 +56,6 @@ export const RAIL_SEE_ALL: Record<RailSeeAllVariant, RailSeeAllConfig> = {
     title: "See all classes",
     iconSrc: "/icons/ui/wand.png",
     countLabel: (count) =>
-      `${count} class ${plural(count, "studio", "studios")} on the UWS`,
+      `${count} ${plural(count, "class", "classes")} on the UWS`,
   },
 };
