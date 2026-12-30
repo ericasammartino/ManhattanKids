@@ -7,6 +7,7 @@ import {
   type DayOfWeek,
 } from "@/lib/taxonomy";
 import { formatFrequencyLabel, minPriceAmount } from "@/lib/session-display";
+import { sortActivitiesByDateTimeAge } from "@/lib/listing-sort";
 import {
   LOOKING_FOR_OPTIONS,
   PRICE_OPTIONS,
@@ -157,7 +158,7 @@ export type ActivityFilters = {
   openNow: boolean;
   /** Places: free admission only. */
   freeAdmission: boolean;
-  /** Selected results sort order; "default" preserves daily-shuffled order. */
+  /** Selected results sort order; "default" is date, then time, then age. */
   sort: ActivitySort;
   /** @deprecated Prefer `ages`. */
   age: number | null;
@@ -562,7 +563,8 @@ export function sortActivities(
   sort: ActivitySort,
   filters?: Partial<ActivityFilters>
 ): EnrichedActivity[] {
-  if (sort === "default" || activities.length <= 1) return activities;
+  if (activities.length <= 1) return activities;
+  if (sort === "default") return sortActivitiesByDateTimeAge(activities);
 
   if (sort === "name-asc") {
     return [...activities].sort(compareActivityNames);

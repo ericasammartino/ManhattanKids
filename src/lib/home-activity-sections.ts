@@ -2,8 +2,8 @@ import {
   getEnrichedActivities,
   isAfterschoolSearchActivity,
 } from "@/lib/data";
-import { sortActivities } from "@/lib/activity-filters";
 import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
+import { sortActivitiesByDateTimeAge } from "@/lib/listing-sort";
 import { isSummerCampActivity } from "@/lib/summer-camps";
 import type { EnrichedActivity } from "@/types";
 
@@ -40,11 +40,10 @@ function holidayMatchBlob(activity: EnrichedActivity): string {
 
 /** Active afterschool programs for the home Afterschool strip. */
 export function getHomeAfterschoolActivities(): EnrichedActivity[] {
-  return sortActivities(
+  return sortActivitiesByDateTimeAge(
     getEnrichedActivities().filter(
       (activity) => isActive(activity) && isAfterschoolSearchActivity(activity)
-    ),
-    "name-asc"
+    )
   );
 }
 
@@ -113,8 +112,7 @@ export function getHomeHolidayCamps(): EnrichedActivity[] {
 
 /** Active summer camp listings for the home Summer Camps strip. */
 export function getHomeSummerCamps(): EnrichedActivity[] {
-  return sortActivities(
-    getEnrichedActivities().filter((activity) => isSummerCampActivity(activity)),
-    "name-asc"
+  return sortActivitiesByDateTimeAge(
+    getEnrichedActivities().filter((activity) => isSummerCampActivity(activity))
   );
 }

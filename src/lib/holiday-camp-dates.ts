@@ -1,4 +1,8 @@
 import { calendarDayKey } from "@/lib/daily-shuffle";
+import {
+  activitySortAgeMin,
+  activityDateTimeAgeKey,
+} from "@/lib/listing-sort";
 import type { EnrichedActivity, Session } from "@/types";
 
 type DateInterval = {
@@ -334,6 +338,22 @@ export function sortHolidayCampsByDate(
       if (!left.date) return 1;
       if (!right.date) return -1;
       return left.date < right.date ? -1 : 1;
+    }
+    const leftSchedule = activityDateTimeAgeKey(a);
+    const rightSchedule = activityDateTimeAgeKey(b);
+    const leftTime = leftSchedule.timeMinutes;
+    const rightTime = rightSchedule.timeMinutes;
+    if (leftTime !== rightTime) {
+      if (leftTime === null) return 1;
+      if (rightTime === null) return -1;
+      return leftTime - rightTime;
+    }
+    const leftAge = activitySortAgeMin(a);
+    const rightAge = activitySortAgeMin(b);
+    if (leftAge !== rightAge) {
+      if (leftAge === null) return 1;
+      if (rightAge === null) return -1;
+      return leftAge - rightAge;
     }
     return compareNames(a, b);
   });

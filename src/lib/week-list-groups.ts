@@ -202,6 +202,21 @@ export function groupWeekListings(
     const aMin = aItem.timeMinutes ?? Number.POSITIVE_INFINITY;
     const bMin = bItem.timeMinutes ?? Number.POSITIVE_INFINITY;
     if (aMin !== bMin) return aMin - bMin;
+    const aAge =
+      typeof aItem.activity["Age Minimum"] === "number" &&
+      Number.isFinite(aItem.activity["Age Minimum"])
+        ? aItem.activity["Age Minimum"]
+        : null;
+    const bAge =
+      typeof bItem.activity["Age Minimum"] === "number" &&
+      Number.isFinite(bItem.activity["Age Minimum"])
+        ? bItem.activity["Age Minimum"]
+        : null;
+    if (aAge !== bAge) {
+      if (aAge === null) return 1;
+      if (bAge === null) return -1;
+      return aAge - bAge;
+    }
     return a.title.localeCompare(b.title, "en", {
       sensitivity: "base",
       numeric: true,

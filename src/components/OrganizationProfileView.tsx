@@ -107,6 +107,7 @@ interface Props {
   linkedActivities: OrganizationLinkedActivities;
   parkPlaces?: OrganizationProfile[];
   otherOrganizations: OrganizationProfile[];
+  initialProgram?: string | null;
 }
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -723,6 +724,7 @@ export default function OrganizationProfileView({
   linkedActivities,
   parkPlaces = [],
   otherOrganizations,
+  initialProgram = null,
 }: Props) {
   const mapsEmbedUrl = buildMapsEmbedUrl(profile);
   const addressParts = getOrganizationAddressParts(profile);
@@ -915,6 +917,7 @@ export default function OrganizationProfileView({
               organizationName={profile.name}
               afterschool={linkedActivities.afterschool}
               programs={linkedActivities.programs}
+              initialProgram={initialProgram}
             />
           )}
 

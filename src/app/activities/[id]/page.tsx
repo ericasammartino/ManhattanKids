@@ -149,10 +149,6 @@ export default async function ActivityDetailPage({ params }: Props) {
   });
   const visitUrl = model.visitUrl ?? locationWebsite;
   const isDropIn = model.layout === "drop-in";
-  const requiresSignUp = model.facts.some(
-    (fact) => fact.label === "Sign-up" && !/just show up/i.test(fact.value)
-  );
-  const whenToGoSignUpUrl = model.signUpUrl ?? visitUrl;
   const orgLogoUrl =
     safeImageUrl(organizationProfile?.logoUrl) ??
     safeImageUrl(activity.organization?.["Logo URL"]) ??
@@ -165,8 +161,7 @@ export default async function ActivityDetailPage({ params }: Props) {
       : null;
   const hasMainSchedule =
     (isDropIn && (model.weekDays.length > 0 || model.whenToGo.length > 0)) ||
-    (!isDropIn && model.ongoingClass && model.classSchedule.length > 0) ||
-    (!isDropIn && !model.ongoingClass && model.classDates.length > 0) ||
+    (!isDropIn && model.classDates.length > 0) ||
     model.campOptions.length > 0;
   const categoryLeadWord = category.toLowerCase().split(/[\s&]+/)[0] ?? "";
   const firstSubcategory =
@@ -381,18 +376,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                           ))}
                         </div>
                       </div>
-                      {requiresSignUp &&
-                        !row.closed &&
-                        (row.signUpUrl ?? whenToGoSignUpUrl) && (
-                          <a
-                            href={row.signUpUrl ?? whenToGoSignUpUrl ?? undefined}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
-                          >
-                            Sign up
-                          </a>
-                        )}
                     </div>
                   ))}
                 </div>
@@ -402,57 +385,6 @@ export default async function ActivityDetailPage({ params }: Props) {
                   {model.scheduleNote}
                 </p>
               )}
-            </section>
-          )}
-
-          {!isDropIn && model.ongoingClass && model.classSchedule.length > 0 && (
-            <section>
-              <SectionHeading title="Class schedule" />
-              <div className="sketch-divide-y sketch-border-y">
-                {model.classSchedule.map((row) => (
-                  <div
-                    key={row.id}
-                    className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div className="grid min-w-0 flex-1 gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-start">
-                      <div className="text-[15px] font-semibold text-[#292336]">
-                        {row.dayLabel}
-                      </div>
-                      <div>
-                        {row.timeLabel && (
-                          <div className="text-[15px] text-[#292336]">
-                            {row.timeLabel}
-                          </div>
-                        )}
-                        {row.durationLabel && (
-                          <div className="mt-0.5 text-sm text-[#6B6578]">
-                            {row.durationLabel}
-                          </div>
-                        )}
-                        {row.ageLabel && (
-                          <span className="mt-1 inline-flex rounded-full bg-[#FFEEAE] px-2 py-0.5 text-[11px] font-semibold text-[#292336]">
-                            {row.ageLabel}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    {row.statusLabel ? (
-                      <span className="shrink-0 text-sm font-semibold text-[#292336]">
-                        {row.statusLabel}
-                      </span>
-                    ) : row.signUpUrl ? (
-                      <a
-                        href={row.signUpUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
-                      >
-                        Sign up
-                      </a>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
             </section>
           )}
 
@@ -475,7 +407,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                           .join(" · ")}
                       </div>
                     </div>
-                    {option.signUpUrl ? (
+                    {!isDropIn && option.signUpUrl ? (
                       <a
                         href={option.signUpUrl}
                         target="_blank"
@@ -491,7 +423,7 @@ export default async function ActivityDetailPage({ params }: Props) {
             </section>
           )}
 
-          {!isDropIn && !model.ongoingClass && model.classDates.length > 0 && (
+          {!isDropIn && model.classDates.length > 0 && (
             <section>
               <SectionHeading title="Pick a date" />
               <div className="mt-3">

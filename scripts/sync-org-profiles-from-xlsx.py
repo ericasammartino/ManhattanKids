@@ -128,6 +128,10 @@ PHOTO_MAP: dict[str, tuple[str, str]] = {
         "/__cursor/assets/images/organizations/uws-piano-school.jpg",
         "UWS Piano School students holding recital certificates",
     ),
+    "upper-west-side-brazilian-jiu-jitsu-kenshikai": (
+        "/__cursor/assets/images/organizations/upper-west-side-brazilian-jiu-jitsu-kenshikai.jpg",
+        "Children practicing karate and Brazilian Jiu-Jitsu at Upper West Side Brazilian Jiu-Jitsu / Kenshikai",
+    ),
     "west-side-dance-studio": (
         "/__cursor/assets/images/organizations/west-side-dance-studio.png",
         "Dance studio with a mirrored wall and gray floor",

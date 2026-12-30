@@ -141,6 +141,7 @@ const ORG_NAME_ALIASES: Record<string, string> = {
   "hex & co west": "Hex & Co",
   // Sheet uses the parent name for the 114 W 91st early-childhood site.
   "goddard riverside": "Goddard Riverside - Beacon",
+  "star learning center": "Goddard Riverside - Beacon",
   "my gym west 79th": "My Gym Upper West 79th",
   "ny preschool & kids club": "NY Kids Club",
   "swedish cottage marionette theatre": "Swedish Cottage Marionette Theater",

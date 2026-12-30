@@ -223,8 +223,7 @@ export function activityDetailLayout(
   );
   if (
     label === "No Registration Required" ||
-    label === "Drop-in Optional" ||
-    label === "Advance Registration Recommended"
+    label === "Drop-in Optional"
   ) {
     return "drop-in";
   }
@@ -1178,11 +1177,20 @@ function buildClassDates(
     const day = addCalendarDays(today, offset);
     const daySessions = datedSessions
       .filter((session) => sessionOccursOnCalendarDay(session, day))
-      .sort(
-        (a, b) =>
+      .sort((a, b) => {
+        const timeCmp =
           (sessionStartTimeMinutes(a["Start Time"]) ?? 0) -
-          (sessionStartTimeMinutes(b["Start Time"]) ?? 0)
-      );
+          (sessionStartTimeMinutes(b["Start Time"]) ?? 0);
+        if (timeCmp !== 0) return timeCmp;
+        const ageA =
+          a["Minimum Age Override"] ?? activity["Age Minimum"] ?? null;
+        const ageB =
+          b["Minimum Age Override"] ?? activity["Age Minimum"] ?? null;
+        if (ageA === null && ageB === null) return 0;
+        if (ageA === null) return 1;
+        if (ageB === null) return -1;
+        return ageA - ageB;
+      });
     for (const session of daySessions) {
       const timeLabel = sessionTimeLabel(session);
       const ageLabel = sessionAgeLabel(activity, session);
@@ -1369,8 +1377,8 @@ export function buildActivityDetailModel(
   const sessions = upcomingSessions(activity, today);
   const visitUrl =
     urls.registrationUrl ?? urls.sourceUrl ?? urls.organizationWebsite;
-  const signUpUrl =
-    urls.registrationUrl ?? urls.sourceUrl ?? urls.organizationWebsite;
+  // Sign-up buttons use the activity registration URL only.
+  const signUpUrl = layout === "drop-in" ? null : urls.registrationUrl;
   const facts = buildFacts(activity, sessions, today);
   const price = priceTile(activity, sessions);
   const when =
@@ -1379,9 +1387,13 @@ export function buildActivityDetailModel(
   const classSchedule = ongoingClass
     ? buildOngoingClassSchedule(activity, sessions, signUpUrl)
     : [];
-  const campOptions = buildCampOptions(activity, sessions, signUpUrl);
+  const campOptions = buildCampOptions(
+    activity,
+    sessions,
+    layout === "drop-in" ? null : signUpUrl
+  );
   const classDates =
-    layout === "class" && !ongoingClass && campOptions.length === 0
+    layout === "class" && campOptions.length === 0
       ? buildClassDates(activity, sessions, today, signUpUrl)
       : [];
   const nextDates =

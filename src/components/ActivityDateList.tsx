@@ -23,7 +23,7 @@ export default function ActivityDateList({ rows }: { rows: ClassDateRow[] }) {
                 {row.dateLabel}
               </div>
               <div className="mt-0.5 text-sm text-[#6B6578]">
-                {[row.timeLabel, row.ageLabel].filter(Boolean).join(" · ")}
+                {row.timeLabel}
               </div>
             </div>
             {row.statusLabel ? (

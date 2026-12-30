@@ -100,33 +100,8 @@ export default async function Home({ searchParams }: Props) {
   );
   const holidayCamps = getHomeHolidayCamps();
   const dayKey = calendarDayKey();
-  const afterschoolActivities = shuffleForDay(
-    getHomeAfterschoolActivities(),
-    `${dayKey}:afterschool`
-  );
-  const shuffledSummerCamps = shuffleForDay(
-    getHomeSummerCamps(),
-    `${dayKey}:summer-camps`
-  );
-  const seenCampOrgs = new Set<string>();
-  const diverseSummerCamps: typeof shuffledSummerCamps = [];
-  const restSummerCamps: typeof shuffledSummerCamps = [];
-  for (const camp of shuffledSummerCamps) {
-    const orgKey = (
-      camp.organization?.["Organization Name"] ??
-      camp["Default Location Name"] ??
-      camp["Activity ID"]
-    )
-      .trim()
-      .toLowerCase();
-    if (!seenCampOrgs.has(orgKey)) {
-      seenCampOrgs.add(orgKey);
-      diverseSummerCamps.push(camp);
-    } else {
-      restSummerCamps.push(camp);
-    }
-  }
-  const homeSummerCamps = [...diverseSummerCamps, ...restSummerCamps];
+  const afterschoolActivities = getHomeAfterschoolActivities();
+  const homeSummerCamps = getHomeSummerCamps();
   const homePlaces = shuffleForDay(getVisitablePlaces(), dayKey);
   const previewPlaceSlugs = new Set(homePlaces.slice(0, 4).map((p) => p.slug));
   const shuffledClasses = shuffleForDay(
