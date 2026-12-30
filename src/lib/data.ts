@@ -606,6 +606,43 @@ export function isAfterschoolSearchActivity(
   );
 }
 
+function origamiSessionDate(session: Session): string | null {
+  const notes = String(session["Price Notes"] ?? "").trim();
+  const us = notes.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if (!us) return session["Start Date"];
+  const yearRaw = Number(us[3]);
+  const year = yearRaw < 100 ? 2000 + yearRaw : yearRaw;
+  return `${year}-${String(Number(us[1])).padStart(2, "0")}-${String(Number(us[2])).padStart(2, "0")}`;
+}
+
+/** AMNH OrigamiUSA sessions are one-day drop-ins, not weekly classes. */
+function correctOrigamiDropInListing(
+  activity: EnrichedActivity
+): EnrichedActivity {
+  const name = (activity["Activity Name"] ?? "").trim();
+  if (!name.startsWith("OrigamiUSA:")) return activity;
+  const org = (
+    activity.organization?.["Organization Name"] ??
+    activity["Default Location Name"] ??
+    ""
+  ).toLowerCase();
+  if (!org.includes("natural history")) return activity;
+  return {
+    ...activity,
+    "Activity Type": "Drop-in Class",
+    "Schedule Pattern": "One-time",
+    sessions: (activity.sessions ?? []).map((session) => {
+      const day = origamiSessionDate(session);
+      return {
+        ...session,
+        "Start Date": day,
+        "End Date": day,
+        "Schedule Pattern": "One-time",
+      };
+    }),
+  };
+}
+
 function getRawEnrichedActivities(): EnrichedActivity[] {
   if (rawEnrichedActivitiesCache) return rawEnrichedActivitiesCache;
 
@@ -623,12 +660,14 @@ function getRawEnrichedActivities(): EnrichedActivity[] {
     else sessionsByActivity.set(activityId, [session]);
   }
 
-  rawEnrichedActivitiesCache = acts.map((activity) => ({
-    ...activity,
-    organization: orgById.get(activity["Organization ID"]),
-    location: locById.get(activity["Default Location ID"]),
-    sessions: sessionsByActivity.get(activity["Activity ID"]) ?? [],
-  }));
+  rawEnrichedActivitiesCache = acts.map((activity) =>
+    correctOrigamiDropInListing({
+      ...activity,
+      organization: orgById.get(activity["Organization ID"]),
+      location: locById.get(activity["Default Location ID"]),
+      sessions: sessionsByActivity.get(activity["Activity ID"]) ?? [],
+    })
+  );
   return rawEnrichedActivitiesCache;
 }
 

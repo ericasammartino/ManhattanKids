@@ -55,6 +55,7 @@ const ALL_DAY_DROP_IN_MINUTES = 4 * 60;
 
 /** Long walk-in windows, such as open play or studio drop-in hours. */
 export function isAllDayDropIn(item: UpcomingEventItem): boolean {
+  if (item.allDay) return true;
   if (item.timeMinutes == null || item.endTimeMinutes == null) return false;
   if (item.endTimeMinutes - item.timeMinutes < ALL_DAY_DROP_IN_MINUTES) {
     return false;

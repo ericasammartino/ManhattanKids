@@ -19,6 +19,10 @@ import {
   getHomeSummerCamps,
 } from "@/lib/home-activity-sections";
 import {
+  appendMuseumVisitListings,
+  getMuseumVisitListings,
+} from "@/lib/museum-listings";
+import {
   getDailyActivityListings,
   omitPastDatedEvents,
 } from "@/lib/upcoming-events";
@@ -90,7 +94,10 @@ export default async function Home({ searchParams }: Props) {
     defaultType: "all",
     defaultNeighborhood: "all",
   });
-  const homeCalendarEvents = getDailyActivityListings();
+  const homeCalendarEvents = appendMuseumVisitListings(
+    getDailyActivityListings(),
+    getMuseumVisitListings()
+  );
   const holidayCamps = getHomeHolidayCamps();
   const dayKey = calendarDayKey();
   const afterschoolActivities = shuffleForDay(

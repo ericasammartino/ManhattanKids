@@ -4,10 +4,13 @@ import {
   getOrganizationProfileForActivity,
   type OrganizationProfile,
 } from "@/lib/organization-profiles";
+import { campCardDateLabel } from "@/lib/holiday-camp-dates";
+import { isHolidayCamp } from "@/lib/home-activity-sections";
 import {
   closedCardStartTimeSummary,
   collectSessionDays,
   formatPriceWithFrequency,
+  nextUpcomingListingDateLabel,
   scopeSessionsForClosedCard,
   sortSessionsByDay,
 } from "@/lib/session-display";
@@ -69,14 +72,53 @@ function shortDaySummary(days: string[]): string | null {
   );
 }
 
+function activityTypeTokens(activity: EnrichedActivity): string[] {
+  return (activity["Activity Type"] ?? "")
+    .split(",")
+    .map((token) => token.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** Drop-in, event, and school break camp cards should show a calendar date. */
+export function listingShowsCalendarDate(activity: EnrichedActivity): boolean {
+  if (isHolidayCamp(activity)) return true;
+  return activityTypeTokens(activity).some(
+    (token) =>
+      token === "drop-in class" ||
+      token === "drop in class" ||
+      token === "drop-in" ||
+      token === "open play" ||
+      token === "event" ||
+      token === "events" ||
+      token === "school break camp" ||
+      token === "school break camps" ||
+      token === "holiday camp" ||
+      token === "holiday camps"
+  );
+}
+
+export function listingCardDateLabel(
+  activity: EnrichedActivity
+): string | null {
+  if (isHolidayCamp(activity)) {
+    return campCardDateLabel(activity);
+  }
+  return nextUpcomingListingDateLabel(activity.sessions ?? []);
+}
+
 export function activityScheduleSummary(
   activity: EnrichedActivity
 ): string | null {
   const sessions = sortSessionsByDay(activity.sessions ?? []);
-  if (sessions.length === 0) return null;
+  if (sessions.length === 0) return listingCardDateLabel(activity);
   const scoped = scopeSessionsForClosedCard(sessions);
   const days = shortDaySummary(scoped.days);
   const { singleStartTime } = closedCardStartTimeSummary(scoped.sessions);
+  const dateLabel = listingShowsCalendarDate(activity)
+    ? listingCardDateLabel(activity)
+    : null;
+  if (dateLabel && singleStartTime) return `${dateLabel} · ${singleStartTime}`;
+  if (dateLabel) return dateLabel;
   if (days && singleStartTime) return `${days} · ${singleStartTime}`;
   if (days) return days;
   if (singleStartTime) return singleStartTime;

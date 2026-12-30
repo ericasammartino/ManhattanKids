@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import HomeWeekList from "@/components/HomeWeekList";
 import PageBackLink from "@/components/PageBackLink";
+import {
+  appendMuseumVisitListings,
+  getMuseumVisitListings,
+} from "@/lib/museum-listings";
 import { getDailyActivityListings } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
@@ -26,7 +30,10 @@ function parseSortKey(raw: string): number | null {
 
 export default async function WeekPage({ searchParams }: Props) {
   const params = await searchParams;
-  const events = getDailyActivityListings();
+  const events = appendMuseumVisitListings(
+    getDailyActivityListings(),
+    getMuseumVisitListings()
+  );
   const sortKey = parseSortKey(firstParam(params.day));
 
   return (

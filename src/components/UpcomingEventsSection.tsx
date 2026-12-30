@@ -28,6 +28,7 @@ import {
   filterThingsToDoByType,
   filterUpcomingEventsByDay,
   filterUpcomingEventsByType,
+  listingHref,
   upcomingEventDateParts,
   type HomeCalendarTypeId,
   type ThingsToDoTypeId,
@@ -291,7 +292,7 @@ export default function UpcomingEventsSection({
           >
               {visibleEvents.map((item) => {
                 const activity = item.activity;
-                const href = `/activities/${activity["Activity ID"]}`;
+                const href = listingHref(item);
                 const orgLabel = eventOrgLabel(item);
                 const category = displayPrimaryCategory(
                   activity["Primary Category"]
@@ -303,7 +304,12 @@ export default function UpcomingEventsSection({
                 );
                 const priceLabel = eventPriceLabel(item);
                 const secondaryMeta =
-                  ageLabel !== "All ages" ? ageLabel : priceLabel || null;
+                  [
+                    item.dateLabel,
+                    ageLabel !== "All ages" ? ageLabel : priceLabel || null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || null;
 
                 return (
                   <li
@@ -335,7 +341,7 @@ export default function UpcomingEventsSection({
           >
           {visibleEvents.map((item) => {
             const activity = item.activity;
-            const href = `/activities/${activity["Activity ID"]}`;
+            const href = listingHref(item);
             const orgLabel = eventOrgLabel(item);
             const category = displayPrimaryCategory(
               activity["Primary Category"]
@@ -347,7 +353,12 @@ export default function UpcomingEventsSection({
             );
             const priceLabel = eventPriceLabel(item);
             const secondaryMeta =
-              ageLabel !== "All ages" ? ageLabel : priceLabel || null;
+              [
+                item.dateLabel,
+                ageLabel !== "All ages" ? ageLabel : priceLabel || null,
+              ]
+                .filter(Boolean)
+                .join(" · ") || null;
 
             return (
               <li

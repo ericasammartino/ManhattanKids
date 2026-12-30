@@ -142,7 +142,21 @@ export type UpcomingEventItem = {
   timeMinutes: number | null;
   /** Minutes from midnight for the session end time. */
   endTimeMinutes: number | null;
+  /** Optional destination when the card is not an activity page. */
+  href?: string;
+  /** Museum visits and similar all-day walk-in listings. */
+  allDay?: boolean;
 };
+
+/** Destination for a listing card: organization page or activity page. */
+export function listingHref(item: {
+  href?: string | null;
+  activity: { "Activity ID": string };
+}): string {
+  const href = item.href?.trim();
+  if (href) return href;
+  return `/activities/${item.activity["Activity ID"]}`;
+}
 
 export type UpcomingEventDateGroup = {
   sortKey: number;

@@ -216,6 +216,8 @@ function upcomingSessions(
 export function activityDetailLayout(
   activity: EnrichedActivity
 ): ActivityDetailLayout {
+  const type = nonempty(activity["Activity Type"]);
+  if (type && DROP_IN_TYPES.has(type)) return "drop-in";
   const label = normalizeRegistrationLabel(
     activity["Registration Requirement"]
   );
@@ -232,8 +234,6 @@ export function activityDetailLayout(
   ) {
     return "class";
   }
-  const type = nonempty(activity["Activity Type"]);
-  if (type && DROP_IN_TYPES.has(type)) return "drop-in";
   return "class";
 }
 

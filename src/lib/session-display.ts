@@ -985,6 +985,21 @@ export function sessionDateLabel(session: Session): string | null {
   return formatCardDate(day, { weekday: true });
 }
 
+/** Next upcoming calendar date for a listing card (e.g. "Sat, Jan 16"). */
+export function nextUpcomingListingDateLabel(
+  sessions: Session[],
+  today: CalendarDay = todayCalendarDay()
+): string | null {
+  let earliest: CalendarDay | null = null;
+  for (const session of sessions) {
+    const day = resolveSessionOccurrenceDay(session, today);
+    if (!day || compareCalendarDays(day, today) < 0) continue;
+    if (!earliest || compareCalendarDays(day, earliest) < 0) earliest = day;
+  }
+  if (!earliest) return null;
+  return formatCardDate(earliest, { weekday: true });
+}
+
 /** Minutes from midnight for session start time; null when missing/placeholder. */
 export function sessionStartTimeMinutes(
   time: string | null | undefined
