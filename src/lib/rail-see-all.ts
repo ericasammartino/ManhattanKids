@@ -29,7 +29,7 @@ export const RAIL_SEE_ALL: Record<RailSeeAllVariant, RailSeeAllConfig> = {
     },
   },
   afterschool: {
-    title: "See all afterschool",
+    title: "See all afterschool activities",
     iconSrc: "/icons/shortcut-afterschool.png",
     countLabel: (count) =>
       `${count} afterschool ${plural(count, "program", "programs")} on the UWS`,
@@ -41,13 +41,13 @@ export const RAIL_SEE_ALL: Record<RailSeeAllVariant, RailSeeAllConfig> = {
       `${count} summer ${plural(count, "camp", "camps")} on the UWS`,
   },
   "holiday-camps": {
-    title: "See all break camps",
+    title: "See all school break camps",
     iconSrc: "/icons/shortcut-holiday-camps.png",
     countLabel: (count) =>
       `${count} break ${plural(count, "camp", "camps")} on the UWS`,
   },
   places: {
-    title: "See all places",
+    title: "See all places to visit",
     iconSrc: "/icons/shortcut-places.png",
     countLabel: (count) =>
       `${count} ${plural(count, "place", "places")} on the UWS`,

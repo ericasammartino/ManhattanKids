@@ -119,22 +119,22 @@ function groupHasPassed(
   return group.items.every((item) => listingHasPassed(item, clock));
 }
 
-function weekSeeAllCountLabel(
-  count: number,
-  allDay: boolean,
-  isToday: boolean,
-  dayLabel: string
-): string {
-  const noun = allDay
-    ? count === 1
-      ? "all-day drop-in"
-      : "all-day drop-ins"
-    : count === 1
-      ? "timed listing"
-      : "timed listings";
+function weekSeeAllTitle(count: number, allDay: boolean): string {
+  if (allDay) {
+    return count === 1 ? "See all 1 drop-in" : `See all ${count} drop-ins`;
+  }
+  return count === 1 ? "See all 1 timed event" : `See all ${count} timed events`;
+}
+
+function weekSeeAllSubtitle(allDay: boolean, isToday: boolean): string {
+  if (allDay) {
+    return isToday
+      ? "Open all day today, come anytime"
+      : "Open all day, come anytime";
+  }
   return isToday
-    ? `${count} ${noun} today`
-    : `${count} ${noun} on ${dayLabel}`;
+    ? "Today's classes, story times & more"
+    : "Classes, story times & more";
 }
 
 export default function HomeWeekList({
@@ -428,12 +428,8 @@ export default function HomeWeekList({
               allDay={false}
               seeAllHref={seeAllHref}
               seeAllCount={timedGroups.length}
-              seeAllCountLabel={weekSeeAllCountLabel(
-                timedGroups.length,
-                false,
-                isTodaySelected,
-                activeDayAria
-              )}
+              seeAllTitle={weekSeeAllTitle(timedGroups.length, false)}
+              seeAllCountLabel={weekSeeAllSubtitle(false, isTodaySelected)}
             />
           )}
           {visibleAllDay.length > 0 && (
@@ -456,12 +452,8 @@ export default function HomeWeekList({
               allDay
               seeAllHref={seeAllHref}
               seeAllCount={allDayGroups.length}
-              seeAllCountLabel={weekSeeAllCountLabel(
-                allDayGroups.length,
-                true,
-                isTodaySelected,
-                activeDayAria
-              )}
+              seeAllTitle={weekSeeAllTitle(allDayGroups.length, true)}
+              seeAllCountLabel={weekSeeAllSubtitle(true, isTodaySelected)}
             />
           )}
         </div>
@@ -534,6 +526,7 @@ function WeekGroupSection({
   allDay,
   seeAllHref,
   seeAllCount,
+  seeAllTitle,
   seeAllCountLabel,
 }: {
   title: string;
@@ -556,6 +549,7 @@ function WeekGroupSection({
   allDay: boolean;
   seeAllHref: string;
   seeAllCount: number;
+  seeAllTitle: string;
   seeAllCountLabel: string;
 }) {
   const isRail = mobileLayout === "rail";
@@ -675,6 +669,7 @@ function WeekGroupSection({
               <li className={squareSeeAllClass}>
                 <MobileRailSeeAllCard
                   href={seeAllHref}
+                  label={seeAllTitle}
                   variant="this-week"
                   count={seeAllCount}
                   countLabel={seeAllCountLabel}
