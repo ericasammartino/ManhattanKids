@@ -13,147 +13,23 @@ import {
   type RailSeeAllVariant,
 } from "@/lib/rail-see-all";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
+import { resolveBundledImageSrc } from "@/lib/static-assets";
 import { getCategoryPillStyle } from "@/lib/taxonomy";
 
 const SEE_ALL_LAVENDER = "#EEEAF5";
 const SEE_ALL_INK = "#8B8499";
 
-function SeeAllSparkle({ cx, cy, size = 7 }: { cx: number; cy: number; size?: number }) {
-  const arm = size / 2;
+function SeeAllSavedIcon({ src }: { src: string }) {
+  const resolved = resolveBundledImageSrc(src) ?? src;
   return (
-    <g
-      transform={`translate(${cx} ${cy})`}
-      stroke="currentColor"
-      strokeWidth="1.45"
-      strokeLinecap="round"
-    >
-      <path d={`M0 ${-arm}v${size}`} />
-      <path d={`M${-arm} 0h${size}`} />
-    </g>
-  );
-}
-
-function SeeAllLineIcon({ variant }: { variant: RailSeeAllVariant }) {
-  return (
-    <svg
-      viewBox="0 0 120 120"
-      className="h-[46%] w-[46%] max-h-[7.25rem] max-w-[7.25rem]"
-      fill="none"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={resolved}
+      alt=""
       aria-hidden
-      style={{ color: SEE_ALL_INK }}
-    >
-      {variant === "this-week" ? (
-        <>
-          <rect
-            x="28"
-            y="38"
-            width="54"
-            height="50"
-            rx="9"
-            stroke="currentColor"
-            strokeWidth="2.15"
-          />
-          <path d="M28 54h54" stroke="currentColor" strokeWidth="2.15" />
-          <path
-            d="M44 28v18"
-            stroke="currentColor"
-            strokeWidth="2.15"
-            strokeLinecap="round"
-          />
-          <path
-            d="M66 28v18"
-            stroke="currentColor"
-            strokeWidth="2.15"
-            strokeLinecap="round"
-          />
-          <circle cx="84" cy="34" r="9" stroke="currentColor" strokeWidth="2.15" />
-          <path
-            d="M84 18v5M84 45v5M68 34h5M95 34h5M73 23.2l3.5 3.5M91.5 41.8l3.5 3.5M73 44.8l3.5-3.5M91.5 26.2l3.5-3.5"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-          <SeeAllSparkle cx={22} cy={28} />
-          <SeeAllSparkle cx={98} cy={78} size={6} />
-        </>
-      ) : null}
-      {variant === "afterschool" ? (
-        <>
-          <path
-            d="M30 40c10-6 20-6 30 0 10-6 20-6 30 0v42c-10-6-20-6-30 0-10-6-20-6-30 0V40Z"
-            stroke="currentColor"
-            strokeWidth="2.15"
-            strokeLinejoin="round"
-          />
-          <path d="M60 40v42" stroke="currentColor" strokeWidth="2.15" />
-          <SeeAllSparkle cx={22} cy={28} />
-          <SeeAllSparkle cx={98} cy={78} size={6} />
-        </>
-      ) : null}
-      {variant === "summer-camps" ? (
-        <>
-          <circle cx="60" cy="60" r="16" stroke="currentColor" strokeWidth="2.15" />
-          <path
-            d="M60 30v8M60 82v8M30 60h8M82 60h8M38.7 38.7l5.7 5.7M75.6 75.6l5.7 5.7M38.7 81.3l5.7-5.7M75.6 44.4l5.7-5.7"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <SeeAllSparkle cx={26} cy={28} />
-          <SeeAllSparkle cx={96} cy={84} size={6} />
-        </>
-      ) : null}
-      {variant === "holiday-camps" ? (
-        <>
-          <path
-            d="M60 34v52M37.5 47l45 26M37.5 73l45-26"
-            stroke="currentColor"
-            strokeWidth="2.15"
-            strokeLinecap="round"
-          />
-          <path
-            d="M60 42l-6-5M60 42l6-5M60 78l-6 5M60 78l6 5M44.5 51.5l-7-1.5M44.5 51.5l-1.5 7M75.5 68.5l7 1.5M75.5 68.5l1.5-7M44.5 68.5l-7 1.5M44.5 68.5l-1.5-7M75.5 51.5l7-1.5M75.5 51.5l1.5 7"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-          <SeeAllSparkle cx={24} cy={28} />
-          <SeeAllSparkle cx={98} cy={82} size={6} />
-        </>
-      ) : null}
-      {variant === "places" ? (
-        <>
-          <path
-            d="M60 88s-22-18.4-22-34a22 22 0 1 1 44 0c0 15.6-22 34-22 34Z"
-            stroke="currentColor"
-            strokeWidth="2.15"
-            strokeLinejoin="round"
-          />
-          <circle cx="60" cy="54" r="8" stroke="currentColor" strokeWidth="2.15" />
-          <SeeAllSparkle cx={26} cy={28} />
-          <SeeAllSparkle cx={96} cy={80} size={6} />
-        </>
-      ) : null}
-      {variant === "classes" ? (
-        <>
-          <ellipse
-            cx="58"
-            cy="62"
-            rx="26"
-            ry="22"
-            stroke="currentColor"
-            strokeWidth="2.15"
-          />
-          <circle cx="46" cy="54" r="4" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="60" cy="48" r="4" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="72" cy="56" r="4" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="64" cy="70" r="4" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="48" cy="70" r="5.5" stroke="currentColor" strokeWidth="1.8" />
-          <SeeAllSparkle cx={24} cy={28} />
-          <SeeAllSparkle cx={98} cy={78} size={6} />
-        </>
-      ) : null}
-    </svg>
+      className="h-[52%] w-[52%] max-h-[7.5rem] max-w-[7.5rem] object-contain"
+      decoding="async"
+    />
   );
 }
 
@@ -423,7 +299,7 @@ export function MobileRailSeeAllCard({
         className="flex min-h-0 flex-1 items-center justify-center"
         style={{ backgroundColor: SEE_ALL_LAVENDER }}
       >
-        <SeeAllLineIcon variant={variant} />
+        <SeeAllSavedIcon src={config.iconSrc} />
       </div>
       <div className="flex shrink-0 items-center gap-2 bg-white px-3.5 pb-3.5 pt-3">
         <div className="min-w-0 flex-1">
