@@ -1,6 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
-import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { getEnrichedActivities } from "@/lib/data";
 import {
   resolveActivityFilters,
@@ -319,27 +317,18 @@ export default async function Home({ searchParams }: Props) {
         aria-labelledby="home-about-mom-heading"
         className="mx-auto max-w-6xl px-5 pt-4 md:px-6"
       >
-        <div className="sketch-card-storybook bg-[#FAF7F2] px-6 py-7 sm:px-8 sm:py-8">
+        <blockquote className="max-w-xl border-l-[3px] border-[#C9C5BE] py-0.5 pl-5 font-serif">
           <h2
             id="home-about-mom-heading"
-            className="font-heading text-xl font-extrabold tracking-tight text-[#292336] sm:text-2xl"
+            className="font-serif text-[1.2rem] font-semibold leading-snug text-[#3A3A3A] sm:text-[1.35rem]"
           >
-            <span className="sketch-underline">Made by an Upper West Side mom</span>
+            Made by an Upper West Side mom
           </h2>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-[#292336]/80 sm:text-[16px]">
-            Made by an Upper West Side mom who loves how much there is to do
-            here, and was overwhelmed trying to keep track of it all.
+          <p className="mt-1 text-[1.05rem] leading-[1.45] text-[#3A3A3A] sm:text-[1.15rem]">
+            I love how much there is to do here. I did not love trying to keep
+            track of it all. So I made this.
           </p>
-          <p className="mt-3">
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#3A324B]"
-            >
-              <span className="sketch-underline">Read my story</span>
-              <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
-            </Link>
-          </p>
-        </div>
+        </blockquote>
       </section>
     </div>
   );
