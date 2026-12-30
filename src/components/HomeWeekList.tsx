@@ -38,6 +38,7 @@ import {
 import {
   buildUpcomingEventDayChips,
   filterUpcomingEventsByDay,
+  listingHref,
   upcomingEventDateParts,
   type UpcomingEventItem,
 } from "@/lib/upcoming-events";
@@ -488,7 +489,7 @@ export default function HomeWeekList({
             const optionPrice = eventPriceLabel(option);
             return {
               id: `${option.activity["Activity ID"]}-${option.sessionId}`,
-              href: `/activities/${option.activity["Activity ID"]}`,
+              href: listingHref(option),
               name: option.activity["Activity Name"],
               meta: [
                 optionAge !== "All ages" ? optionAge : null,
@@ -573,7 +574,7 @@ function WeekGroupSection({
     const item = group.items[0]!;
     const activity = item.activity;
     const grouped = group.items.length > 1;
-    const href = `/activities/${activity["Activity ID"]}`;
+    const href = listingHref(item);
     const orgLabel = eventOrgLabel(item);
     const bounds = weekGroupTimeBounds(group);
     const ageLabel = grouped
@@ -589,11 +590,16 @@ function WeekGroupSection({
     const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
     const category = displayPrimaryCategory(activity["Primary Category"]);
     const media = resolveActivitySquareMedia(activity, orgLabel);
-    const secondaryMeta = grouped
-      ? `${group.items.length} options`
-      : ageLabel !== "All ages"
-        ? ageLabel
-        : priceLabel || null;
+    const secondaryMeta = [
+      item.dateLabel,
+      grouped
+        ? `${group.items.length} options`
+        : ageLabel !== "All ages"
+          ? ageLabel
+          : priceLabel || null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
 
     return (
       <li
@@ -690,7 +696,7 @@ function WeekGroupSection({
             const item = group.items[0]!;
             const activity = item.activity;
             const grouped = group.items.length > 1;
-            const href = `/activities/${activity["Activity ID"]}`;
+            const href = listingHref(item);
             const orgLabel = eventOrgLabel(item);
             const bounds = weekGroupTimeBounds(group);
             const ageLabel = grouped
@@ -706,11 +712,16 @@ function WeekGroupSection({
             const timeLabel = allDay ? "All day" : formatListingStartTime(bounds);
             const category = displayPrimaryCategory(activity["Primary Category"]);
             const media = resolveActivitySquareMedia(activity, orgLabel);
-            const secondaryMeta = grouped
-              ? `${group.items.length} options`
-              : ageLabel !== "All ages"
-                ? ageLabel
-                : priceLabel || null;
+            const secondaryMeta = [
+              item.dateLabel,
+              grouped
+                ? `${group.items.length} options`
+                : ageLabel !== "All ages"
+                  ? ageLabel
+                  : priceLabel || null,
+            ]
+              .filter(Boolean)
+              .join(" · ");
 
             return (
               <li key={group.key}>
@@ -754,7 +765,7 @@ function WeekGroupSection({
           const item = group.items[0]!;
           const activity = item.activity;
           const grouped = group.items.length > 1;
-          const href = `/activities/${activity["Activity ID"]}`;
+          const href = listingHref(item);
           const orgLabel = eventOrgLabel(item);
           const src =
             safeImageUrl(activity.organization?.["Logo URL"]) ??
@@ -864,7 +875,7 @@ function WeekGroupSection({
                         return (
                           <li key={`${option.activity["Activity ID"]}-${option.sessionId}`}>
                             <Link
-                              href={`/activities/${option.activity["Activity ID"]}`}
+                              href={listingHref(option)}
                               className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-white"
                             >
                               <div className="min-w-0">

@@ -8,7 +8,12 @@ import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { normalizeRegistrationLabel } from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import {
+  appendMuseumVisitListings,
+  getMuseumVisitListingsForMonth,
+} from "@/lib/museum-listings";
+import {
   getDailyActivityListingsForMonth,
+  listingHref,
   type UpcomingEventItem,
 } from "@/lib/upcoming-events";
 import { safeImageUrl } from "@/lib/url";
@@ -36,6 +41,7 @@ export interface CalendarGroupSummary {
   title: string;
   href: string;
   timeLabel: string;
+  dateLabel: string;
   orgLabel: string | null;
   crossStreets: string | null;
   logoSrc: string | null;
@@ -116,8 +122,9 @@ function serializeGroup(
   return {
     key: group.key,
     title: group.title,
-    href: `/activities/${activity["Activity ID"]}`,
+    href: listingHref(first),
     timeLabel: allDay ? "All day" : formatListingStartTime(bounds),
+    dateLabel: first.dateLabel,
     orgLabel,
     crossStreets,
     logoSrc,
@@ -137,7 +144,7 @@ function serializeGroup(
           return {
             id: `${option.activity["Activity ID"]}-${option.sessionId}`,
             activityId: option.activity["Activity ID"],
-            href: `/activities/${option.activity["Activity ID"]}`,
+            href: listingHref(option),
             name: option.activity["Activity Name"],
             ageLabel: optAge === "All ages" ? null : optAge,
             priceLabel: eventPriceLabel(option),
@@ -159,7 +166,10 @@ export function buildCalendarMonthData(
   const month1 = monthIndex0 + 1;
   const daysInMonth = new Date(year, month1, 0).getDate();
   const firstWeekday = new Date(year, monthIndex0, 1).getDay();
-  const listings = getDailyActivityListingsForMonth(year, monthIndex0);
+  const listings = appendMuseumVisitListings(
+    getDailyActivityListingsForMonth(year, monthIndex0),
+    getMuseumVisitListingsForMonth(year, monthIndex0)
+  );
 
   const byDay = new Map<number, UpcomingEventItem[]>();
   for (const item of listings) {

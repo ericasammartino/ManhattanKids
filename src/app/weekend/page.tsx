@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import HomeWeekList from "@/components/HomeWeekList";
 import PageBackLink from "@/components/PageBackLink";
 import {
+  appendMuseumVisitListings,
+  getMuseumVisitListingsForDays,
+} from "@/lib/museum-listings";
+import {
   formatThisWeekendDateRange,
   getThisWeekendListings,
   thisWeekendDaySortKeys,
+  thisWeekendDays,
 } from "@/lib/upcoming-events";
 
 export const metadata: Metadata = {
@@ -30,7 +35,10 @@ function parseSortKey(raw: string): number | null {
 
 export default async function WeekendPage({ searchParams }: Props) {
   const params = await searchParams;
-  const events = getThisWeekendListings();
+  const events = appendMuseumVisitListings(
+    getThisWeekendListings(),
+    getMuseumVisitListingsForDays(thisWeekendDays())
+  );
   const daySortKeys = thisWeekendDaySortKeys();
   const sortKey = parseSortKey(firstParam(params.day));
   const kindRaw = firstParam(params.kind);

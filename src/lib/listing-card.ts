@@ -28,6 +28,7 @@ export type ListingCard = {
   crossStreets: string | null;
   ageLabel: string;
   priceLabel: string | null;
+  href: string;
 };
 
 function orgLabelFor(item: UpcomingEventItem): string | null {
@@ -77,6 +78,8 @@ export function toListingCard(item: UpcomingEventItem): ListingCard {
       item.activity["Age Maximum"]
     ),
     priceLabel: priceLabelFor(item),
+    href:
+      item.href?.trim() || `/activities/${item.activity["Activity ID"]}`,
   };
 }
 

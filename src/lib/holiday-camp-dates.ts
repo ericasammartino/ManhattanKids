@@ -288,6 +288,36 @@ function compareNames(a: EnrichedActivity, b: EnrichedActivity): number {
   });
 }
 
+function formatCampDay(iso: string, withWeekday: boolean): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  const date = new Date(year!, month! - 1, day!);
+  return date.toLocaleDateString("en-US", {
+    weekday: withWeekday ? "short" : undefined,
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** Next camp date or date range for square cards. */
+export function campCardDateLabel(
+  activity: EnrichedActivity,
+  today: string = calendarDayKey()
+): string | null {
+  const intervals = campDateIntervals(activity).filter(
+    (item) => item.end >= today
+  );
+  if (intervals.length === 0) return null;
+  intervals.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+  const next = intervals[0]!;
+  if (next.start === next.end) return formatCampDay(next.start, true);
+  const start = formatCampDay(next.start, false);
+  const end = formatCampDay(next.end, false);
+  if (next.start.slice(0, 7) === next.end.slice(0, 7)) {
+    return `${start}–${Number(next.end.slice(8))}`;
+  }
+  return `${start} – ${end}`;
+}
+
 /**
  * Current and upcoming camps first, soonest next date first.
  * Fully past camps follow, then camps with no reliable date.

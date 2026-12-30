@@ -1000,14 +1000,18 @@ async function main() {
     );
     // Prefer Format (Session 11+) / Activity Type; CMOM Puppet Play → Workshop.
     const rawActivityType = rowActivityFormat(row);
-    const activityType = canonicalActivityType(
-      rawActivityType ??
-        (className.toLowerCase().includes("puppet play")
-          ? "Workshop"
-          : null),
-      defaultActivityType
-    );
-    const schedulePattern = schedulePatternForType(activityType);
+    const activityType = /origamiusa/i.test(className)
+      ? "Drop-in Class"
+      : canonicalActivityType(
+          rawActivityType ??
+            (className.toLowerCase().includes("puppet play")
+              ? "Workshop"
+              : null),
+          defaultActivityType
+        );
+    const schedulePattern = /origamiusa/i.test(className)
+      ? "One-time"
+      : schedulePatternForType(activityType);
     const ageMin = num(row["Minimum Age"]);
     const ageMax = num(row["Maximum Age"]);
     const days = text(row["Day(s)"]);

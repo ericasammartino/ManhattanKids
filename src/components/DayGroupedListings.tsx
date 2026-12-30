@@ -68,9 +68,14 @@ export default function DayGroupedListings({
                   const passed = listingHasPassed(item, clock);
                   const timeLabel = formatListingStartTime(item);
                   const secondaryMeta =
-                    item.ageLabel !== "All ages"
-                      ? item.ageLabel
-                      : item.priceLabel || null;
+                    [
+                      item.dateLabel,
+                      item.ageLabel !== "All ages"
+                        ? item.ageLabel
+                        : item.priceLabel || null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || null;
                   return (
                     <li
                       key={`${item.activityId}-${item.sessionId}-${item.sortKey}`}
@@ -78,7 +83,7 @@ export default function DayGroupedListings({
                     >
                       <MobileListingSquareCard
                         title={item.activityName}
-                        href={`/activities/${item.activityId}`}
+                        href={item.href}
                         orgName={item.orgLabel}
                         category={item.category}
                         imageSrc={item.imageSrc}
@@ -111,16 +116,21 @@ export default function DayGroupedListings({
                 const passed = listingHasPassed(item, clock);
                 const timeLabel = formatListingStartTime(item);
                 const secondaryMeta =
-                  item.ageLabel !== "All ages"
-                    ? item.ageLabel
-                    : item.priceLabel || null;
+                  [
+                    item.dateLabel,
+                    item.ageLabel !== "All ages"
+                      ? item.ageLabel
+                      : item.priceLabel || null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || null;
                 return (
                   <li
                     key={`${item.activityId}-${item.sessionId}-${item.sortKey}`}
                   >
                     <MobileListingSquareCard
                       title={item.activityName}
-                      href={`/activities/${item.activityId}`}
+                      href={item.href}
                       orgName={item.orgLabel}
                       category={item.category}
                       imageSrc={item.imageSrc}

@@ -374,6 +374,7 @@ function CalendarGroupSection({
     const grouped = group.options.length > 1;
     const secondaryMeta =
       [
+        group.dateLabel,
         group.ageLabel,
         group.priceLabel,
         group.registrationLabel,
