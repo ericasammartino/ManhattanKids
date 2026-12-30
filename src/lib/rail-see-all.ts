@@ -41,10 +41,10 @@ export const RAIL_SEE_ALL: Record<RailSeeAllVariant, RailSeeAllConfig> = {
       `${count} summer ${plural(count, "camp", "camps")} on the UWS`,
   },
   "holiday-camps": {
-    title: "See all school spring break camps",
+    title: "See all school break camps",
     iconSrc: "/icons/shortcut-holiday-camps.png",
     countLabel: (count) =>
-      `${count} spring break ${plural(count, "camp", "camps")} on the UWS`,
+      `${count} break ${plural(count, "camp", "camps")} on the UWS`,
   },
   places: {
     title: "See all places to visit",
