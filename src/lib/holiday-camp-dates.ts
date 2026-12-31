@@ -323,7 +323,7 @@ export function campCardDateLabel(
 }
 
 /**
- * Current and upcoming camps first, soonest next date first.
+ * Current and upcoming camps first, earliest start date first, then start time.
  * Fully past camps follow, then camps with no reliable date.
  */
 export function sortHolidayCampsByDate(
@@ -371,8 +371,8 @@ function campSortParts(
   for (const item of intervals) {
     if (!lastEnd || item.end > lastEnd) lastEnd = item.end;
     if (item.end < today) continue;
-    const relevant = item.start > today ? item.start : today;
-    if (!nextDate || relevant < nextDate) nextDate = relevant;
+    // Chronological by the camp session start date, including camps already underway.
+    if (!nextDate || item.start < nextDate) nextDate = item.start;
   }
 
   if (nextDate) return { bucket: 0, date: nextDate };

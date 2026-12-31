@@ -86,13 +86,16 @@ export default function Nav() {
       return;
     }
     setMobileMenuOpen(false);
-    if (isHome) {
-      const target = document.getElementById("browse");
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.history.replaceState(null, "", "/#browse");
-      }
+    const target = document.getElementById("browse");
+    if (isHome && target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", "/#browse");
+      return;
+    }
+    if (!isHome) {
+      event.preventDefault();
+      router.push("/#browse");
     }
   };
 
