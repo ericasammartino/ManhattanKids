@@ -9,11 +9,11 @@ import navMenuIcon from "../../public/icons/nav-menu.png";
 import navCloseIcon from "../../public/icons/hero-search-clear-gold.png";
 
 const NAV_LINK =
-  "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors hover:bg-[#E12500] hover:text-white sm:text-[13px]";
+  "whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-semibold text-[#292336] transition-colors hover:bg-[#4DA6B5] hover:text-[#292336] sm:text-[13px]";
 const NAV_LINK_ACTIVE = "bg-[#FFEEAE] text-[#292336]";
 
 const MOBILE_NAV_LINK =
-  "flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-[15px] font-bold text-[#292336] transition-colors hover:bg-[#E12500] hover:text-white active:bg-[#E12500] active:text-white";
+  "flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-[15px] font-bold text-[#292336] transition-colors hover:bg-[#4DA6B5] hover:text-[#292336] active:bg-[#4DA6B5] active:text-[#292336]";
 const MOBILE_NAV_LINK_ACTIVE = "bg-[#FFEEAE] text-[#292336]";
 
 export default function Nav() {
@@ -170,7 +170,7 @@ export default function Nav() {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-full bg-[#292336] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#E12500]"
+                  className="shrink-0 rounded-full bg-[#292336] px-3 py-1 text-[12px] font-bold text-white transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
                 >
                   Search
                 </button>
@@ -294,7 +294,7 @@ export default function Nav() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-full bg-[#292336] px-3.5 py-1.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#E12500]"
+                    className="shrink-0 rounded-full bg-[#292336] px-3.5 py-1.5 text-[12.5px] font-bold text-white transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
                   >
                     Search
                   </button>
@@ -357,7 +357,7 @@ export default function Nav() {
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="List your activity (opens in a new tab)"
-                  className="sketch-pill flex items-center justify-between bg-[#FAF7F2] px-3.5 py-2.5 text-[14.5px] font-bold text-[#292336] transition-colors hover:bg-[#E12500] hover:text-white"
+                  className="sketch-pill flex items-center justify-between bg-[#FAF7F2] px-3.5 py-2.5 text-[14.5px] font-bold text-[#292336] transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
                 >
                   <span>List your activity</span>
                   <HandDrawnIcon

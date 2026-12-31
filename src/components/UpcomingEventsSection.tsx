@@ -18,6 +18,7 @@ import {
 import {
   formatOrganizationAgeRange,
 } from "@/lib/organization-profiles";
+import { dropInPriceOptions } from "@/lib/activity-detail";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import {
   HOME_CALENDAR_TYPE_OPTIONS,
@@ -69,7 +70,8 @@ function eventPriceLabel(item: UpcomingEventItem): string | null {
   if (sessions.length === 0) return null;
   const matched = sessions.filter((s) => s["Session ID"] === item.sessionId);
   const label = formatPriceWithFrequency(
-    matched.length > 0 ? matched : sessions
+    matched.length > 0 ? matched : sessions,
+    dropInPriceOptions(item.activity)
   );
   return label === "Pricing varies" ? null : label;
 }
@@ -221,7 +223,7 @@ export default function UpcomingEventsSection({
                 className={`px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                   active
                     ? "sketch-pill-active bg-[#292336] text-white"
-                    : "sketch-pill bg-white text-[#292336] hover:bg-[#E12500] hover:text-white"
+                    : "sketch-pill bg-white text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
                 }`}
               >
                 {option.label}
@@ -248,7 +250,7 @@ export default function UpcomingEventsSection({
               className={`flex min-w-0 flex-col items-center px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
                 active
                   ? "sketch-logo-box border-[#292336] bg-[#292336] text-white"
-                  : "sketch-logo-box bg-white text-[#292336] hover:border-[#E12500]/80"
+                  : "sketch-logo-box bg-white text-[#292336] hover:border-[#4DA6B5]/80"
               }`}
             >
                 <span

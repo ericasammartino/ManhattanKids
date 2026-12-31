@@ -35,7 +35,7 @@ export default function Footer() {
                 href={FEEDBACK_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#292336]/30 bg-transparent px-6 py-3 text-sm font-bold text-[#292336] transition-colors hover:border-[#E12500] hover:bg-[#E12500] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#292336]/40 sm:w-auto sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#292336]/30 bg-transparent px-6 py-3 text-sm font-bold text-[#292336] transition-colors hover:border-[#4DA6B5] hover:bg-[#4DA6B5] hover:text-[#292336] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#292336]/40 sm:w-auto sm:text-[15px]"
               >
                 <span>Share feedback</span>
                 <HandDrawnIcon name="external-link" className="h-4 w-4 shrink-0 opacity-75" />
@@ -70,7 +70,7 @@ export default function Footer() {
           >
             <a
               href="mailto:erica.sammartino@gmail.com"
-              className="transition-colors hover:text-[#E12500] hover:underline underline-offset-4"
+              className="transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2 underline-offset-4"
             >
               Contact
             </a>

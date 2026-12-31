@@ -18,7 +18,7 @@ type Props = {
 };
 
 const AGE_OPTIONS = [
-  { label: "age", value: "" },
+  { label: "any", value: "" },
   ...Array.from({ length: 19 }, (_, age) => ({
     label: formatFilterAgeLabel(age),
     value: String(age),
@@ -253,12 +253,12 @@ export default function SearchBar({
         </label>
 
         <label className="filter-chip inline-flex min-w-[4.5rem] items-center justify-center rounded-full px-3.5 py-1.5 text-sm cursor-pointer">
-          <span className="sr-only">Age</span>
+          <span className="sr-only">Any</span>
           <select
             value={age}
             onChange={(e) => setAge(e.target.value)}
             className={chipSelectClass}
-            aria-label="Child's age"
+            aria-label="Child years"
           >
             {AGE_OPTIONS.map((o) => (
               <option key={o.value || "any"} value={o.value}>
@@ -357,13 +357,13 @@ export default function SearchBar({
           </div>
           <div>
             <label className="mb-1.5 block text-center text-xs font-semibold text-muted">
-              Age
+              Any
             </label>
             <select
               value={age}
               onChange={(e) => setAge(e.target.value)}
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
-              aria-label="Child's age"
+              aria-label="Child years"
             >
               <option value="">Any</option>
               {AGE_OPTIONS.filter((o) => o.value).map((o) => (

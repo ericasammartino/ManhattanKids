@@ -9,8 +9,9 @@
  * Groups class rows into Activities + Sessions, creates Organizations and
  * Locations from unique names/addresses.
  *
- * Defaults (Manual Entry Session): every activity is "Afterschool Program"
- * and activities are keyed by name + category + age band.
+ * Defaults (Manual Entry Session): missing Format falls back to "Weekly Class"
+ * and activities are keyed by name + category + age band. Afterschool listings
+ * must have Format "Afterschool Program".
  *
  * Incoming Data (`--sheet incoming`): preserves the sheet's Activity Type
  * (Class / Camp / Open Play / …). Prefer `--merge` so existing Manual Entry
@@ -774,9 +775,9 @@ async function main() {
   }
 
   const isIncomingSheet = /manual\s*entry\s*incoming/i.test(sheetName);
-  const defaultActivityType = isIncomingSheet
-    ? "Weekly Class"
-    : "Afterschool Program";
+  // Empty Format must not default to Afterschool Program — that labelled
+  // dining menus and museum visits as afterschool listings.
+  const defaultActivityType = "Weekly Class";
 
   const raw = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
     defval: null,

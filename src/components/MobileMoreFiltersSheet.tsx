@@ -108,7 +108,7 @@ export function MobileMoreFiltersSheet({
             type="button"
             onClick={onClose}
             aria-label="Close more filters"
-            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#E12500] hover:text-white"
+            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
           >
             <X className="h-5 w-5" strokeWidth={2.25} />
           </button>

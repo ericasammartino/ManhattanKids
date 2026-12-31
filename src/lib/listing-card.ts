@@ -4,6 +4,10 @@ import {
   resolveActivitySquareMedia,
 } from "@/lib/activity-card-media";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
+import {
+  activityDetailHref,
+  dropInPriceOptions,
+} from "@/lib/activity-detail";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import { safeImageUrl } from "@/lib/url";
 import type { UpcomingEventItem } from "@/lib/upcoming-events";
@@ -44,7 +48,8 @@ function priceLabelFor(item: UpcomingEventItem): string | null {
   if (sessions.length === 0) return null;
   const matched = sessions.filter((s) => s["Session ID"] === item.sessionId);
   const label = formatPriceWithFrequency(
-    matched.length > 0 ? matched : sessions
+    matched.length > 0 ? matched : sessions,
+    dropInPriceOptions(item.activity)
   );
   return label === "Pricing varies" ? null : label;
 }
@@ -78,8 +83,7 @@ export function toListingCard(item: UpcomingEventItem): ListingCard {
       item.activity["Age Maximum"]
     ),
     priceLabel: priceLabelFor(item),
-    href:
-      item.href?.trim() || `/activities/${item.activity["Activity ID"]}`,
+    href: item.href?.trim() || activityDetailHref(item.activity),
   };
 }
 

@@ -215,7 +215,7 @@ export default async function Home({ searchParams }: Props) {
         <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1.28fr)_minmax(16rem,0.72fr)] md:gap-x-10 md:gap-y-8">
           <div className="animate-fade-up min-w-0">
             <h1 className="font-heading text-[clamp(2.55rem,7.35vw,4.77rem)] font-extrabold leading-[1.02] tracking-tight text-[#292336]">
-              The Upper West Side, kid-sized.
+              Upper West Side, kid-sized.
             </h1>
             <p className="mt-3 max-w-lg text-[16px] leading-[1.5] text-[#292336]/65 md:mt-5 md:text-[20px] md:leading-relaxed">
               Stop juggling tabs, group chats, and screenshots. Find the right
@@ -389,7 +389,7 @@ export default async function Home({ searchParams }: Props) {
           <p className="mt-3">
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#E12500]"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
             >
               <span className="sketch-underline">Read my story</span>
               <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />

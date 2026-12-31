@@ -42,7 +42,7 @@ const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
 }));
 
 const AFTERSCHOOL_AGE_OPTIONS = [
-  { value: "under-5", label: "Ages under 5 years" },
+  { value: "under-5", label: "Under 5 years" },
   ...Array.from({ length: 14 }, (_, index) => {
     const age = index + 5;
     return { value: String(age), label: formatFilterAgeLabel(age) };
@@ -289,8 +289,8 @@ export default function HomeCompactSearch({
       ? draft.ages.filter((age) => age >= 5)
       : draft.ages;
   const ageLabel = (() => {
-    if (draft.ages.length === 0) return "Age";
-    if (underFiveSelected && visibleAges.length === 0) return "Ages under 5 years";
+    if (draft.ages.length === 0) return "Any";
+    if (underFiveSelected && visibleAges.length === 0) return "Under 5 years";
     if (
       !underFiveSelected &&
       visibleAges.length === 1 &&
@@ -302,7 +302,7 @@ export default function HomeCompactSearch({
       return formatFilterAgeLabel(draft.ages[0]);
     }
     const count = visibleAges.length + (underFiveSelected ? 1 : 0);
-    return `${count} ages`;
+    return `${count} selected`;
   })();
 
   const whenLabel = draft.whenPreset
@@ -493,7 +493,7 @@ export default function HomeCompactSearch({
                   search: "",
                 }));
               }}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#E12500] md:h-10 md:w-10"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#4DA6B5] md:h-10 md:w-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -506,7 +506,7 @@ export default function HomeCompactSearch({
             <button
               type="submit"
               aria-label="Search"
-              className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#E12500] hover:text-white md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
+              className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#4DA6B5] hover:text-[#292336] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
             >
               <span className="sr-only md:not-sr-only">Search</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -533,7 +533,7 @@ export default function HomeCompactSearch({
                 applyDraft((prev) => ({ ...prev, ages: [], age: null }))
               }
             >
-              All ages
+              All
             </MenuButton>
             <div className="flex flex-wrap gap-1.5 p-1">
               {(mode === "afterschool"
@@ -856,7 +856,7 @@ export default function HomeCompactSearch({
                   menuAlign="end"
                   menuClassName={!isBrowsePage ? "w-80" : undefined}
                 >
-                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#E12500] hover:text-white">
+                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#4DA6B5] hover:text-[#292336]">
                     <input
                       type="checkbox"
                       checked={freeSelected}
@@ -876,11 +876,11 @@ export default function HomeCompactSearch({
                       }
                       className="accent-[#292336]"
                     />
-                    <span className="text-sm font-semibold text-[#292336] group-hover:text-white">
+                    <span className="text-sm font-semibold text-[#292336] group-hover:text-[#292336]">
                       Free admission
                     </span>
                   </label>
-                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#E12500] hover:text-white">
+                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#4DA6B5] hover:text-[#292336]">
                     <input
                       type="checkbox"
                       checked={draft.openNow}
@@ -892,7 +892,7 @@ export default function HomeCompactSearch({
                       }
                       className="accent-[#292336]"
                     />
-                    <span className="text-sm font-semibold text-[#292336] group-hover:text-white">
+                    <span className="text-sm font-semibold text-[#292336] group-hover:text-[#292336]">
                       Open now
                     </span>
                   </label>
@@ -970,7 +970,7 @@ export default function HomeCompactSearch({
                 setSubmittedSearch(null);
                 applyDraft(() => clearedFilters(defaultType));
               }}
-              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#E12500] hover:text-[#E12500] md:px-3.5 md:py-2 md:text-[13px]"
+              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#4DA6B5] hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2 md:px-3.5 md:py-2 md:text-[13px]"
             >
               Clear filters
             </button>
@@ -1320,7 +1320,7 @@ function MenuButton({
       type="button"
       onClick={onClick}
       className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#E12500] hover:text-white"
+        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
       }`}
     >
       {children}
