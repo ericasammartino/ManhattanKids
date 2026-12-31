@@ -193,7 +193,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(-1)}
               disabled={isLoading}
               aria-label="Previous month"
-              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#47C5B4] hover:text-[#292336] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#FFD333] hover:text-[#292336] disabled:opacity-50"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </button>
@@ -202,7 +202,7 @@ export default function MonthlyCalendarView({
               onClick={() => handleStepMonth(1)}
               disabled={isLoading}
               aria-label="Next month"
-              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#47C5B4] hover:text-[#292336] disabled:opacity-50"
+              className="sketch-pill inline-flex h-8 w-8 items-center justify-center bg-white text-[#292336] transition hover:bg-[#FFD333] hover:text-[#292336] disabled:opacity-50"
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
             </button>
@@ -243,10 +243,10 @@ export default function MonthlyCalendarView({
                   selected
                     ? "bg-[#292336] text-white shadow-[0_4px_12px_rgba(41,35,54,0.2)]"
                     : isToday
-                      ? "border border-[#E6D38A] bg-[#FFEEAE] text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
+                      ? "border border-[#E6D38A] bg-[#FFEEAE] text-[#292336] hover:bg-[#FFD333] hover:text-[#292336]"
                       : count > 0
-                        ? "bg-[#FAF7F2]/70 text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
-                        : "text-[#9B95A6] hover:bg-[#47C5B4] hover:text-[#292336]"
+                        ? "bg-[#FAF7F2]/70 text-[#292336] hover:bg-[#FFD333] hover:text-[#292336]"
+                        : "text-[#9B95A6] hover:bg-[#FFD333] hover:text-[#292336]"
                 }`}
               >
                 <span className="tabular-nums leading-none">{cell.day}</span>

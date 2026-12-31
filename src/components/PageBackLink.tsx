@@ -14,7 +14,7 @@ export default function PageBackLink({
   return (
     <BackNavLink
       href={href}
-      className={`inline-flex items-center gap-1.5 text-sm font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2 ${className}`}
+      className={`inline-flex items-center gap-1.5 text-sm font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#FFD333] hover:decoration-2 ${className}`}
     >
       <HandDrawnIcon name="arrow-left" className="h-4 w-4 shrink-0" />
       Back

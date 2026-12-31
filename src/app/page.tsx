@@ -389,7 +389,7 @@ export default async function Home({ searchParams }: Props) {
           <p className="mt-3">
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
+              className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#FFD333] hover:decoration-2"
             >
               <span className="sketch-underline">Read my story</span>
               <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />
