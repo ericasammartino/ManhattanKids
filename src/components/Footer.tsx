@@ -20,7 +20,7 @@ export default function Footer() {
                   Help shape Little City Life
                 </p>
                 <h2 className="mt-1 font-heading text-lg font-extrabold leading-snug tracking-tight text-[#292336] sm:text-xl">
-                  Tell us what you think of the site
+                  What would make this more useful?
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#5A5468]">
                   We&apos;re in early testing. Share what&apos;s working,
@@ -35,7 +35,7 @@ export default function Footer() {
                 href={FEEDBACK_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#292336]/30 bg-transparent px-6 py-3 text-sm font-bold text-[#292336] transition-colors hover:border-[#292336]/55 hover:bg-[#292336]/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#292336]/40 sm:w-auto sm:text-[15px]"
+                className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#292336]/30 bg-transparent px-6 py-3 text-sm font-bold text-[#292336] transition-colors hover:border-[#E12500] hover:bg-[#E12500] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#292336]/40 sm:w-auto sm:text-[15px]"
               >
                 <span>Share feedback</span>
                 <HandDrawnIcon name="external-link" className="h-4 w-4 shrink-0 opacity-75" />
@@ -70,7 +70,7 @@ export default function Footer() {
           >
             <a
               href="mailto:erica.sammartino@gmail.com"
-              className="transition-colors hover:text-[#292336] hover:underline underline-offset-4"
+              className="transition-colors hover:text-[#E12500] hover:underline underline-offset-4"
             >
               Contact
             </a>

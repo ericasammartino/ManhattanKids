@@ -31,7 +31,7 @@ type Props = {
 };
 
 export default function HomePlacesStripSection({
-  title = "Explore places to visit on the UWS",
+  title = "Places to visit on the UWS",
   seeAllHref = "/organizations",
   seeAllLabel = "See all",
   seeAllVariant = "places",
@@ -57,14 +57,14 @@ export default function HomePlacesStripSection({
         >
           <Link
             href={seeAllHref}
-            className="text-inherit transition-colors hover:text-[#B85B2D]"
+            className="text-inherit transition-colors hover:text-[#E12500]"
           >
             <span className="sketch-underline">{title}</span>
           </Link>
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#E12500]"
         >
           <span>{seeAllLabel}</span>
           <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />

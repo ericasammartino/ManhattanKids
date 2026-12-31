@@ -61,7 +61,7 @@ export default function AboutPage() {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="sketch-underline font-semibold text-[#292336] hover:bg-[#FFEEAE]/60"
+              className="sketch-underline font-semibold text-[#292336] hover:bg-[#E12500] hover:text-white"
             >
               tell me
             </a>
@@ -76,9 +76,9 @@ export default function AboutPage() {
       <p className="mt-10 text-sm text-[#5A5466]">
         <Link
           href="/"
-          className="font-semibold text-[#292336] underline underline-offset-4 hover:text-[#A84A24]"
+          className="font-semibold text-[#292336] underline underline-offset-4 hover:text-[#E12500]"
         >
-          Back to search
+          Back
         </Link>
       </p>
     </div>
