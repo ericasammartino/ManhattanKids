@@ -38,6 +38,8 @@ export default function ScrollRestore() {
       return;
     }
     if (raw == null) return;
+    // Hash targets such as /#browse should land on that section, not a prior scroll.
+    if (window.location.hash) return;
     const y = Number(raw);
     if (!Number.isFinite(y) || y <= 0) return;
 

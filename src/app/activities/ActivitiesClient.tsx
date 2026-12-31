@@ -280,6 +280,7 @@ export default function ActivitiesClient({
   heroAligned = false,
   hideHeading = false,
   initialFilters,
+  listOrder = "shuffle",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -491,10 +492,11 @@ export default function ActivitiesClient({
     () => filterActivities(orderedActivities, filters),
     [orderedActivities, filters]
   );
-  const sorted = useMemo(
-    () => sortActivities(filtered, filters.sort, filters),
-    [filtered, filters]
-  );
+  const sorted = useMemo(() => {
+    // School break camps arrive pre-sorted by start date, then time.
+    if (listOrder === "date" && filters.sort === "default") return filtered;
+    return sortActivities(filtered, filters.sort, filters);
+  }, [filtered, filters, listOrder]);
   const mobileActivityCategoryGroups = useMemo(
     () =>
       groupItemsByCategory(sorted, (activity) =>
@@ -1569,6 +1571,40 @@ export default function ActivitiesClient({
                 </h2>
               )}
 
+              {listOrder === "date" ? (
+                <ul
+                  className="grid grid-cols-2 gap-3 md:hidden"
+                  aria-label="Programs and activities"
+                >
+                  {sorted.map((activity) => {
+                    const org = activityOrgName(activity);
+                    const category = displayPrimaryCategory(
+                      activity["Primary Category"]
+                    );
+                    const media = resolveActivitySquareMedia(activity, org);
+                    return (
+                      <li key={activity["Activity ID"]}>
+                        <MobileListingSquareCard
+                          title={activity["Activity Name"]}
+                          href={activityDetailHref(activity)}
+                          orgName={org}
+                          category={category}
+                          imageSrc={media.src}
+                          imageFit={media.fit}
+                          imageAlt={media.alt}
+                          textFallback={media.textFallback}
+                          secondaryMeta={activitySquareMeta(
+                            activity,
+                            "schedule"
+                          )}
+                          variant="rail"
+                          sizes="(max-width: 767px) 50vw, 200px"
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
               <div className="space-y-6 md:hidden">
                 {mobileActivityCategoryGroups.map((group) => (
                   <MobileSquareCardRail
@@ -1611,6 +1647,7 @@ export default function ActivitiesClient({
                   </MobileSquareCardRail>
                 ))}
               </div>
+              )}
 
               <ul
                 className={DESKTOP_SQUARE_GRID_CLASS}
