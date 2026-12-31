@@ -533,7 +533,6 @@ export function activityTypeMatchesFilter(
   return false;
 }
 
-const LAUNCH_ORGANIZATION_IDS = new Set(["ORG-0040", "ORG-0262", "ORG-0120"]);
 const GODDARD_AFTERSCHOOL_ORG_IDS = new Set(["ORG-0005", "ORG-0006"]);
 
 function activityOrganizationName(
@@ -545,34 +544,6 @@ function activityOrganizationName(
     nonempty(activity["Default Location Name"]) ??
     ""
   );
-}
-
-function isLaunchOrganization(activity: Activity | EnrichedActivity): boolean {
-  if (LAUNCH_ORGANIZATION_IDS.has(activity["Organization ID"])) return true;
-  return /\blaunch\b/i.test(activityOrganizationName(activity));
-}
-
-function sessionStartsAfterSchool(session: Session): boolean {
-  const start = parseStartTimeMinutes(session["Start Time"]);
-  return start !== null && start >= AFTERSCHOOL_START_MINUTES;
-}
-
-function isLaunchAfterschoolClass(
-  activity: Activity | EnrichedActivity
-): boolean {
-  if (!isLaunchOrganization(activity)) return false;
-  const actual = nonempty(activity["Activity Type"])?.toLowerCase() ?? "";
-  const launchClass =
-    actual === "weekly class" ||
-    actual === "class" ||
-    actual === "private lesson" ||
-    actual === "afterschool program";
-  if (!launchClass) return false;
-  const sessions = (activity as EnrichedActivity).sessions ?? [];
-  // Launch Format is Weekly Class / Private Lesson, not Afterschool Program.
-  // Keep the after-school Launch classes; a midday half-day is not afterschool.
-  if (sessions.length === 0) return true;
-  return sessions.some(sessionStartsAfterSchool);
 }
 
 function isMislabelledAfterschoolListing(
@@ -600,7 +571,6 @@ export function isAfterschoolProgram(
 ): boolean {
   if (isMislabelledAfterschoolListing(activity)) return false;
   if (isGenericGoddardAfterschoolDuplicate(activity)) return false;
-  if (isLaunchAfterschoolClass(activity)) return true;
   const actual = nonempty(activity["Activity Type"]);
   if (!actual) return false;
   return activityTypeTokens(actual).some(

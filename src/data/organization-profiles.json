@@ -519,7 +519,7 @@
     ],
     "lastVerified": "2026-11-30",
     "notes": null,
-    "showInPlaces": false,
+    "showInPlaces": true,
     "showInClasses": true
   },
   {
@@ -753,7 +753,7 @@
   },
   {
     "slug": "spark",
-    "organizationId": "ORG-0059",
+    "organizationId": "ORG-0269",
     "name": "SPARK",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -922,7 +922,7 @@
   },
   {
     "slug": "new-york-historical-society",
-    "organizationId": "ORG-0060",
+    "organizationId": "ORG-0271",
     "name": "The New York Historical Society",
     "organizationType": "Nonprofit",
     "venueType": "Museum",
@@ -1144,7 +1144,7 @@
   },
   {
     "slug": "little-shop-of-crafts",
-    "organizationId": "ORG-0063",
+    "organizationId": "ORG-0145",
     "name": "Little Shop of Crafts",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1217,7 +1217,7 @@
   },
   {
     "slug": "color-me-mine",
-    "organizationId": "ORG-0064",
+    "organizationId": "ORG-0257",
     "name": "Color Me Mine",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1507,7 +1507,7 @@
   },
   {
     "slug": "juliette-ellas-playdate",
-    "organizationId": "ORG-0020",
+    "organizationId": "ORG-0136",
     "name": "Juliette & Ella's Playdate",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -1870,7 +1870,7 @@
   },
   {
     "slug": "columbus-gym",
-    "organizationId": "ORG-0074",
+    "organizationId": "ORG-0141",
     "name": "Columbus Gym",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -2529,7 +2529,7 @@
   },
   {
     "slug": "central-rock-gym",
-    "organizationId": "ORG-0036",
+    "organizationId": "ORG-0255",
     "name": "Central Rock Gym",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -2603,7 +2603,7 @@
   },
   {
     "slug": "playon-studios",
-    "organizationId": "ORG-0022",
+    "organizationId": "ORG-0142",
     "name": "PlayOn! Studios",
     "organizationType": "Business",
     "venueType": "Studio",
@@ -2810,7 +2810,7 @@
   },
   {
     "slug": "chaotic-good",
-    "organizationId": "ORG-0041",
+    "organizationId": "ORG-0258",
     "name": "Chaotic Good",
     "organizationType": "Business",
     "venueType": "Restaurant / Café",
@@ -2883,7 +2883,7 @@
   },
   {
     "slug": "hex-and-co",
-    "organizationId": "ORG-0042",
+    "organizationId": "ORG-0260",
     "name": "Hex & Co",
     "organizationType": "Business",
     "venueType": "Toy / Game Store, Restaurant / Café",
@@ -3031,7 +3031,7 @@
   },
   {
     "slug": "the-baseball-center",
-    "organizationId": "ORG-0047",
+    "organizationId": "ORG-0270",
     "name": "The Baseball Center",
     "organizationType": "Business",
     "venueType": "Sports Facility / Gym",
@@ -3323,7 +3323,7 @@
   },
   {
     "slug": "ramblin-dan",
-    "organizationId": "ORG-0053",
+    "organizationId": "ORG-0140",
     "name": "Ramblin' Dan",
     "organizationType": "Business",
     "venueType": "Community Center",
@@ -4322,7 +4322,12 @@
     "status": "Active",
     "sourceUrls": [
       "https://bonjourny.com/",
-      "https://activityhero.com/biz/bonjour-ny; https://newyorkinfrench.net/d/15396-private-and-semi-private-classes-with-bonjour-ny; https://bonjourny.com/after-school/; https://bonjourny.com/french-camp/; https://bonjourny.com/french-dates-and-fees/; https://bonjourny.com/mini-camps/"
+      "https://activityhero.com/biz/bonjour-ny",
+      "https://newyorkinfrench.net/d/15396-private-and-semi-private-classes-with-bonjour-ny",
+      "https://bonjourny.com/after-school/",
+      "https://bonjourny.com/french-camp/",
+      "https://bonjourny.com/french-dates-and-fees/",
+      "https://bonjourny.com/mini-cam…"
     ],
     "lastVerified": "2026-12-02",
     "notes": null,
@@ -5098,11 +5103,14 @@
     "status": "Needs Review",
     "sourceUrls": [
       "https://www.elliottsclasses.com/",
-      "https://kidpass.com/providers/1364/elliotts-classes; https://www.timeout.com/new-york-kids/play-spaces/elliotts-gymnastics-classes; https://new.nymetroparents.com/article/elliotts-classes-now-offers-an-alternative-preschool-program; https://www.elliottsclasses.com/contact"
+      "https://kidpass.com/providers/1364/elliotts-classes",
+      "https://www.timeout.com/new-york-kids/play-spaces/elliotts-gymnastics-classes",
+      "https://new.nymetroparents.com/article/elliotts-classes-now-offers-an-alternative-preschool-program",
+      "https://www.elliottsclasses.com/c…"
     ],
     "lastVerified": "2026-12-02",
     "notes": null,
-    "showInPlaces": false,
+    "showInPlaces": true,
     "showInClasses": true
   },
   {
@@ -5631,7 +5639,7 @@
   },
   {
     "slug": "little-maestros",
-    "organizationId": "ORG-0063",
+    "organizationId": "ORG-0135",
     "name": "Little Maestros",
     "organizationType": "Business",
     "venueType": "Community Center",
@@ -5957,7 +5965,7 @@
   },
   {
     "slug": "nory",
-    "organizationId": "ORG-0086",
+    "organizationId": "ORG-0137",
     "name": "NORY",
     "organizationType": "Business",
     "venueType": "Camp",
@@ -6495,7 +6503,7 @@
   },
   {
     "slug": "school-of-math-new-york",
-    "organizationId": "ORG-0066",
+    "organizationId": "ORG-0028",
     "name": "SOMATH",
     "organizationType": "Business",
     "venueType": "School / Education Center",
@@ -7276,8 +7284,8 @@
     "phone": "646-714-3319",
     "instagramUrl": null,
     "facebookUrl": null,
-    "featuredImage": null,
-    "featuredImageAlt": null,
+    "featuredImage": "/__cursor/assets/images/organizations/west-amadeus-music-studio.jpg",
+    "featuredImageAlt": "Young musicians holding certificates on stage after a recital",
     "logoUrl": "/__cursor/assets/logos/west-amadeus.png",
     "logoAlt": "West Amadeus Music Studio logo",
     "logoCaption": null,
@@ -7346,7 +7354,7 @@
     "instagramUrl": null,
     "facebookUrl": null,
     "featuredImage": "/__cursor/assets/images/organizations/west-side-dance-studio.png",
-    "featuredImageAlt": "Dance studio with a mirrored wall and gray floor",
+    "featuredImageAlt": "Empty dance studio with a mirrored wall, gray floor, and blue doors",
     "logoUrl": "/__cursor/assets/logos/west-side-dance-studio.png",
     "logoAlt": "West Side Dance Studio logo",
     "logoCaption": null,
@@ -7702,8 +7710,12 @@
     "showInClasses": true
   },
   {
+    "slug": "little-engine-playground",
+    "organizationId": "ORG-0263",
+    "name": "Little Engine Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
+    "description": "Train-themed play area with rubber surfacing and sensory features for toddlers.",
     "categories": [
       "Play & Exploration"
     ],
@@ -7715,13 +7727,17 @@
       "Open Play",
       "Ongoing Attraction"
     ],
+    "locationId": "LOC-0242",
     "locationName": "Little Engine Playground",
     "address": "67th To 68th Sts Along Riverside Dr",
+    "crossStreets": "68th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
+    "zipCode": "10023",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
+    "locationNotes": "Riverside Park South.",
     "hoursOfOperation": "7am–dusk",
     "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
@@ -7755,31 +7771,28 @@
     "phone": null,
     "instagramUrl": null,
     "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/little-engine-playground.jpg",
+    "featuredImageAlt": "Train-themed play structures at Little Engine Playground in Riverside Park South",
     "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/489",
       "https://riversideparknyc.org/map/"
     ],
     "lastVerified": "2026-12-17",
     "notes": null,
-    "slug": "little-engine-playground",
-    "organizationId": "ORG-0263",
-    "name": "Little Engine Playground",
-    "description": "Train-themed play area with rubber surfacing and sensory features for toddlers.",
-    "locationId": "LOC-0242",
-    "crossStreets": "68th & Riverside",
-    "zipCode": "10023",
-    "locationNotes": "Riverside Park South.",
-    "featuredImage": "/__cursor/assets/images/organizations/little-engine-playground.jpg",
-    "featuredImageAlt": "Train-themed play structures at Little Engine Playground in Riverside Park South",
     "showInPlaces": true,
     "showInClasses": false
   },
   {
+    "slug": "classic-playground",
+    "organizationId": "ORG-0264",
+    "name": "Classic Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
+    "description": "Playground near the Hudson River Greenway.",
     "categories": [
       "Play & Exploration"
     ],
@@ -7792,13 +7805,17 @@
       "Open Play",
       "Ongoing Attraction"
     ],
+    "locationId": "LOC-0243",
     "locationName": "Classic Playground",
     "address": "Hudson River Greenway, near W. 74 St",
+    "crossStreets": "74th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
+    "zipCode": "10023",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
+    "locationNotes": "Hudson River Greenway. Public restroom hours: 8 AM–4 PM.",
     "hoursOfOperation": "7am–dusk",
     "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
@@ -7832,31 +7849,28 @@
     "phone": null,
     "instagramUrl": null,
     "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/classic-playground.jpg",
+    "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground",
     "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/355",
       "https://riversideparknyc.org/map/"
     ],
     "lastVerified": "2026-12-17",
     "notes": null,
-    "slug": "classic-playground",
-    "organizationId": "ORG-0264",
-    "name": "Classic Playground",
-    "description": "Playground near the Hudson River Greenway.",
-    "locationId": "LOC-0243",
-    "crossStreets": "74th & Riverside",
-    "zipCode": "10023",
-    "locationNotes": "Hudson River Greenway. Public restroom hours: 8 AM–4 PM.",
-    "featuredImage": "/__cursor/assets/images/organizations/classic-playground.jpg",
-    "featuredImageAlt": "Oval playground and Hudson River view at Classic Playground",
     "showInPlaces": true,
     "showInClasses": false
   },
   {
+    "slug": "elephant-playground",
+    "organizationId": "ORG-0280",
+    "name": "Neufeld Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
+    "description": "Sandpit, swings, slides and seasonal water play.",
     "categories": [
       "Play & Exploration"
     ],
@@ -7869,13 +7883,17 @@
       "Open Play",
       "Ongoing Attraction"
     ],
+    "locationId": "LOC-0244",
     "locationName": "Neufeld Playground",
     "address": "W 76 St & Riverside Dr",
+    "crossStreets": "76th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
+    "zipCode": "10024",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
+    "locationNotes": "40 Riverside Dr. Restroom nearby.",
     "hoursOfOperation": "7am–dusk",
     "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
@@ -7910,31 +7928,28 @@
     "phone": null,
     "instagramUrl": null,
     "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/elephant-playground.jpg",
+    "featuredImageAlt": "Stone elephant sculpture and play structures at Neufeld (Elephant) Playground",
     "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/361",
       "https://riversideparknyc.org/map/"
     ],
     "lastVerified": "2026-12-17",
     "notes": null,
-    "slug": "elephant-playground",
-    "organizationId": "ORG-0265",
-    "name": "Neufeld Playground",
-    "description": "Sandpit, swings, slides and seasonal water play.",
-    "locationId": "LOC-0244",
-    "crossStreets": "76th & Riverside",
-    "zipCode": "10024",
-    "locationNotes": "40 Riverside Dr. Restroom nearby.",
-    "featuredImage": "/__cursor/assets/images/organizations/elephant-playground.jpg",
-    "featuredImageAlt": "Stone elephant sculpture and play structures at Neufeld (Elephant) Playground",
     "showInPlaces": true,
     "showInClasses": false
   },
   {
+    "slug": "105th-street-tot-lot",
+    "organizationId": "ORG-0281",
+    "name": "105th Street Tot Lot",
     "organizationType": "Government/Public",
     "venueType": "Playground",
+    "description": "Tot lot near West 105th Street.",
     "categories": [
       "Play & Exploration"
     ],
@@ -7946,13 +7961,17 @@
       "Open Play",
       "Ongoing Attraction"
     ],
+    "locationId": "LOC-0245",
     "locationName": "105th Street Tot Lot",
     "address": "W 105-106 Sts, Riverside Dr",
+    "crossStreets": "105th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
+    "zipCode": "10025",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
+    "locationNotes": "Riverside Dr.",
     "hoursOfOperation": "7am–dusk",
     "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
@@ -7986,31 +8005,28 @@
     "phone": null,
     "instagramUrl": null,
     "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/105th-street-tot-lot.jpg",
+    "featuredImageAlt": "Tot Lot One Hundred Five play structures and entrance sign in Riverside Park",
     "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/365",
       "https://riversideparknyc.org/map/"
     ],
     "lastVerified": "2026-12-17",
     "notes": null,
-    "slug": "105th-street-tot-lot",
-    "organizationId": "ORG-0266",
-    "name": "105th Street Tot Lot",
-    "description": "Tot lot near West 105th Street.",
-    "locationId": "LOC-0245",
-    "crossStreets": "105th & Riverside",
-    "zipCode": "10025",
-    "locationNotes": "Riverside Dr.",
-    "featuredImage": "/__cursor/assets/images/organizations/105th-street-tot-lot.jpg",
-    "featuredImageAlt": "Tot Lot One Hundred Five play structures and entrance sign in Riverside Park",
     "showInPlaces": true,
     "showInClasses": false
   },
   {
+    "slug": "110th-street-tot-lot",
+    "organizationId": "ORG-0282",
+    "name": "110th Street Tot Lot",
     "organizationType": "Government/Public",
     "venueType": "Playground",
+    "description": "Tot lot near West 110th Street.",
     "categories": [
       "Play & Exploration"
     ],
@@ -8022,13 +8038,17 @@
       "Open Play",
       "Ongoing Attraction"
     ],
+    "locationId": "LOC-0246",
     "locationName": "110th Street Tot Lot",
     "address": "W 110-111 Sts, Riverside Dr",
+    "crossStreets": "110th & Riverside",
     "neighborhood": "Upper West Side",
     "borough": "Manhattan",
+    "zipCode": "10025",
     "latitude": null,
     "longitude": null,
     "setting": "Outdoor",
+    "locationNotes": "Riverside Dr.",
     "hoursOfOperation": "7am–dusk",
     "hoursNotes": "Hours vary; check posted signs or the facility page",
     "daysOpen": [
@@ -8062,25 +8082,18 @@
     "phone": null,
     "instagramUrl": null,
     "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/110th-street-tot-lot.jpg",
+    "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park",
     "logoUrl": "/__cursor/assets/logos/riverside-park-conservancy.png",
     "logoAlt": "Riverside Park Conservancy logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
+      "https://www.nycgovparks.org/facilities/playgrounds/363",
       "https://riversideparknyc.org/map/"
     ],
     "lastVerified": "2026-12-17",
     "notes": null,
-    "slug": "110th-street-tot-lot",
-    "organizationId": "ORG-0267",
-    "name": "110th Street Tot Lot",
-    "description": "Tot lot near West 110th Street.",
-    "locationId": "LOC-0246",
-    "crossStreets": "110th & Riverside",
-    "zipCode": "10025",
-    "locationNotes": "Riverside Dr.",
-    "featuredImage": "/__cursor/assets/images/organizations/110th-street-tot-lot.jpg",
-    "featuredImageAlt": "Tot Lot One Hundred Ten slide and climbing structure in Riverside Park",
     "showInPlaces": true,
     "showInClasses": false
   },
@@ -8152,7 +8165,7 @@
   },
   {
     "slug": "swimjim",
-    "organizationId": "ORG-0128",
+    "organizationId": "ORG-0279",
     "name": "SwimJim",
     "organizationType": "Business",
     "venueType": "Pool / Aquatic Center",
@@ -8226,7 +8239,7 @@
   },
   {
     "slug": "take-me-to-the-water-swim-school",
-    "organizationId": "ORG-0139",
+    "organizationId": "ORG-0278",
     "name": "Take Me To The Water Swim School",
     "organizationType": "Business",
     "venueType": "Pool / Aquatic Center",
@@ -9829,7 +9842,7 @@
   {
     "slug": "west-110th-street-playground",
     "organizationId": "ORG-0275",
-    "name": "West 110th Street Playground",
+    "name": "Darlene & Julien Yoseloff Playground",
     "organizationType": "Government/Public",
     "venueType": "Playground",
     "description": "West 110th Street Playground is a public outdoor playground in Central Park.",
@@ -10034,7 +10047,8 @@
     ],
     "activityTypes": [
       "Weekly Class",
-      "Team / League",
+      "Team",
+      "League",
       "School Break Camp"
     ],
     "locationId": "LOC-0237",
@@ -10344,6 +10358,7 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
+      "https://www.lincolncenter.org/venue/atrium/v/visit",
       "https://publicrestroomslist.com/new-york/new-york/61-west-62nd-street-pops/"
     ],
     "lastVerified": "2026-12-26",
@@ -10409,6 +10424,7 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
+      "https://folkartmuseum.org/",
       "https://folkartmuseum.org/news/visitor-guidelines/"
     ],
     "lastVerified": "2026-12-26",
@@ -10468,6 +10484,7 @@
     "logoCaption": null,
     "status": "Needs Review",
     "sourceUrls": [
+      "https://www.nypl.org/",
       "https://www.nypl.org/locations/lpa"
     ],
     "lastVerified": "2026-12-26",
@@ -10818,6 +10835,304 @@
     "lastVerified": "2026-11-30",
     "notes": null,
     "showInPlaces": true,
+    "showInClasses": false
+  },
+  {
+    "slug": "grand-bazaar-nyc",
+    "organizationId": "ORG-0308",
+    "name": "Grand Bazaar NYC",
+    "organizationType": "Nonprofit",
+    "venueType": "Other",
+    "description": "Explore an indoor and outdoor Sunday market with independent artists, vintage dealers, craft vendors and food stalls. The market hosts rotating themed events and supports four local public schools with its profits.",
+    "categories": [
+      "Museums & Culture",
+      "Dining"
+    ],
+    "subcategories": [
+      "Cultural Experiences"
+    ],
+    "activityTypes": [
+      "Ongoing Attraction",
+      "Event"
+    ],
+    "locationId": null,
+    "locationName": "Grand Bazaar NYC",
+    "address": "100 W 77th St",
+    "crossStreets": "77th & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": 40.7803915,
+    "longitude": -73.9770625,
+    "setting": "Both",
+    "locationNotes": "Entrance on Columbus Avenue. Market uses a schoolyard and cafeteria. No public restrooms on site. Service animals only.",
+    "hoursOfOperation": "Sun 10 AM–5 PM",
+    "hoursNotes": "Year-round. Closed Jan 3, 2027; reopens Jan 10. Published winter events run 10 AM–4:30 PM. Check event calendar for exceptions.",
+    "daysOpen": [
+      "Sunday"
+    ],
+    "hoursUrl": "https://grandbazaarnyc.org/events/",
+    "admission": "Free",
+    "admissionNotes": "Free entry; optional donations. Food and merchandise purchases are extra.",
+    "costStructure": "Free",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [
+      "Accessible Entrance",
+      "Food Available",
+      "Stroller Accessible",
+      "Wheelchair Accessible"
+    ],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "Fall",
+      "Spring",
+      "Summer",
+      "Winter"
+    ],
+    "website": "https://grandbazaarnyc.org/",
+    "contactEmail": "hello@grandbazaarnyc.org",
+    "phone": "212-239-3025",
+    "instagramUrl": "https://www.instagram.com/grandbazaarnyc/",
+    "facebookUrl": "https://www.facebook.com/GrandBazaarNYC/",
+    "featuredImage": "/__cursor/assets/images/organizations/grand-bazaar-nyc.jpg",
+    "featuredImageAlt": "Outdoor market with rows of white vendor tents",
+    "logoUrl": "/__cursor/assets/logos/grand-bazaar-nyc.png",
+    "logoAlt": "Grand Bazaar NYC logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://grandbazaarnyc.org/",
+      "https://grandbazaarnyc.org/faq/",
+      "https://grandbazaarnyc.org/contact-us-2/",
+      "https://grandbazaarnyc.org/mission-and-history/",
+      "https://grandbazaarnyc.org/events/",
+      "https://grandbazaarnyc.org/wp-content/uploads/2025/06/Grand-Bazaar-NYC-Vendor-Kit-5.2025-FIN.docx.pdf",
+      "https://yyahu.com/en/new-york/grand-bazaar-nyc"
+    ],
+    "lastVerified": "2026-12-28",
+    "notes": "Open to all ages; no upper age restriction. Organization type is a proposed classification based on its social mission. Confirm internal IDs and media paths before publishing.",
+    "showInPlaces": true,
+    "showInClasses": false
+  },
+  {
+    "slug": "lincoln-center",
+    "organizationId": "ORG-0302",
+    "name": "Lincoln Center for the Performing Arts",
+    "organizationType": "Nonprofit",
+    "venueType": "Cultural Center",
+    "description": "Nonprofit performing arts presenter and cultural campus offering family concerts, dance, theater, workshops, outdoor events, and accessible arts experiences. Its Lincoln Center Presents series includes free and low-cost programs for all ages.",
+    "categories": [
+      "Performing Arts",
+      "Music"
+    ],
+    "subcategories": [
+      "Music & Dance",
+      "Concerts",
+      "Puppetry",
+      "Film"
+    ],
+    "activityTypes": [
+      "Performance",
+      "Event",
+      "Workshop"
+    ],
+    "locationId": null,
+    "locationName": "Lincoln Center campus / Josie Robertson Plaza",
+    "address": "10 Lincoln Center Plaza",
+    "crossStreets": "63rd & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor & Outdoor",
+    "locationNotes": "Main public plaza at 10 Lincoln Center Plaza. The campus spans W 62nd–65th Streets between Columbus and Amsterdam. David Rubenstein Atrium at 1887 Broadway (61 W 62nd St entrance). Individual resident organizations have separate venues, ticketing and programs.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Campus venues and events have individual schedules. David Rubenstein Atrium: Mon–Fri 8 AM–10 PM; Sat–Sun 9 AM–10 PM. Guest Experience: Mon–Sat 10 AM–8 PM; Sun noon–6 PM.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.lincolncenter.org/venue/atrium/v/visit",
+    "admission": "Free and paid",
+    "admissionNotes": "Lincoln Center Presents offers free entry to many events and Choose-What-You-Pay tickets for selected programs. Some performances are full-price. Atrium free events are first come, first served; optional Fast Track reservations may be available.",
+    "costStructure": "Free, Event",
+    "minimumAge": 0,
+    "maximumAge": null,
+    "reservationRequired": "Varies",
+    "amenities": [
+      "Accessible Entrance",
+      "Elevator",
+      "Restrooms",
+      "Wheelchair Accessible",
+      "Accessible Seating",
+      "Accessible Parking",
+      "Assistive Listening Devices"
+    ],
+    "kidFriendlyFeatures": [
+      "Family Programming",
+      "Relaxed Performances",
+      "Passport to the Arts",
+      "Free Family Events"
+    ],
+    "seasonalTags": [
+      "Summer",
+      "Holiday"
+    ],
+    "website": "https://www.lincolncenter.org/home",
+    "contactEmail": "guestexperience@lincolncenter.org",
+    "phone": "212-875-5456",
+    "instagramUrl": "https://www.instagram.com/LincolnCenter",
+    "facebookUrl": "https://www.facebook.com/LincolnCenter",
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.lincolncenter.org/home",
+      "https://www.lincolncenter.org/i/about https://www.lincolncenter.org/series/family/v/calendar https://www.lincolncenter.org/series/lincoln-center-presents/v/calendar?ser=Choose-What-You-Pay https://www.lincolncenter.org/venue/josie-robertson-plaza/v/accessibility https://www.lincolncenter.org/venue/atrium/v/visit https://www.lincolncenter.org/series/accessibility-at-lincoln-center/v/getting%20here"
+    ],
+    "lastVerified": "2026-12-31",
+    "notes": "Organization ID matched to the existing David Rubenstein Atrium public-restroom profile. Do not duplicate resident organizations’ listings. Location ID and campus-wide hours not confirmed.",
+    "showInPlaces": true,
+    "showInClasses": true
+  },
+  {
+    "slug": "new-york-city-ballet",
+    "organizationId": "ORG-0301",
+    "name": "New York City Ballet",
+    "organizationType": "Nonprofit",
+    "venueType": "Theater",
+    "description": "Resident ballet company at Lincoln Center presenting classical and contemporary dance, family-friendly introductions to ballet, movement workshops, and accessible education programs. Its annual Nutcracker is a popular holiday tradition.",
+    "categories": [
+      "Performing Arts",
+      "Dance"
+    ],
+    "subcategories": [
+      "Ballet"
+    ],
+    "activityTypes": [
+      "Performance",
+      "Workshop",
+      "Event"
+    ],
+    "locationId": null,
+    "locationName": "David H. Koch Theater",
+    "address": "20 Lincoln Center Plaza",
+    "crossStreets": "63rd & Columbus",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10023",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Main theater on the south side of Lincoln Center Plaza. Movement workshops take place in NYCB rehearsal studios on campus.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Performance and workshop schedules vary by season. Ticket call center: Mon–Sat 10 AM–7:30 PM; Sun 10 AM–5 PM. These are not venue opening hours.",
+    "daysOpen": [],
+    "hoursUrl": "https://www.nycballet.com/about-us/contact-us",
+    "admission": "Paid",
+    "admissionNotes": "Pricing varies by performance and workshop. Family Saturdays are designed for ages 5+ and tickets are required for every attendee, including infants. Children’s workshops generally serve ages 5–7; In Motion ages 8–12; access workshops may serve ages 4–12.",
+    "costStructure": "Event, Person",
+    "minimumAge": 4,
+    "maximumAge": null,
+    "reservationRequired": "Required",
+    "amenities": [
+      "Accessible Entrance",
+      "Elevator",
+      "Accessible Seating",
+      "Wheelchair Accessible",
+      "Accessible Restrooms",
+      "Family Restroom",
+      "Changing Tables",
+      "Lactation Room (subject to availability)",
+      "Assistive Listening Devices",
+      "Sensory Kits"
+    ],
+    "kidFriendlyFeatures": [
+      "Family Programming",
+      "Kids’ Classes",
+      "Sensory-Friendly Performances",
+      "Family Restroom",
+      "Changing Tables"
+    ],
+    "seasonalTags": [
+      "Holiday",
+      "Winter",
+      "Spring"
+    ],
+    "website": "https://www.nycballet.com/",
+    "contactEmail": "customercare@nycballet.com",
+    "phone": "212-496-0600",
+    "instagramUrl": "https://www.instagram.com/nycballet/",
+    "facebookUrl": "https://www.facebook.com/nycballet",
+    "featuredImage": "/__cursor/assets/images/organizations/new-york-city-ballet.jpg",
+    "featuredImageAlt": "Young dancers in pink tutus performing on stage",
+    "logoUrl": "/__cursor/assets/logos/new-york-city-ballet.png",
+    "logoAlt": "New York City Ballet logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycballet.com/",
+      "https://www.nycballet.com/ https://www.nycballet.com/about-us/contact-us https://www.nycballet.com/educate/public-programs https://www.nycballet.com/educate/access-programs https://www.nycballet.com/your-visit/accessibility https://www.lincolncenter.org/series/family/v/calendar https://res.cloudinary.com/new-york-city-ballet/image/upload/v1793812238/Documents/Press%20Releases/2026-11-04_NYCB_Nutcracker_Opens_November_27"
+    ],
+    "lastVerified": "2026-12-31",
+    "notes": "Minimum age 4 reflects selected access workshops, not an organization-wide admission rule. Age eligibility varies by event. Organization ID and Location ID not confirmed. Education: education@nycballet.com; 212-870-5636.",
+    "showInPlaces": false,
+    "showInClasses": true
+  },
+  {
+    "slug": "new-york-philharmonic",
+    "organizationId": "ORG-0307",
+    "name": "New York Philharmonic",
+    "organizationType": null,
+    "venueType": null,
+    "description": "",
+    "categories": [],
+    "subcategories": [],
+    "activityTypes": [],
+    "locationId": null,
+    "locationName": null,
+    "address": null,
+    "crossStreets": null,
+    "neighborhood": null,
+    "borough": null,
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": null,
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": null,
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": null,
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [],
+    "website": "https://www.nyphil.org/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/new-york-philharmonic.jpg",
+    "featuredImageAlt": "Audience watching a family concert in a concert hall",
+    "logoUrl": "/__cursor/assets/logos/new-york-philharmonic.png",
+    "logoAlt": "New York Philharmonic logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nyphil.org/"
+    ],
+    "lastVerified": null,
+    "notes": null,
+    "showInPlaces": false,
     "showInClasses": false
   }
 ]
