@@ -4,6 +4,7 @@ import { Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import HashScroll from "@/components/HashScroll";
 import ScrollRestore from "@/components/ScrollRestore";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -33,6 +34,9 @@ export default function RootLayout({
       <body className="min-h-screen font-sans antialiased">
         <Suspense fallback={null}>
           <ScrollRestore />
+        </Suspense>
+        <Suspense fallback={null}>
+          <HashScroll />
         </Suspense>
         <Nav />
         <main>{children}</main>
