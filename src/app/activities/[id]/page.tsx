@@ -13,8 +13,8 @@ import {
   mapsEmbedUrl,
 } from "@/lib/activity-detail";
 import {
+  displayCategoryPillLabel,
   getCategoryPillStyle,
-  normalizePrimaryCategory,
   splitSubcategories,
 } from "@/lib/taxonomy";
 import { ORGANIZATION_PAGES_ENABLED } from "@/lib/feature-flags";
@@ -93,7 +93,7 @@ export default async function ActivityDetailPage({ params }: Props) {
   if (!activity) notFound();
 
   const category =
-    normalizePrimaryCategory(activity["Primary Category"]) ??
+    displayCategoryPillLabel(activity["Primary Category"]) ??
     activity["Primary Category"] ??
     "";
   const pillStyle = getCategoryPillStyle(category);

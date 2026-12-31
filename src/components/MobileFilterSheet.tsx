@@ -6,6 +6,7 @@ import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import type { EnrichedActivity } from "@/types";
 import {
   type ActivityFilters,
@@ -410,7 +411,7 @@ export default function MobileFilterSheet({
                 aria-expanded={showUnderFiveRow}
                 className="inline-flex items-center gap-1 rounded-full bg-[#EFE9DF] px-2.5 py-1 text-[12px] font-semibold text-[#4B4659] transition-colors hover:bg-[#E12500] hover:text-white"
               >
-                <span>Under 5</span>
+                <span>Ages under 5 years</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform ${
                     showUnderFiveRow ? "rotate-180" : ""
@@ -421,7 +422,7 @@ export default function MobileFilterSheet({
             </div>
 
             {showUnderFiveRow && (
-              <div className="mb-1.5 grid grid-cols-7 gap-1.5">
+              <div className="mb-1.5 grid grid-cols-2 gap-1.5">
                 {YOUNGER_AGES.map((ageVal) => {
                   const active = selectedAges.includes(ageVal);
                   return (
@@ -434,14 +435,14 @@ export default function MobileFilterSheet({
                         active ? pillActive : pillIdle
                       }`}
                     >
-                      {ageVal}
+                      {formatFilterAgeLabel(ageVal)}
                     </button>
                   );
                 })}
               </div>
             )}
 
-            <div className="grid grid-cols-7 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {PRIMARY_AGES.map((ageVal) => {
                 const active = selectedAges.includes(ageVal);
                 return (
@@ -454,7 +455,7 @@ export default function MobileFilterSheet({
                       active ? pillActive : pillIdle
                     }`}
                   >
-                    {ageVal}
+                    {formatFilterAgeLabel(ageVal)}
                   </button>
                 );
               })}

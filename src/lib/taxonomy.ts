@@ -491,6 +491,28 @@ export const CATEGORY_PILL_COLORS: Record<
   Entertainment: { background: "#E9DEDD", color: "#65424A" },
 };
 
+/**
+ * Visible category pill text. Legacy "Arts & Creativity" / "Art & Creativity"
+ * display as "Arts & Crafts". Underlying taxonomy values stay unchanged.
+ */
+export function displayCategoryPillLabel(
+  value: string | null | undefined
+): string | null {
+  const normalized = normalizePrimaryCategory(value);
+  const label = normalized ?? value?.trim() ?? null;
+  if (!label) return null;
+  const lower = label.toLowerCase();
+  if (
+    lower === "arts & creativity" ||
+    lower === "art & creativity" ||
+    lower === "arts and creativity" ||
+    lower === "art and creativity"
+  ) {
+    return "Arts & Crafts";
+  }
+  return label;
+}
+
 /** Resolve pill wash/text for any raw Primary Category label (aliases OK). */
 export function getCategoryPillStyle(
   value: string | null | undefined

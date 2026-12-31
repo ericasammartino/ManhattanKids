@@ -48,6 +48,7 @@ import {
   sessionDurationMinutes,
   todayCalendarDay,
 } from "@/lib/session-display";
+import { formatListingAgeRange } from "@/lib/age-format";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
 export { safeExternalUrl, safeImageUrl };
 
@@ -1437,27 +1438,8 @@ export function filterActivities(
   });
 }
 
-/** Format fractional sheet ages (months/12) for cards — e.g. 1.3333 → "1y 4m". */
-function formatAgePoint(age: number): string {
-  if (!Number.isFinite(age)) return String(age);
-  if (Number.isInteger(age)) return String(age);
-  const months = Math.round(age * 12);
-  if (months < 12) return `${months} mos`;
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
-  if (rem === 0) return String(years);
-  return `${years}y ${rem}m`;
-}
-
 export function formatAgeRange(min: number | null, max: number | null): string {
-  const ageMin = asAge(min);
-  const ageMax = asAge(max);
-  if (ageMin === null && ageMax === null) return "All ages";
-  if (ageMin === null) return `Up to ${formatAgePoint(ageMax!)}`;
-  if (ageMax === null) return `${formatAgePoint(ageMin)}+`;
-  if (ageMin === 0) return `Up to age ${formatAgePoint(ageMax)}`;
-  if (ageMin === ageMax) return `Age ${formatAgePoint(ageMin)}`;
-  return `Ages ${formatAgePoint(ageMin)}–${formatAgePoint(ageMax)}`;
+  return formatListingAgeRange(asAge(min), asAge(max));
 }
 
 export function formatTime(time: string | null): string {

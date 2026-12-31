@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { CATEGORIES } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -52,7 +53,7 @@ import {
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
-  label: age === 0 ? "Under 1" : String(age),
+  label: formatFilterAgeLabel(age),
 }));
 
 type PanelKey =

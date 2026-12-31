@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -15,7 +16,7 @@ import MultiSelectMenu from "@/components/MultiSelectMenu";
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
-  label: String(age),
+  label: formatFilterAgeLabel(age),
 }));
 
 type Props = {
