@@ -600,7 +600,7 @@ function ProgramFilterChip({
         className={`inline-flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-2 text-[13px] font-semibold text-[#292336] transition ${
           active || open
             ? "border-[#292336] ring-1 ring-[#292336]/15"
-            : "border-[#EAE1D4]/70 hover:border-[#4DA6B5]/80"
+            : "border-[#EAE1D4]/70 hover:border-[#47C5B4]/80"
         }`}
       >
         <span>{label}</span>
@@ -797,7 +797,7 @@ export default function OrganizationActivitiesSection({
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold transition ${
                 selected
                   ? "rounded-full bg-[#292336] text-white"
-                  : "sketch-pill bg-white text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
+                  : "sketch-pill bg-white text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
               }`}
             >
               <span>{tab.label}</span>
@@ -836,7 +836,7 @@ export default function OrganizationActivitiesSection({
             {afterschool.length > 0 && activeTab.id === "afterschool" && (
               <Link
                 href={browseAllHref}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
               >
                 <span>
                   View all {afterschool.length} afterschool program
@@ -888,7 +888,7 @@ export default function OrganizationActivitiesSection({
                         className={`rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
                           checked
                             ? "border-[#292336] bg-[#292336] text-white"
-                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#4DA6B5]/80"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#47C5B4]/80"
                         } ${age === 0 ? "col-span-2" : ""}`}
                       >
                         {formatAgeOption(age)}
@@ -933,7 +933,7 @@ export default function OrganizationActivitiesSection({
                         className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                           checked
                             ? "border-[#292336] bg-[#292336] text-white"
-                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#4DA6B5]/80"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#47C5B4]/80"
                         }`}
                       >
                         {day}
@@ -978,7 +978,7 @@ export default function OrganizationActivitiesSection({
                         className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                           checked
                             ? "border-[#292336] bg-[#292336] text-white"
-                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#4DA6B5]/80"
+                            : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#47C5B4]/80"
                         }`}
                       >
                         <span>{option.label}</span>
@@ -1033,7 +1033,7 @@ export default function OrganizationActivitiesSection({
                           className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
                             checked
                               ? "border-[#292336] bg-[#292336] text-white"
-                              : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#4DA6B5]/80"
+                              : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#47C5B4]/80"
                           }`}
                         >
                           {option}
@@ -1049,7 +1049,7 @@ export default function OrganizationActivitiesSection({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-[#6F687B] transition hover:bg-white hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-xs font-bold text-[#6F687B] transition hover:bg-white hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
                 <span>Clear filters</span>
@@ -1069,7 +1069,7 @@ export default function OrganizationActivitiesSection({
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#292336] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#4DA6B5] hover:text-[#292336]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#292336] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#47C5B4] hover:text-[#292336]"
             >
               Clear filters
             </button>
@@ -1303,7 +1303,7 @@ export default function OrganizationActivitiesSection({
           <div className="mt-4">
             <Link
               href={browseAllHref}
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+              className="inline-flex items-center gap-1 text-sm font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
             >
               <span>
                 View all {afterschool.length} afterschool program

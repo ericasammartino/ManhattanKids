@@ -411,7 +411,7 @@ export default function DiscoverySearchPanel({
                 className={`relative pb-2.5 text-sm font-bold transition-colors ${
                   active
                     ? "text-[#292336]"
-                    : "text-[#8A8494] hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                    : "text-[#8A8494] hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
                 }`}
               >
                 {opt.label}
@@ -446,7 +446,7 @@ export default function DiscoverySearchPanel({
                       prev === tile.key ? null : tile.key
                     );
                   }}
-                  className={`group flex w-full items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-[#4DA6B5] hover:text-[#292336] ${
+                  className={`group flex w-full items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-[#47C5B4] hover:text-[#292336] ${
                     open ? "bg-[#FAF7F2]" : "bg-white"
                   }`}
                 >
@@ -510,7 +510,7 @@ export default function DiscoverySearchPanel({
                             return (
                               <label
                                 key={opt.id}
-                                className="group flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#4DA6B5] hover:text-[#292336]"
+                                className="group flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#47C5B4] hover:text-[#292336]"
                               >
                                 <input
                                   type="radio"
@@ -609,7 +609,7 @@ export default function DiscoverySearchPanel({
                             return (
                               <label
                                 key={opt.id}
-                                className="group flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#4DA6B5] hover:text-[#292336]"
+                                className="group flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#47C5B4] hover:text-[#292336]"
                               >
                                 <input
                                   type="checkbox"
@@ -711,7 +711,7 @@ export default function DiscoverySearchPanel({
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
                                   ? "bg-[#292336] text-white"
-                                  : "text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
+                                  : "text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
                               }`}
                             >
                               {band.label}
@@ -740,7 +740,7 @@ export default function DiscoverySearchPanel({
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
                                   ? "bg-[#292336] text-white"
-                                  : "text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
+                                  : "text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
                               }`}
                             >
                               {cat}
@@ -769,7 +769,7 @@ export default function DiscoverySearchPanel({
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="rounded-full p-1 text-[#8A8494] hover:bg-[#4DA6B5] hover:text-[#292336]"
+                className="rounded-full p-1 text-[#8A8494] hover:bg-[#47C5B4] hover:text-[#292336]"
                 aria-label="Close more filters"
               >
                 <X className="h-4 w-4" />
@@ -932,14 +932,14 @@ export default function DiscoverySearchPanel({
           <button
             type="button"
             onClick={clearAll}
-            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
           >
             Clear all
           </button>
           <button
             type="button"
             onClick={showResults}
-            className="inline-flex items-center justify-center rounded-full bg-[#292336] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
+            className="inline-flex items-center justify-center rounded-full bg-[#292336] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-colors hover:bg-[#47C5B4] hover:text-[#292336]"
           >
             Show results
           </button>

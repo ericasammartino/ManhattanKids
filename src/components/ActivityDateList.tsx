@@ -35,7 +35,7 @@ export default function ActivityDateList({ rows }: { rows: ClassDateRow[] }) {
                 href={row.signUpUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 w-fit shrink-0 items-center justify-center rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
+                className="inline-flex h-9 w-fit shrink-0 items-center justify-center rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#47C5B4] hover:text-[#292336]"
               >
                 Sign up
               </a>
