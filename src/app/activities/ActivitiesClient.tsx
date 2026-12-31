@@ -914,7 +914,7 @@ export default function ActivitiesClient({
               className={`cursor-pointer appearance-none rounded-full border py-2 pl-8 pr-8 text-[13px] font-semibold text-[#292336] transition-colors focus:border-[#292336]/50 focus:outline-none focus:ring-2 focus:ring-[#FFEEAE] ${
                 filters.sort !== "default"
                   ? "border-[#292336]/35 bg-[#FAF5EC] shadow-[0_1px_4px_rgba(41,35,54,0.08)]"
-                  : "border-[#EAE1D4]/70 bg-white shadow-[0_1px_4px_rgba(41,35,54,0.05)] hover:border-[#4DA6B5]/80"
+                  : "border-[#EAE1D4]/70 bg-white shadow-[0_1px_4px_rgba(41,35,54,0.05)] hover:border-[#47C5B4]/80"
               }`}
             >
               {SORT_OPTIONS.map((opt) => (
@@ -1059,7 +1059,7 @@ export default function ActivitiesClient({
             <button
               type="button"
               onClick={clearSheetFilters}
-              className="px-1.5 py-1 text-[12px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+              className="px-1.5 py-1 text-[12px] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
             >
               Clear all
             </button>
@@ -1421,7 +1421,7 @@ export default function ActivitiesClient({
               </h2>
               <Link
                 href="/organizations"
-                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                className="inline-flex items-center gap-1 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
               >
                 <span>See all</span>
                 <HandDrawnIcon name="arrow-right" className="h-4 w-4 shrink-0" />

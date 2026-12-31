@@ -305,7 +305,7 @@ export default function MobileFilterSheet({
             type="button"
             onClick={onClose}
             aria-label="Close filters"
-            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
+            className="-mr-1.5 flex h-9 w-9 items-center justify-center rounded-full text-[#292336]/75 transition-colors hover:bg-[#47C5B4] hover:text-[#292336]"
           >
             <X className="h-5 w-5" strokeWidth={2.25} />
           </button>
@@ -409,7 +409,7 @@ export default function MobileFilterSheet({
                 type="button"
                 onClick={() => setUnderFiveOpen((v) => !v)}
                 aria-expanded={showUnderFiveRow}
-                className="inline-flex items-center gap-1 rounded-full bg-[#EFE9DF] px-2.5 py-1 text-[12px] font-semibold text-[#4B4659] transition-colors hover:bg-[#4DA6B5] hover:text-[#292336]"
+                className="inline-flex items-center gap-1 rounded-full bg-[#EFE9DF] px-2.5 py-1 text-[12px] font-semibold text-[#4B4659] transition-colors hover:bg-[#47C5B4] hover:text-[#292336]"
               >
                 <span>Under 5 years</span>
                 <ChevronDown
@@ -670,7 +670,7 @@ export default function MobileFilterSheet({
                         type="button"
                         onClick={() => setSubQuery("")}
                         aria-label="Clear subcategory filter"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B8494] hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>

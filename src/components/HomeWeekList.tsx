@@ -321,7 +321,7 @@ export default function HomeWeekList({
             >
               <Link
                 href={seeAllHref}
-                className="text-inherit transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+                className="text-inherit transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
               >
                 <span className="sketch-underline">{heading}</span>
               </Link>
@@ -336,7 +336,7 @@ export default function HomeWeekList({
         {showCalendarLink ? (
           <Link
             href={seeAllHref}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
           >
             <span>{calendarLinkLabel}</span>
             <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />
@@ -864,7 +864,7 @@ function WeekGroupSection({
                         current === group.key ? null : group.key
                       )
                     }
-                    className="group flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#4DA6B5] hover:text-[#292336] sm:gap-4 sm:px-5"
+                    className="group flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#47C5B4] hover:text-[#292336] sm:gap-4 sm:px-5"
                   >
                     {summary}
                   </button>
@@ -912,7 +912,7 @@ function WeekGroupSection({
               ) : (
                 <Link
                   href={href}
-                  className={`group flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#4DA6B5] hover:text-[#292336] sm:gap-4 sm:px-5 ${
+                  className={`group flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#47C5B4] hover:text-[#292336] sm:gap-4 sm:px-5 ${
                     passed && showAll ? "opacity-45" : ""
                   }`}
                 >

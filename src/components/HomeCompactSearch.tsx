@@ -493,7 +493,7 @@ export default function HomeCompactSearch({
                   search: "",
                 }));
               }}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#4DA6B5] md:h-10 md:w-10"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#47C5B4] md:h-10 md:w-10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -506,7 +506,7 @@ export default function HomeCompactSearch({
             <button
               type="submit"
               aria-label="Search"
-              className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#4DA6B5] hover:text-[#292336] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
+              className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#47C5B4] hover:text-[#292336] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
             >
               <span className="sr-only md:not-sr-only">Search</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -856,7 +856,7 @@ export default function HomeCompactSearch({
                   menuAlign="end"
                   menuClassName={!isBrowsePage ? "w-80" : undefined}
                 >
-                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#4DA6B5] hover:text-[#292336]">
+                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#47C5B4] hover:text-[#292336]">
                     <input
                       type="checkbox"
                       checked={freeSelected}
@@ -880,7 +880,7 @@ export default function HomeCompactSearch({
                       Free admission
                     </span>
                   </label>
-                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#4DA6B5] hover:text-[#292336]">
+                  <label className="group flex cursor-pointer items-center gap-2 rounded-xl px-2 py-2 hover:bg-[#47C5B4] hover:text-[#292336]">
                     <input
                       type="checkbox"
                       checked={draft.openNow}
@@ -970,7 +970,7 @@ export default function HomeCompactSearch({
                 setSubmittedSearch(null);
                 applyDraft(() => clearedFilters(defaultType));
               }}
-              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#4DA6B5] hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2 md:px-3.5 md:py-2 md:text-[13px]"
+              className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#47C5B4] hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2 md:px-3.5 md:py-2 md:text-[13px]"
             >
               Clear filters
             </button>
@@ -1320,7 +1320,7 @@ function MenuButton({
       type="button"
       onClick={onClick}
       className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#4DA6B5] hover:text-[#292336]"
+        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
       }`}
     >
       {children}
