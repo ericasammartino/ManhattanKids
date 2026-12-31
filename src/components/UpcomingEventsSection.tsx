@@ -223,7 +223,7 @@ export default function UpcomingEventsSection({
                 className={`px-3.5 py-1.5 text-[12px] font-bold transition-colors ${
                   active
                     ? "sketch-pill-active bg-[#292336] text-white"
-                    : "sketch-pill bg-white text-[#292336] hover:bg-[#47C5B4] hover:text-[#292336]"
+                    : "sketch-pill bg-white text-[#292336] hover:bg-[#FFD333] hover:text-[#292336]"
                 }`}
               >
                 {option.label}
@@ -250,7 +250,7 @@ export default function UpcomingEventsSection({
               className={`flex min-w-0 flex-col items-center px-1.5 py-2.5 text-center transition-colors sm:px-3 sm:py-3.5 ${
                 active
                   ? "sketch-logo-box border-[#292336] bg-[#292336] text-white"
-                  : "sketch-logo-box bg-white text-[#292336] hover:border-[#47C5B4]/80"
+                  : "sketch-logo-box bg-white text-[#292336] hover:border-[#FFD333]/80"
               }`}
             >
                 <span

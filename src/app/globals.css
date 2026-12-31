@@ -14,7 +14,7 @@
   --sketch-ink-muted: #efe8dd;
   --sketch-ink-strong: #ddd2c0;
   --sketch-ink-gold: #e6d38a;
-  --hover-accent: #47c5b4;
+  --hover-accent: #ffd333;
 }
 
 @theme inline {
@@ -381,7 +381,7 @@ h6,
   }
 
   .sketch-card-hover:hover::after {
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M 20 1.2 C 54 0.75 94 1.65 130 1.08 C 142 0.98 152 1.24 160 1.2 C 171.4 1.25 178.75 8.6 178.8 20 C 179.25 54 178.35 94 178.92 130 C 179.02 142 178.76 152 178.8 160 C 178.75 171.4 171.4 178.75 160 178.8 C 126 179.25 86 178.35 50 178.92 C 38 179.02 28 178.76 20 178.8 C 8.6 178.75 1.25 171.4 1.2 160 C 0.75 126 1.65 86 1.08 50 C 0.98 38 1.24 28 1.2 20 C 1.25 8.6 8.6 1.25 20 1.2 Z' fill='none' stroke='%2347C5B4' stroke-opacity='0.88' stroke-width='0.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M 20 1.2 C 54 0.75 94 1.65 130 1.08 C 142 0.98 152 1.24 160 1.2 C 171.4 1.25 178.75 8.6 178.8 20 C 179.25 54 178.35 94 178.92 130 C 179.02 142 178.76 152 178.8 160 C 178.75 171.4 171.4 178.75 160 178.8 C 126 179.25 86 178.35 50 178.92 C 38 179.02 28 178.76 20 178.8 C 8.6 178.75 1.25 171.4 1.2 160 C 0.75 126 1.65 86 1.08 50 C 0.98 38 1.24 28 1.2 20 C 1.25 8.6 8.6 1.25 20 1.2 Z' fill='none' stroke='%23FFD333' stroke-opacity='0.88' stroke-width='0.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   /* Storybook Sketch double-pass #EAE1D4 1:1 9-slice frame (hero, detail panels, about, footer) */
@@ -427,7 +427,7 @@ h6,
   }
 
   .sketch-pill:hover {
-    border-color: rgba(71, 197, 180, 0.85);
+    border-color: rgba(255, 211, 51, 0.85);
   }
 
   .sketch-pill-active {

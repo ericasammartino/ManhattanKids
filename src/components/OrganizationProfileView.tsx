@@ -793,7 +793,7 @@ export default function OrganizationProfileView({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <BackNavLink
           href="/organizations"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#292336] hover:underline hover:decoration-[#FFD333] hover:decoration-2"
         >
           <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
           <span>Back</span>
@@ -807,7 +807,7 @@ export default function OrganizationProfileView({
             (neighborhoodHref ? (
               <Link
                 href={neighborhoodHref}
-                className="inline-flex items-center gap-1 transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#292336] hover:underline hover:decoration-[#FFD333] hover:decoration-2"
               >
                 <HandDrawnIcon name="pin" className="h-4 w-4" />
                 {profile.neighborhood}
@@ -825,7 +825,7 @@ export default function OrganizationProfileView({
             (typeHref ? (
               <Link
                 href={typeHref}
-                className="transition-colors hover:text-[#292336] hover:underline hover:decoration-[#47C5B4] hover:decoration-2"
+                className="transition-colors hover:text-[#292336] hover:underline hover:decoration-[#FFD333] hover:decoration-2"
               >
                 {breadcrumbCategory}
               </Link>
@@ -872,7 +872,7 @@ export default function OrganizationProfileView({
                 href={profile.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-5 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#47C5B4] hover:bg-[#47C5B4] hover:text-[#292336]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-5 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#FFD333] hover:bg-[#FFD333] hover:text-[#292336]"
               >
                 <span>Visit website</span>
                 <HandDrawnIcon name="external-link" className="h-4 w-4 opacity-75" />
@@ -1074,8 +1074,8 @@ export default function OrganizationProfileView({
                       rel="noopener noreferrer"
                       className={
                         showReservationCta
-                          ? "flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#47C5B4] hover:text-[#292336]"
-                          : "flex w-full items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#47C5B4] hover:bg-[#47C5B4] hover:text-[#292336]"
+                          ? "flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#FFD333] hover:text-[#292336]"
+                          : "flex w-full items-center justify-center gap-1.5 rounded-full border border-[#292336]/30 bg-transparent px-4 py-2 text-sm font-bold text-[#5A5466] transition-colors hover:border-[#FFD333] hover:bg-[#FFD333] hover:text-[#292336]"
                       }
                     >
                       <span>{primaryActionLabel}</span>
@@ -1142,7 +1142,7 @@ export default function OrganizationProfileView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram"
-                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#47C5B4] hover:text-[#292336]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#FFD333] hover:text-[#292336]"
                       >
                         <InstagramIcon className="h-4 w-4" />
                       </a>
@@ -1153,7 +1153,7 @@ export default function OrganizationProfileView({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Facebook"
-                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#47C5B4] hover:text-[#292336]"
+                        className="sketch-pill inline-flex h-9 w-9 items-center justify-center text-[#292336] transition hover:bg-[#FFD333] hover:text-[#292336]"
                       >
                         <FacebookIcon className="h-4 w-4" />
                       </a>
@@ -1217,7 +1217,7 @@ export default function OrganizationProfileView({
                 <Link
                   key={org.slug}
                   href={`/organizations/${org.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#EAE1D4]/60 bg-white p-4 transition hover:border-[#47C5B4]/80"
+                  className="group flex flex-col justify-between rounded-2xl border border-[#EAE1D4]/60 bg-white p-4 transition hover:border-[#FFD333]/80"
                 >
                   <div>
                     <div className="sketch-logo-box flex h-12 w-full items-center justify-start bg-[#FAF7F2] px-3 py-2">
