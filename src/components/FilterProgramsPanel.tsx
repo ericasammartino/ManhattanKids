@@ -235,12 +235,12 @@ export default function FilterProgramsPanel({
             onChange={(next) => apply({ locationBands: next })}
           />
           <MultiSelectMenu
-            label="Age"
+            label="Any"
             icon={<HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />}
             iconBg="#EBDFE6"
             options={AGE_OPTIONS}
             selected={ages}
-            emptyLabel="All Ages"
+            emptyLabel="All"
             onChange={(next) => apply({ ages: next })}
           />
           <MultiSelectMenu

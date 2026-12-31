@@ -1,4 +1,5 @@
 import { logoForOrganization } from "@/data/org-logos";
+import { dropInPriceOptions } from "@/lib/activity-detail";
 import { formatAgeRange, resolveActivityImage } from "@/lib/data";
 import {
   getOrganizationProfileForActivity,
@@ -131,7 +132,7 @@ export function activityPriceSummary(
 ): string | null {
   const sessions = activity.sessions ?? [];
   if (sessions.length === 0) return null;
-  const label = formatPriceWithFrequency(sessions);
+  const label = formatPriceWithFrequency(sessions, dropInPriceOptions(activity));
   return label === "Pricing varies" ? null : label;
 }
 

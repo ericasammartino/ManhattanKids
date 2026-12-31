@@ -16,6 +16,7 @@ import {
   displayPrimaryCategory,
   resolveActivitySquareMedia,
 } from "@/lib/activity-card-media";
+import { activityDetailHref } from "@/lib/activity-detail";
 import type { RailSeeAllVariant } from "@/lib/rail-see-all";
 import type { EnrichedActivity } from "@/types";
 
@@ -63,14 +64,14 @@ export default function HomeActivityStripSection({
         >
           <Link
             href={seeAllHref}
-            className="text-inherit transition-colors hover:text-[#E12500]"
+            className="text-inherit transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
           >
             <span className="sketch-underline">{title}</span>
           </Link>
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#E12500]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#292336] hover:underline hover:decoration-[#4DA6B5] hover:decoration-2"
         >
           <span>{seeAllLabel}</span>
           <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />
@@ -100,7 +101,7 @@ export default function HomeActivityStripSection({
                 >
                   <MobileListingSquareCard
                     title={activity["Activity Name"]}
-                    href={`/activities/${activity["Activity ID"]}`}
+                    href={activityDetailHref(activity)}
                     orgName={org}
                     category={category}
                     imageSrc={media.src}

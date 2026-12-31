@@ -86,8 +86,13 @@ export function formatListingAgeRange(
   return "All ages";
 }
 
-/** Filter chip and option text, using the same Age / years pattern. */
+/** Filter chip and option text without the words Age / Ages. */
 export function formatFilterAgeLabel(age: number): string {
-  if (age === 0) return "Ages under 1 year";
-  return `Age ${formatAgePointLabel(age)}`;
+  if (age === 0) return "Under 1 year";
+  return formatAgePointLabel(age);
+}
+
+/** Compact selected-count label for the filter control. */
+export function formatFilterAgeCountLabel(count: number): string {
+  return count === 1 ? "1 selected" : `${count} selected`;
 }

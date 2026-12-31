@@ -1,3 +1,4 @@
+import { dropInPriceOptions } from "@/lib/activity-detail";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import type { UpcomingEventItem } from "@/lib/upcoming-events";
@@ -290,6 +291,7 @@ export function weekGroupPriceLabel(group: WeekListGroup): string | null {
     return matched.length > 0 ? matched : all;
   });
   if (sessions.length === 0) return null;
-  const label = formatPriceWithFrequency(sessions);
+  const dropIn = group.items.some((item) => dropInPriceOptions(item.activity).dropIn);
+  const label = formatPriceWithFrequency(sessions, { dropIn });
   return label === "Pricing varies" ? null : label;
 }

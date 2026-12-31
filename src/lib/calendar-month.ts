@@ -6,6 +6,7 @@ import {
 import { formatListingStartTime } from "@/lib/listing-clock";
 import { formatOrganizationAgeRange } from "@/lib/organization-profiles";
 import { normalizeRegistrationLabel } from "@/lib/registration";
+import { dropInPriceOptions } from "@/lib/activity-detail";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import {
   appendMuseumVisitListings,
@@ -86,7 +87,8 @@ function eventPriceLabel(item: UpcomingEventItem): string | null {
   if (sessions.length === 0) return null;
   const matched = sessions.filter((s) => s["Session ID"] === item.sessionId);
   const label = formatPriceWithFrequency(
-    matched.length > 0 ? matched : sessions
+    matched.length > 0 ? matched : sessions,
+    dropInPriceOptions(item.activity)
   );
   return label === "Pricing varies" ? null : label;
 }

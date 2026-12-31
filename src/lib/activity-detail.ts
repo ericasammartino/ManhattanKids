@@ -236,6 +236,22 @@ export function activityDetailLayout(
   return "class";
 }
 
+/** Drop-in detail pages live at /visit; classes keep /activities. */
+export function activityDetailHref(
+  activity: EnrichedActivity
+): string {
+  const id = activity["Activity ID"];
+  return activityDetailLayout(activity) === "drop-in"
+    ? `/visit/${id}`
+    : `/activities/${id}`;
+}
+
+export function dropInPriceOptions(
+  activity: EnrichedActivity
+): { dropIn: boolean } {
+  return { dropIn: activityDetailLayout(activity) === "drop-in" };
+}
+
 function collectNoteChunks(
   activity: EnrichedActivity,
   sessions: Session[] = activity.sessions ?? []
@@ -353,9 +369,12 @@ function priceTile(
     sessions
       .map((session) => formatFrequencyLabel(session.Frequency))
       .find((label) => label && label !== "flat rate") ?? null;
+  const dropIn = activityDetailLayout(activity) === "drop-in";
   const unit =
     frequency === "class"
-      ? "Per class"
+      ? dropIn
+        ? "Per visit"
+        : "Per class"
       : frequency === "session"
         ? "Per session"
         : frequency === "extra ticket"
@@ -1088,8 +1107,11 @@ function buildOngoingClassSchedule(
     });
 }
 
-function optionPriceLabel(sessions: Session[]): string | null {
-  const label = formatPriceWithFrequency(sessions);
+function optionPriceLabel(
+  sessions: Session[],
+  activity: EnrichedActivity
+): string | null {
+  const label = formatPriceWithFrequency(sessions, dropInPriceOptions(activity));
   if (!label || label === "Pricing varies") {
     const amount = sessions
       .map((session) => session["Price Amount"])
@@ -1133,7 +1155,7 @@ function buildCampOptions(
         label,
         dateLabel: dates.join(" · ") || null,
         timeLabel,
-        priceLabel: optionPriceLabel(optionSessions),
+        priceLabel: optionPriceLabel(optionSessions, activity),
         signUpUrl:
           optionSessions
             .map((session) => safeExternalUrl(session["Registration URL"]))

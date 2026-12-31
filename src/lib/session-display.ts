@@ -412,7 +412,8 @@ export function frequencyForMinPrice(
 
 /** Card price line: "from $925/term" (or "Free" / "Included with admission"). */
 export function formatPriceWithFrequency(
-  sessions: Session[]
+  sessions: Session[],
+  options?: { dropIn?: boolean }
 ): string {
   const amount = minPriceAmount(sessions);
   const frequency = frequencyForMinPrice(sessions);
@@ -443,7 +444,10 @@ export function formatPriceWithFrequency(
   if (frequency === "flat rate") {
     return `from $${pretty}`;
   }
-  const unit = frequency ?? "session";
+  const unit =
+    options?.dropIn && (frequency === "class" || frequency == null)
+      ? "visit"
+      : (frequency ?? "session");
   return `from $${pretty}/${unit}`;
 }
 

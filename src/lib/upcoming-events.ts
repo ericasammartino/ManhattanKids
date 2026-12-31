@@ -1,3 +1,4 @@
+import { activityDetailHref } from "@/lib/activity-detail";
 import { parseStartTimeMinutes } from "@/lib/activity-filters";
 import { getEnrichedActivities } from "@/lib/data";
 import {
@@ -151,11 +152,11 @@ export type UpcomingEventItem = {
 /** Destination for a listing card: organization page or activity page. */
 export function listingHref(item: {
   href?: string | null;
-  activity: { "Activity ID": string };
+  activity: EnrichedActivity;
 }): string {
   const href = item.href?.trim();
   if (href) return href;
-  return `/activities/${item.activity["Activity ID"]}`;
+  return activityDetailHref(item.activity);
 }
 
 export type UpcomingEventDateGroup = {
