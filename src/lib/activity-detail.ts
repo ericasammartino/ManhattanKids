@@ -412,7 +412,19 @@ function ageTile(activity: EnrichedActivity): ActivityFactTile {
   if (designedFor) {
     return {
       label: "Ages",
-      value: `Best for ${designedFor[1].replace(/\s+/g, "")}`,
+      value: (() => {
+        const parts = designedFor[1]
+          .split(/\s*[–-]\s*/)
+          .map((part) => Number(part))
+          .filter((part) => Number.isFinite(part));
+        if (parts.length === 2) {
+          return `Best for ${formatAgeRange(parts[0], parts[1])}`;
+        }
+        if (parts.length === 1) {
+          return `Best for ${formatAgeRange(parts[0], parts[0])}`;
+        }
+        return `Best for ${designedFor[1].replace(/\s+/g, "")}`;
+      })(),
       hint:
         caregiver ??
         (rawRange === "All ages" ? "All ages welcome" : rawRange),

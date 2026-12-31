@@ -16,6 +16,7 @@ import {
   MobileMoreFiltersButton,
   MobileMoreFiltersSheet,
 } from "@/components/MobileMoreFiltersSheet";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { CATEGORIES, DAY_OPTIONS } from "@/lib/data";
 import {
   encodeFilterList,
@@ -37,14 +38,14 @@ import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
-  label: age === 0 ? "Under 1" : String(age),
+  label: formatFilterAgeLabel(age),
 }));
 
 const AFTERSCHOOL_AGE_OPTIONS = [
-  { value: "under-5", label: "Under 5" },
+  { value: "under-5", label: "Ages under 5 years" },
   ...Array.from({ length: 14 }, (_, index) => {
     const age = index + 5;
-    return { value: String(age), label: String(age) };
+    return { value: String(age), label: formatFilterAgeLabel(age) };
   }),
 ];
 
@@ -289,16 +290,16 @@ export default function HomeCompactSearch({
       : draft.ages;
   const ageLabel = (() => {
     if (draft.ages.length === 0) return "Age";
-    if (underFiveSelected && visibleAges.length === 0) return "Under 5";
+    if (underFiveSelected && visibleAges.length === 0) return "Ages under 5 years";
     if (
       !underFiveSelected &&
       visibleAges.length === 1 &&
       mode !== "afterschool"
     ) {
-      return visibleAges[0] === 0 ? "Under 1" : `Age ${visibleAges[0]}`;
+      return formatFilterAgeLabel(visibleAges[0]);
     }
     if (!underFiveSelected && draft.ages.length === 1) {
-      return draft.ages[0] === 0 ? "Under 1" : `Age ${draft.ages[0]}`;
+      return formatFilterAgeLabel(draft.ages[0]);
     }
     const count = visibleAges.length + (underFiveSelected ? 1 : 0);
     return `${count} ages`;

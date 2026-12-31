@@ -27,6 +27,7 @@ import {
   type ActivityFilters,
   type ActivitySort,
 } from "@/lib/activity-filters";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { filterOrganizations } from "@/lib/org-filters";
 import {
   formatOrganizationAgeRange,
@@ -721,7 +722,7 @@ export default function ActivitiesClient({
     for (const a of activeAges) {
       chips.push({
         key: `age-${a}`,
-        label: `Age ${a}`,
+        label: formatFilterAgeLabel(a),
         kind: "age",
         value: a,
       });

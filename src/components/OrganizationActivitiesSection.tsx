@@ -27,6 +27,7 @@ import {
   activitySortAgeMin,
   sortActivitiesByDateTimeAge,
 } from "@/lib/listing-sort";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { safeExternalUrl } from "@/lib/data";
 import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
 import {
@@ -433,13 +434,13 @@ const PROGRAM_TIME_OPTIONS = TIME_OF_DAY_OPTIONS.map((option) =>
 );
 
 function formatAgeOption(age: number): string {
-  return age === 0 ? "Under 1" : String(age);
+  return formatFilterAgeLabel(age);
 }
 
 function formatAgeChipLabel(ages: number[]): string {
   if (ages.length === 0) return "Age";
   if (ages.length === 1) {
-    return ages[0] === 0 ? "Under 1" : `Age ${ages[0]}`;
+    return formatFilterAgeLabel(ages[0]);
   }
   return `${ages.length} ages`;
 }

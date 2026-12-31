@@ -592,12 +592,12 @@ function WeekGroupSection({
     const category = displayPrimaryCategory(activity["Primary Category"]);
     const media = resolveActivitySquareMedia(activity, orgLabel);
     const secondaryMeta = [
-      item.dateLabel,
       grouped
         ? `${group.items.length} options`
         : ageLabel !== "All ages"
           ? ageLabel
           : priceLabel || null,
+      item.dateLabel,
     ]
       .filter(Boolean)
       .join(" · ");
@@ -715,12 +715,12 @@ function WeekGroupSection({
             const category = displayPrimaryCategory(activity["Primary Category"]);
             const media = resolveActivitySquareMedia(activity, orgLabel);
             const secondaryMeta = [
-              item.dateLabel,
               grouped
                 ? `${group.items.length} options`
                 : ageLabel !== "All ages"
                   ? ageLabel
                   : priceLabel || null,
+              item.dateLabel,
             ]
               .filter(Boolean)
               .join(" · ");

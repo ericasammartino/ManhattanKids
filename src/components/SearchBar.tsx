@@ -8,6 +8,7 @@ import {
   SUBCATEGORY_OPTIONS,
   DAY_OPTIONS,
 } from "@/lib/data";
+import { formatFilterAgeLabel } from "@/lib/age-format";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 
 type Props = {
@@ -19,7 +20,7 @@ type Props = {
 const AGE_OPTIONS = [
   { label: "age", value: "" },
   ...Array.from({ length: 19 }, (_, age) => ({
-    label: String(age),
+    label: formatFilterAgeLabel(age),
     value: String(age),
   })),
 ];

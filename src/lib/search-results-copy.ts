@@ -1,3 +1,4 @@
+import { formatFilterAgeLabel, formatListingAgeRange } from "@/lib/age-format";
 import type { ActivityFilters } from "@/lib/activity-filters";
 import {
   PRICE_OPTIONS,
@@ -28,7 +29,7 @@ function activityNoun(count: number): string {
 }
 
 function ageLabel(age: number): string {
-  return age === 0 ? "Under 1" : `Age ${age}`;
+  return formatFilterAgeLabel(age);
 }
 
 /** Human-readable filter labels for the line under a results heading. */
@@ -44,11 +45,11 @@ export function describeSearchFilters(filters: ActivityFilters): string[] {
   for (const age of ages) bits.push(ageLabel(age));
   if (filters.ageMin != null || filters.ageMax != null) {
     if (filters.ageMin != null && filters.ageMax != null) {
-      bits.push(`Ages ${filters.ageMin}–${filters.ageMax}`);
+      bits.push(formatListingAgeRange(filters.ageMin, filters.ageMax));
     } else if (filters.ageMin != null) {
-      bits.push(`Age ${filters.ageMin}+`);
+      bits.push(formatListingAgeRange(filters.ageMin, null));
     } else if (filters.ageMax != null) {
-      bits.push(`Up to age ${filters.ageMax}`);
+      bits.push(formatListingAgeRange(null, filters.ageMax));
     }
   }
 

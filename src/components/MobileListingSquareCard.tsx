@@ -226,7 +226,7 @@ export function MobileListingSquareCard({
         )}
         {(hasTime || secondaryMeta) && (
           <p
-            className={`truncate font-semibold leading-[1.25] text-[#6B6578] ${
+            className={`line-clamp-2 font-semibold leading-[1.25] text-[#6B6578] ${
               isRail ? "mt-1 text-[12.5px]" : "mt-1 text-[12px]"
             }`}
           >
