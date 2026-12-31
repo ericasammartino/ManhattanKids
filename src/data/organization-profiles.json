@@ -10983,10 +10983,10 @@
     "phone": "212-875-5456",
     "instagramUrl": "https://www.instagram.com/LincolnCenter",
     "facebookUrl": "https://www.facebook.com/LincolnCenter",
-    "featuredImage": null,
-    "featuredImageAlt": null,
-    "logoUrl": null,
-    "logoAlt": null,
+    "featuredImage": "/__cursor/assets/images/organizations/lincoln-center.jpg",
+    "featuredImageAlt": "Families applauding together at a Lincoln Center performance",
+    "logoUrl": "/__cursor/assets/logos/lincoln-center-logo.png",
+    "logoAlt": "Lincoln Center logo",
     "logoCaption": null,
     "status": "Active",
     "sourceUrls": [
@@ -11134,5 +11134,69 @@
     "notes": null,
     "showInPlaces": false,
     "showInClasses": false
+  },
+  {
+    "slug": "nyc-parks-urban-park-rangers",
+    "organizationId": "ORG-0304",
+    "name": "NYC Parks Urban Park Rangers",
+    "organizationType": "Government/Public",
+    "venueType": "Park",
+    "description": "NYC Parks Urban Park Rangers lead nature walks, wildlife programs, and seasonal kids events in city parks, including Central Park and Morningside Park.",
+    "categories": [
+      "Play & Exploration"
+    ],
+    "subcategories": [
+      "Science",
+      "Outdoor Activities"
+    ],
+    "activityTypes": [
+      "Event"
+    ],
+    "locationId": "LOC-0380",
+    "locationName": "NYC Parks Urban Park Rangers",
+    "address": "Morningside Park",
+    "crossStreets": "114th & Morningside Dr",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "Kids Week programs also meet at the Central Park entrance at W 100th St and Central Park West.",
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": "Free",
+    "admissionNotes": "No registration required for listed Kids Week events.",
+    "costStructure": "Free",
+    "minimumAge": null,
+    "maximumAge": null,
+    "reservationRequired": "No",
+    "amenities": [],
+    "kidFriendlyFeatures": [
+      "Family Programming"
+    ],
+    "seasonalTags": [
+      "Winter"
+    ],
+    "website": "https://www.nycgovparks.org/",
+    "contactEmail": null,
+    "phone": "212-304-2277",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/nyc-parks-urban-park-rangers.jpg",
+    "featuredImageAlt": "An Urban Park Ranger showing a small animal to children",
+    "logoUrl": null,
+    "logoAlt": null,
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.nycgovparks.org/"
+    ],
+    "lastVerified": "2026-12-31",
+    "notes": "Profile added so the Urban Park Rangers photo can show on the organization page. Organization ID matches the existing NYC Parks Urban Park Rangers catalog row.",
+    "showInPlaces": false,
+    "showInClasses": true
   }
 ]

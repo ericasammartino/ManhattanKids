@@ -391,7 +391,13 @@ export async function ActivityDetailView({ params }: Props) {
 
           {model.campOptions.length > 0 && (
             <section>
-              <SectionHeading title="Camp options" />
+              <SectionHeading
+                title={
+                  (activity["Activity Type"] ?? "").toLowerCase().includes("camp")
+                    ? "Camp options"
+                    : "Options"
+                }
+              />
               <div className="mt-3 sketch-divide-y sketch-border-y">
                 {model.campOptions.map((option) => (
                   <div
