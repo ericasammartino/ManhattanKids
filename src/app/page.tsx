@@ -7,6 +7,7 @@ import {
   type ActivityFilters,
 } from "@/lib/activity-filters";
 import { filterOrganizations } from "@/lib/org-filters";
+import { normalizePrimaryCategory } from "@/lib/taxonomy";
 import {
   getClassOrganizations,
   getVisitablePlaces,
@@ -89,13 +90,48 @@ function filterHomeActivities(
   return resort ? sortActivitiesByDateTimeAge(filtered) : filtered;
 }
 
+function orgHasArtsAndCrafts(org: OrganizationProfile): boolean {
+  const categories = org.categories.map(
+    (category) => normalizePrimaryCategory(category) ?? category
+  );
+  if (categories.includes("Arts & Crafts")) return true;
+  return org.subcategories.some(
+    (subcategory) => subcategory.trim().toLowerCase() === "arts & crafts"
+  );
+}
+
+function homeOrgMatchesCategory(
+  org: OrganizationProfile,
+  selected: string
+): boolean {
+  const want = normalizePrimaryCategory(selected) ?? selected;
+  if (want === "Arts & Crafts") return orgHasArtsAndCrafts(org);
+  const categories = org.categories.map(
+    (category) => normalizePrimaryCategory(category) ?? category
+  );
+  return categories.includes(want);
+}
+
 function filterHomePlaces(
   places: OrganizationProfile[],
   filters: ActivityFilters,
   active: boolean
 ): OrganizationProfile[] {
   if (!active) return places;
-  return filterOrganizations(places, filters);
+  // Keep non-category home filters, then match organization category fields
+  // directly. Do not treat legacy "Arts & Creativity" as Arts & Crafts.
+  const withoutCategories: ActivityFilters = {
+    ...filters,
+    categories: [],
+    category: "all",
+  };
+  const matched = filterOrganizations(places, withoutCategories);
+  if (filters.categories.length === 0) return matched;
+  return matched.filter((org) =>
+    filters.categories.some((category) =>
+      homeOrgMatchesCategory(org, category)
+    )
+  );
 }
 
 function filterHomeEvents(
