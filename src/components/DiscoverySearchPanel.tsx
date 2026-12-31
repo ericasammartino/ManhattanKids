@@ -410,7 +410,7 @@ export default function DiscoverySearchPanel({
                 className={`relative pb-2.5 text-sm font-bold transition-colors ${
                   active
                     ? "text-[#292336]"
-                    : "text-[#8A8494] hover:text-[#292336]"
+                    : "text-[#8A8494] hover:text-[#E12500]"
                 }`}
               >
                 {opt.label}
@@ -445,7 +445,7 @@ export default function DiscoverySearchPanel({
                       prev === tile.key ? null : tile.key
                     );
                   }}
-                  className={`flex w-full items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-[#FAF7F2] ${
+                  className={`group flex w-full items-center gap-2 px-3 py-3 text-left transition-colors hover:bg-[#E12500] hover:text-white ${
                     open ? "bg-[#FAF7F2]" : "bg-white"
                   }`}
                 >
@@ -453,15 +453,15 @@ export default function DiscoverySearchPanel({
                     {tile.icon}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.06em] text-[#8A8494]">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.06em] text-[#8A8494] group-hover:text-white">
                       {tile.label}
                     </span>
-                    <span className="mt-px block truncate text-[0.8125rem] font-bold text-[#292336]">
+                    <span className="mt-px block truncate text-[0.8125rem] font-bold text-[#292336] group-hover:text-white">
                       {tile.value}
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 flex-shrink-0 text-[#8A8494] transition-transform ${
+                    className={`h-3.5 w-3.5 flex-shrink-0 text-[#8A8494] transition-transform group-hover:text-white ${
                       open ? "rotate-180" : ""
                     }`}
                     aria-hidden
@@ -509,7 +509,7 @@ export default function DiscoverySearchPanel({
                             return (
                               <label
                                 key={opt.id}
-                                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#FAF7F2]"
+                                className="group flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#E12500] hover:text-white"
                               >
                                 <input
                                   type="radio"
@@ -524,7 +524,7 @@ export default function DiscoverySearchPanel({
                                   }
                                   className="accent-[#292336]"
                                 />
-                                <span className="text-sm font-medium text-[#292336]">
+                                <span className="text-sm font-medium text-[#292336] group-hover:text-white">
                                   {opt.label}
                                 </span>
                               </label>
@@ -608,7 +608,7 @@ export default function DiscoverySearchPanel({
                             return (
                               <label
                                 key={opt.id}
-                                className="flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#FAF7F2]"
+                                className="group flex cursor-pointer items-start gap-2.5 rounded-xl px-2 py-1.5 hover:bg-[#E12500] hover:text-white"
                               >
                                 <input
                                   type="checkbox"
@@ -626,10 +626,10 @@ export default function DiscoverySearchPanel({
                                   className="mt-1 accent-[#292336]"
                                 />
                                 <span>
-                                  <span className="block text-sm font-semibold text-[#292336]">
+                                  <span className="block text-sm font-semibold text-[#292336] group-hover:text-white">
                                     {opt.label}
                                   </span>
-                                  <span className="block text-xs text-[#8A8494]">
+                                  <span className="block text-xs text-[#8A8494] group-hover:text-white">
                                     {opt.hint}
                                   </span>
                                 </span>
@@ -710,7 +710,7 @@ export default function DiscoverySearchPanel({
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
                                   ? "bg-[#292336] text-white"
-                                  : "text-[#292336] hover:bg-[#FAF7F2]"
+                                  : "text-[#292336] hover:bg-[#E12500] hover:text-white"
                               }`}
                             >
                               {band.label}
@@ -739,7 +739,7 @@ export default function DiscoverySearchPanel({
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold ${
                                 active
                                   ? "bg-[#292336] text-white"
-                                  : "text-[#292336] hover:bg-[#FAF7F2]"
+                                  : "text-[#292336] hover:bg-[#E12500] hover:text-white"
                               }`}
                             >
                               {cat}
@@ -768,7 +768,7 @@ export default function DiscoverySearchPanel({
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="rounded-full p-1 text-[#8A8494] hover:bg-[#FAF7F2]"
+                className="rounded-full p-1 text-[#8A8494] hover:bg-[#E12500] hover:text-white"
                 aria-label="Close more filters"
               >
                 <X className="h-4 w-4" />
@@ -931,14 +931,14 @@ export default function DiscoverySearchPanel({
           <button
             type="button"
             onClick={clearAll}
-            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#292336]"
+            className="px-2 text-[0.8125rem] font-semibold text-[#6B6578] underline underline-offset-2 hover:text-[#E12500]"
           >
             Clear all
           </button>
           <button
             type="button"
             onClick={showResults}
-            className="inline-flex items-center justify-center rounded-full bg-[#292336] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-[#292336] px-[1.15rem] py-[0.55rem] text-sm font-bold text-white transition-colors hover:bg-[#E12500]"
           >
             Show results
           </button>

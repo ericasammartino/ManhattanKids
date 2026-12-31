@@ -187,10 +187,10 @@ export default async function ActivityDetailPage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-5 md:px-6 md:py-9">
       <BackNavLink
         href="/activities"
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#292336]"
+        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B6578] hover:text-[#E12500]"
       >
         <HandDrawnIcon name="arrow-left" className="h-4 w-4" />
-        Back to results
+        Back
       </BackNavLink>
 
       <header className="rounded-3xl border border-[#EAE1D4]/70 bg-white p-5 sm:p-7 lg:p-8">
@@ -202,7 +202,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   <Link
                     href={orgHref}
                     aria-label={orgName ?? undefined}
-                    className="sketch-logo-box inline-flex h-11 max-w-[132px] items-center justify-center bg-white px-2.5 py-1.5 transition hover:bg-[#FAF7F2] sm:h-12 sm:max-w-[148px]"
+                    className="sketch-logo-box inline-flex h-11 max-w-[132px] items-center justify-center bg-white px-2.5 py-1.5 transition hover:bg-[#E12500] hover:text-white sm:h-12 sm:max-w-[148px]"
                   >
                     <OrgLogoMark
                       src={orgLogoUrl}
@@ -412,7 +412,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                         href={option.signUpUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#F0C84A] sm:self-center"
+                        className="inline-flex h-9 w-fit shrink-0 items-center justify-center self-start rounded-full bg-[#F6D56A] px-4 text-sm font-bold text-[#292336] transition-colors hover:bg-[#E12500] hover:text-white sm:self-center"
                       >
                         Sign up
                       </a>
@@ -465,7 +465,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   href={visitUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3A324B]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#E12500]"
                 >
                   Plan your visit
                   <HandDrawnIcon
@@ -480,7 +480,7 @@ export default async function ActivityDetailPage({ params }: Props) {
                   href={model.signUpUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#3A324B]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#292336] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#E12500]"
                 >
                   Sign up
                   <HandDrawnIcon

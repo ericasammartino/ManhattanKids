@@ -317,7 +317,7 @@ export default function HomeWeekList({
             >
               <Link
                 href={seeAllHref}
-                className="text-inherit transition-colors hover:text-[#B85B2D]"
+                className="text-inherit transition-colors hover:text-[#E12500]"
               >
                 <span className="sketch-underline">{heading}</span>
               </Link>
@@ -332,7 +332,7 @@ export default function HomeWeekList({
         {showCalendarLink ? (
           <Link
             href={seeAllHref}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#B85B2D]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-[#292336] transition-colors hover:text-[#E12500]"
           >
             <span>{calendarLinkLabel}</span>
             <HandDrawnIcon name="arrow-right" className="h-3.5 w-3.5 shrink-0" />
@@ -791,7 +791,7 @@ function WeekGroupSection({
 
           const summary = (
             <>
-              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] sm:w-[5.25rem] sm:text-[13px]">
+              <p className="w-[4.5rem] shrink-0 text-[12px] font-extrabold tabular-nums text-[#292336] group-hover:text-white sm:w-[5.25rem] sm:text-[13px]">
                 {timeLabel}
               </p>
               <div className="sketch-logo-box flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden bg-[#FAF7F2]">
@@ -805,15 +805,15 @@ function WeekGroupSection({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-extrabold text-[#292336]">
+                <p className="truncate text-[14px] font-extrabold text-[#292336] group-hover:text-white">
                   {group.title}
                 </p>
                 {(orgLabel || crossStreets) && (
-                  <p className="truncate text-[12px] font-medium text-[#8A8494]">
+                  <p className="truncate text-[12px] font-medium text-[#8A8494] group-hover:text-white">
                     {[orgLabel, crossStreets].filter(Boolean).join(" · ")}
                   </p>
                 )}
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578]">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-[#6B6578] group-hover:text-white">
                   {ageLabel !== "All ages" && (
                     <span className="inline-flex items-center gap-1">
                       <HandDrawnIcon name="person" className="h-3.5 w-3.5 shrink-0" />
@@ -828,14 +828,14 @@ function WeekGroupSection({
               </div>
               {grouped ? (
                 <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform ${
+                  className={`h-4 w-4 shrink-0 text-[#C5BBA8] transition-transform group-hover:text-white ${
                     expanded ? "rotate-180" : ""
                   }`}
                   aria-hidden
                 />
               ) : (
                 <ChevronRight
-                  className="h-4 w-4 shrink-0 text-[#C5BBA8]"
+                  className="h-4 w-4 shrink-0 text-[#C5BBA8] group-hover:text-white"
                   aria-hidden
                 />
               )}
@@ -860,7 +860,7 @@ function WeekGroupSection({
                         current === group.key ? null : group.key
                       )
                     }
-                    className="flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5"
+                    className="group flex w-full items-center gap-3 px-3.5 py-3.5 text-left transition-colors hover:bg-[#E12500] hover:text-white sm:gap-4 sm:px-5"
                   >
                     {summary}
                   </button>
@@ -908,7 +908,7 @@ function WeekGroupSection({
               ) : (
                 <Link
                   href={href}
-                  className={`flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#FAF7F2] sm:gap-4 sm:px-5 ${
+                  className={`group flex items-center gap-3 px-3.5 py-3.5 transition-colors hover:bg-[#E12500] hover:text-white sm:gap-4 sm:px-5 ${
                     passed && showAll ? "opacity-45" : ""
                   }`}
                 >

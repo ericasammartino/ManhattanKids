@@ -358,7 +358,7 @@ export default function OrganizationReviews({
         <button
           type="submit"
           disabled={submitting}
-          className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(41,35,54,0.16)] transition hover:bg-[#3A324B] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#292336] px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_18px_rgba(41,35,54,0.16)] transition hover:bg-[#E12500] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <HandDrawnIcon name="speech-bubble" className="h-4 w-4 shrink-0" inverted />
           <span>{submitting ? "Posting…" : "Post review"}</span>
@@ -374,7 +374,7 @@ export default function OrganizationReviews({
             <button
               type="button"
               onClick={handleLock}
-              className="text-[11px] font-semibold text-[#8A8494] underline-offset-2 hover:text-[#292336] hover:underline"
+              className="text-[11px] font-semibold text-[#8A8494] underline-offset-2 hover:text-[#E12500] hover:underline"
             >
               Lock admin
             </button>
@@ -385,7 +385,7 @@ export default function OrganizationReviews({
                 setShowAdminUnlock((open) => !open);
                 setAdminError(null);
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-[#EAE1D4]/70 bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#5A5466] transition hover:border-[#D6C8B4]/85 hover:text-[#292336]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#EAE1D4]/70 bg-[#FDFBF7] px-2.5 py-1 text-[11px] font-bold text-[#5A5466] transition hover:border-[#E12500]/80 hover:text-[#E12500]"
             >
               <KeyRound className="h-3 w-3" aria-hidden />
               Manage reviews
@@ -416,7 +416,7 @@ export default function OrganizationReviews({
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#292336] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#3A324B]"
+                className="rounded-full bg-[#292336] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#E12500]"
               >
                 Unlock
               </button>
@@ -463,7 +463,7 @@ export default function OrganizationReviews({
                         type="button"
                         onClick={() => void handleDelete(review)}
                         disabled={deletingId === review.id}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#F0D9D6] bg-[#FFF8F7] px-2.5 py-1 text-[11px] font-bold text-[#B42318] transition hover:bg-[#FFECEA] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#F0D9D6] bg-[#FFF8F7] px-2.5 py-1 text-[11px] font-bold text-[#B42318] transition hover:bg-[#E12500] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden />
                         {deletingId === review.id ? "Removing…" : "Remove"}

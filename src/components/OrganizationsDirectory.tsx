@@ -302,7 +302,7 @@ export default function OrganizationsDirectory({
                   setSearch("");
                   setSubmittedSearch("");
                 }}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#FBEBB8] md:h-10 md:w-10"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF5D5] transition hover:bg-[#E12500] md:h-10 md:w-10"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -315,7 +315,7 @@ export default function OrganizationsDirectory({
               <button
                 type="submit"
                 aria-label="Search"
-                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#F6E39A] md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
+                className="sketch-pill-gold inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#FFEEAE] text-[13px] font-bold text-[#292336] transition hover:bg-[#E12500] hover:text-white md:h-auto md:w-auto md:gap-2 md:px-4 md:py-2"
               >
                 <span className="sr-only md:not-sr-only">Search</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -572,7 +572,7 @@ export default function OrganizationsDirectory({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#292336]/45 md:px-3.5 md:py-2 md:text-[13px]"
+                className="inline-flex items-center rounded-full border border-[#292336]/25 bg-white px-3 py-1.5 text-[12.5px] font-bold text-[#292336] hover:border-[#E12500] hover:text-[#E12500] md:px-3.5 md:py-2 md:text-[13px]"
               >
                 Clear filters
               </button>
@@ -931,7 +931,7 @@ function MenuButton({
       type="button"
       onClick={onClick}
       className={`w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${
-        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#F7F3EC]"
+        active ? "bg-[#292336] text-white" : "text-[#292336] hover:bg-[#E12500] hover:text-white"
       }`}
     >
       {children}
