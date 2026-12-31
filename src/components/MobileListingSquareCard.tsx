@@ -14,7 +14,10 @@ import {
 } from "@/lib/rail-see-all";
 import type { OrganizationReviewSummary } from "@/lib/reviews-shared";
 import { resolveBundledImageSrc } from "@/lib/static-assets";
-import { getCategoryPillStyle } from "@/lib/taxonomy";
+import {
+  displayCategoryPillLabel,
+  getCategoryPillStyle,
+} from "@/lib/taxonomy";
 
 const SEE_ALL_LAVENDER = "#EEEAF5";
 const SEE_ALL_INK = "#8B8499";
@@ -120,7 +123,8 @@ export function MobileListingSquareCard({
   sizes,
   variant = "grid",
 }: MobileSquareCardProps) {
-  const categoryPillStyle = getCategoryPillStyle(category);
+  const categoryLabel = displayCategoryPillLabel(category);
+  const categoryPillStyle = getCategoryPillStyle(categoryLabel ?? category);
   const hasTime = Boolean(timeLabel && timeLabel !== "—");
   const cleanOrg = orgName?.trim() || null;
   const showOrgName =
@@ -165,7 +169,7 @@ export function MobileListingSquareCard({
             />
           </div>
         )}
-        {category && (
+        {categoryLabel && (
           <span
             className={`absolute z-[2] inline-flex truncate rounded-full font-semibold leading-tight shadow-[0_1px_4px_rgba(41,35,54,0.1)] ${
               isRail
@@ -177,7 +181,7 @@ export function MobileListingSquareCard({
               color: categoryPillStyle.color,
             }}
           >
-            {category}
+            {categoryLabel}
           </span>
         )}
       </div>

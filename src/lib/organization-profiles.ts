@@ -5,6 +5,7 @@ import {
   isAfterschoolProgram,
   normalizeSearchText,
 } from "@/lib/data";
+import { formatListingAgeRange } from "@/lib/age-format";
 import { DAYS_OF_WEEK, formatDayRange } from "@/lib/taxonomy";
 import { omitPastDatedEvents } from "@/lib/upcoming-events";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
@@ -138,51 +139,11 @@ export function getOrganizationProfileBySlug(
   return PROFILES.find((profile) => profile.slug === slug);
 }
 
-function formatMonthsAge(age: number): string {
-  const months = Math.round(age * 12);
-  return `${months} mos`;
-}
-
-/** Format an age that may be a fractional year from Manual Entry (months/12). */
-function formatAgePoint(age: number): string {
-  if (!Number.isFinite(age)) return String(age);
-  if (Number.isInteger(age)) return String(age);
-  const months = Math.round(age * 12);
-  if (months < 12) return formatMonthsAge(age);
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
-  if (rem === 0) return String(years);
-  return `${years}y ${rem}m`;
-}
-
 export function formatOrganizationAgeRange(
   min: number | null,
   max: number | null
 ): string {
-  if (min === null && max === null) return "All ages";
-  if (min === 0 && max === null) return "All ages (0+)";
-  if (min === null && max !== null) {
-    return max > 0 && max < 1
-      ? `Up to ${formatMonthsAge(max)}`
-      : `Up to age ${formatAgePoint(max)}`;
-  }
-  if (min !== null && max === null) {
-    return min > 0 && min < 1
-      ? `Ages ${formatMonthsAge(min)}+`
-      : `Ages ${formatAgePoint(min)}+`;
-  }
-  if (min !== null && min > 0 && min < 1 && max !== null) {
-    return `${formatMonthsAge(min)}–${
-      max > 0 && max < 1 ? formatMonthsAge(max) : `${formatAgePoint(max)} yrs`
-    }`;
-  }
-  if (min !== null && max !== null && min === max) {
-    return `Age ${formatAgePoint(min)}`;
-  }
-  if (min !== null && max !== null) {
-    return `Ages ${formatAgePoint(min)}–${formatAgePoint(max)}`;
-  }
-  return `Ages ${min}–${max}`;
+  return formatListingAgeRange(min, max);
 }
 
 export function formatDaysOpenSummary(daysOpen: string[]): string | null {

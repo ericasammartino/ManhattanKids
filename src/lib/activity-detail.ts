@@ -399,16 +399,12 @@ function caregiverSmallLine(activity: EnrichedActivity): string | null {
   return null;
 }
 
-function stripAgesPrefix(label: string): string {
-  return label.replace(/^Ages?\s+/i, "").trim();
-}
-
 function ageTile(activity: EnrichedActivity): ActivityFactTile {
   const min = activity["Age Minimum"];
   const max = activity["Age Maximum"];
   const rawRange =
     min === 0 && max == null ? "All ages" : formatAgeRange(min, max);
-  const compactRange = stripAgesPrefix(rawRange);
+  const compactRange = rawRange === "All ages" ? "All ages" : rawRange;
   const caregiver = caregiverSmallLine(activity);
   const designedFor = nonempty(activity["Description"])?.match(
     /designed for ages?\s+([0-9]+(?:\s*[–-]\s*[0-9]+)?)/i

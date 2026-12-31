@@ -18,6 +18,7 @@ import {
 } from "@/lib/registration";
 import { formatPriceWithFrequency } from "@/lib/session-display";
 import {
+  displayCategoryPillLabel,
   getCategoryPillStyle,
   normalizePrimaryCategory,
   splitSubcategories,
@@ -280,8 +281,7 @@ function capitalizeFirst(text: string): string {
 }
 
 function formatGlanceAgeMain(min: number | null, max: number | null): string {
-  const raw = formatOrganizationAgeRange(min, max);
-  return raw.replace(/^Ages?\s+/i, "");
+  return formatOrganizationAgeRange(min, max);
 }
 
 function inferAgesSmallLine(
@@ -748,7 +748,10 @@ export default function OrganizationProfileView({
         /required|recommend|reserv/i.test(profile.reservationRequired)
     );
   const breadcrumbCategory =
-    profile.venueType || profile.categories[0] || profile.organizationType;
+    profile.venueType ||
+    displayCategoryPillLabel(profile.categories[0]) ||
+    profile.categories[0] ||
+    profile.organizationType;
 
   const displayCategories = collectOrganizationPrimaryCategories(
     profile,

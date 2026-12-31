@@ -1,6 +1,6 @@
 import {
   getEnrichedActivities,
-  isAfterschoolSearchActivity,
+  isAfterschoolProgram,
 } from "@/lib/data";
 import { sortHolidayCampsByDate } from "@/lib/holiday-camp-dates";
 import { sortActivitiesByDateTimeAge } from "@/lib/listing-sort";
@@ -42,7 +42,7 @@ function holidayMatchBlob(activity: EnrichedActivity): string {
 export function getHomeAfterschoolActivities(): EnrichedActivity[] {
   return sortActivitiesByDateTimeAge(
     getEnrichedActivities().filter(
-      (activity) => isActive(activity) && isAfterschoolSearchActivity(activity)
+      (activity) => isActive(activity) && isAfterschoolProgram(activity)
     )
   );
 }

@@ -123,7 +123,9 @@ function weekSeeAllTitle(count: number, allDay: boolean): string {
   if (allDay) {
     return count === 1 ? "See all 1 drop-in" : `See all ${count} drop-ins`;
   }
-  return count === 1 ? "See all 1 timed event" : `See all ${count} timed events`;
+  return count === 1
+    ? "See all 1 scheduled activity"
+    : `See all ${count} scheduled activities`;
 }
 
 function weekSeeAllSubtitle(allDay: boolean, isToday: boolean): string {
@@ -375,7 +377,7 @@ export default function HomeWeekList({
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Listing type">
           {(
             [
-              { id: "timed", label: "Timed events" },
+              { id: "timed", label: "Scheduled activities" },
               { id: "all-day", label: "All-day drop-in" },
             ] as const
           ).map((option) => {
@@ -410,7 +412,7 @@ export default function HomeWeekList({
         <div className="mt-4 space-y-6">
           {visibleTimed.length > 0 && (
             <WeekGroupSection
-              title="Timed"
+              title="Scheduled activities"
               headingId="home-week-timed-heading"
               groups={visibleTimed}
               desktopPreviewCount={previewCount}

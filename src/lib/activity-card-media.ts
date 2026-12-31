@@ -15,6 +15,7 @@ import {
   sortSessionsByDay,
 } from "@/lib/session-display";
 import {
+  displayCategoryPillLabel,
   formatDayRange,
   normalizePrimaryCategory,
   splitSubcategories,
@@ -51,8 +52,8 @@ export function displayPrimaryCategory(
   const tokens = splitSubcategories(raw)
     .map((token) => normalizePrimaryCategory(token))
     .filter((token): token is string => Boolean(token));
-  if (tokens.length > 0) return tokens[0];
-  return normalizePrimaryCategory(raw);
+  if (tokens.length > 0) return displayCategoryPillLabel(tokens[0]);
+  return displayCategoryPillLabel(raw);
 }
 
 export function activityOrgName(activity: EnrichedActivity): string | null {
