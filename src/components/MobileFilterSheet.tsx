@@ -404,7 +404,7 @@ export default function MobileFilterSheet({
             aria-label="Age"
           >
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-[#292336]">age</h3>
+              <h3 className="text-[15px] font-bold text-[#292336]">Age</h3>
               <button
                 type="button"
                 onClick={() => setUnderFiveOpen((v) => !v)}

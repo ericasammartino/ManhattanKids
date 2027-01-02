@@ -344,8 +344,8 @@ export default function DiscoverySearchPanel({
   }[] = [
     {
       key: "age",
-      label: "age",
-      value: summaryLabel(agesSelected, "age"),
+      label: "Age",
+      value: summaryLabel(agesSelected, "Age"),
       icon: <HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />,
     },
     {

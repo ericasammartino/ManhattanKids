@@ -296,7 +296,7 @@ export default function HomeCompactSearch({
       ? draft.ages.filter((age) => age >= 5)
       : draft.ages;
   const ageLabel = (() => {
-    if (draft.ages.length === 0) return "age";
+    if (draft.ages.length === 0) return "Age";
     if (underFiveSelected && visibleAges.length === 0) return "Under 5 years";
     if (
       !underFiveSelected &&

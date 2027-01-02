@@ -1311,7 +1311,7 @@ export default function ActivitiesClient({
                 }
                 className={filterSelectClass}
               >
-                <option value="">age</option>
+                <option value="">Age</option>
                 {AGE_SELECT_OPTIONS.map((n) => (
                   <option key={n} value={n}>
                     {n}
