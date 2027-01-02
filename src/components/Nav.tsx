@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FEEDBACK_FORM_URL, LIST_ACTIVITY_URL } from "@/lib/constants";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
-import brandLogo from "../../public/little-city-life-logo-nav.png";
+import brandLogo from "../../public/little-city-life-logo.png";
 import navMenuIcon from "../../public/icons/nav-menu.png";
 import navCloseIcon from "../../public/icons/hero-search-clear-gold.png";
 
@@ -143,9 +143,9 @@ export default function Nav() {
             <img
               src={brandLogo.src}
               alt="Little City Life"
-              width={109}
-              height={85}
-              className="h-11 w-auto sm:h-12 md:h-16"
+              width={355}
+              height={79}
+              className="h-9 w-auto max-w-[min(100%,14.5rem)] sm:h-10 sm:max-w-none md:h-12"
               decoding="async"
             />
           </Link>
