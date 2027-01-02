@@ -18,7 +18,7 @@ type Props = {
 };
 
 const AGE_OPTIONS = [
-  { label: "age", value: "" },
+  { label: "Age", value: "" },
   ...Array.from({ length: 19 }, (_, age) => ({
     label: formatFilterAgeNumber(age),
     value: String(age),
@@ -365,7 +365,7 @@ export default function SearchBar({
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Child years"
             >
-              <option value="">age</option>
+              <option value="">Age</option>
               {AGE_OPTIONS.filter((o) => o.value).map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}

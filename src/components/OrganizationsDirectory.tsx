@@ -224,7 +224,7 @@ export default function OrganizationsDirectory({
 
   const ageLabel =
     ages.length === 0
-      ? "age"
+      ? "Age"
       : ages.length === 1
         ? formatFilterAgeNumber(ages[0])
         : `${ages.length} selected`;

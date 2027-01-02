@@ -445,7 +445,7 @@ function formatAgeOption(age: number): string {
 }
 
 function formatAgeChipLabel(ages: number[]): string {
-  if (ages.length === 0) return "age";
+  if (ages.length === 0) return "Age";
   if (ages.length === 1) {
     return formatFilterAgeNumber(ages[0]);
   }
