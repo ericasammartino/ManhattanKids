@@ -54,6 +54,8 @@ import {
   resolveOrganizationSquareMedia,
 } from "@/lib/activity-card-media";
 import { calendarDayKey, shuffleForDay } from "@/lib/daily-shuffle";
+import { groupHolidayCampsByBreak } from "@/lib/holiday-camp-dates";
+import { resolveWhenPreset } from "@/lib/when-presets";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
 import ListingRail from "@/components/ListingRail";
 import {
@@ -140,6 +142,8 @@ interface Props {
   initialFilters: ActivityFilters;
   /** Kept for callers; activity lists default to date, time, then age. */
   listOrder?: "shuffle" | "date";
+  /** Split school break camps under each listed break. */
+  groupBySchoolBreak?: boolean;
 }
 
 function listKey(values: string[]): string {
@@ -280,6 +284,7 @@ export default function ActivitiesClient({
   hideHeading = false,
   initialFilters,
   listOrder = "shuffle",
+  groupBySchoolBreak = false,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -503,6 +508,22 @@ export default function ActivitiesClient({
       ),
     [sorted]
   );
+  const schoolBreakGroups = useMemo(() => {
+    if (!groupBySchoolBreak) return [];
+    const explicitFrom = filters.dateFrom.trim();
+    const explicitTo = filters.dateTo.trim();
+    const whenRange = resolveWhenPreset(filters.whenPreset).range;
+    const from = explicitFrom || explicitTo || whenRange?.from || "";
+    const to = explicitTo || explicitFrom || whenRange?.to || "";
+    const visibleRange = from || to ? { from: from || to, to: to || from } : null;
+    return groupHolidayCampsByBreak(sorted, visibleRange);
+  }, [
+    filters.dateFrom,
+    filters.dateTo,
+    filters.whenPreset,
+    groupBySchoolBreak,
+    sorted,
+  ]);
   const filteredOrgs = useMemo(
     () => filterOrganizations(shuffledOrganizations, filters),
     [shuffledOrganizations, filters]
@@ -1570,6 +1591,96 @@ export default function ActivitiesClient({
                 </h2>
               )}
 
+              {groupBySchoolBreak ? (
+                <div className="space-y-8">
+                  {schoolBreakGroups.map((group) => (
+                    <section
+                      key={group.id}
+                      aria-labelledby={`school-break-${group.id}`}
+                    >
+                      <h2
+                        id={`school-break-${group.id}`}
+                        className="mb-3"
+                      >
+                        <span className="sketch-pill inline-flex bg-[#FFEEAE] px-3.5 py-1.5 text-[13px] font-extrabold text-[#292336]">
+                          {group.label}
+                        </span>
+                      </h2>
+                      <ul
+                        className="grid grid-cols-2 gap-3 md:hidden"
+                        aria-label={`${group.label} camps`}
+                      >
+                        {group.activities.map((activity) => {
+                          const org = activityOrgName(activity);
+                          const category = displayPrimaryCategory(
+                            activity["Primary Category"]
+                          );
+                          const media = resolveActivitySquareMedia(
+                            activity,
+                            org
+                          );
+                          return (
+                            <li key={activity["Activity ID"]}>
+                              <MobileListingSquareCard
+                                title={activity["Activity Name"]}
+                                href={activityDetailHref(activity)}
+                                orgName={org}
+                                category={category}
+                                imageSrc={media.src}
+                                imageFit={media.fit}
+                                imageAlt={media.alt}
+                                textFallback={media.textFallback}
+                                secondaryMeta={activitySquareMeta(
+                                  activity,
+                                  "schedule"
+                                )}
+                                variant="rail"
+                                sizes="(max-width: 767px) 50vw, 200px"
+                              />
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <ul
+                        className={DESKTOP_SQUARE_GRID_CLASS}
+                        aria-label={`${group.label} camps`}
+                      >
+                        {group.activities.map((activity) => {
+                          const org = activityOrgName(activity);
+                          const category = displayPrimaryCategory(
+                            activity["Primary Category"]
+                          );
+                          const media = resolveActivitySquareMedia(
+                            activity,
+                            org
+                          );
+                          return (
+                            <li key={activity["Activity ID"]}>
+                              <MobileListingSquareCard
+                                title={activity["Activity Name"]}
+                                href={activityDetailHref(activity)}
+                                orgName={org}
+                                category={category}
+                                imageSrc={media.src}
+                                imageFit={media.fit}
+                                imageAlt={media.alt}
+                                textFallback={media.textFallback}
+                                secondaryMeta={activitySquareMeta(
+                                  activity,
+                                  "schedule"
+                                )}
+                                variant="rail"
+                                sizes={DESKTOP_SQUARE_IMAGE_SIZES}
+                              />
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <>
               {listOrder === "date" ? (
                 <ul
                   className="grid grid-cols-2 gap-3 md:hidden"
@@ -1681,6 +1792,8 @@ export default function ActivitiesClient({
                   );
                 })}
               </ul>
+                </>
+              )}
             </section>
           ) : null;
 

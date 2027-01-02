@@ -64,6 +64,7 @@ export default async function HolidayCampsPage({ searchParams }: Props) {
       resultsPath="/holiday-camps"
       searchMode="camps"
       listOrder="date"
+      groupBySchoolBreak
     />
   );
 }

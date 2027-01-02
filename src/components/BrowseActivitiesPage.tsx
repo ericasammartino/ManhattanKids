@@ -18,6 +18,8 @@ type Props = {
   searchMode: CompactSearchMode;
   /** Activity lists default to date, time, then age. */
   listOrder?: "shuffle" | "date";
+  /** School Break Camps page: split listings under each school break. */
+  groupBySchoolBreak?: boolean;
 };
 
 export default function BrowseActivitiesPage({
@@ -29,6 +31,7 @@ export default function BrowseActivitiesPage({
   resultsPath,
   searchMode,
   listOrder = "shuffle",
+  groupBySchoolBreak = false,
 }: Props) {
   const initialFilters = resolveActivityFilters(searchParams, {
     defaultType: "all",
@@ -78,6 +81,7 @@ export default function BrowseActivitiesPage({
           hideHeading
           heroAligned
           listOrder={listOrder}
+          groupBySchoolBreak={groupBySchoolBreak}
         />
       </Suspense>
     </div>

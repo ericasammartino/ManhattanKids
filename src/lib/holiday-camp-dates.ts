@@ -393,6 +393,143 @@ export function sortHolidayCampsByDate(
   });
 }
 
+export type SchoolBreak = {
+  id: string;
+  label: string;
+  start: string;
+  end: string;
+};
+
+/**
+ * Upper West Side school breaks for the 2026–27 year, using the dates
+ * listed for the School Break Camps page.
+ */
+export const SCHOOL_BREAKS: readonly SchoolBreak[] = [
+  { id: "mlk-day", label: "MLK Day (1/18)", start: "2027-01-18", end: "2027-01-18" },
+  {
+    id: "mid-winter-break",
+    label: "Mid-Winter Break (2/15-2/19)",
+    start: "2027-02-15",
+    end: "2027-02-19",
+  },
+  { id: "eid-mar", label: "Eid (3/9)", start: "2027-03-09", end: "2027-03-09" },
+  {
+    id: "good-friday",
+    label: "Good Friday (3/26)",
+    start: "2027-03-26",
+    end: "2027-03-26",
+  },
+  {
+    id: "spring-recess",
+    label: "Spring Recess (4/22-4/30)",
+    start: "2027-04-22",
+    end: "2027-04-30",
+  },
+  { id: "eid-may", label: "Eid (5/17)", start: "2027-05-17", end: "2027-05-17" },
+  {
+    id: "memorial-day",
+    label: "Memorial Day (5/31)",
+    start: "2027-05-31",
+    end: "2027-05-31",
+  },
+];
+
+export const OTHER_DATES_BREAK_ID = "other-dates";
+export const UNDATED_BREAK_ID = "dates-not-listed";
+
+export type HolidayCampBreakGroup = {
+  id: string;
+  label: string;
+  activities: EnrichedActivity[];
+};
+
+/** Breaks whose day or range overlaps any parsed camp date. */
+export function schoolBreaksForCamp(
+  activity: EnrichedActivity
+): SchoolBreak[] {
+  const intervals = campDateIntervals(activity);
+  if (intervals.length === 0) return [];
+  return SCHOOL_BREAKS.filter((schoolBreak) =>
+    intervals.some((item) =>
+      intervalsOverlap(item.start, item.end, schoolBreak.start, schoolBreak.end)
+    )
+  );
+}
+
+function breakOverlapsRange(
+  schoolBreak: SchoolBreak,
+  from: string,
+  to: string
+): boolean {
+  return intervalsOverlap(schoolBreak.start, schoolBreak.end, from, to);
+}
+
+/**
+ * Keep the incoming camp order, then split into the listed breaks.
+ * A listing that overlaps more than one break appears in each matching
+ * section. Dated listings that miss every listed break go under Other dates.
+ * Listings with no parseable date go under Dates not listed.
+ *
+ * When a date filter is active, only breaks that overlap that range are
+ * shown, so a camp that spans several breaks stays under the filtered break.
+ */
+export function groupHolidayCampsByBreak(
+  activities: readonly EnrichedActivity[],
+  visibleRange?: { from: string; to: string } | null
+): HolidayCampBreakGroup[] {
+  const rangeFrom = visibleRange?.from || visibleRange?.to || "";
+  const rangeTo = visibleRange?.to || visibleRange?.from || "";
+  const hasRange = Boolean(rangeFrom && rangeTo);
+  const from = hasRange && rangeFrom <= rangeTo ? rangeFrom : rangeTo;
+  const to = hasRange && rangeFrom <= rangeTo ? rangeTo : rangeFrom;
+
+  const byBreak = new Map<string, EnrichedActivity[]>(
+    SCHOOL_BREAKS.map((schoolBreak) => [schoolBreak.id, []])
+  );
+  const otherDates: EnrichedActivity[] = [];
+  const undated: EnrichedActivity[] = [];
+
+  for (const activity of activities) {
+    const matches = schoolBreaksForCamp(activity).filter(
+      (schoolBreak) => !hasRange || breakOverlapsRange(schoolBreak, from, to)
+    );
+    if (matches.length > 0) {
+      for (const match of matches) {
+        byBreak.get(match.id)?.push(activity);
+      }
+      continue;
+    }
+    if (campDateIntervals(activity).length === 0) undated.push(activity);
+    else otherDates.push(activity);
+  }
+
+  const groups: HolidayCampBreakGroup[] = [];
+  for (const schoolBreak of SCHOOL_BREAKS) {
+    const items = byBreak.get(schoolBreak.id) ?? [];
+    if (items.length === 0) continue;
+    groups.push({
+      id: schoolBreak.id,
+      label: schoolBreak.label,
+      activities: items,
+    });
+  }
+  if (otherDates.length > 0) {
+    groups.push({
+      id: OTHER_DATES_BREAK_ID,
+      label: "Other dates",
+      activities: otherDates,
+    });
+  }
+  if (undated.length > 0) {
+    groups.push({
+      id: UNDATED_BREAK_ID,
+      label: "Dates not listed",
+      activities: undated,
+    });
+  }
+  return groups;
+}
+
 function campSortParts(
   activity: EnrichedActivity,
   today: string
