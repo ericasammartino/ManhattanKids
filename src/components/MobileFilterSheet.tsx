@@ -6,7 +6,7 @@ import HandDrawnIcon from "@/components/HandDrawnIcon";
 import { CATEGORIES, DAY_OPTIONS, MONTH_OPTIONS } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
-import { formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeNumber } from "@/lib/age-format";
 import type { EnrichedActivity } from "@/types";
 import {
   type ActivityFilters,
@@ -401,10 +401,10 @@ export default function MobileFilterSheet({
           {/* Age */}
           <section
             className="border-b border-[#EAE1D4]/70 pt-4 pb-4"
-            aria-label="Any"
+            aria-label="Age"
           >
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <h3 className="text-[15px] font-bold text-[#292336]">Any</h3>
+              <h3 className="text-[15px] font-bold text-[#292336]">age</h3>
               <button
                 type="button"
                 onClick={() => setUnderFiveOpen((v) => !v)}
@@ -435,7 +435,7 @@ export default function MobileFilterSheet({
                         active ? pillActive : pillIdle
                       }`}
                     >
-                      {formatFilterAgeLabel(ageVal)}
+                      {formatFilterAgeNumber(ageVal)}
                     </button>
                   );
                 })}
@@ -455,7 +455,7 @@ export default function MobileFilterSheet({
                       active ? pillActive : pillIdle
                     }`}
                   >
-                    {formatFilterAgeLabel(ageVal)}
+                    {formatFilterAgeNumber(ageVal)}
                   </button>
                 );
               })}

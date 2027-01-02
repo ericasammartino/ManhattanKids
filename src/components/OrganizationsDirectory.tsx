@@ -31,7 +31,7 @@ import {
   TIME_OF_DAY_OPTIONS,
   type PriceBucket,
 } from "@/lib/filter-options";
-import { formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeNumber } from "@/lib/age-format";
 import { filterOrganizations } from "@/lib/org-filters";
 import {
   formatOrganizationAgeRange,
@@ -66,7 +66,7 @@ const PLACE_SETTING_OPTIONS = [
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: age,
-  label: formatFilterAgeLabel(age),
+  label: formatFilterAgeNumber(age),
 }));
 
 const DAY_SHORT: Record<string, string> = {
@@ -224,9 +224,9 @@ export default function OrganizationsDirectory({
 
   const ageLabel =
     ages.length === 0
-      ? "Any"
+      ? "age"
       : ages.length === 1
-        ? formatFilterAgeLabel(ages[0])
+        ? formatFilterAgeNumber(ages[0])
         : `${ages.length} selected`;
 
   const dayLabel = chipLabel(

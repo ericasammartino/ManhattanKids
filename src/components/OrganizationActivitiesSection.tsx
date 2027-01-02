@@ -31,7 +31,7 @@ import {
   activitySortAgeMin,
   sortActivitiesByDateTimeAge,
 } from "@/lib/listing-sort";
-import { formatFilterAgeCountLabel, formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeCountLabel, formatFilterAgeNumber } from "@/lib/age-format";
 import { safeExternalUrl } from "@/lib/data";
 import { TIME_OF_DAY_OPTIONS } from "@/lib/filter-options";
 import {
@@ -441,13 +441,13 @@ const PROGRAM_TIME_OPTIONS = TIME_OF_DAY_OPTIONS.map((option) =>
 );
 
 function formatAgeOption(age: number): string {
-  return formatFilterAgeLabel(age);
+  return formatFilterAgeNumber(age);
 }
 
 function formatAgeChipLabel(ages: number[]): string {
-  if (ages.length === 0) return "Any";
+  if (ages.length === 0) return "age";
   if (ages.length === 1) {
-    return formatFilterAgeLabel(ages[0]);
+    return formatFilterAgeNumber(ages[0]);
   }
   return formatFilterAgeCountLabel(ages.length);
 }
@@ -889,7 +889,7 @@ export default function OrganizationActivitiesSection({
                           checked
                             ? "border-[#292336] bg-[#292336] text-white"
                             : "border-[#EAE1D4]/70 bg-white text-[#292336] hover:border-[#FFD333]/80"
-                        } ${age === 0 ? "col-span-2" : ""}`}
+                        }`}
                       >
                         {formatAgeOption(age)}
                       </button>

@@ -308,7 +308,7 @@ export default function MonthlyCalendarView({
           <div className="mt-5 space-y-6">
             {activeDay.timed.length > 0 && (
               <CalendarGroupSection
-                title="Timed"
+                title="Scheduled activities"
                 headingId="calendar-timed-heading"
                 groups={activeDay.timed}
                 dayLabel={activeDayHeading}

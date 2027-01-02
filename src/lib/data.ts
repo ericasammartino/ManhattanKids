@@ -49,6 +49,7 @@ import {
   todayCalendarDay,
 } from "@/lib/session-display";
 import { formatListingAgeRange } from "@/lib/age-format";
+import { campOverlapsDateRange } from "@/lib/holiday-camp-dates";
 import { safeExternalUrl, safeImageUrl } from "@/lib/url";
 export { safeExternalUrl, safeImageUrl };
 
@@ -1322,17 +1323,37 @@ export function filterActivities(
     if (whenDays.length > 0) {
       if (!whenDays.some((d) => activityRunsOnDay(activity, d))) return false;
     }
-    const dateFrom = filters.dateFrom || when.range?.from || "";
-    const dateTo = filters.dateTo || when.range?.to || "";
-    if (dateFrom && dateTo) {
-      const sessions = activity.sessions ?? [];
-      const dated = sessions.filter((s) => nonempty(s["Start Date"]));
-      if (dated.length > 0) {
-        if (!dated.some((s) => sessionInDateRange(s, dateFrom, dateTo))) {
+    const explicitFrom = nonempty(filters.dateFrom) ?? "";
+    const explicitTo = nonempty(filters.dateTo) ?? "";
+    const dateFrom = explicitFrom || when.range?.from || "";
+    const dateTo = explicitTo || when.range?.to || "";
+    if (dateFrom || dateTo) {
+      const rangeFrom = dateFrom || dateTo;
+      const rangeTo = dateTo || dateFrom;
+      const from = rangeFrom <= rangeTo ? rangeFrom : rangeTo;
+      const to = rangeFrom <= rangeTo ? rangeTo : rangeFrom;
+      const activityType = (activity["Activity Type"] ?? "")
+        .toString()
+        .trim()
+        .toLowerCase();
+      const campMatch = activityType.includes("camp")
+        ? campOverlapsDateRange(activity, from, to)
+        : null;
+      if (campMatch !== null) {
+        if (!campMatch) return false;
+      } else {
+        const sessions = activity.sessions ?? [];
+        const dated = sessions.filter((s) => nonempty(s["Start Date"]));
+        if (dated.length > 0) {
+          if (!dated.some((s) => sessionInDateRange(s, from, to))) {
+            return false;
+          }
+        } else if (explicitFrom || explicitTo) {
+          // A chosen calendar date only matches listings with known dates.
           return false;
         }
+        // When-preset windows still keep undated listings (day match already applied).
       }
-      // If no session dates, keep day-of-week match only (already applied).
     }
 
     if (

@@ -302,6 +302,40 @@ function formatCampDay(iso: string, withWeekday: boolean): string {
   });
 }
 
+function isoDay(raw: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : "";
+}
+
+function intervalsOverlap(
+  start: string,
+  end: string,
+  from: string,
+  to: string
+): boolean {
+  return start <= to && end >= from;
+}
+
+/**
+ * Whether a camp runs on any day in [from, to].
+ * Returns null when the listing has no parseable camp dates.
+ */
+export function campOverlapsDateRange(
+  activity: EnrichedActivity,
+  from: string,
+  to: string
+): boolean | null {
+  const start = isoDay(from) || isoDay(to);
+  const end = isoDay(to) || isoDay(from);
+  if (!start || !end) return null;
+  const rangeFrom = start <= end ? start : end;
+  const rangeTo = start <= end ? end : start;
+  const intervals = campDateIntervals(activity);
+  if (intervals.length === 0) return null;
+  return intervals.some((item) =>
+    intervalsOverlap(item.start, item.end, rangeFrom, rangeTo)
+  );
+}
+
 /** Next camp date or date range for square cards. */
 export function campCardDateLabel(
   activity: EnrichedActivity,

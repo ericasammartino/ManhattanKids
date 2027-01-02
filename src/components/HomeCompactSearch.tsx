@@ -16,7 +16,7 @@ import {
   MobileMoreFiltersButton,
   MobileMoreFiltersSheet,
 } from "@/components/MobileMoreFiltersSheet";
-import { formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeNumber } from "@/lib/age-format";
 import { CATEGORIES, DAY_OPTIONS } from "@/lib/data";
 import {
   encodeFilterList,
@@ -38,14 +38,14 @@ import { subcategoriesPresentOnActivities } from "@/lib/taxonomy";
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
-  label: formatFilterAgeLabel(age),
+  label: formatFilterAgeNumber(age),
 }));
 
 const AFTERSCHOOL_AGE_OPTIONS = [
   { value: "under-5", label: "Under 5 years" },
   ...Array.from({ length: 14 }, (_, index) => {
     const age = index + 5;
-    return { value: String(age), label: formatFilterAgeLabel(age) };
+    return { value: String(age), label: formatFilterAgeNumber(age) };
   }),
 ];
 
@@ -80,7 +80,8 @@ type MenuId =
   | "format"
   | "price"
   | "more"
-  | "subcategory";
+  | "subcategory"
+  | "date";
 
 export type CompactSearchMode = "home" | "afterschool" | "camps";
 
@@ -109,6 +110,8 @@ function filtersAreActive(filters: ActivityFilters): boolean {
     filters.days.length > 0 ||
     filters.startTimes.length > 0 ||
     Boolean(filters.whenPreset) ||
+    Boolean(filters.dateFrom) ||
+    Boolean(filters.dateTo) ||
     filters.locationBands.length > 0 ||
     filters.categories.length > 0 ||
     filters.activityTypes.length > 0 ||
@@ -132,6 +135,8 @@ function clearedFilters(defaultType: string): ActivityFilters {
     days: [],
     startTimes: [],
     whenPreset: "",
+    dateFrom: "",
+    dateTo: "",
     locationBands: [],
     categories: [],
     subcategories: [],
@@ -233,6 +238,8 @@ export default function HomeCompactSearch({
       setList("location", next.locationBands);
       setList("setting", next.settings);
       if (next.whenPreset) params.set("when", next.whenPreset);
+      if (next.dateFrom) params.set("dateFrom", next.dateFrom);
+      if (next.dateTo) params.set("dateTo", next.dateTo);
       if (next.freeAdmission) params.set("free", "1");
       if (next.openNow) params.set("openNow", "1");
 
@@ -289,17 +296,17 @@ export default function HomeCompactSearch({
       ? draft.ages.filter((age) => age >= 5)
       : draft.ages;
   const ageLabel = (() => {
-    if (draft.ages.length === 0) return "Any";
+    if (draft.ages.length === 0) return "age";
     if (underFiveSelected && visibleAges.length === 0) return "Under 5 years";
     if (
       !underFiveSelected &&
       visibleAges.length === 1 &&
       mode !== "afterschool"
     ) {
-      return formatFilterAgeLabel(visibleAges[0]);
+      return formatFilterAgeNumber(visibleAges[0]);
     }
     if (!underFiveSelected && draft.ages.length === 1) {
-      return formatFilterAgeLabel(draft.ages[0]);
+      return formatFilterAgeNumber(draft.ages[0]);
     }
     const count = visibleAges.length + (underFiveSelected ? 1 : 0);
     return `${count} selected`;
@@ -316,13 +323,25 @@ export default function HomeCompactSearch({
         draft.days.map((day) => DAY_SHORT[day] ?? day)
       );
   const dayChipLabel: ReactNode = !dayActive ? (
-    <>
-      <span className="md:hidden">Date</span>
-      <span className="hidden md:inline">Day</span>
-    </>
+    mode === "camps" ? (
+      "Day"
+    ) : (
+      <>
+        <span className="md:hidden">Date</span>
+        <span className="hidden md:inline">Day</span>
+      </>
+    )
   ) : (
     dayLabel
   );
+  const dateActive = Boolean(draft.dateFrom || draft.dateTo);
+  const campDateLabel = (() => {
+    if (!dateActive) return "Date";
+    const from = draft.dateFrom || draft.dateTo;
+    const to = draft.dateTo || draft.dateFrom;
+    if (from === to) return formatCampFilterDay(from);
+    return `${formatCampFilterDay(from)} – ${formatCampFilterDay(to)}`;
+  })();
 
   const timeLabel = chipLabel(
     "Time",
@@ -581,6 +600,76 @@ export default function HomeCompactSearch({
               })}
             </div>
           </FilterChip>
+
+          {mode === "camps" ? (
+            <FilterChip
+              id={`${baseId}-date`}
+              label={campDateLabel}
+              open={openMenu === "date"}
+              active={dateActive}
+              fullWidthOnMobile
+              onClick={() => toggleMenu("date")}
+            >
+              <MenuButton
+                onClick={() =>
+                  applyDraft((prev) => ({
+                    ...prev,
+                    dateFrom: "",
+                    dateTo: "",
+                  }))
+                }
+              >
+                Any date
+              </MenuButton>
+              <div className="space-y-2 p-2">
+                <label className="block text-xs font-semibold text-[#6B6578]">
+                  Date
+                  <input
+                    type="date"
+                    value={draft.dateFrom}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      applyDraft((prev) => {
+                        const nextFrom = value;
+                        const keepRange =
+                          Boolean(prev.dateTo) &&
+                          prev.dateTo !== prev.dateFrom;
+                        return {
+                          ...prev,
+                          dateFrom: nextFrom,
+                          dateTo: keepRange ? prev.dateTo : nextFrom,
+                          whenPreset: "",
+                        };
+                      });
+                    }}
+                    className="mt-1 w-full rounded-xl border border-[#EAE1D4]/70 bg-white px-2.5 py-2 text-sm text-[#292336]"
+                  />
+                </label>
+                <label className="block text-xs font-semibold text-[#6B6578]">
+                  End date (optional)
+                  <input
+                    type="date"
+                    value={
+                      draft.dateTo && draft.dateTo !== draft.dateFrom
+                        ? draft.dateTo
+                        : ""
+                    }
+                    min={draft.dateFrom || undefined}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      applyDraft((prev) => ({
+                        ...prev,
+                        dateFrom: prev.dateFrom || value,
+                        dateTo: value || prev.dateFrom,
+                        whenPreset: "",
+                      }));
+                    }}
+                    className="mt-1 w-full rounded-xl border border-[#EAE1D4]/70 bg-white px-2.5 py-2 text-sm text-[#292336]"
+                  />
+                </label>
+              </div>
+            </FilterChip>
+          ) : null}
 
           <FilterChip
             id={`${baseId}-day`}
@@ -1237,6 +1326,20 @@ export default function HomeCompactSearch({
       </MobileMoreFiltersSheet>
     </section>
   );
+}
+
+function formatCampFilterDay(iso: string): string {
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return iso;
+  const date = new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3])
+  );
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
 }
 
 function FilterChip({
