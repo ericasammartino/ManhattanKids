@@ -217,6 +217,7 @@ export const ORG_LOGOS: Record<string, string> = {
   "AMC 84th Street 6": "/__cursor/assets/logos/amc-84th-street-6.png",
   iCAMP: "/__cursor/assets/logos/icamp.png",
   "The Movement Creative": "/__cursor/assets/logos/the-movement-creative.png",
+  "The Fashion Class": "/__cursor/assets/logos/the-fashion-class.png",
 };
 
 function normalizeOrgName(name: string): string {

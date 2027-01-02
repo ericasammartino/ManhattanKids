@@ -11326,5 +11326,66 @@
     "notes": "Profile added so the Movement Creative logo and featured photo can show on the organization page. Organization ID matches the existing The Movement Creative catalog row.",
     "showInPlaces": false,
     "showInClasses": true
+  },
+  {
+    "slug": "the-fashion-class",
+    "organizationId": "ORG-0299",
+    "name": "The Fashion Class",
+    "organizationType": "Afterschool Provider",
+    "venueType": null,
+    "description": "Sewing, fashion illustration and clothing design.",
+    "categories": [
+      "Arts & Crafts"
+    ],
+    "subcategories": [
+      "Fashion Design"
+    ],
+    "activityTypes": [
+      "School Break Camp"
+    ],
+    "locationId": "LOC-0374",
+    "locationName": "The Fashion Class",
+    "address": "2391 Broadway",
+    "crossStreets": "87th & Broadway",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": null,
+    "locationNotes": null,
+    "hoursOfOperation": null,
+    "hoursNotes": null,
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Paid",
+    "minimumAge": 6,
+    "maximumAge": 12,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "School Break"
+    ],
+    "website": "https://thefashionclass.com/",
+    "contactEmail": null,
+    "phone": null,
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/the-fashion-class.jpg",
+    "featuredImageAlt": "Children posing with dress forms they decorated at The Fashion Class",
+    "logoUrl": "/__cursor/assets/logos/the-fashion-class.png",
+    "logoAlt": "The Fashion Class logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://thefashionclass.com/"
+    ],
+    "lastVerified": "2027-01-02",
+    "notes": "Profile added so the Fashion Class logo and featured photo can show on the organization page. Organization ID matches the existing The Fashion Class catalog row.",
+    "showInPlaces": false,
+    "showInClasses": true
   }
 ]
