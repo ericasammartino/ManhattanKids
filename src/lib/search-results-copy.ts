@@ -179,9 +179,14 @@ export function searchResultsCopy(options: {
   }
 
   const fitVerb = (count: number) => (count === 1 ? "fits" : "fit");
+  const campNoun = options.defaultTitle.toLowerCase().includes("camp")
+    ? options.programCount === 1
+      ? "camp"
+      : "camps"
+    : activityNoun(options.programCount);
   const countLabel =
     options.programCount > 0
-      ? `${options.programCount} ${activityNoun(options.programCount)} that ${fitVerb(options.programCount)}`
+      ? `${options.programCount} ${campNoun} that ${fitVerb(options.programCount)}`
       : `${options.placeCount} ${placeNoun(options.placeCount)} that ${fitVerb(options.placeCount)}`;
 
   return {
