@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import HandDrawnIcon from "@/components/HandDrawnIcon";
-import { formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeNumber } from "@/lib/age-format";
 import { CATEGORIES } from "@/lib/data";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 import {
@@ -53,7 +53,7 @@ import {
 
 const AGE_OPTIONS = Array.from({ length: 19 }, (_, age) => ({
   value: String(age),
-  label: formatFilterAgeLabel(age),
+  label: formatFilterAgeNumber(age),
 }));
 
 type PanelKey =
@@ -344,8 +344,8 @@ export default function DiscoverySearchPanel({
   }[] = [
     {
       key: "age",
-      label: "Any",
-      value: summaryLabel(agesSelected, "All"),
+      label: "age",
+      value: summaryLabel(agesSelected, "age"),
       icon: <HandDrawnIcon name="person" className="h-4 w-4 shrink-0" />,
     },
     {

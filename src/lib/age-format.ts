@@ -92,6 +92,11 @@ export function formatFilterAgeLabel(age: number): string {
   return formatAgePointLabel(age);
 }
 
+/** Number-only age choice shown inside filter menus. */
+export function formatFilterAgeNumber(age: number): string {
+  return String(age);
+}
+
 /** Compact selected-count label for the filter control. */
 export function formatFilterAgeCountLabel(count: number): string {
   return count === 1 ? "1 selected" : `${count} selected`;

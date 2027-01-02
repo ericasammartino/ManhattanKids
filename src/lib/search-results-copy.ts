@@ -65,6 +65,10 @@ export function describeSearchFilters(filters: ActivityFilters): string[] {
       (item) => item.id === filters.whenPreset
     );
     if (option) bits.push(option.label);
+  } else if (filters.dateFrom || filters.dateTo) {
+    const from = filters.dateFrom || filters.dateTo;
+    const to = filters.dateTo || filters.dateFrom;
+    bits.push(from === to ? from : `${from} – ${to}`);
   }
 
   for (const price of filters.prices) {

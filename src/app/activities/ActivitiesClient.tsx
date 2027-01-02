@@ -28,7 +28,6 @@ import {
   type ActivitySort,
 } from "@/lib/activity-filters";
 import { activityDetailHref } from "@/lib/activity-detail";
-import { formatFilterAgeLabel } from "@/lib/age-format";
 import { filterOrganizations } from "@/lib/org-filters";
 import {
   formatOrganizationAgeRange,
@@ -725,7 +724,7 @@ export default function ActivitiesClient({
     for (const a of activeAges) {
       chips.push({
         key: `age-${a}`,
-        label: formatFilterAgeLabel(a),
+        label: String(a),
         kind: "age",
         value: a,
       });
@@ -1300,7 +1299,7 @@ export default function ActivitiesClient({
 
             <div>
               <label className="mb-1.5 block text-center text-xs font-semibold text-gray-600">
-                Any
+                Age
               </label>
               <select
                 name="age"
@@ -1312,7 +1311,7 @@ export default function ActivitiesClient({
                 }
                 className={filterSelectClass}
               >
-                <option value="">Any</option>
+                <option value="">age</option>
                 {AGE_SELECT_OPTIONS.map((n) => (
                   <option key={n} value={n}>
                     {n}

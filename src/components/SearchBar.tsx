@@ -8,7 +8,7 @@ import {
   SUBCATEGORY_OPTIONS,
   DAY_OPTIONS,
 } from "@/lib/data";
-import { formatFilterAgeLabel } from "@/lib/age-format";
+import { formatFilterAgeNumber } from "@/lib/age-format";
 import { LOCATION_BANDS } from "@/lib/location-bands";
 
 type Props = {
@@ -18,9 +18,9 @@ type Props = {
 };
 
 const AGE_OPTIONS = [
-  { label: "any", value: "" },
+  { label: "age", value: "" },
   ...Array.from({ length: 19 }, (_, age) => ({
-    label: formatFilterAgeLabel(age),
+    label: formatFilterAgeNumber(age),
     value: String(age),
   })),
 ];
@@ -253,7 +253,7 @@ export default function SearchBar({
         </label>
 
         <label className="filter-chip inline-flex min-w-[4.5rem] items-center justify-center rounded-full px-3.5 py-1.5 text-sm cursor-pointer">
-          <span className="sr-only">Any</span>
+          <span className="sr-only">Age</span>
           <select
             value={age}
             onChange={(e) => setAge(e.target.value)}
@@ -261,7 +261,7 @@ export default function SearchBar({
             aria-label="Child years"
           >
             {AGE_OPTIONS.map((o) => (
-              <option key={o.value || "any"} value={o.value}>
+              <option key={o.value || "age"} value={o.value}>
                 {o.label}
               </option>
             ))}
@@ -357,7 +357,7 @@ export default function SearchBar({
           </div>
           <div>
             <label className="mb-1.5 block text-center text-xs font-semibold text-muted">
-              Any
+              Age
             </label>
             <select
               value={age}
@@ -365,7 +365,7 @@ export default function SearchBar({
               className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-[#FFEEAE]"
               aria-label="Child years"
             >
-              <option value="">Any</option>
+              <option value="">age</option>
               {AGE_OPTIONS.filter((o) => o.value).map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}
