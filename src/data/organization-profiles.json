@@ -11198,5 +11198,133 @@
     "notes": "Profile added so the Urban Park Rangers photo can show on the organization page. Organization ID matches the existing NYC Parks Urban Park Rangers catalog row.",
     "showInPlaces": false,
     "showInClasses": true
+  },
+  {
+    "slug": "icamp",
+    "organizationId": "ORG-0297",
+    "name": "iCAMP",
+    "organizationType": "Business",
+    "venueType": "Camp",
+    "description": "STEAM camps for kids on the Upper West Side, with hands-on projects in coding, robotics, 3D printing, video games and science. School-break days are hosted at Trevor Day School Lower School.",
+    "categories": [
+      "STEM"
+    ],
+    "subcategories": [
+      "Science"
+    ],
+    "activityTypes": [
+      "School Break Camp"
+    ],
+    "locationId": "LOC-0371",
+    "locationName": "iCAMP",
+    "address": "1 W 88th St",
+    "crossStreets": "88th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": "10024",
+    "latitude": null,
+    "longitude": null,
+    "setting": "Indoor",
+    "locationNotes": "Upper West Side camps meet at Trevor Day School Lower School, 1 W 88th St.",
+    "hoursOfOperation": null,
+    "hoursNotes": "School-break camp days typically run 9am–3pm; early drop-off and extended day may be available.",
+    "daysOpen": [],
+    "hoursUrl": null,
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Paid",
+    "minimumAge": 5,
+    "maximumAge": 9,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "School Break"
+    ],
+    "website": "https://icamp.com/",
+    "contactEmail": "hello@icamp.com",
+    "phone": "917-970-7791",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": null,
+    "featuredImageAlt": null,
+    "logoUrl": "/__cursor/assets/logos/icamp.png",
+    "logoAlt": "iCAMP logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://icamp.com/",
+      "https://icamp.com/contact-us-2/",
+      "https://www.hisawyer.com/icamp/schedules"
+    ],
+    "lastVerified": "2027-01-02",
+    "notes": "Profile added so the iCAMP logo can show on the organization page. Organization ID matches the existing iCAMP catalog row.",
+    "showInPlaces": false,
+    "showInClasses": true
+  },
+  {
+    "slug": "the-movement-creative",
+    "organizationId": "ORG-0298",
+    "name": "The Movement Creative",
+    "organizationType": "Business",
+    "venueType": "Park",
+    "description": "Outdoor parkour classes, after-school programs, holiday camps and birthday parties for kids, with Upper West Side sessions meeting at Columbus Circle in Central Park.",
+    "categories": [
+      "Sports & Movement"
+    ],
+    "subcategories": [
+      "Sports"
+    ],
+    "activityTypes": [
+      "School Break Camp",
+      "Weekly Class",
+      "Afterschool Program"
+    ],
+    "locationId": "LOC-0373",
+    "locationName": "The Movement Creative",
+    "address": "Columbus Circle",
+    "crossStreets": "59th & Central Park West",
+    "neighborhood": "Upper West Side",
+    "borough": "Manhattan",
+    "zipCode": null,
+    "latitude": null,
+    "longitude": null,
+    "setting": "Outdoor",
+    "locationNotes": "UWS classes and some camps meet at Columbus Circle, Central Park. Other Manhattan park sites are used for additional programs.",
+    "hoursOfOperation": null,
+    "hoursNotes": "Weekend, after-school and holiday-camp schedules vary; confirm on the provider site.",
+    "daysOpen": [],
+    "hoursUrl": "https://themovementcreative.com/locations",
+    "admission": null,
+    "admissionNotes": null,
+    "costStructure": "Paid",
+    "minimumAge": 6,
+    "maximumAge": 15,
+    "reservationRequired": "Required",
+    "amenities": [],
+    "kidFriendlyFeatures": [],
+    "seasonalTags": [
+      "School Break"
+    ],
+    "website": "https://www.themovementcreative.com/",
+    "contactEmail": "info@themovementcreative.com",
+    "phone": "917-970-2420",
+    "instagramUrl": null,
+    "facebookUrl": null,
+    "featuredImage": "/__cursor/assets/images/organizations/the-movement-creative.jpg",
+    "featuredImageAlt": "People training parkour on playground equipment in a city park",
+    "logoUrl": "/__cursor/assets/logos/the-movement-creative.png",
+    "logoAlt": "The Movement Creative logo",
+    "logoCaption": null,
+    "status": "Active",
+    "sourceUrls": [
+      "https://www.themovementcreative.com/",
+      "https://themovementcreative.com/locations",
+      "https://themovementcreative.com/weekend-classes"
+    ],
+    "lastVerified": "2027-01-02",
+    "notes": "Profile added so the Movement Creative logo and featured photo can show on the organization page. Organization ID matches the existing The Movement Creative catalog row.",
+    "showInPlaces": false,
+    "showInClasses": true
   }
 ]
